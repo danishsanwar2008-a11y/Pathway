@@ -34,7 +34,7 @@ export default function RoadmapNode({ node, index, stepLabel, onSelect, isActive
           ? "bg-foreground text-background border-foreground shadow-xl shadow-foreground/20"
           : "bg-card border-border hover:border-foreground/30 hover:shadow-lg hover:shadow-foreground/5"
       } ${!dark && isSelective ? "border-accent/60 ring-1 ring-accent/25" : ""} ${
-        isActive ? "ring-2 ring-foreground/50" : inPath ? "ring-2 ring-accent/40" : ""
+        isActive ? "ring-2 ring-accent/60" : inPath ? "ring-2 ring-accent/40" : ""
       }`}
     >
       {isPathStart && (

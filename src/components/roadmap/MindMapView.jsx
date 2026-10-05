@@ -151,7 +151,8 @@ export default function MindMapView({ nodes, branches, pairings, direction, onSe
     if (focusBranch != null && e.branch != null) {
       return e.branch === focusBranch ? "text-accent/70" : "text-border opacity-15";
     }
-    return "text-border";
+    // Gold for the key connectors: the fan-out from direction and the convergence lines.
+    return e.layer === 0 || e.layer >= 2 ? "text-accent/55" : "text-border";
   };
 
   const zoomControls = [

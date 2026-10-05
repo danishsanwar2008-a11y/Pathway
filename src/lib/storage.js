@@ -10,6 +10,7 @@ const KEYS = {
   edits: "pathway.edits",
   survey: "pathway.survey",
   session: "pathway.session",
+  quizSession: "pathway.quizSession",
 };
 
 function safeGet(key, fallback) {
@@ -46,6 +47,10 @@ export const storage = {
   getAnswers: () => safeGet(KEYS.answers, null),
   setAnswers: (a) => safeSet(KEYS.answers, a),
   clearAnswers: () => safeRemove(KEYS.answers),
+
+  // Quiz session (sequence, locked adaptive questions, position, answers)
+  getQuizSession: () => safeGet(KEYS.quizSession, null),
+  setQuizSession: (s) => safeSet(KEYS.quizSession, s),
 
   // Profile
   getProfile: () => safeGet(KEYS.profile, null),

@@ -31,6 +31,7 @@ export const CORE_QUESTIONS = [
     id: "current_activities",
     text: "What do you already do outside of class?",
     type: "multi",
+    maxSelect: 5,
     allowNone: true,
     noneLabel: "Nothing yet",
     options: [
