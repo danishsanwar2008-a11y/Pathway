@@ -16,6 +16,38 @@ export const STAGE_LABELS = {
   SIGNATURE: "Signature",
 };
 
+// Action-first progression labels — what the student should DO at each stage.
+// The roadmap reads as a sequence of actions, not a list of activity categories.
+export const STAGE_ACTIONS = {
+  EXPLORE: "Try something new",
+  FOUNDATION: "Build the foundation",
+  DEVELOPMENT: "Go deeper & apply",
+  REAL_WORLD: "Get real-world exposure",
+  SELECTIVE: "Pursue a selective opportunity",
+  SIGNATURE: "Create something of your own",
+};
+
+// Field labels used across Explore ECs filters and cards.
+export const FIELD_LABELS = {
+  engineering: "Engineering & Tech",
+  technology: "Computer Science",
+  science: "Science & Research",
+  business: "Business & Entrepreneurship",
+  arts: "Arts & Design",
+  community: "Community & Social Impact",
+  communication: "Communication & Leadership",
+  general: "General Exploration",
+};
+
+// Explore ECs level labels (friendlier difficulty wording).
+export const LEVEL_LABELS = {
+  accessible: "Beginner",
+  development: "Intermediate",
+  real_world: "Advanced",
+  selective: "Selective",
+  signature: "Signature",
+};
+
 export const DIFFICULTY_LABELS = {
   accessible: "Accessible",
   development: "Development",

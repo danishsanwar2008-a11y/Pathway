@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Lock, Globe, Users, User, Clock, DollarSign, Sparkles } from "lucide-react";
-import { STAGE_LABELS } from "@/lib/experienceLibrary";
+import { STAGE_ACTIONS } from "@/lib/experienceLibrary";
 import { formatCost, formatHours } from "@/lib/explanationGenerator";
 
 const STAGE_COLORS = {
@@ -46,7 +46,7 @@ export default function RoadmapNode({ node, index, stepLabel, onSelect, isActive
       {/* Stage label */}
       <div className="flex items-center justify-between mb-3 gap-2">
         <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${stageColor}`}>
-          {dark ? "Signature" : STAGE_LABELS[node.stage]}
+          {dark ? "Create something of your own" : STAGE_ACTIONS[node.stage]}
         </span>
         <span className={`text-[10px] uppercase tracking-wider ${muted}`}>{stepLabel}</span>
       </div>

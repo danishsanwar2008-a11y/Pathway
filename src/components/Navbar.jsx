@@ -24,9 +24,8 @@ export default function Navbar({ variant = "light" }) {
   };
 
   const links = [
-    { label: "How It Works", target: "/#how-it-works" },
-    { label: "Your Roadmap", target: "/roadmap" },
-    { label: "Opportunities", target: "/#opportunities" },
+    { label: "My Roadmap", to: "/roadmap" },
+    { label: "Explore ECs", to: "/explore" },
   ];
 
   const isLanding = location.pathname === "/";
@@ -47,13 +46,13 @@ export default function Navbar({ variant = "light" }) {
 
         <div className="hidden md:flex items-center gap-8">
           {links.map((l) => (
-            <a
+            <Link
               key={l.label}
-              href={l.target}
+              to={l.to}
               className="text-sm text-muted-foreground hover:text-foreground transition-colors"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
           <button
             onClick={startQuiz}
@@ -82,9 +81,9 @@ export default function Navbar({ variant = "light" }) {
           >
             <div className="px-5 py-4 flex flex-col gap-3">
               {links.map((l) => (
-                <a key={l.label} href={l.target} className="text-sm text-muted-foreground py-2">
+                <Link key={l.label} to={l.to} className="text-sm text-muted-foreground py-2">
                   {l.label}
-                </a>
+                </Link>
               ))}
               <button
                 onClick={startQuiz}

@@ -3,7 +3,8 @@
 // filter by hard constraints, score fit/feasibility/progression, and select
 // a small number of best-fit experiences organized into a logical progression.
 
-import { EXPERIENCE_TYPES, STAGES, BUDGET_TIERS } from "./experienceLibrary";
+import { EXPERIENCE_TYPES, STAGES, BUDGET_TIERS, getExperienceById } from "./experienceLibrary";
+import { generateWhyOrder } from "./explanationGenerator";
 
 // ---- Tag conversion ----
 export function answersToTags(answers) {
@@ -31,6 +32,7 @@ export function answersToTags(answers) {
     develop: answers.develop,
     priority: answers.priority,
     goal: answers.high_school_goal,
+    directionField: null,
   };
 
   // Explorer vs Focused
@@ -82,6 +84,19 @@ export function answersToTags(answers) {
   if (answers.adp_business_focus) {
     tags.interests.push("business");
     if (answers.adp_business_focus === "leading_team") tags.leadershipInterest = true;
+  }
+  if (answers.adp_direction) {
+    tags.directionField = answers.adp_direction;
+    const dirMap = {
+      engineering_tech: ["engineering", "technology"],
+      medicine_health: ["science", "community"],
+      business_entrepreneurship: ["business"],
+      law_politics: ["communication", "leadership"],
+      science_research: ["science"],
+      arts_design: ["arts"],
+      media_communications: ["communication"],
+    };
+    (dirMap[answers.adp_direction] || []).forEach((i) => tags.interests.push(i));
   }
   if (answers.adp_explore_try) {
     const tryMap = {
@@ -135,7 +150,7 @@ export function parseConstraints(answers, overrides = {}) {
 }
 
 const HOURS_MAX = { "1-2": 2, "3-5": 5, "6-10": 10, "10+": 40 };
-const TRAVEL_RANK = { local: 0, nearby: 1, regional: 2, anywhere: 3, online: 4 };
+const TRAVEL_RANK = { local: 1, nearby: 2, regional: 3, anywhere: 4, online: 4 };
 const EXP_TRAVEL = { none: 0, local: 1, nearby: 2, regional: 3, travel: 4 };
 
 // ---- Hard constraint filter ----
@@ -146,10 +161,11 @@ function passesHardConstraints(exp, constraints, tags) {
     // exception: verified financial aid
     if (!exp.cost.financialAid) return false;
   }
-  // Free only: hide cost-not-verified
+  // Free only: nothing paid, except experience types offering financial aid
+  // (flagged as unverified cost in the UI — students confirm directly).
   if (constraints.budgetKey === "free") {
-    if (exp.cost.type !== "free" && !exp.cost.verified) return false;
     if (exp.cost.max > 0 && !exp.cost.financialAid) return false;
+    if (exp.cost.type !== "free" && !exp.cost.verified && !exp.cost.financialAid) return false;
   }
 
   // Weekly hours: the experience's min should not exceed the student's max
@@ -342,7 +358,40 @@ function rankForBranch(e, tags) {
   let bonus = 0;
   if (e.stage === "FOUNDATION") bonus += 0.75;
   else if (e.stage === "EXPLORE") bonus += tags.explorer ? 0.75 : -0.25;
+  // A focused student doesn't need a broad rotation — they need field exposure
+  if (!tags.explorer && e.subCategory === "Exploration") bonus -= 0.5;
   return (e._affinity ? 10 : 0) + e._total + bonus;
+}
+
+// Shared node builder — one source of truth for roadmap node fields (used by
+// generation, replacement, and Explore add-to-roadmap placements).
+function nodeFields(exp, branch) {
+  return {
+    id: exp.id,
+    experienceId: exp.id,
+    name: exp.name,
+    stage: exp.stage,
+    category: exp.category,
+    subCategory: exp.subCategory,
+    description: exp.description,
+    purpose: exp.purpose,
+    difficulty: exp.difficulty,
+    cost: exp.cost,
+    weeklyHours: exp.weeklyHours,
+    travelRequired: exp.travelRequired,
+    onlineAvailable: exp.onlineAvailable,
+    selectivity: exp.selectivity,
+    applicationRequired: exp.applicationRequired,
+    individual: exp.individual,
+    gradeFit: exp.gradeFit,
+    prerequisites: exp.prerequisites,
+    builds: exp.builds,
+    leadsTo: exp.leadsTo,
+    howToStart: exp.howToStart,
+    pairings: exp.pairings,
+    branch: branch || null,
+    fitScore: Math.round((exp._fit || 0) * 10) / 10,
+  };
 }
 
 // ---- Main recommendation ----
@@ -372,14 +421,23 @@ export function generateRoadmap(answers, overrides = {}) {
   const tracks = deriveTracks(tags);
   const usedIds = new Set();
 
-  // RULE 1: a beginner's first steps must be accessible (Explore / Foundation)
+  // RULE 1: start each student at their actual developmental level — beginners
+  // begin accessible; experienced students never get another introductory club.
+  const levelFloor = tags.experienceLevel === "beginner" || tags.experienceLevel === "some" ? 1 : 2;
   const startStages =
-    tags.experienceLevel === "beginner" ? ["EXPLORE", "FOUNDATION"] : ["EXPLORE", "FOUNDATION", "DEVELOPMENT"];
+    tags.experienceLevel === "beginner"
+      ? ["EXPLORE", "FOUNDATION"]
+      : tags.experienceLevel === "some"
+        ? ["FOUNDATION", "DEVELOPMENT"]
+        : ["DEVELOPMENT", "REAL_WORLD"];
 
   const branches = [];
-  const branchNodes = [];
+  let branchNodes = [];
 
   for (const track of tracks) {
+    // The field-exposure branch draws on EXPLORE-stage experiences, which sit
+    // below every student's start stages — allow them there only.
+    const trackStartStages = track.id === "field" ? ["EXPLORE", ...startStages] : startStages;
     const matchesTrack = (e) =>
       track.categories.includes(e.category) ||
       (e.matchTags?.interests || []).some((i) => track.interestTags.includes(i)) ||
@@ -392,15 +450,16 @@ export function generateRoadmap(answers, overrides = {}) {
 
     const picked = [];
     const first = pool
-      .filter((e) => startStages.includes(e.stage))
+      .filter((e) => trackStartStages.includes(e.stage))
       .sort((a, b) => rankForBranch(b, tags) - rankForBranch(a, tags))[0];
     if (first) {
       picked.push(first);
       usedIds.add(first.id);
     }
+    // pool is sorted affinity-first — the first on-track DEVELOPMENT/REAL_WORLD
+    // step is the right "later" pick for this branch
     const later = pool
-      .filter((e) => !picked.includes(e) && (e.stage === "DEVELOPMENT" || e.stage === "REAL_WORLD"))
-      .sort((a, b) => b._total - a._total)[0];
+      .filter((e) => !picked.includes(e) && (e.stage === "DEVELOPMENT" || e.stage === "REAL_WORLD"))[0];
     if (later) {
       picked.push(later);
       usedIds.add(later.id);
@@ -421,17 +480,17 @@ export function generateRoadmap(answers, overrides = {}) {
       (e.matchTags?.interests || []).some((i) => track.interestTags.includes(i)) ||
       (e.builds || []).some((b) => track.builds.includes(b));
 
-    // Prefer FOUNDATION+ steps (beyond a first EXPLORE step); fall back to any prep stage
-    let pool = candidates
-      .filter((e) => !usedIds.has(e.id) && stageRank[e.stage] >= 1 && stageRank[e.stage] <= 3)
-      .map((e) => ({ ...e, _affinity: matchesTrack(e) ? 1 : 0 }))
-      .sort((a, b) => b._affinity - a._affinity || b._total - a._total);
-    if (pool.length === 0) {
-      pool = candidates
-        .filter((e) => !usedIds.has(e.id) && stageRank[e.stage] <= 3)
+    // Prefer on-track steps at the student's level; then any on-track step;
+    // then any step at the student's level; then anything.
+    const scoredPool = (filterFn) =>
+      candidates
+        .filter((e) => !usedIds.has(e.id) && filterFn(e))
         .map((e) => ({ ...e, _affinity: matchesTrack(e) ? 1 : 0 }))
         .sort((a, b) => b._affinity - a._affinity || b._total - a._total);
-    }
+    let pool = scoredPool((e) => stageRank[e.stage] >= levelFloor && stageRank[e.stage] <= 3 && matchesTrack(e));
+    if (pool.length === 0) pool = scoredPool((e) => stageRank[e.stage] <= 3 && matchesTrack(e));
+    if (pool.length === 0) pool = scoredPool((e) => stageRank[e.stage] >= levelFloor && stageRank[e.stage] <= 3);
+    if (pool.length === 0) pool = scoredPool((e) => stageRank[e.stage] <= 3);
     const next = pool[0];
     if (!next) break;
     usedIds.add(next.id);
@@ -450,18 +509,44 @@ export function generateRoadmap(answers, overrides = {}) {
   // they converge into the strongest selective, then the signature opportunity.
   const convergence = [];
   if (branchNodes.length > 0) {
-    const selective = candidates
+    // The convergence step must serve the student's actual direction: prefer a
+    // selective opportunity within their tracks; if none exists, skip it honestly.
+    const trackCats = new Set(tracks.flatMap((t) => t.categories));
+    const trackInts = new Set(tracks.flatMap((t) => t.interestTags));
+    const selAffinity = (e) =>
+      (trackCats.has(e.category) ? 2 : 0) +
+      ((e.matchTags?.interests || []).some((i) => trackInts.has(i)) ? 1 : 0);
+    const selectivePool = candidates
       .filter((e) => e.stage === "SELECTIVE" && !usedIds.has(e.id))
-      .sort((a, b) => b._total - a._total)[0];
-    if (selective) {
-      convergence.push(selective);
-      usedIds.add(selective.id);
+      .sort((a, b) => selAffinity(b) - selAffinity(a) || b._total - a._total);
+    if (selectivePool.length > 0 && selAffinity(selectivePool[0]) > 0) {
+      convergence.push(selectivePool[0]);
+      usedIds.add(selectivePool[0].id);
     }
   }
   const signature = candidates
     .filter((e) => e.stage === "SIGNATURE" && !usedIds.has(e.id))
     .sort((a, b) => b._total - a._total)[0];
   if (signature) convergence.push(signature);
+
+  // Cap the map at six steps so it reads as one clear progression: trim the
+  // weakest branch overflow (never below one step per branch).
+  while (branchNodes.length + convergence.length > 6 && branches.some((b) => b.nodeIds.length > 1)) {
+    let worst = null;
+    for (const b of branches) {
+      if (b.nodeIds.length <= 1) continue;
+      const last = expMap.get(b.nodeIds[b.nodeIds.length - 1]);
+      if (last && (!worst || last._total < worst._total)) worst = last;
+    }
+    if (!worst) break;
+    for (const b of branches) {
+      if (b.nodeIds[b.nodeIds.length - 1] === worst.id) {
+        b.nodeIds.pop();
+        break;
+      }
+    }
+    branchNodes = branchNodes.filter((n) => n.id !== worst.id);
+  }
 
   const roadmapList = [...branchNodes, ...convergence];
 
@@ -484,31 +569,8 @@ export function generateRoadmap(answers, overrides = {}) {
 
   // Build node objects
   const nodes = roadmapList.map((exp, idx) => ({
-    id: exp.id,
-    experienceId: exp.id,
-    name: exp.name,
-    stage: exp.stage,
-    category: exp.category,
-    subCategory: exp.subCategory,
-    description: exp.description,
-    purpose: exp.purpose,
-    difficulty: exp.difficulty,
-    cost: exp.cost,
-    weeklyHours: exp.weeklyHours,
-    travelRequired: exp.travelRequired,
-    onlineAvailable: exp.onlineAvailable,
-    selectivity: exp.selectivity,
-    applicationRequired: exp.applicationRequired,
-    individual: exp.individual,
-    gradeFit: exp.gradeFit,
-    prerequisites: exp.prerequisites,
-    builds: exp.builds,
-    leadsTo: exp.leadsTo,
-    howToStart: exp.howToStart,
-    pairings: exp.pairings,
-    branch: branchOf.get(exp.id) || null,
+    ...nodeFields(exp, branchOf.get(exp.id) || null),
     order: idx,
-    fitScore: Math.round(exp._fit * 10) / 10,
   }));
 
   // Connections: direction fans out to branches, chains within each, converges at the end
@@ -545,25 +607,49 @@ export function generateRoadmap(answers, overrides = {}) {
     tags,
     constraints,
     direction: deriveDirection(tags),
+    whyThisOrder: generateWhyOrder(tags, { nodes: roadmapList }),
     generatedAt: new Date().toISOString(),
   };
 }
 
+const DIRECTION_FIELD_LABELS = {
+  engineering_tech: "Engineering & Technology",
+  medicine_health: "Medicine & Health",
+  business_entrepreneurship: "Business & Entrepreneurship",
+  law_politics: "Law & Public Policy",
+  science_research: "Science & Research",
+  arts_design: "Arts & Design",
+  media_communications: "Media & Communications",
+};
+
+const EXPLORER_DOMAINS = [
+  { interests: ["engineering", "technology"], label: "STEM & Engineering" },
+  { interests: ["science"], label: "Science & Research" },
+  { interests: ["business"], label: "Business & Entrepreneurship" },
+  { interests: ["arts"], label: "the Arts & Design" },
+  { interests: ["community", "leadership"], label: "People & Leadership" },
+  { interests: ["communication"], label: "Media & Communication" },
+];
+
 function deriveDirection(tags) {
+  if (tags.directionField && DIRECTION_FIELD_LABELS[tags.directionField]) {
+    return DIRECTION_FIELD_LABELS[tags.directionField];
+  }
   if (tags.explorer) {
-    return "Exploring";
+    const domain = EXPLORER_DOMAINS.find((d) => (tags.interests || []).some((i) => d.interests.includes(i)));
+    return domain ? `Exploring ${domain.label}` : "Still Exploring";
   }
   const primary = tags.interests[0];
   const labelMap = {
-    engineering: "Engineering + Technology",
+    engineering: "Engineering & Technology",
     technology: "Technology",
-    science: "Science + Research",
-    business: "Business + Entrepreneurship",
-    arts: "Arts + Creative",
-    community: "Community + Service",
-    communication: "Communication + Leadership",
+    science: "Science & Research",
+    business: "Business & Entrepreneurship",
+    arts: "Arts & Creative",
+    community: "Community & Service",
+    communication: "Communication & Leadership",
     leadership: "Leadership",
-    competition: "Competition + Achievement",
+    competition: "Competition & Achievement",
   };
   return labelMap[primary] || "Building Your Direction";
 }
@@ -615,65 +701,58 @@ export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides
   return generateRoadmap(adjustedAnswers, adjustedOverrides);
 }
 
-// ---- Not for me: replace a single node with best alternative at same stage ----
-export function replaceNode(answers, roadmap, nodeId, overrides = {}) {
+// ---- Not for me: alternatives that serve the SAME developmental purpose ----
+export function findAlternatives(answers, roadmap, nodeId, overrides = {}, count = 3) {
   const tags = answersToTags(answers);
   const constraints = parseConstraints(answers, overrides);
   const oldNode = roadmap.nodes.find((n) => n.id === nodeId);
-  if (!oldNode) return roadmap;
-
+  if (!oldNode) return [];
   const usedIds = new Set(roadmap.nodes.map((n) => n.id));
+  const stageOrder = STAGES;
+  const idx = stageOrder.indexOf(oldNode.stage);
 
-  // Find best alternative at the same stage (or adjacent), not already used, passing constraints
-  const alternatives = EXPERIENCE_TYPES.filter(
+  const sameStage = EXPERIENCE_TYPES.filter(
     (e) => e.stage === oldNode.stage && !usedIds.has(e.id) && passesHardConstraints(e, constraints, tags)
-  )
-    .map((e) => ({ ...e, _total: scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) + scoreProgression(e, tags) }))
-    .sort((a, b) => b._total - a._total);
+  );
+  const pool =
+    sameStage.length > 0
+      ? sameStage
+      : EXPERIENCE_TYPES.filter(
+          (e) =>
+            (e.stage === stageOrder[Math.max(0, idx - 1)] || e.stage === stageOrder[Math.min(5, idx + 1)]) &&
+            !usedIds.has(e.id) &&
+            passesHardConstraints(e, constraints, tags)
+        );
 
-  if (alternatives.length === 0) {
-    // try adjacent stage
-    const stageOrder = STAGES;
-    const idx = stageOrder.indexOf(oldNode.stage);
-    const adjacent = EXPERIENCE_TYPES.filter(
-      (e) => (e.stage === stageOrder[Math.max(0, idx - 1)] || e.stage === stageOrder[Math.min(5, idx + 1)]) && !usedIds.has(e.id) && passesHardConstraints(e, constraints, tags)
-    )
-      .map((e) => ({ ...e, _total: scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) }))
-      .sort((a, b) => b._total - a._total);
-    if (adjacent.length === 0) return roadmap;
-    var replacement = adjacent[0];
-  } else {
-    var replacement = alternatives[0];
-  }
+  return pool
+    .map((e) => ({
+      ...e,
+      _shared: (e.builds || []).filter((b) => (oldNode.builds || []).includes(b)).length,
+      _total: scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) + scoreProgression(e, tags),
+    }))
+    .sort((a, b) => b._shared - a._shared || b._total - a._total)
+    .slice(0, count)
+    .map((e) => ({
+      id: e.id,
+      name: e.name,
+      description: e.description,
+      sharedBuilds: (e.builds || []).filter((b) => (oldNode.builds || []).includes(b)),
+      cost: e.cost,
+      weeklyHours: e.weeklyHours,
+      selectivity: e.selectivity,
+    }));
+}
+
+export function replaceNode(answers, roadmap, nodeId, overrides = {}, replacementId = null) {
+  const oldNode = roadmap.nodes.find((n) => n.id === nodeId);
+  if (!oldNode) return roadmap;
+  const alts = findAlternatives(answers, roadmap, nodeId, overrides, replacementId ? 99 : 1);
+  const alt = replacementId ? alts.find((a) => a.id === replacementId) : alts[0];
+  if (!alt) return roadmap;
+  const replacement = getExperienceById(alt.id) || alt;
 
   const newNodes = roadmap.nodes.map((n) =>
-    n.id === nodeId
-      ? {
-          ...n,
-          id: replacement.id,
-          experienceId: replacement.id,
-          name: replacement.name,
-          stage: replacement.stage,
-          category: replacement.category,
-          subCategory: replacement.subCategory,
-          description: replacement.description,
-          purpose: replacement.purpose,
-          difficulty: replacement.difficulty,
-          cost: replacement.cost,
-          weeklyHours: replacement.weeklyHours,
-          travelRequired: replacement.travelRequired,
-          onlineAvailable: replacement.onlineAvailable,
-          selectivity: replacement.selectivity,
-          applicationRequired: replacement.applicationRequired,
-          individual: replacement.individual,
-          gradeFit: replacement.gradeFit,
-          prerequisites: replacement.prerequisites,
-          builds: replacement.builds,
-          leadsTo: replacement.leadsTo,
-          howToStart: replacement.howToStart,
-          pairings: replacement.pairings,
-        }
-      : n
+    n.id === nodeId ? { ...nodeFields(replacement, n.branch), order: n.order } : n
   );
 
   // Keep branch membership intact — the node keeps its slot in its track
@@ -683,4 +762,96 @@ export function replaceNode(answers, roadmap, nodeId, overrides = {}) {
   }));
 
   return { ...roadmap, nodes: newNodes, branches };
+}
+
+// ---- Explore ECs: where would this experience fit on the roadmap? ----
+const STAGE_RANK = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2, REAL_WORLD: 3, SELECTIVE: 4, SIGNATURE: 5 };
+
+export function findPlacement(exp, roadmap, tags) {
+  if (!roadmap || !roadmap.nodes || roadmap.nodes.length === 0) {
+    return { kind: "insert", branchId: null, afterNodeId: null, reason: "This becomes a first step on your path.", develops: exp.builds || [] };
+  }
+  if (roadmap.nodes.some((n) => n.id === exp.id)) {
+    return { kind: "already", reason: "This is already on your roadmap.", develops: exp.builds || [] };
+  }
+
+  const nodes = roadmap.nodes;
+  // Overlap: the same KIND of step is already on the map — replacing keeps the
+  // path focused instead of collecting extras. (Pairings are complementary,
+  // not overlapping — they anchor the insertion below, not a replacement.)
+  const overlap = nodes.find((n) => n.category === exp.category && n.subCategory === exp.subCategory);
+  if (overlap) {
+    return {
+      kind: "replace",
+      replacesNodeId: overlap.id,
+      replacesName: overlap.name,
+      reason: `This overlaps with your current "${overlap.name}" step. Consider replacing rather than adding, so your path stays focused on the right few.`,
+      develops: exp.builds || [],
+    };
+  }
+
+  // Insert into the most related branch (shared category or skills), else the shortest one
+  const related = (b) =>
+    (b.nodeIds || [])
+      .map((id) => nodes.find((n) => n.id === id))
+      .filter(Boolean)
+      .some((n) => n.category === exp.category || (exp.builds || []).some((s) => (n.builds || []).includes(s)));
+  // A library-listed pairing partner already on the map anchors the insertion
+  const pairingWith = nodes.find((n) => (exp.pairings || []).includes(n.id) || (n.pairings || []).includes(exp.id));
+  const branch =
+    (pairingWith && (roadmap.branches || []).find((b) => (b.nodeIds || []).includes(pairingWith.id))) ||
+    (roadmap.branches || []).find(related) ||
+    (roadmap.branches || []).slice().sort((a, b) => (a.nodeIds || []).length - (b.nodeIds || []).length)[0];
+  const branchNodes = ((branch && branch.nodeIds) || []).map((id) => nodes.find((n) => n.id === id)).filter(Boolean);
+  const after =
+    [...branchNodes].reverse().find((n) => STAGE_RANK[n.stage] < STAGE_RANK[exp.stage]) ||
+    branchNodes[branchNodes.length - 1] ||
+    null;
+  const afterId = pairingWith && STAGE_RANK[pairingWith.stage] < STAGE_RANK[exp.stage] ? pairingWith.id : after ? after.id : null;
+  return {
+    kind: "insert",
+    branchId: branch ? branch.id : null,
+    afterNodeId: afterId,
+    reason: pairingWith
+      ? `This pairs well with your current "${pairingWith.name}" step — doing them alongside each other strengthens both.`
+      : after
+        ? `This fits best after your current "${after.name}" step — the earlier steps prepare you for it.`
+        : "This fits as an early step on your path.",
+    develops: exp.builds || [],
+  };
+}
+
+export function applyPlacement(roadmap, placement, exp) {
+  if (!placement || placement.kind === "already") return roadmap;
+  let nodes = [...roadmap.nodes];
+  const branches = (roadmap.branches || []).map((b) => ({ ...b, nodeIds: [...b.nodeIds] }));
+
+  if (placement.kind === "replace") {
+    nodes = nodes.map((n) => (n.id === placement.replacesNodeId ? { ...nodeFields(exp, n.branch), order: n.order } : n));
+    for (const b of branches) b.nodeIds = b.nodeIds.map((id) => (id === placement.replacesNodeId ? exp.id : id));
+  } else {
+    const branch = branches.find((b) => b.id === placement.branchId) || branches[0] || null;
+    const node = { ...nodeFields(exp, branch ? branch.id : null), order: -1 };
+    if (branch) {
+      const afterIdx = placement.afterNodeId ? branch.nodeIds.indexOf(placement.afterNodeId) : -1;
+      branch.nodeIds.splice(afterIdx >= 0 ? afterIdx + 1 : branch.nodeIds.length, 0, exp.id);
+    }
+    nodes.push(node);
+  }
+
+  // Re-sequence: order follows stage progression, then fit
+  nodes.sort((a, b) => STAGE_RANK[a.stage] - STAGE_RANK[b.stage] || (b.fitScore || 0) - (a.fitScore || 0));
+  nodes.forEach((n, i) => (n.order = i));
+  return { ...roadmap, nodes, branches };
+}
+
+// ---- Score every experience for a profile — Explore ECs uses the same engine ----
+export function scoreExperiences(tags, constraints = null) {
+  const c =
+    constraints ||
+    { budgetKey: "unlimited", weeklyHours: "10+", travel: "anywhere", online: true, budget: "unlimited" };
+  return EXPERIENCE_TYPES.map((e) => ({
+    ...e,
+    _total: scoreFit(e, tags) + scoreFeasibility(e, tags, c) + scoreProgression(e, tags),
+  })).sort((a, b) => b._total - a._total);
 }

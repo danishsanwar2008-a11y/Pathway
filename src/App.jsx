@@ -12,6 +12,7 @@ import Quiz from '@/pages/Quiz';
 import Profile from '@/pages/Profile';
 import Roadmap from '@/pages/Roadmap';
 import Feedback from '@/pages/Feedback';
+import Explore from '@/pages/Explore';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -40,6 +41,7 @@ const AuthenticatedApp = () => {
       <Route path="/profile" element={<Profile />} />
       <Route path="/roadmap" element={<Roadmap />} />
       <Route path="/feedback" element={<Feedback />} />
+      <Route path="/explore" element={<Explore />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

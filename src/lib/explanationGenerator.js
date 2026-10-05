@@ -104,18 +104,8 @@ function whyNow(node, roadmap, profile) {
 
 function whatYoullLearn(node) {
   const builds = node.builds || [];
-  const buildLabels = {
-    technical: "technical ability",
-    communication: "communication skills",
-    leadership: "leadership",
-    problem_solving: "problem-solving",
-    creativity: "creativity",
-    confidence: "confidence",
-    research: "research skills",
-    teamwork: "teamwork",
-  };
   if (builds.length === 0) return node.description;
-  const labeled = builds.map((b) => buildLabels[b] || b);
+  const labeled = builds.map((b) => BUILD_LABELS[b] || b);
   if (labeled.length === 1) return `This develops ${labeled[0]}. ${node.description}`;
   return `This develops ${labeled.slice(0, -1).join(", ")} and ${labeled[labeled.length - 1]}. ${node.description}`;
 }
@@ -218,4 +208,54 @@ function motivationLabel(m) {
 function learningLabel(l) {
   const map = { doing: "hands-on", reading: "research-oriented", mentor: "mentor-guided", team: "team-based", mix: "mixed" };
   return map[l] || l;
+}
+
+// ---- Shared skill labels (what an experience develops) ----
+export const BUILD_LABELS = {
+  technical: "technical ability",
+  communication: "communication skills",
+  leadership: "leadership",
+  problem_solving: "problem-solving",
+  creativity: "creativity",
+  confidence: "confidence",
+  research: "research skills",
+  teamwork: "teamwork",
+};
+
+// ---- Why this order? Deterministic progression narrative for the roadmap ----
+export function generateWhyOrder(tags, roadmap) {
+  const nodes = (roadmap && roadmap.nodes) || [];
+  const stages = [...new Set(nodes.map((n) => n.stage))];
+  const t = tags || {};
+  let opener;
+  if (t.experienceLevel === "beginner") {
+    opener = "You're starting out, so your path opens with accessible steps that don't require applications or prior experience";
+  } else if (t.experienceLevel === "some") {
+    opener = "You already have some experience, so we skipped the most introductory options and start you where you can build something concrete";
+  } else {
+    opener = "You already have solid experience, so we didn't start you with another introductory activity — your roadmap begins at the level you're actually at";
+  }
+  const middle = t.explorer
+    ? ", and it front-loads low-risk ways to try things so every step gives you real evidence about what you enjoy"
+    : ", and each step builds on the one before it";
+  let tail = "From there it moves from independent work into collaboration and real-world exposure";
+  if (stages.includes("SELECTIVE")) tail += ", then converges into a selective opportunity";
+  if (stages.includes("SIGNATURE")) tail += " and, finally, a project that's entirely yours";
+  tail += ".";
+  return `${capitalizeFirst(opener)}${middle}. ${tail}`;
+}
+
+// ---- Short personalized "why it might fit you" line for Explore ECs cards ----
+export function fitSummary(exp, profile) {
+  const tags = (profile && profile.tags) || {};
+  const shared = (tags.interests || []).filter(
+    (i) => (exp.matchTags?.interests || []).includes(i) || i === exp.category
+  );
+  const gains = (exp.builds || []).slice(0, 2).map((b) => BUILD_LABELS[b] || b);
+  const gain = gains.length > 0 ? ` It builds ${gains.join(" and ")}.` : "";
+  if (shared.length > 0) {
+    return `Connects to your interest in ${shared.map((i) => capitalize(i)).join(" and ")}.${gain}`;
+  }
+  if (tags.explorer) return `A low-risk way to try something new.${gain}`;
+  return `A complementary skill-builder for your main path.${gain}`;
 }

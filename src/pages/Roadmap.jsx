@@ -1,15 +1,14 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, Plus, X, CheckCircle2, Lightbulb } from "lucide-react";
+import { useNavigate, Link } from "react-router-dom";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, CheckCircle2, Lightbulb, Compass, GitBranch } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ConstraintsBar from "@/components/ConstraintsBar";
 import RoadmapView from "@/components/roadmap/RoadmapView";
 import NodeDetailPanel from "@/components/roadmap/NodeDetailPanel";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
-import { generateRoadmap, remixRoadmap, replaceNode } from "@/lib/recommendationEngine";
-import { EXPERIENCE_TYPES } from "@/lib/experienceLibrary";
+import { generateRoadmap, remixRoadmap, replaceNode, findAlternatives } from "@/lib/recommendationEngine";
 
 const REMIX_OPTIONS = [
   { value: "more_hands_on", label: "More hands-on" },
@@ -31,7 +30,6 @@ export default function Roadmap() {
   const [activeNode, setActiveNode] = React.useState(null);
   const [rebuilding, setRebuilding] = React.useState(false);
   const [showRemix, setShowRemix] = React.useState(false);
-  const [showDiscovery, setShowDiscovery] = React.useState(false);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
   const [interested, setInterested] = React.useState(storage.getEdits()?.interested || []);
 
@@ -86,10 +84,13 @@ export default function Roadmap() {
     }, 500);
   };
 
-  const handleNotForMe = (nodeId, reason) => {
+  // Same-purpose alternatives for a rejected node (shown in the detail panel)
+  const getAlternatives = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints);
+
+  const handleNotForMe = (nodeId, reason, replacementId) => {
     track(EVENTS.NOT_FOR_ME_USED, { stage: roadmap.nodes.find((n) => n.id === nodeId)?.stage });
     track(EVENTS.NOT_FOR_ME_REASON, { reason });
-    const newRoadmap = replaceNode(answers, roadmap, nodeId, effectiveConstraints);
+    const newRoadmap = replaceNode(answers, roadmap, nodeId, effectiveConstraints, replacementId);
     setRoadmap(newRoadmap);
     storage.setRoadmap(newRoadmap);
     setActiveNode(null);
@@ -111,9 +112,6 @@ export default function Roadmap() {
   };
 
   const firstNode = roadmap.nodes[0];
-  const discoveryOptions = EXPERIENCE_TYPES.filter(
-    (e) => !roadmap.nodes.some((n) => n.id === e.id)
-  ).slice(0, 4);
 
   return (
     <div className="min-h-screen bg-background">
@@ -126,11 +124,14 @@ export default function Roadmap() {
           animate={{ opacity: 1, y: 0 }}
           className="mb-8"
         >
-          <div className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">Your path</div>
+          <div className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">Your Path</div>
           <h1 className="font-display text-2xl sm:text-4xl font-semibold leading-snug text-balance max-w-2xl">
-            These are the experiences we think make the most sense for you right now.
+            Based on what you've told us, here's what we think you should do next.
           </h1>
-          <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-foreground text-background">
+          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-foreground text-background">
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-background/60">
+              {roadmap.tags?.explorer ? "Your current direction" : "Your direction"}:
+            </span>
             <span className="text-xs font-semibold uppercase tracking-wider">{roadmap.direction}</span>
           </div>
         </motion.div>
@@ -143,6 +144,21 @@ export default function Roadmap() {
             rebuilding={rebuilding}
           />
         </div>
+
+        {/* Why this order? */}
+        {roadmap.whyThisOrder && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="rounded-2xl border border-border bg-card p-5 mb-8"
+          >
+            <div className="flex items-center gap-2 mb-2 text-accent">
+              <GitBranch size={15} />
+              <span className="text-xs font-semibold uppercase tracking-wider">Why this order?</span>
+            </div>
+            <p className="text-sm text-foreground/80 leading-relaxed">{roadmap.whyThisOrder}</p>
+          </motion.div>
+        )}
 
         {/* Roadmap */}
         <motion.div
@@ -221,12 +237,12 @@ export default function Roadmap() {
           >
             <Shuffle size={15} /> Remix my roadmap
           </button>
-          <button
-            onClick={() => setShowDiscovery(true)}
+          <Link
+            to="/explore"
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-card hover:border-foreground/30 transition-all text-sm font-medium"
           >
-            <Plus size={15} /> See more options
-          </button>
+            <Compass size={15} /> Explore ECs
+          </Link>
           <button
             onClick={() => navigate("/feedback")}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-card hover:border-foreground/30 transition-all text-sm font-medium"
@@ -265,6 +281,7 @@ export default function Roadmap() {
             onClose={() => setActiveNode(null)}
             onNotForMe={handleNotForMe}
             onActionClick={handleActionClick}
+            getAlternatives={getAlternatives}
           />
         )}
       </AnimatePresence>
@@ -283,26 +300,6 @@ export default function Roadmap() {
                 >
                   {o.label}
                 </button>
-              ))}
-            </div>
-          </Modal>
-        )}
-      </AnimatePresence>
-
-      {/* Discovery modal */}
-      <AnimatePresence>
-        {showDiscovery && (
-          <Modal onClose={() => setShowDiscovery(false)} title="More options to explore">
-            <p className="text-sm text-muted-foreground mb-4">
-              A few more experiences that could fit. The full opportunity library comes later — for now, your roadmap is the priority.
-            </p>
-            <div className="space-y-3">
-              {discoveryOptions.map((exp) => (
-                <div key={exp.id} className="rounded-xl border border-border bg-card p-4">
-                  <div className="text-[10px] font-bold uppercase tracking-wider text-accent mb-1">{exp.subCategory}</div>
-                  <div className="font-medium text-sm mb-1">{exp.name}</div>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{exp.description}</p>
-                </div>
               ))}
             </div>
           </Modal>

@@ -5,7 +5,7 @@ import { X, CheckCircle2 } from "lucide-react";
 import AgeGate from "@/components/AgeGate";
 import QuizQuestion from "@/components/quiz/QuizQuestion";
 import { CORE_QUESTIONS } from "@/lib/quizData";
-import { createSession, findNewAdaptive } from "@/lib/quizSession";
+import { createSession, findNewAdaptive, findNextCore } from "@/lib/quizSession";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap } from "@/lib/recommendationEngine";
@@ -25,7 +25,8 @@ export default function Quiz() {
   // Persisted locally so a refresh doesn't destroy progress.
   const [session, setSessionState] = React.useState(() => {
     const saved = storage.getQuizSession();
-    if (saved && !saved.completed && saved.sequence?.length) {
+    // v2 sessions only — older saved sessions predate the stable-sequence logic.
+    if (saved && saved.version === 2 && !saved.completed && saved.sequence?.length) {
       return { ...saved, maxIndex: Math.max(saved.maxIndex ?? 0, saved.index) };
     }
     return createSession();
@@ -86,9 +87,8 @@ export default function Quiz() {
     const newAdaptive = findNewAdaptive(answersPlus, session.lockedAdaptiveIds).filter(
       (q) => !session.sequence.some((s) => s.id === q.id)
     );
-    const currentCoreIdx = CORE_QUESTIONS.findIndex((c) => c.id === question.id);
-    const moreCores = currentCoreIdx >= 0 && currentCoreIdx < CORE_QUESTIONS.length - 1;
-    return newAdaptive.length === 0 && !moreCores;
+    // The quiz is only complete when every core question is in the sequence.
+    return newAdaptive.length === 0 && !findNextCore(session.sequence);
   }, [session, question]);
 
   if (!ageGate) {
@@ -160,11 +160,12 @@ export default function Quiz() {
         locked.push(adp.id);
       }
     }
-    const currentCoreIdx = CORE_QUESTIONS.findIndex((c) => c.id === question.id);
-    const moreCores = currentCoreIdx >= 0 && currentCoreIdx < CORE_QUESTIONS.length - 1;
-    if (moreCores) seq.push(CORE_QUESTIONS[currentCoreIdx + 1]);
+    // Always append the next UNASKED core question — this guarantees the full
+    // 15-question assessment runs to completion, whatever the sequence tail is.
+    const nextCore = findNextCore(seq);
+    if (nextCore) seq.push(nextCore);
 
-    if (seq.length > session.sequence.length) {
+    if (nextCore || seq.length > session.sequence.length) {
       setSession({ ...session, sequence: seq, lockedAdaptiveIds: locked, index: session.index + 1, maxIndex: Math.max(session.maxIndex ?? 0, session.index + 1), notice: null });
     } else {
       completeQuiz();

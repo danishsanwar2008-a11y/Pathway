@@ -205,6 +205,22 @@ export const CORE_QUESTIONS = [
 // Adaptive questions — shown based on prior answers. Each has a condition function.
 export const ADAPTIVE_QUESTIONS = [
   {
+    id: "adp_direction",
+    text: "Which field is closest to the direction you have in mind?",
+    type: "single",
+    condition: (a) => ["exact", "general"].includes(a.certainty),
+    options: [
+      { value: "engineering_tech", label: "Engineering / Technology" },
+      { value: "medicine_health", label: "Medicine / Health" },
+      { value: "business_entrepreneurship", label: "Business / Entrepreneurship" },
+      { value: "law_politics", label: "Law / Public Policy" },
+      { value: "science_research", label: "Science / Research" },
+      { value: "arts_design", label: "Arts / Design" },
+      { value: "media_communications", label: "Media / Communications" },
+      { value: "other", label: "Something else" },
+    ],
+  },
+  {
     id: "adp_explore_try",
     text: "What would you be most willing to try for one month just to see if you like it?",
     type: "single",

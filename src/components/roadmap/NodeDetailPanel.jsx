@@ -1,12 +1,37 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, GitMerge } from "lucide-react";
-import { STAGE_LABELS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
-import { generateExplanations, formatCost, formatHours, formatSelectivity, formatTravel } from "@/lib/explanationGenerator";
+import { STAGE_ACTIONS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
+import {
+  generateExplanations,
+  formatCost,
+  formatHours,
+  formatSelectivity,
+  formatTravel,
+  BUILD_LABELS,
+} from "@/lib/explanationGenerator";
 
-export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNotForMe, onActionClick }) {
-  const [showNotForMe, setShowNotForMe] = React.useState(false);
-  const [notForMeReason, setNotForMeReason] = React.useState(null);
+export default function NodeDetailPanel({
+  node,
+  roadmap,
+  profile,
+  onClose,
+  onNotForMe,
+  onActionClick,
+  getAlternatives,
+  showNotForMe = true,
+  actionLabel = "I'll do this →",
+}) {
+  const [nfStage, setNfStage] = React.useState(null); // null | "reasons" | "alternatives" | "empty"
+  const [nfReason, setNfReason] = React.useState(null);
+  const [alternatives, setAlternatives] = React.useState([]);
+
+  // Reset the not-for-me flow whenever a different node opens
+  React.useEffect(() => {
+    setNfStage(null);
+    setNfReason(null);
+    setAlternatives([]);
+  }, [node?.id]);
 
   if (!node) return null;
   const explanations = generateExplanations(node, roadmap, profile);
@@ -25,10 +50,11 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
     "Other",
   ];
 
-  const handleNotForMe = (reason) => {
-    onNotForMe(node.id, reason);
-    setShowNotForMe(false);
-    setNotForMeReason(null);
+  const handleReason = (reason) => {
+    setNfReason(reason);
+    const alts = getAlternatives ? getAlternatives(node.id) : [];
+    setAlternatives(alts);
+    setNfStage(alts.length > 0 ? "alternatives" : "empty");
   };
 
   return (
@@ -52,7 +78,7 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
           <div className="sticky top-0 z-10 bg-background/90 backdrop-blur-xl border-b border-border px-6 py-4 flex items-start justify-between gap-4">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
-                {STAGE_LABELS[node.stage]} · Step {node.order + 1}
+                {STAGE_ACTIONS[node.stage] || node.stage} · Step {node.order + 1}
               </span>
               <h2 className="font-display text-xl font-semibold leading-tight mt-1 text-balance">{node.name}</h2>
             </div>
@@ -75,8 +101,8 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
               {explanations.whyNow}
             </ExplanationBlock>
 
-            {/* What you'll learn */}
-            <ExplanationBlock label="What you'll learn" icon={<CheckCircle2 size={14} />}>
+            {/* What you'll gain */}
+            <ExplanationBlock label="What you'll gain" icon={<CheckCircle2 size={14} />}>
               {explanations.whatYoullLearn}
             </ExplanationBlock>
 
@@ -117,15 +143,15 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
               </div>
             )}
 
-            {/* What to do */}
+            {/* How to start */}
             <div className="rounded-2xl bg-foreground text-background p-5">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-background/60 mb-2">What to do</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-background/60 mb-2">How to start</h3>
               <p className="text-sm leading-relaxed mb-4">{explanations.thisWeek}</p>
               <button
                 onClick={() => onActionClick(node)}
                 className="w-full text-sm font-medium px-4 py-2.5 rounded-full bg-background text-foreground hover:bg-background/90 transition-all"
               >
-                I'll do this →
+                {actionLabel}
               </button>
             </div>
 
@@ -139,22 +165,24 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
               )}
             </ExplanationBlock>
 
-            {/* Not for me */}
-            {!showNotForMe ? (
+            {/* Not for me → same-purpose alternatives */}
+            {showNotForMe && nfStage === null && (
               <button
-                onClick={() => setShowNotForMe(true)}
+                onClick={() => setNfStage("reasons")}
                 className="w-full flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground py-3 transition-colors"
               >
                 <ThumbsDown size={15} /> Not for me
               </button>
-            ) : (
+            )}
+
+            {showNotForMe && nfStage === "reasons" && (
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-border p-4">
                 <p className="text-sm font-medium mb-3">Why isn't this for you?</p>
                 <div className="grid grid-cols-2 gap-2">
                   {reasons.map((r) => (
                     <button
                       key={r}
-                      onClick={() => handleNotForMe(r)}
+                      onClick={() => handleReason(r)}
                       className="text-left text-sm px-3 py-2 rounded-xl border border-border hover:border-foreground/30 hover:bg-secondary/50 transition-all"
                     >
                       {r}
@@ -163,11 +191,63 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
                 </div>
               </motion.div>
             )}
+
+            {showNotForMe && nfStage === "alternatives" && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-accent/30 bg-accent/5 p-4">
+                <p className="text-sm font-medium mb-1">Instead of this, these serve the same purpose:</p>
+                <p className="text-xs text-muted-foreground mb-3">
+                  Pick the one that fits you better — both develop {labelBuilds(alternatives[0]?.sharedBuilds)}.
+                </p>
+                <div className="space-y-2">
+                  {alternatives.map((alt) => (
+                    <div key={alt.id} className="rounded-xl border border-border bg-card p-3">
+                      <div className="font-medium text-sm mb-0.5">{alt.name}</div>
+                      <div className="text-xs text-muted-foreground mb-2">
+                        Both develop: {labelBuilds(alt.sharedBuilds)}
+                      </div>
+                      <button
+                        onClick={() => onNotForMe(node.id, nfReason, alt.id)}
+                        className="text-xs font-semibold px-3 py-1.5 rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all"
+                      >
+                        Use this instead
+                      </button>
+                    </div>
+                  ))}
+                </div>
+                <button
+                  onClick={() => setNfStage(null)}
+                  className="mt-3 text-xs text-muted-foreground hover:text-foreground transition-colors"
+                >
+                  Keep my current step
+                </button>
+              </motion.div>
+            )}
+
+            {showNotForMe && nfStage === "empty" && (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-border p-4">
+                <p className="text-sm text-muted-foreground mb-3">
+                  Nothing else at this step fits your constraints right now — your current step stays.
+                </p>
+                <button
+                  onClick={() => setNfStage(null)}
+                  className="text-xs font-medium px-3 py-1.5 rounded-full border border-border hover:bg-secondary/50 transition-all"
+                >
+                  Keep it
+                </button>
+              </motion.div>
+            )}
           </div>
         </motion.div>
       </motion.div>
     </AnimatePresence>
   );
+}
+
+function labelBuilds(builds) {
+  const list = (builds || []).map((b) => BUILD_LABELS[b] || b);
+  if (list.length === 0) return "the same skills";
+  if (list.length === 1) return list[0];
+  return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
 }
 
 function ExplanationBlock({ label, icon, children, accent }) {
