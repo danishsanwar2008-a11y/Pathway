@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText } from "lucide-react";
-import { STAGE_LABELS, DIFFICULTY_LABELS, getExperienceById } from "@/lib/experienceLibrary";
+import { STAGE_LABELS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
 import { generateExplanations, formatCost, formatHours, formatSelectivity, formatTravel } from "@/lib/explanationGenerator";
 
 export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNotForMe, onActionClick }) {

@@ -247,6 +247,55 @@ function scoreProgression(exp, tags) {
   return score;
 }
 
+// ---- Interest tracks: how experiences branch on the map ----
+// Tracks are groupings of experience types, NOT named opportunities.
+const TRACKS = [
+  { id: "technical", label: "Technical", categories: ["engineering"], interestTags: ["engineering", "technology"], builds: ["technical"] },
+  { id: "research", label: "Research", categories: ["science"], interestTags: ["science"], builds: ["research"] },
+  { id: "leadership", label: "Leadership", categories: ["community"], interestTags: ["leadership", "community"], builds: ["leadership"] },
+  { id: "creative", label: "Creative", categories: ["arts"], interestTags: ["arts"], builds: ["creativity"] },
+  { id: "business", label: "Business", categories: ["business", "communication"], interestTags: ["business", "communication"], builds: ["communication"] },
+];
+
+// For focused students with a single strong track: a deterministic second branch
+// built from general, low-commitment experiences that expose them to their field.
+const FIELD_TRACK = { id: "field", label: "Field Exposure", categories: ["general"], interestTags: [], builds: ["communication"] };
+
+// Deterministically pick 1-3 tracks from the student's quiz-derived interests
+function deriveTracks(tags) {
+  const scored = TRACKS.map((t) => {
+    let s = 0;
+    for (const i of tags.interests) {
+      if (t.interestTags.includes(i) || t.categories.includes(i)) s += 2;
+    }
+    if (t.builds.includes("leadership") && tags.leadershipInterest) s += 1.5;
+    if (t.builds.includes("research") && tags.researchInterest) s += 1.5;
+    if (t.builds.includes("creativity") && tags.creativity) s += 1.5;
+    if (t.builds.includes("communication") && tags.communicationInterest) s += 1.5;
+    return { ...t, score: s };
+  })
+    .filter((t) => t.score > 0)
+    .sort((a, b) => b.score - a.score);
+
+  if (scored.length === 0) {
+    return [
+      { id: "general", label: "Foundation", categories: ["general"], interestTags: [], builds: [] },
+      FIELD_TRACK,
+    ];
+  }
+  // A focused student still branches: their track + deterministic field exposure
+  if (scored.length === 1) return [scored[0], FIELD_TRACK];
+  return scored.slice(0, Math.min(scored.length, 3));
+}
+
+// Ranking for a branch's first step: prefer accessible entry points (RULE 1)
+function rankForBranch(e, tags) {
+  let bonus = 0;
+  if (e.stage === "FOUNDATION") bonus += 0.75;
+  else if (e.stage === "EXPLORE") bonus += tags.explorer ? 0.75 : -0.25;
+  return (e._affinity ? 10 : 0) + e._total + bonus;
+}
+
 // ---- Main recommendation ----
 export function generateRoadmap(answers, overrides = {}) {
   const tags = answersToTags(answers);
@@ -269,83 +318,116 @@ export function generateRoadmap(answers, overrides = {}) {
     };
   });
 
-  // Determine target stages based on experience level
-  // Beginner: EXPLORE/FOUNDATION → DEVELOPMENT → REAL_WORLD → SELECTIVE → SIGNATURE
-  // Substantial: FOUNDATION/DEVELOPMENT → REAL_WORLD → SELECTIVE → SIGNATURE
-  let targetStages;
-  if (tags.experienceLevel === "substantial") {
-    targetStages = ["DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"];
-  } else if (tags.experienceLevel === "established") {
-    targetStages = ["FOUNDATION", "DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"];
-  } else if (tags.experienceLevel === "some") {
-    targetStages = ["FOUNDATION", "DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"];
-  } else {
-    targetStages = tags.explorer
-      ? ["EXPLORE", "FOUNDATION", "DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"]
-      : ["FOUNDATION", "DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"];
-  }
-
-  // RULE 1: first step must be Accessible/Foundation unless substantial experience
-  // RULE 2: no Selective before Development/comparable prep
-  // Select best candidate per stage
-  const selected = [];
+  // ---- Branch structure: experiences split into parallel tracks that converge ----
+  const stageRank = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2, REAL_WORLD: 3, SELECTIVE: 4, SIGNATURE: 5 };
+  const tracks = deriveTracks(tags);
   const usedIds = new Set();
-  let hasPrepStep = false;
 
-  for (const stage of targetStages) {
-    const stageCandidates = candidates
-      .filter((e) => e.stage === stage && !usedIds.has(e.id))
-      .sort((a, b) => b._total - a._total);
+  // RULE 1: a beginner's first steps must be accessible (Explore / Foundation)
+  const startStages =
+    tags.experienceLevel === "beginner" ? ["EXPLORE", "FOUNDATION"] : ["EXPLORE", "FOUNDATION", "DEVELOPMENT"];
 
-    if (stageCandidates.length === 0) continue;
+  const branches = [];
+  const branchNodes = [];
 
-    // RULE 2: skip SELECTIVE if no prep yet
-    if (stage === "SELECTIVE" && !hasPrepStep) {
-      // try to find a development/real-world alt instead — skip selective for now
-      continue;
+  for (const track of tracks) {
+    const matchesTrack = (e) =>
+      track.categories.includes(e.category) ||
+      (e.matchTags?.interests || []).some((i) => track.interestTags.includes(i)) ||
+      (e.builds || []).some((b) => track.builds.includes(b));
+
+    const pool = candidates
+      .filter((e) => !usedIds.has(e.id))
+      .map((e) => ({ ...e, _affinity: matchesTrack(e) ? 1 : 0 }))
+      .sort((a, b) => b._affinity - a._affinity || b._total - a._total);
+
+    const picked = [];
+    const first = pool
+      .filter((e) => startStages.includes(e.stage))
+      .sort((a, b) => rankForBranch(b, tags) - rankForBranch(a, tags))[0];
+    if (first) {
+      picked.push(first);
+      usedIds.add(first.id);
     }
-
-    let pick = stageCandidates[0];
-
-    // RULE 1 enforcement: if this is the first pick and stage is too high for a beginner, force foundation
-    if (selected.length === 0 && tags.experienceLevel === "beginner" && stage !== "EXPLORE" && stage !== "FOUNDATION") {
-      // find a foundation candidate instead
-      const foundationAlt = candidates
-        .filter((e) => (e.stage === "FOUNDATION" || e.stage === "EXPLORE") && !usedIds.has(e.id))
-        .sort((a, b) => b._total - a._total)[0];
-      if (foundationAlt) pick = foundationAlt;
+    const later = pool
+      .filter((e) => !picked.includes(e) && (e.stage === "DEVELOPMENT" || e.stage === "REAL_WORLD"))
+      .sort((a, b) => b._total - a._total)[0];
+    if (later) {
+      picked.push(later);
+      usedIds.add(later.id);
     }
-
-    selected.push(pick);
-    usedIds.add(pick.id);
-    if (pick.stage === "FOUNDATION" || pick.stage === "DEVELOPMENT" || pick.stage === "REAL_WORLD" || pick.stage === "EXPLORE") {
-      hasPrepStep = true;
+    if (picked.length > 0) {
+      picked.sort((a, b) => stageRank[a.stage] - stageRank[b.stage]);
+      branches.push({ id: track.id, label: track.label, nodeIds: picked.map((p) => p.id) });
+      branchNodes.push(...picked);
     }
   }
 
-  // Ensure 5-6 nodes. If fewer, backfill from best remaining candidates at adjacent stages.
-  let backfill = candidates
-    .filter((e) => !usedIds.has(e.id))
-    .sort((a, b) => b._total - a._total);
+  // Backfill so every student gets at least four preparation steps across branches
+  while (branchNodes.length < 4 && branches.length > 0) {
+    const smallest = branches.slice().sort((a, b) => a.nodeIds.length - b.nodeIds.length)[0];
+    const track = tracks.find((t) => t.id === smallest.id) || FIELD_TRACK;
+    const matchesTrack = (e) =>
+      track.categories.includes(e.category) ||
+      (e.matchTags?.interests || []).some((i) => track.interestTags.includes(i)) ||
+      (e.builds || []).some((b) => track.builds.includes(b));
 
-  while (selected.length < 5 && backfill.length > 0) {
-    const next = backfill.shift();
-    // Don't add selective before prep
-    if (next.stage === "SELECTIVE" && !hasPrepStep) continue;
-    selected.push(next);
+    // Prefer FOUNDATION+ steps (beyond a first EXPLORE step); fall back to any prep stage
+    let pool = candidates
+      .filter((e) => !usedIds.has(e.id) && stageRank[e.stage] >= 1 && stageRank[e.stage] <= 3)
+      .map((e) => ({ ...e, _affinity: matchesTrack(e) ? 1 : 0 }))
+      .sort((a, b) => b._affinity - a._affinity || b._total - a._total);
+    if (pool.length === 0) {
+      pool = candidates
+        .filter((e) => !usedIds.has(e.id) && stageRank[e.stage] <= 3)
+        .map((e) => ({ ...e, _affinity: matchesTrack(e) ? 1 : 0 }))
+        .sort((a, b) => b._affinity - a._affinity || b._total - a._total);
+    }
+    const next = pool[0];
+    if (!next) break;
     usedIds.add(next.id);
-    if (["FOUNDATION", "DEVELOPMENT", "REAL_WORLD", "EXPLORE"].includes(next.stage)) hasPrepStep = true;
+    smallest.nodeIds.push(next.id);
+    branchNodes.push(next);
   }
 
-  // Cap at 6
-  const roadmap = selected.slice(0, 6);
+  // RULE 2: Selective only after preparation. The branches ARE the preparation —
+  // they converge into the strongest selective, then the signature opportunity.
+  const convergence = [];
+  if (branchNodes.length > 0) {
+    const selective = candidates
+      .filter((e) => e.stage === "SELECTIVE" && !usedIds.has(e.id))
+      .sort((a, b) => b._total - a._total)[0];
+    if (selective) {
+      convergence.push(selective);
+      usedIds.add(selective.id);
+    }
+  }
+  const signature = candidates
+    .filter((e) => e.stage === "SIGNATURE" && !usedIds.has(e.id))
+    .sort((a, b) => b._total - a._total)[0];
+  if (signature) convergence.push(signature);
 
-  // Sort by stage order
-  const stageOrder = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2, REAL_WORLD: 3, SELECTIVE: 4, SIGNATURE: 5 };
-  roadmap.sort((a, b) => stageOrder[a.stage] - stageOrder[b.stage]);
+  const roadmapList = [...branchNodes, ...convergence];
 
-  // Build node objects with connections
-  const nodes = roadmap.map((exp, idx) => ({
+  // Safety: if branch selection found nothing, fall back to flat top picks
+  if (roadmapList.length === 0) {
+    roadmapList.push(...candidates.sort((a, b) => b._total - a._total).slice(0, 5));
+  }
+
+  // Flat order follows stage order so "first step" and detail-panel navigation stay sensible
+  roadmapList.sort((a, b) => stageRank[a.stage] - stageRank[b.stage] || b._total - a._total);
+
+  // Keep each branch's chain in stage order (backfills may have landed out of order)
+  const expById = new Map(roadmapList.map((e) => [e.id, e]));
+  for (const b of branches) {
+    b.nodeIds.sort((x, y) => stageRank[expById.get(x)?.stage ?? 0] - stageRank[expById.get(y)?.stage ?? 0]);
+  }
+
+  const branchOf = new Map();
+  for (const b of branches) for (const id of b.nodeIds) branchOf.set(id, b.id);
+
+  // Build node objects
+  const nodes = roadmapList.map((exp, idx) => ({
     id: exp.id,
     experienceId: exp.id,
     name: exp.name,
@@ -368,15 +450,22 @@ export function generateRoadmap(answers, overrides = {}) {
     leadsTo: exp.leadsTo,
     howToStart: exp.howToStart,
     pairings: exp.pairings,
+    branch: branchOf.get(exp.id) || null,
     order: idx,
     fitScore: Math.round(exp._fit * 10) / 10,
   }));
 
-  // Build connections (each node → next)
-  const connections = nodes.slice(0, -1).map((n, i) => ({
-    from: n.id,
-    to: nodes[i + 1].id,
-  }));
+  // Connections: direction fans out to branches, chains within each, converges at the end
+  const connections = [];
+  const selectiveNode = nodes.find((n) => n.stage === "SELECTIVE");
+  const signatureNode = nodes.find((n) => n.stage === "SIGNATURE");
+  for (const b of branches) {
+    if (b.nodeIds[0]) connections.push({ from: "__direction", to: b.nodeIds[0] });
+    for (let i = 0; i < b.nodeIds.length - 1; i++) connections.push({ from: b.nodeIds[i], to: b.nodeIds[i + 1] });
+    const last = b.nodeIds[b.nodeIds.length - 1];
+    if (last && selectiveNode) connections.push({ from: last, to: selectiveNode.id });
+  }
+  if (selectiveNode && signatureNode) connections.push({ from: selectiveNode.id, to: signatureNode.id });
 
   // Identify complementary pairings present in the roadmap
   const pairings = [];
@@ -394,6 +483,7 @@ export function generateRoadmap(answers, overrides = {}) {
 
   return {
     nodes,
+    branches,
     connections,
     pairings,
     tags,
@@ -530,5 +620,11 @@ export function replaceNode(answers, roadmap, nodeId, overrides = {}) {
       : n
   );
 
-  return { ...roadmap, nodes: newNodes };
+  // Keep branch membership intact — the node keeps its slot in its track
+  const branches = (roadmap.branches || []).map((b) => ({
+    ...b,
+    nodeIds: b.nodeIds.map((id) => (id === nodeId ? replacement.id : id)),
+  }));
+
+  return { ...roadmap, nodes: newNodes, branches };
 }

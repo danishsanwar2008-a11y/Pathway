@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Lock, Globe, Users, User, Clock, DollarSign, Sparkles } from "lucide-react";
-import { STAGE_LABELS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
+import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { formatCost, formatHours } from "@/lib/explanationGenerator";
 
 const STAGE_COLORS = {
@@ -13,7 +13,7 @@ const STAGE_COLORS = {
   SIGNATURE: "text-foreground bg-accent/15 border-accent/40",
 };
 
-export default function RoadmapNode({ node, index, onSelect, isActive, isLast }) {
+export default function RoadmapNode({ node, index, onSelect, isActive, isLast, stepLabel }) {
   const stageColor = STAGE_COLORS[node.stage] || "text-muted-foreground bg-secondary border-border";
   const isSelective = node.stage === "SELECTIVE";
 
@@ -34,7 +34,7 @@ export default function RoadmapNode({ node, index, onSelect, isActive, isLast })
           {STAGE_LABELS[node.stage]}
         </span>
         <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-          Step {index + 1}
+          {stepLabel || `Step ${index + 1}`}
         </span>
       </div>
 

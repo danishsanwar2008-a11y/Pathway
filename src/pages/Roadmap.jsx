@@ -9,7 +9,6 @@ import NodeDetailPanel from "@/components/roadmap/NodeDetailPanel";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap, remixRoadmap, replaceNode } from "@/lib/recommendationEngine";
-import { buildProfile } from "@/lib/profileBuilder";
 import { EXPERIENCE_TYPES } from "@/lib/experienceLibrary";
 
 const REMIX_OPTIONS = [
@@ -154,7 +153,14 @@ export default function Roadmap() {
         >
           <AnimatePresence mode="wait">
             <motion.div key={roadmap.nodes.map((n) => n.id).join("-")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-              <RoadmapView nodes={roadmap.nodes} onSelectNode={setActiveNode} activeNodeId={activeNode?.id} />
+              <RoadmapView
+                nodes={roadmap.nodes}
+                branches={roadmap.branches}
+                pairings={roadmap.pairings}
+                direction={roadmap.direction}
+                onSelectNode={setActiveNode}
+                activeNodeId={activeNode?.id}
+              />
             </motion.div>
           </AnimatePresence>
         </motion.div>
