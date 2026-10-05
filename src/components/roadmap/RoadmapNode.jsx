@@ -9,47 +9,58 @@ const STAGE_COLORS = {
   FOUNDATION: "text-sky-700 bg-sky-50 border-sky-200",
   DEVELOPMENT: "text-indigo-700 bg-indigo-50 border-indigo-200",
   REAL_WORLD: "text-amber-700 bg-amber-50 border-amber-200",
-  SELECTIVE: "text-rose-700 bg-rose-50 border-rose-200",
+  SELECTIVE: "text-accent bg-accent/10 border-accent/40",
   SIGNATURE: "text-foreground bg-accent/15 border-accent/40",
 };
 
-export default function RoadmapNode({ node, index, onSelect, isActive, isLast, stepLabel }) {
-  const stageColor = STAGE_COLORS[node.stage] || "text-muted-foreground bg-secondary border-border";
+export default function RoadmapNode({ node, index, stepLabel, onSelect, isActive, inPath, isPathStart }) {
+  const isSignature = node.stage === "SIGNATURE";
   const isSelective = node.stage === "SELECTIVE";
+  const dark = isSignature;
+  const stageColor = dark
+    ? "text-background bg-background/10 border-background/20"
+    : STAGE_COLORS[node.stage] || "text-muted-foreground bg-secondary border-border";
+  const muted = dark ? "text-background/60" : "text-muted-foreground";
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20, scale: 0.95 }}
+      initial={{ opacity: 0, y: 20, scale: 0.96 }}
       animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ delay: index * 0.15, duration: 0.5, ease: "easeOut" }}
-      whileHover={{ y: -4 }}
+      transition={{ delay: 0.35 + index * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={{ y: -3 }}
       onClick={() => onSelect(node)}
-      className={`relative cursor-pointer group rounded-2xl border bg-card p-5 transition-all duration-300 ${
-        isActive ? "border-foreground shadow-xl shadow-foreground/10" : "border-border hover:border-foreground/30 hover:shadow-lg"
-      } ${isSelective ? "ring-1 ring-rose-200" : ""}`}
+      className={`relative cursor-pointer group rounded-2xl border p-5 transition-all duration-300 ${
+        dark
+          ? "bg-foreground text-background border-foreground shadow-xl shadow-foreground/20"
+          : "bg-card border-border hover:border-foreground/30 hover:shadow-lg hover:shadow-foreground/5"
+      } ${!dark && isSelective ? "border-accent/60 ring-1 ring-accent/25" : ""} ${
+        isActive ? "ring-2 ring-foreground/50" : inPath ? "ring-2 ring-accent/40" : ""
+      }`}
     >
+      {isPathStart && (
+        <div className="absolute -top-3 left-4 px-2.5 py-0.5 rounded-full bg-accent text-accent-foreground text-[10px] font-bold uppercase tracking-wider shadow-sm">
+          You are here
+        </div>
+      )}
+
       {/* Stage label */}
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between mb-3 gap-2">
         <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${stageColor}`}>
-          {STAGE_LABELS[node.stage]}
+          {dark ? "Signature" : STAGE_LABELS[node.stage]}
         </span>
-        <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-          {stepLabel || `Step ${index + 1}`}
-        </span>
+        <span className={`text-[10px] uppercase tracking-wider ${muted}`}>{stepLabel}</span>
       </div>
 
       {/* Name */}
-      <h3 className="font-display text-lg font-semibold leading-snug mb-2 text-balance">
-        {node.name}
-      </h3>
+      <h3 className="font-display text-lg font-semibold leading-snug mb-2 text-balance">{node.name}</h3>
 
       {/* Purpose */}
-      <p className="text-sm text-muted-foreground leading-relaxed mb-4 line-clamp-2">
+      <p className={`text-sm leading-relaxed mb-4 line-clamp-2 ${dark ? "text-background/70" : "text-muted-foreground"}`}>
         {node.purpose}
       </p>
 
       {/* Meta row */}
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted-foreground">
+      <div className={`flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs ${muted}`}>
         <span className="inline-flex items-center gap-1">
           <Clock size={12} /> {formatHours(node.weeklyHours)}
         </span>
@@ -64,15 +75,19 @@ export default function RoadmapNode({ node, index, onSelect, isActive, isLast, s
         {node.individual ? <User size={12} /> : <Users size={12} />}
       </div>
 
-      {isSelective && (
-        <div className="mt-3 pt-3 border-t border-rose-100 flex items-center gap-1.5 text-xs text-rose-700">
+      {isSelective && !dark && (
+        <div className="mt-3 pt-3 border-t border-accent/25 flex items-center gap-1.5 text-xs text-accent">
           <Lock size={12} />
-          <span className="font-medium">Application required · Build experience first</span>
+          <span className="font-medium">Application required · Your paths converge here</span>
         </div>
       )}
 
       {/* CTA hint */}
-      <div className="mt-3 flex items-center gap-1.5 text-xs font-medium text-foreground/70 group-hover:text-foreground transition-colors">
+      <div
+        className={`mt-3 flex items-center gap-1.5 text-xs font-medium transition-colors ${
+          dark ? "text-background/70 group-hover:text-background" : "text-foreground/60 group-hover:text-foreground"
+        }`}
+      >
         <Sparkles size={12} />
         <span>View details</span>
       </div>

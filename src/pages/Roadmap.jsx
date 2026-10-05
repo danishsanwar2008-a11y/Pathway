@@ -127,8 +127,8 @@ export default function Roadmap() {
           className="mb-8"
         >
           <div className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">Your path</div>
-          <h1 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-balance">
-            Here's where we think you should start.
+          <h1 className="font-display text-2xl sm:text-4xl font-semibold leading-snug text-balance max-w-2xl">
+            These are the experiences we think make the most sense for you right now.
           </h1>
           <div className="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-foreground text-background">
             <span className="text-xs font-semibold uppercase tracking-wider">{roadmap.direction}</span>

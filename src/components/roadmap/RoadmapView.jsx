@@ -34,10 +34,12 @@ export default function RoadmapView({ nodes, branches, direction, pairings, onSe
     return top.filter((g) => g.nodeIds.length > 0);
   }, [branches, nodes]);
 
+  const firstNodeId = nodes?.[0]?.id;
+
   return (
     <div>
-      {/* Desktop / tablet: branching mind-map */}
-      <div className="hidden md:block overflow-x-auto scrollbar-hide pb-2">
+      {/* Desktop / tablet: branching mind-map with pan + zoom */}
+      <div className="hidden md:block">
         <MindMapView
           nodes={nodes}
           branches={layout}
@@ -45,6 +47,7 @@ export default function RoadmapView({ nodes, branches, direction, pairings, onSe
           direction={direction}
           onSelectNode={onSelectNode}
           activeNodeId={activeNodeId}
+          firstNodeId={firstNodeId}
         />
       </div>
 
@@ -56,6 +59,7 @@ export default function RoadmapView({ nodes, branches, direction, pairings, onSe
           direction={direction}
           onSelectNode={onSelectNode}
           activeNodeId={activeNodeId}
+          firstNodeId={firstNodeId}
         />
       </div>
     </div>

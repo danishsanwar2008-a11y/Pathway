@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText } from "lucide-react";
+import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, GitMerge } from "lucide-react";
 import { STAGE_LABELS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
 import { generateExplanations, formatCost, formatHours, formatSelectivity, formatTravel } from "@/lib/explanationGenerator";
 
@@ -12,6 +12,8 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
   const explanations = generateExplanations(node, roadmap, profile);
   const prevNode = node.order > 0 ? roadmap.nodes[node.order - 1] : null;
   const nextNode = node.order < roadmap.nodes.length - 1 ? roadmap.nodes[node.order + 1] : null;
+  const nodeBranch = roadmap.branches?.find((b) => b.nodeIds.includes(node.id));
+  const isBranchEnd = nodeBranch ? nodeBranch.nodeIds[nodeBranch.nodeIds.length - 1] === node.id : false;
 
   const reasons = [
     "Not interested",
@@ -64,7 +66,7 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
             <p className="text-muted-foreground leading-relaxed">{node.description}</p>
 
             {/* Why You */}
-            <ExplanationBlock label="Why you're seeing this" icon={<Sparkles size={14} />} accent>
+            <ExplanationBlock label="Why you" icon={<Sparkles size={14} />} accent>
               {explanations.whyYou}
             </ExplanationBlock>
 
@@ -74,7 +76,7 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
             </ExplanationBlock>
 
             {/* What you'll learn */}
-            <ExplanationBlock label="What you'll build / learn" icon={<CheckCircle2 size={14} />}>
+            <ExplanationBlock label="What you'll learn" icon={<CheckCircle2 size={14} />}>
               {explanations.whatYoullLearn}
             </ExplanationBlock>
 
@@ -115,14 +117,9 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
               </div>
             )}
 
-            {/* What next */}
-            <ExplanationBlock label="What this can lead to" icon={<ArrowRight size={14} />} accent>
-              {explanations.whatNext}
-            </ExplanationBlock>
-
-            {/* How to start */}
+            {/* What to do */}
             <div className="rounded-2xl bg-foreground text-background p-5">
-              <h3 className="text-xs font-semibold uppercase tracking-wider text-background/60 mb-2">How to start</h3>
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-background/60 mb-2">What to do</h3>
               <p className="text-sm leading-relaxed mb-4">{explanations.thisWeek}</p>
               <button
                 onClick={() => onActionClick(node)}
@@ -131,6 +128,16 @@ export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNot
                 I'll do this →
               </button>
             </div>
+
+            {/* What comes next */}
+            <ExplanationBlock label="What comes next" icon={<ArrowRight size={14} />} accent>
+              {explanations.whatNext}
+              {isBranchEnd && roadmap.nodes.some((n) => n.stage === "SELECTIVE" || n.stage === "SIGNATURE") && (
+                <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
+                  <GitMerge size={12} /> Feeds your convergence step
+                </div>
+              )}
+            </ExplanationBlock>
 
             {/* Not for me */}
             {!showNotForMe ? (
