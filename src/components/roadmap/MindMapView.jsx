@@ -148,6 +148,10 @@ export default function MindMapView({ nodes, branches, pairings, direction, onSe
           </div>
         </div>
 
+        <p className="text-xs text-muted-foreground mt-1">
+          Parallel paths to develop — every route builds toward bigger opportunities.
+        </p>
+
         {/* Parallel interest tracks */}
         <div className="flex flex-wrap justify-center items-start gap-5 pt-10 pb-10">
           {branches.map((b, bi) => (

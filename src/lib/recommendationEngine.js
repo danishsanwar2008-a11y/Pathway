@@ -261,6 +261,55 @@ const TRACKS = [
 // built from general, low-commitment experiences that expose them to their field.
 const FIELD_TRACK = { id: "field", label: "Field Exposure", categories: ["general"], interestTags: [], builds: ["communication"] };
 
+// Branch labels are AREAS OF DEVELOPMENT, not career paths — a branch reads as
+// "here is a parallel way you can grow." Labels are derived from the actual
+// experiences the branch contains, so every student's map is their own.
+function labelForExperiences(picked) {
+  const subs = new Set(picked.map((e) => e.subCategory));
+  const observationFlavored = picked.every(
+    (e) => e.subCategory === "Mentorship" || e.subCategory === "Research"
+  );
+  if (observationFlavored) return "Explore & Research";
+  switch (picked[0]?.category) {
+    case "engineering":
+    case "technology":
+      return "Build & Engineer";
+    case "science":
+      return "Explore & Research";
+    case "business":
+      if (subs.has("Entrepreneurship")) return "Build & Create";
+      if (subs.has("Competition")) return "Business & Sales";
+      return "Business & Entrepreneurship";
+    case "arts":
+      return "Creative & Design";
+    case "community":
+    case "communication":
+      return "Lead & Communicate";
+    default:
+      return "Explore & Discover";
+  }
+}
+
+// Keep labels unique: two parallel branches on one map never share a name.
+function dedupeBranchLabels(branches) {
+  const ALTS = {
+    "Explore & Research": ["Explore & Research", "Explore & Discover", "Explore the Field"],
+    "Explore & Discover": ["Explore & Discover", "Explore & Research", "Explore the Field"],
+    "Build & Engineer": ["Build & Engineer", "Build & Create", "Build & Design"],
+    "Build & Create": ["Build & Create", "Business & Sales", "Business & Entrepreneurship"],
+    "Lead & Communicate": ["Lead & Communicate", "Lead & Serve", "Speak & Lead"],
+    "Creative & Design": ["Creative & Design", "Create & Perform", "Design & Make"],
+    "Business & Entrepreneurship": ["Business & Entrepreneurship", "Business & Sales", "Build & Create"],
+    "Business & Sales": ["Business & Sales", "Business & Entrepreneurship", "Build & Create"],
+  };
+  const used = new Set();
+  for (const b of branches) {
+    const candidates = ALTS[b.label] || [b.label];
+    b.label = candidates.find((c) => !used.has(c)) || b.label;
+    used.add(b.label);
+  }
+}
+
 // Deterministically pick 1-3 tracks from the student's quiz-derived interests
 function deriveTracks(tags) {
   const scored = TRACKS.map((t) => {
@@ -358,7 +407,7 @@ export function generateRoadmap(answers, overrides = {}) {
     }
     if (picked.length > 0) {
       picked.sort((a, b) => stageRank[a.stage] - stageRank[b.stage]);
-      branches.push({ id: track.id, label: track.label, nodeIds: picked.map((p) => p.id) });
+      branches.push({ id: track.id, label: labelForExperiences(picked), nodeIds: picked.map((p) => p.id) });
       branchNodes.push(...picked);
     }
   }
@@ -389,6 +438,13 @@ export function generateRoadmap(answers, overrides = {}) {
     smallest.nodeIds.push(next.id);
     branchNodes.push(next);
   }
+
+  // Labels must match the branch's final contents (backfills may have changed them)
+  const expMap = new Map(candidates.map((e) => [e.id, e]));
+  for (const b of branches) {
+    b.label = labelForExperiences(b.nodeIds.map((id) => expMap.get(id)).filter(Boolean));
+  }
+  dedupeBranchLabels(branches);
 
   // RULE 2: Selective only after preparation. The branches ARE the preparation —
   // they converge into the strongest selective, then the signature opportunity.

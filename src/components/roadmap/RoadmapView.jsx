@@ -3,13 +3,13 @@ import MindMapView from "./MindMapView";
 import MobileBranchFlow from "./MobileBranchFlow";
 
 const FALLBACK_BRANCH_LABELS = {
-  engineering: "Technical",
-  science: "Research",
-  community: "Community",
-  arts: "Creative",
-  business: "Business",
-  communication: "Communication",
-  general: "Exploration",
+  engineering: "Build & Engineer",
+  science: "Explore & Research",
+  community: "Lead & Communicate",
+  arts: "Creative & Design",
+  business: "Business & Entrepreneurship",
+  communication: "Lead & Communicate",
+  general: "Explore & Discover",
 };
 
 export default function RoadmapView({ nodes, branches, direction, pairings, onSelectNode, activeNodeId }) {

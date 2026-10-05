@@ -23,6 +23,10 @@ export default function MobileBranchFlow({ nodes, branches, direction, onSelectN
         </div>
       </div>
 
+      <p className="text-xs text-muted-foreground text-center -mt-2">
+        Parallel paths to develop — every route builds toward bigger opportunities.
+      </p>
+
       {branches.map((b, bi) => (
         <div key={b.id}>
           <div className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground px-3 py-1 rounded-full border border-border bg-card inline-block mb-3">
