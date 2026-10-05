@@ -6,7 +6,7 @@ import { getExperienceById, DIFFICULTY_LABELS, STAGE_LABELS } from "./experience
 
 export function generateExplanations(node, roadmap, profile) {
   return {
-    whyYou: whyYou(node, profile),
+    whyYou: whyYou(node, profile, roadmap),
     whyNow: whyNow(node, roadmap, profile),
     whatYoullLearn: whatYoullLearn(node),
     whatNext: whatNext(node, roadmap),
@@ -14,7 +14,19 @@ export function generateExplanations(node, roadmap, profile) {
   };
 }
 
-function whyYou(node, profile) {
+// A node's place on the branching map: which parallel path it sits on, the
+// step before it on that same path, and how many paths the map has.
+function branchContext(node, roadmap) {
+  const branches = roadmap?.branches || [];
+  const branch = branches.find((b) => (b.nodeIds || []).includes(node.id));
+  if (!branch) return { branch: null, prevInBranch: null, pathCount: branches.length };
+  const idx = branch.nodeIds.indexOf(node.id);
+  const prevId = idx > 0 ? branch.nodeIds[idx - 1] : null;
+  const prev = prevId ? (roadmap.nodes || []).find((n) => n.id === prevId) : null;
+  return { branch, prevInBranch: prev, pathCount: branches.length };
+}
+
+function whyYou(node, profile, roadmap) {
   const tags = profile?.tags || {};
   const interestParts = [];
 
@@ -37,7 +49,10 @@ function whyYou(node, profile) {
   const interestClause = interestParts.length > 0 ? interestParts.join(", ") : "your overall direction";
 
   let expClause = "";
-  if (tags.experienceLevel === "beginner") {
+  const lateStage = ["REAL_WORLD", "SELECTIVE", "SIGNATURE"].includes(node.stage);
+  if (lateStage) {
+    expClause = "and this is placed after your preparation steps on purpose — your earlier paths build the experience it asks for.";
+  } else if (tags.experienceLevel === "beginner") {
     expClause = "and you're just starting out, so this is a realistic first step that doesn't require a competitive application.";
   } else if (tags.experienceLevel === "some") {
     expClause = "and you already have some experience, so this builds on what you've started.";
@@ -45,14 +60,20 @@ function whyYou(node, profile) {
     expClause = "and you already have solid experience, so this is a natural next step.";
   }
 
-  return `You're seeing this because of ${interestClause}. ${capitalizeFirst(expClause)} ${node.purpose ? `It ${lowercaseFirst(node.purpose)}.` : ""}`;
+  const { branch, pathCount } = branchContext(node, roadmap);
+  let pathClause = "";
+  if (branch && pathCount > 1) {
+    pathClause = `This sits on your "${branch.label}" path — one of ${pathCount} parallel paths on your map, each a different way to develop. `;
+  } else if (branch) {
+    pathClause = `This is the start of your "${branch.label}" path. `;
+  }
+
+  return `${pathClause}You're seeing this because of ${interestClause}. ${capitalizeFirst(expClause)} ${node.purpose ? `Its purpose: ${cleanSentence(lowercaseFirst(node.purpose))}.` : ""}`;
 }
 
 function whyNow(node, roadmap, profile) {
   const tags = profile?.tags || {};
-  const order = node.order;
-  const prevNode = order > 0 ? roadmap.nodes[order - 1] : null;
-  const nextNode = order < roadmap.nodes.length - 1 ? roadmap.nodes[order + 1] : null;
+  const { prevInBranch, pathCount, branch } = branchContext(node, roadmap);
 
   if (node.stage === "EXPLORE") {
     return `You're still exploring, so now is the right time to gather real evidence about what you enjoy — before committing to a single direction. This step is designed to be low-cost and low-risk so you can try without pressure.`;
@@ -61,16 +82,19 @@ function whyNow(node, roadmap, profile) {
     return `This is a realistic place to start. You don't need to jump straight into a selective program — building a foundation here makes every later step more achievable.`;
   }
   if (node.stage === "DEVELOPMENT") {
-    if (prevNode) {
-      return `Now that you've started with ${lowercaseFirst(prevNode.name)}, this is the natural next step — going deeper and building something you can point to. ${prevNode.name.includes("club") ? "You've got the community; now build the skill." : ""}`;
+    if (prevInBranch) {
+      const clubNote = prevInBranch.name.toLowerCase().includes("club") ? " You've got the community; now build the skill." : "";
+      return `Now that you've started with "${prevInBranch.name}", this is the natural next step on this path — going deeper and building something you can point to.${clubNote}`;
     }
     return `You're ready to go beyond the basics. This step helps you build a concrete piece of work or skill that later opportunities will look for.`;
   }
   if (node.stage === "REAL_WORLD") {
-    return `You've built enough foundation to step into a real-world setting. This is where your skills meet actual people, problems, and feedback — which is what makes it meaningful.`;
+    return `${prevInBranch ? `Following "${prevInBranch.name}", this moves your "${branch?.label || ""}" path into the real world. ` : ""}You've built enough foundation to step into a real-world setting — where your skills meet actual people, problems, and feedback, which is what makes it meaningful.`;
   }
   if (node.stage === "SELECTIVE") {
-    return `You've built the preparation this kind of opportunity expects. ${prevNode ? `Your work on ${lowercaseFirst(prevNode.name)} gives you something real to point to.` : ""} Selective programs look for evidence you've already done the work, not just interest.`;
+    const pathNames = (roadmap.branches || []).map((b) => b.label);
+    const allPaths = pathNames.length > 1 ? `Your parallel paths — ${pathNames.join(", ")} — all build toward this. ` : "";
+    return `${allPaths}You've built the preparation this kind of opportunity expects. Selective programs look for evidence you've already done the work, not just interest — and every path on your map is giving you exactly that.`;
   }
   if (node.stage === "SIGNATURE") {
     return `This is where everything you've built comes together. A signature project isn't about prestige — it's about producing one piece of work that genuinely reflects who you are and what you can do.`;
@@ -97,15 +121,37 @@ function whatYoullLearn(node) {
 }
 
 function whatNext(node, roadmap) {
-  const nextNode = node.order < roadmap.nodes.length - 1 ? roadmap.nodes[node.order + 1] : null;
-  if (nextNode) {
-    return `After this, the natural next step is "${nextNode.name}" — ${lowercaseFirst(nextNode.purpose || nextNode.description)}.`;
+  const nodes = roadmap.nodes || [];
+  const { branch } = branchContext(node, roadmap);
+  const selective = nodes.find((n) => n.stage === "SELECTIVE");
+  const signature = nodes.find((n) => n.stage === "SIGNATURE");
+
+  // Last step of a parallel path: the paths converge into the selective opportunity
+  if (branch && selective && !branch.nodeIds.includes(selective.id)) {
+    let msg = `From here, your paths converge: "${selective.name}" — ${cleanSentence(lowercaseFirst(selective.purpose || selective.description))}.`;
+    if (signature) msg += ` Beyond it, everything feeds your signature project: "${signature.name}".`;
+    return msg;
   }
+
+  // The selective step feeds the signature project
+  if (node.stage === "SELECTIVE" && signature) {
+    return `From here, every path feeds your signature project: "${signature.name}" — ${cleanSentence(lowercaseFirst(signature.purpose || signature.description))}.`;
+  }
+
+  const inBranch = branch ? branch.nodeIds.indexOf(node.id) : -1;
+  const nextOnPath =
+    branch && inBranch >= 0 && inBranch < branch.nodeIds.length - 1
+      ? nodes.find((n) => n.id === branch.nodeIds[inBranch + 1])
+      : null;
+  if (nextOnPath) {
+    return `The next step on this path is "${nextOnPath.name}" — ${cleanSentence(lowercaseFirst(nextOnPath.purpose || nextOnPath.description))}.`;
+  }
+
   // Use leadsTo from library
   if (node.leadsTo && node.leadsTo.length > 0) {
     const leadExp = getExperienceById(node.leadsTo[0]);
     if (leadExp) {
-      return `After this, consider moving toward "${leadExp.name}" — ${lowercaseFirst(leadExp.purpose || leadExp.description)}.`;
+      return `After this, consider moving toward "${leadExp.name}" — ${cleanSentence(lowercaseFirst(leadExp.purpose || leadExp.description))}.`;
     }
   }
   return `This is a strong step on its own. As you complete it, you'll have a clearer sense of what to go deeper into next.`;
@@ -146,6 +192,9 @@ export function formatTravel(t) {
 }
 
 // ---- capitalize helpers ----
+function cleanSentence(s) {
+  return (s || "").replace(/\.+$/, "");
+}
 function capitalize(s) {
   const map = { engineering: "engineering", technology: "technology", science: "science", business: "business", arts: "arts", community: "community", communication: "communication", leadership: "leadership", competition: "competition" };
   return map[s] || s;
