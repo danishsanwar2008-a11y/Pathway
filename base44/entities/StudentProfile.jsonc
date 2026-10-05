@@ -1,0 +1,83 @@
+{
+  "name": "StudentProfile",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string",
+      "description": "Reference to User (Phase 2 accounts)"
+    },
+    "direction": {
+      "type": "string"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "learning_style": {
+      "type": "string"
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "beginner",
+        "some",
+        "established",
+        "substantial"
+      ]
+    },
+    "environment": {
+      "type": "string"
+    },
+    "grade": {
+      "type": "integer"
+    },
+    "explorer": {
+      "type": "boolean"
+    },
+    "leadership_interest": {
+      "type": "boolean"
+    },
+    "communication_interest": {
+      "type": "boolean"
+    },
+    "research_interest": {
+      "type": "boolean"
+    },
+    "creativity": {
+      "type": "boolean"
+    },
+    "competition_appetite": {
+      "type": "string"
+    },
+    "weekly_hours": {
+      "type": "string"
+    },
+    "budget": {
+      "type": "string"
+    },
+    "travel_preference": {
+      "type": "string"
+    },
+    "online_preference": {
+      "type": "boolean"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string",
+      "description": "State only for under-13; ZIP optional for 13+"
+    },
+    "zip": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "direction"
+  ]
+}

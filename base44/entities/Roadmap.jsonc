@@ -1,0 +1,54 @@
+{
+  "name": "Roadmap",
+  "type": "object",
+  "properties": {
+    "user_id": {
+      "type": "string"
+    },
+    "student_profile_id": {
+      "type": "string"
+    },
+    "direction": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "connections": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "pairings": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "constraints": {
+      "type": "object"
+    },
+    "tags": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived",
+        "completed"
+      ]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "direction"
+  ]
+}

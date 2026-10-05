@@ -1,0 +1,114 @@
+{
+  "name": "Opportunity",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "official_url": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "description": "Verified source organization"
+    },
+    "category": {
+      "type": "string"
+    },
+    "sub_category": {
+      "type": "string"
+    },
+    "stage": {
+      "type": "string",
+      "enum": [
+        "EXPLORE",
+        "FOUNDATION",
+        "DEVELOPMENT",
+        "REAL_WORLD",
+        "SELECTIVE",
+        "SIGNATURE"
+      ]
+    },
+    "opportunity_type": {
+      "type": "string",
+      "enum": [
+        "experience_type",
+        "named_opportunity"
+      ],
+      "description": "TYPE A vs TYPE B"
+    },
+    "minimum_grade": {
+      "type": "integer"
+    },
+    "maximum_grade": {
+      "type": "integer"
+    },
+    "location": {
+      "type": "string"
+    },
+    "state": {
+      "type": "string"
+    },
+    "online_available": {
+      "type": "boolean"
+    },
+    "cost": {
+      "type": "number"
+    },
+    "cost_type": {
+      "type": "string",
+      "enum": [
+        "free",
+        "low",
+        "moderate",
+        "high",
+        "variable"
+      ]
+    },
+    "financial_aid": {
+      "type": "boolean"
+    },
+    "stipend": {
+      "type": "boolean"
+    },
+    "weekly_hours_min": {
+      "type": "integer"
+    },
+    "weekly_hours_max": {
+      "type": "integer"
+    },
+    "travel_required": {
+      "type": "string"
+    },
+    "application_required": {
+      "type": "boolean"
+    },
+    "selectivity": {
+      "type": "string",
+      "enum": [
+        "open",
+        "moderate",
+        "selective",
+        "very_selective"
+      ]
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date"
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "active": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "name",
+    "opportunity_type"
+  ]
+}

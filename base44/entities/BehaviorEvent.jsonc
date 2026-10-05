@@ -1,0 +1,25 @@
+{
+  "name": "BehaviorEvent",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Anonymous session identifier"
+    },
+    "event_name": {
+      "type": "string"
+    },
+    "properties": {
+      "type": "object",
+      "description": "Anonymous properties only, no PII"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "session_id",
+    "event_name"
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "name": "FeedbackResponse",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Anonymous session, not user identity"
+    },
+    "respondent_type": {
+      "type": "string",
+      "enum": [
+        "student",
+        "parent"
+      ]
+    },
+    "helpfulness_rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "personalization_rating": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "fit_rating": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "somewhat",
+        "no"
+      ]
+    },
+    "recommendation_count": {
+      "type": "string",
+      "enum": [
+        "too_few",
+        "about_right",
+        "too_many"
+      ]
+    },
+    "most_useful_part": {
+      "type": "string"
+    },
+    "confusing_part": {
+      "type": "string"
+    },
+    "would_change": {
+      "type": "string"
+    },
+    "would_use_again": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "maybe",
+        "no"
+      ]
+    },
+    "would_recommend": {
+      "type": "string",
+      "enum": [
+        "yes",
+        "maybe",
+        "no"
+      ]
+    },
+    "willingness_to_pay": {
+      "type": "string",
+      "enum": [
+        "definitely",
+        "probably",
+        "maybe",
+        "probably_not",
+        "definitely_not"
+      ],
+      "description": "Parent survey only"
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "respondent_type"
+  ]
+}

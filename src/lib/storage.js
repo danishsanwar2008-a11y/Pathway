@@ -1,0 +1,94 @@
+// Local storage layer — Phase 1 stores everything on-device. No login required.
+// Structured for clean migration to accounts in Phase 2.
+
+const KEYS = {
+  ageGate: "pathway.ageGate",
+  answers: "pathway.quizAnswers",
+  profile: "pathway.profile",
+  roadmap: "pathway.roadmap",
+  constraints: "pathway.constraints",
+  edits: "pathway.edits",
+  survey: "pathway.survey",
+  session: "pathway.session",
+};
+
+function safeGet(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+function safeSet(key, value) {
+  try {
+    localStorage.setItem(key, JSON.stringify(value));
+  } catch {
+    /* storage full or unavailable */
+  }
+}
+
+function safeRemove(key) {
+  try {
+    localStorage.removeItem(key);
+  } catch {
+    /* noop */
+  }
+}
+
+export const storage = {
+  // Age gate
+  getAgeGate: () => safeGet(KEYS.ageGate, null),
+  setAgeGate: (val) => safeSet(KEYS.ageGate, val),
+
+  // Quiz answers
+  getAnswers: () => safeGet(KEYS.answers, null),
+  setAnswers: (a) => safeSet(KEYS.answers, a),
+  clearAnswers: () => safeRemove(KEYS.answers),
+
+  // Profile
+  getProfile: () => safeGet(KEYS.profile, null),
+  setProfile: (p) => safeSet(KEYS.profile, p),
+
+  // Roadmap
+  getRoadmap: () => safeGet(KEYS.roadmap, null),
+  setRoadmap: (r) => safeSet(KEYS.roadmap, r),
+
+  // Constraints (overrides)
+  getConstraints: () => safeGet(KEYS.constraints, {}),
+  setConstraints: (c) => safeSet(KEYS.constraints, c),
+
+  // Edits (removed nodes, interested marks, etc.)
+  getEdits: () => safeGet(KEYS.edits, { removed: [], interested: [] }),
+  setEdits: (e) => safeSet(KEYS.edits, e),
+
+  // Survey state
+  getSurvey: () => safeGet(KEYS.survey, null),
+  setSurvey: (s) => safeSet(KEYS.survey, s),
+
+  // Session id (anonymous, for return-visit detection)
+  getSession: () => {
+    let s = safeGet(KEYS.session, null);
+    if (!s) {
+      s = { id: cryptoRandomId(), firstVisit: Date.now() };
+      safeSet(KEYS.session, s);
+    }
+    return s;
+  },
+
+  // Clear all local student data
+  clearAll: () => {
+    Object.values(KEYS).forEach(safeRemove);
+  },
+
+  hasRoadmap: () => !!safeGet(KEYS.roadmap, null),
+};
+
+function cryptoRandomId() {
+  try {
+    return crypto.randomUUID ? crypto.randomUUID() : "sess-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  } catch {
+    return "sess-" + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  }
+}

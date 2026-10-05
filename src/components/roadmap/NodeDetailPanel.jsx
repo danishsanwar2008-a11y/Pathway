@@ -1,0 +1,188 @@
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText } from "lucide-react";
+import { STAGE_LABELS, DIFFICULTY_LABELS, getExperienceById } from "@/lib/experienceLibrary";
+import { generateExplanations, formatCost, formatHours, formatSelectivity, formatTravel } from "@/lib/explanationGenerator";
+
+export default function NodeDetailPanel({ node, roadmap, profile, onClose, onNotForMe, onActionClick }) {
+  const [showNotForMe, setShowNotForMe] = React.useState(false);
+  const [notForMeReason, setNotForMeReason] = React.useState(null);
+
+  if (!node) return null;
+  const explanations = generateExplanations(node, roadmap, profile);
+  const prevNode = node.order > 0 ? roadmap.nodes[node.order - 1] : null;
+  const nextNode = node.order < roadmap.nodes.length - 1 ? roadmap.nodes[node.order + 1] : null;
+
+  const reasons = [
+    "Not interested",
+    "Too expensive",
+    "Too far",
+    "Too competitive",
+    "Too much time",
+    "Already doing something similar",
+    "Other",
+  ];
+
+  const handleNotForMe = (reason) => {
+    onNotForMe(node.id, reason);
+    setShowNotForMe(false);
+    setNotForMeReason(null);
+  };
+
+  return (
+    <AnimatePresence>
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        exit={{ opacity: 0 }}
+        className="fixed inset-0 z-50 bg-foreground/30 backdrop-blur-sm"
+        onClick={onClose}
+      >
+        <motion.div
+          initial={{ x: "100%" }}
+          animate={{ x: 0 }}
+          exit={{ x: "100%" }}
+          transition={{ type: "spring", damping: 30, stiffness: 280 }}
+          onClick={(e) => e.stopPropagation()}
+          className="absolute right-0 top-0 h-full w-full max-w-xl bg-background shadow-2xl overflow-y-auto"
+        >
+          {/* Header */}
+          <div className="sticky top-0 z-10 bg-background/90 backdrop-blur-xl border-b border-border px-6 py-4 flex items-start justify-between gap-4">
+            <div>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
+                {STAGE_LABELS[node.stage]} · Step {node.order + 1}
+              </span>
+              <h2 className="font-display text-xl font-semibold leading-tight mt-1 text-balance">{node.name}</h2>
+            </div>
+            <button onClick={onClose} className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors">
+              <X size={20} />
+            </button>
+          </div>
+
+          <div className="px-6 py-6 space-y-6">
+            {/* Description */}
+            <p className="text-muted-foreground leading-relaxed">{node.description}</p>
+
+            {/* Why You */}
+            <ExplanationBlock label="Why you're seeing this" icon={<Sparkles size={14} />} accent>
+              {explanations.whyYou}
+            </ExplanationBlock>
+
+            {/* Why Now */}
+            <ExplanationBlock label="Why now" icon={<Clock size={14} />} accent>
+              {explanations.whyNow}
+            </ExplanationBlock>
+
+            {/* What you'll learn */}
+            <ExplanationBlock label="What you'll build / learn" icon={<CheckCircle2 size={14} />}>
+              {explanations.whatYoullLearn}
+            </ExplanationBlock>
+
+            {/* Facts grid */}
+            <div className="rounded-2xl border border-border bg-card/50 p-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">The details</h3>
+              <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
+                <Fact icon={<Clock size={13} />} label="Time" value={formatHours(node.weeklyHours)} />
+                <Fact icon={<DollarSign size={13} />} label="Cost" value={formatCost(node.cost)} />
+                <Fact icon={<MapPin size={13} />} label="Travel" value={formatTravel(node.travelRequired)} />
+                <Fact icon={<GraduationCap size={13} />} label="Grade fit" value={`${node.gradeFit.min}–${node.gradeFit.max}`} />
+                <Fact icon={<Lock size={13} />} label="Selectivity" value={formatSelectivity(node.selectivity)} />
+                <Fact icon={<FileText size={13} />} label="Application" value={node.applicationRequired ? "Required" : "None"} />
+                <Fact icon={node.onlineAvailable ? <Globe size={13} /> : <MapPin size={13} />} label="Format" value={node.onlineAvailable ? "Online / In-person" : "In-person"} />
+                <Fact icon={node.individual ? <User size={13} /> : <Users size={13} />} label="Style" value={node.individual ? "Individual" : "Team"} />
+                <Fact icon={<DollarSign size={13} />} label="Paid" value={node.cost.stipend ? "Pays stipend" : "Unpaid"} />
+                <Fact icon={<CheckCircle2 size={13} />} label="Level" value={DIFFICULTY_LABELS[node.difficulty]} />
+              </div>
+              {node.cost.financialAid && (
+                <div className="mt-3 pt-3 border-t border-border text-xs text-emerald-700 font-medium">
+                  ✓ Financial aid available
+                </div>
+              )}
+              {!node.cost.verified && node.cost.type !== "free" && (
+                <div className="mt-2 text-xs text-muted-foreground">
+                  Cost not verified — confirm directly with the organization.
+                </div>
+              )}
+            </div>
+
+            {/* Prerequisites */}
+            {node.prerequisites && node.prerequisites.length > 0 && (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What to do before this</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">
+                  Build experience first — earlier steps in your roadmap prepare you for this one.
+                </p>
+              </div>
+            )}
+
+            {/* What next */}
+            <ExplanationBlock label="What this can lead to" icon={<ArrowRight size={14} />} accent>
+              {explanations.whatNext}
+            </ExplanationBlock>
+
+            {/* How to start */}
+            <div className="rounded-2xl bg-foreground text-background p-5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-background/60 mb-2">How to start</h3>
+              <p className="text-sm leading-relaxed mb-4">{explanations.thisWeek}</p>
+              <button
+                onClick={() => onActionClick(node)}
+                className="w-full text-sm font-medium px-4 py-2.5 rounded-full bg-background text-foreground hover:bg-background/90 transition-all"
+              >
+                I'll do this →
+              </button>
+            </div>
+
+            {/* Not for me */}
+            {!showNotForMe ? (
+              <button
+                onClick={() => setShowNotForMe(true)}
+                className="w-full flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground py-3 transition-colors"
+              >
+                <ThumbsDown size={15} /> Not for me
+              </button>
+            ) : (
+              <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-border p-4">
+                <p className="text-sm font-medium mb-3">Why isn't this for you?</p>
+                <div className="grid grid-cols-2 gap-2">
+                  {reasons.map((r) => (
+                    <button
+                      key={r}
+                      onClick={() => handleNotForMe(r)}
+                      className="text-left text-sm px-3 py-2 rounded-xl border border-border hover:border-foreground/30 hover:bg-secondary/50 transition-all"
+                    >
+                      {r}
+                    </button>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </div>
+        </motion.div>
+      </motion.div>
+    </AnimatePresence>
+  );
+}
+
+function ExplanationBlock({ label, icon, children, accent }) {
+  return (
+    <div>
+      <div className={`flex items-center gap-1.5 mb-1.5 ${accent ? "text-accent" : "text-muted-foreground"}`}>
+        {icon}
+        <span className="text-xs font-semibold uppercase tracking-wider">{label}</span>
+      </div>
+      <p className="text-sm leading-relaxed text-foreground/90">{children}</p>
+    </div>
+  );
+}
+
+function Fact({ icon, label, value }) {
+  return (
+    <div className="flex items-start gap-2">
+      <span className="text-muted-foreground mt-0.5">{icon}</span>
+      <div>
+        <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</div>
+        <div className="font-medium text-foreground">{value}</div>
+      </div>
+    </div>
+  );
+}
