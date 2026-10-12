@@ -11,8 +11,6 @@ const PLACEHOLDERS = [
   'Try "Model UN"',
   'Try "summer engineering program"',
 ];
-const CHIPS = ["Research", "Engineering", "Leadership", "Business"];
-
 export default function HeroSearch() {
   const navigate = useNavigate();
   const [query, setQuery] = React.useState("");
@@ -183,18 +181,6 @@ export default function HeroSearch() {
         )}
       </AnimatePresence>
 
-      {/* quick-filter chips */}
-      <div className="mt-3 flex flex-wrap gap-2">
-        {CHIPS.map((chip) => (
-          <button
-            key={chip}
-            onClick={() => navigate(`/search?q=${encodeURIComponent(chip)}`)}
-            className="rounded-full border border-[#E7E3DA] bg-white px-3.5 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-[#C9A24A]"
-          >
-            {chip}
-          </button>
-        ))}
-      </div>
     </div>
   );
 }
