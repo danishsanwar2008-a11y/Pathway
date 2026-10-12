@@ -5,12 +5,12 @@ import { STAGE_ACTIONS } from "@/lib/experienceLibrary";
 import { formatCost, formatHours } from "@/lib/explanationGenerator";
 
 const STAGE_COLORS = {
-  EXPLORE: "text-emerald-700 bg-emerald-50 border-emerald-200",
-  FOUNDATION: "text-sky-700 bg-sky-50 border-sky-200",
-  DEVELOPMENT: "text-indigo-700 bg-indigo-50 border-indigo-200",
-  REAL_WORLD: "text-amber-700 bg-amber-50 border-amber-200",
-  SELECTIVE: "text-accent bg-accent/10 border-accent/40",
-  SIGNATURE: "text-foreground bg-accent/15 border-accent/40",
+  EXPLORE: "text-gold-deep bg-champagne/50 border-champagne",
+  FOUNDATION: "text-foreground bg-muted border-line",
+  DEVELOPMENT: "text-gold-deep bg-gold/10 border-gold/30",
+  REAL_WORLD: "text-foreground bg-secondary border-line",
+  SELECTIVE: "text-gold-deep bg-gold/15 border-gold/50",
+  SIGNATURE: "text-foreground bg-gold/20 border-gold/60",
 };
 
 export default function RoadmapNode({ node, index, stepLabel, onSelect, isActive, inPath, isPathStart }) {

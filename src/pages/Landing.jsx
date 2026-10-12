@@ -34,7 +34,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">Not another list</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep mb-3">Not another list</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight text-balance">
               Thousands of extracurriculars exist.
               <br />You don't need thousands.
@@ -67,7 +67,7 @@ export default function Landing() {
             </div>
 
             <div className="rounded-3xl border-2 border-foreground bg-foreground text-background p-8 relative overflow-hidden">
-              <div className="absolute top-0 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-accent text-accent-foreground rounded-bl-xl">
+              <div className="absolute top-0 right-0 px-3 py-1 text-[10px] font-bold uppercase tracking-wider bg-gold text-foreground rounded-bl-xl">
                 Pathway
               </div>
               <div className="flex items-center gap-3 mb-6">
@@ -101,7 +101,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">How it works</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep mb-3">How it works</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight">
               From "I don't know" to "I know what's next."
             </h2>
@@ -143,7 +143,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-12"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">Your personalized roadmap</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep mb-3">Your personalized roadmap</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight max-w-2xl mx-auto text-balance">
               A path, not a pile.
             </h2>
@@ -160,9 +160,9 @@ export default function Landing() {
             <div className="mt-10 text-center">
               <button
                 onClick={start}
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:scale-[1.02] transition-all"
+                className="group inline-flex items-center gap-2 px-6 py-3 rounded-full bg-foreground text-background font-medium hover:scale-[1.02] transition-all"
               >
-                Build my own <ArrowRight size={16} />
+                Build my own <ArrowRight size={16} className="text-gold transition-transform group-hover:translate-x-1" />
               </button>
             </div>
           </div>
@@ -178,7 +178,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="text-center mb-14"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">What makes Pathway different</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep mb-3">What makes Pathway different</p>
             <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-semibold leading-tight">
               Built for relevance, not volume.
             </h2>
@@ -221,7 +221,7 @@ export default function Landing() {
             viewport={{ once: true }}
             className="rounded-3xl bg-foreground text-background p-8 sm:p-12"
           >
-            <p className="text-sm font-semibold uppercase tracking-wider text-accent mb-3">For parents</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gold mb-3">For parents</p>
             <h2 className="font-display text-3xl sm:text-4xl font-semibold leading-tight max-w-2xl text-balance">
               Stop guessing which experiences are worth your child's time and money.
             </h2>
@@ -236,7 +236,7 @@ export default function Landing() {
                 { icon: MapPin, label: "Realistic options", text: "Local-first. Not just famous national programs." },
               ].map((s) => (
                 <div key={s.label} className="rounded-2xl bg-background/10 p-5">
-                  <s.icon size={18} className="text-accent mb-3" />
+                  <s.icon size={18} className="text-gold mb-3" />
                   <div className="font-medium text-sm mb-1">{s.label}</div>
                   <div className="text-xs text-background/60 leading-relaxed">{s.text}</div>
                 </div>
@@ -257,16 +257,16 @@ export default function Landing() {
           <h2 className="font-display text-4xl sm:text-5xl md:text-6xl font-semibold leading-tight text-balance">
             Don't just build a résumé.
             <br />
-            <span className="text-accent italic">Build your path.</span>
+            <span className="italic">Build your path.</span>
           </h2>
           <p className="mt-6 text-lg text-muted-foreground text-balance">
             Five minutes from now, you could know what to do next.
           </p>
           <button
             onClick={start}
-            className="mt-8 inline-flex items-center gap-2 px-8 py-4 rounded-full bg-foreground text-background font-medium text-lg hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-foreground/10"
+            className="group mt-8 inline-flex items-center gap-2 px-8 py-4 rounded-full bg-foreground text-background font-medium text-lg hover:scale-[1.02] active:scale-95 transition-all shadow-xl shadow-foreground/10"
           >
-            Build My Roadmap <ArrowRight size={20} />
+            Build My Roadmap <ArrowRight size={20} className="text-gold transition-transform group-hover:translate-x-1" />
           </button>
           <p className="mt-4 text-sm text-muted-foreground">No account. Free. Private.</p>
         </motion.div>
@@ -279,8 +279,8 @@ export default function Landing() {
 
 function Step({ text, muted, highlight }) {
   return (
-    <div className={`flex items-center gap-2 ${muted ? "text-muted-foreground" : ""} ${highlight ? "text-accent font-medium" : ""}`}>
-      <span className={`w-1.5 h-1.5 rounded-full ${highlight ? "bg-accent" : muted ? "bg-muted-foreground/40" : "bg-background/40"}`} />
+    <div className={`flex items-center gap-2 ${muted ? "text-muted-foreground" : ""} ${highlight ? "text-gold font-medium" : ""}`}>
+      <span className={`w-1.5 h-1.5 rounded-full ${highlight ? "bg-gold" : muted ? "bg-muted-foreground/40" : "bg-background/40"}`} />
       <span>{text}</span>
     </div>
   );
@@ -291,8 +291,8 @@ function Footer() {
     <footer className="border-t border-border py-10 px-5 sm:px-8">
       <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
         <div className="flex items-center gap-2">
-          <span className="font-display text-lg font-semibold">Pathway</span>
-          <span className="h-1.5 w-1.5 rounded-full bg-accent mt-1" />
+          <span className="text-[15px] font-semibold uppercase tracking-[0.2em]">Pathway</span>
+          <span className="h-1.5 w-1.5 rounded-full bg-gold mt-0.5" />
         </div>
         <p className="text-xs text-muted-foreground text-center sm:text-right">
           A personalized extracurricular roadmap. No data sold. No account required. Clear your data anytime.
