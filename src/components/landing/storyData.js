@@ -35,17 +35,25 @@ export const BACK_BLUR = new Set(
     .slice(0, 6)
 );
 
-export const CARDS = LABELS.map((label, i) => {
-  const col = i % 6;
-  const row = Math.floor(i / 6);
-  const grid = { x: GRID_LEFT + col * 200 + CARD_W / 2, y: GRID_TOP + row * 100 + CARD_H / 2 };
-  const drift = { x: (rand() - 0.5) * 240, y: (rand() - 0.5) * 240, rot: (rand() - 0.5) * 24 };
-  const lane =
-    i < 9
-      ? { x: GRID_CX + ((i % 3) - 1) * LANE_SPACING, y: GRID_CY + (Math.floor(i / 3) - 1) * LANE_ROW_SPACING }
-      : null;
-  return { i, label, grid, drift, lane, back: BACK_BLUR.has(i) };
-});
+const DRIFTS = LABELS.map(() => ({ x: (rand() - 0.5) * 240, y: (rand() - 0.5) * 240, rot: (rand() - 0.5) * 24 }));
+
+// 12 cards on mobile (<768px, no blur), all 24 on desktop; grid height adapts.
+export function cardsFor(mobile) {
+  const n = mobile ? 12 : 24;
+  const rows = Math.ceil(n / 6);
+  const top = GRID_CY - (rows * 100 - 36) / 2;
+  return LABELS.slice(0, n).map((label, i) => ({
+    i,
+    label,
+    grid: { x: GRID_LEFT + (i % 6) * 200 + CARD_W / 2, y: top + Math.floor(i / 6) * 100 + CARD_H / 2 },
+    drift: DRIFTS[i],
+    lane:
+      i < 9
+        ? { x: GRID_CX + ((i % 3) - 1) * LANE_SPACING, y: GRID_CY + (Math.floor(i / 3) - 1) * LANE_ROW_SPACING }
+        : null,
+    back: !mobile && BACK_BLUR.has(i),
+  }));
+}
 
 export const CUES = [
   { text: "Your future doesn't start with a major.", range: [0, 0.07], dark: false },
@@ -214,10 +222,9 @@ export const SAMPLES = {
 };
 
 // ---- Example roadmap tree (scenes 4-6) ----
-export const TREE_W = 960;
-export const TREE_H = 560;
-
 export const TREE = {
+  W: 960,
+  H: 560,
   root: { label: "ENGINEERING", x: 480, y: 36 },
   branches: [
     { label: "Build & Engineer", x: 170 },
@@ -243,5 +250,31 @@ export const TREE = {
   extraNodes: [
     { label: "Chess Club", x: 170, y: 330 },
     { label: "Mock Trial", x: 790, y: 330 },
+  ],
+};
+
+// Mobile (<768px): lanes stack vertically around a central spine.
+export const MOBILE_TREE = {
+  W: 360,
+  H: 520,
+  root: { label: "ENGINEERING", x: 180, y: 30 },
+  spine: { x: 180, y1: 50, y2: 424 },
+  branches: [
+    { label: "Build & Engineer", y: 96 },
+    { label: "Research", y: 190 },
+    { label: "Leadership", y: 284 },
+  ],
+  lanes: [
+    { nodes: ["CAD", "Project"] },
+    { nodes: ["Shadowing", "Lab Work"] },
+    { nodes: ["STEM Club", "Lead Project"] },
+  ],
+  nodeX: [95, 265],
+  nodeDy: 38,
+  selective: { label: "SELECTIVE", x: 180, y: 444 },
+  signature: { label: "SIGNATURE", x: 180, y: 497 },
+  extraNodes: [
+    { label: "Chess Club", x: 95, y: 372 },
+    { label: "Mock Trial", x: 265, y: 372 },
   ],
 };

@@ -57,7 +57,7 @@ export default function Hero() {
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display text-[clamp(48px,7vw,96px)] leading-[1.02] text-foreground"
+          className="font-display text-[clamp(44px,7vw,96px)] leading-[1.02] text-foreground"
         >
           Don't just build a résumé.
           <br />
@@ -102,7 +102,7 @@ export default function Hero() {
         >
           <button
             onClick={start}
-            className="group inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-base font-medium text-background transition-all hover:scale-[1.02] active:scale-95"
+            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-base font-medium text-background transition-all hover:scale-[1.02] active:scale-95 sm:w-auto"
           >
             Build My Roadmap
             <span aria-hidden className="text-gold transition-transform duration-200 group-hover:translate-x-1">→</span>
@@ -110,7 +110,7 @@ export default function Hero() {
           <a
             href="#how-it-works"
             onClick={scrollToHow}
-            className="inline-flex items-center justify-center rounded-full border border-foreground px-7 py-4 text-base font-medium text-foreground transition-colors hover:bg-champagne/40"
+            className="inline-flex w-full items-center justify-center rounded-full border border-foreground px-7 py-4 text-base font-medium text-foreground transition-colors hover:bg-champagne/40 sm:w-auto"
           >
             See how it works
           </a>
