@@ -2,6 +2,8 @@ import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { storage } from "@/lib/storage";
+import HeroSearch from "@/components/landing/HeroSearch";
+import CredibilityPanel from "@/components/landing/CredibilityPanel";
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -44,86 +46,112 @@ export default function Hero() {
       </svg>
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-24 pt-28 sm:px-8">
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="mb-7 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep"
-        >
-          A Personalized Extracurricular Roadmap
-        </motion.p>
-
-        <motion.h1
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.1 }}
-          className="font-display text-[clamp(44px,7vw,96px)] leading-[1.02] text-foreground"
-        >
-          Don't just build a résumé.
-          <br />
-          Build your{" "}
-          <span className="relative inline-block italic">
-            path
-            <motion.svg
-              aria-hidden
-              viewBox="0 0 140 14"
-              preserveAspectRatio="none"
-              fill="none"
-              className="absolute -bottom-[0.08em] left-0 h-[0.12em] w-full"
+        <div className="grid items-center gap-14 lg:grid-cols-[11fr_9fr] lg:gap-16">
+          {/* left: copy, search bar, actions */}
+          <div>
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="mb-7 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep"
             >
-              <motion.path
-                d="M3 10 C 30 4, 55 12, 80 7 S 120 4, 137 8"
-                stroke="#C9A24A"
-                strokeWidth="4"
-                strokeLinecap="round"
-                initial={{ pathLength: 0 }}
-                animate={{ pathLength: 1 }}
-                transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
-              />
-            </motion.svg>
-          </span>
-        </motion.h1>
+              A Personalized Extracurricular Roadmap
+            </motion.p>
 
-        <motion.p
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.25 }}
-          className="mt-7 max-w-[560px] text-lg leading-relaxed text-muted-foreground sm:text-xl"
-        >
-          Pathway gets to know your background, interests, and time — then builds a step-by-step plan of the
-          activities that actually fit you. Not a list of thousands. A path.
-        </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="font-display text-[clamp(44px,5.2vw,80px)] leading-[1.04] text-foreground"
+            >
+              Don't just build a résumé.
+              <br />
+              Build your{" "}
+              <span className="relative inline-block italic">
+                path
+                <motion.svg
+                  aria-hidden
+                  viewBox="0 0 140 14"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  className="absolute -bottom-[0.08em] left-0 h-[0.12em] w-full"
+                >
+                  <motion.path
+                    d="M3 10 C 30 4, 55 12, 80 7 S 120 4, 137 8"
+                    stroke="#C9A24A"
+                    strokeWidth="4"
+                    strokeLinecap="round"
+                    initial={{ pathLength: 0 }}
+                    animate={{ pathLength: 1 }}
+                    transition={{ duration: 0.8, delay: 0.9, ease: "easeOut" }}
+                  />
+                </motion.svg>
+              </span>
+            </motion.h1>
 
-        <motion.div
-          initial={{ opacity: 0, y: 12 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.4 }}
-          className="mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
-        >
-          <button
-            onClick={start}
-            className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-base font-medium text-background transition-all hover:scale-[1.02] active:scale-95 sm:w-auto"
+            <motion.p
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="mt-6 max-w-[540px] text-lg leading-relaxed text-muted-foreground sm:text-xl"
+            >
+              Pathway gets to know your background, interests, and time — then builds a step-by-step plan of the
+              activities that actually fit you. Not a list of thousands. A path.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="mt-8 max-w-xl"
+            >
+              <HeroSearch />
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.4 }}
+              className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center"
+            >
+              <button
+                onClick={start}
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-full bg-foreground px-7 py-4 text-base font-medium text-background transition-all hover:scale-[1.02] active:scale-95 sm:w-auto"
+              >
+                Build My Roadmap
+                <span aria-hidden className="text-gold transition-transform duration-200 group-hover:translate-x-1">
+                  →
+                </span>
+              </button>
+              <a
+                href="#how-it-works"
+                onClick={scrollToHow}
+                className="inline-flex w-full items-center justify-center rounded-full border border-foreground px-7 py-4 text-base font-medium text-foreground transition-colors hover:bg-champagne/40 sm:w-auto"
+              >
+                See how it works
+              </a>
+            </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 0.6 }}
+              className="mt-5 text-sm text-muted-foreground"
+            >
+              Free · About 8 minutes · No account needed to start
+            </motion.p>
+          </div>
+
+          {/* right: credibility panel */}
+          <motion.div
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.35 }}
+            className="w-full"
           >
-            Build My Roadmap
-            <span aria-hidden className="text-gold transition-transform duration-200 group-hover:translate-x-1">→</span>
-          </button>
-          <a
-            href="#how-it-works"
-            onClick={scrollToHow}
-            className="inline-flex w-full items-center justify-center rounded-full border border-foreground px-7 py-4 text-base font-medium text-foreground transition-colors hover:bg-champagne/40 sm:w-auto"
-          >
-            See how it works
-          </a>
-        </motion.div>
-
-        <motion.p
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.6 }}
-          className="mt-5 text-sm text-muted-foreground"
-        >
-          Free · About 8 minutes · No account needed to start
-        </motion.p>
+            <CredibilityPanel />
+          </motion.div>
+        </div>
       </div>
 
       {/* scroll hint */}
