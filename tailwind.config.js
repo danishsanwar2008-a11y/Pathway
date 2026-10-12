@@ -38,6 +38,13 @@ module.exports = {
   				foreground: 'hsl(var(--accent-foreground))'
   			},
   			navy: 'hsl(var(--navy))',
+  			ink: 'hsl(var(--ink))',
+  			line: 'hsl(var(--line))',
+  			gold: {
+  				DEFAULT: 'hsl(var(--gold))',
+  				deep: 'hsl(var(--gold-deep))'
+  			},
+  			champagne: 'hsl(var(--champagne))',
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',
   				foreground: 'hsl(var(--destructive-foreground))'
