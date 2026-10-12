@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { ArrowRight, List, Route, Brain, Filter, Shuffle, Eye, Shield, Wallet, Clock, MapPin, Sparkles } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/landing/Hero";
+import ScrollStory from "@/components/landing/ScrollStory";
 import MiniRoadmap from "@/components/landing/MiniRoadmap";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
@@ -24,6 +25,7 @@ export default function Landing() {
     <div className="min-h-screen bg-background">
       <Navbar />
       <Hero />
+      <ScrollStory />
 
       {/* NOT ANOTHER LIST */}
       <section className="py-20 sm:py-28 px-5 sm:px-8 border-t border-border/60">
