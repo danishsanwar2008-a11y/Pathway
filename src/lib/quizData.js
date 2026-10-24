@@ -210,7 +210,7 @@ export const CORE_QUESTIONS = [
     id: "develop",
     text: "What do you most want to develop?",
     type: "multi",
-    maxSelect: 2,
+    maxSelect: 4,
     options: [
       { value: "technical", label: "Technical ability" },
       { value: "communication", label: "Communication" },
