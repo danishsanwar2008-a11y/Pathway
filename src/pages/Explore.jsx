@@ -118,9 +118,6 @@ export default function Explore() {
     [tags, constraints]
   );
   const results = ranked.filter((e) => matches(e, filters, q));
-  const narrowing = q || filters !== EMPTY;
-  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 4) : [];
-  const rest = results.filter((e) => !recommended.includes(e));
 
   const activeChips = [
     ...filters.fields.map((v) => ({ key: "fields", v, label: FIELD_LABELS[v] })),
@@ -131,6 +128,10 @@ export default function Explore() {
       filters[k].map((v) => ({ key: k, v, label: GROUPS.find((g) => g.key === k).options.find((o) => o[0] === v)[1] }))
     ),
   ];
+
+  const narrowing = !!q || activeChips.length > 0;
+  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 4) : [];
+  const rest = results.filter((e) => !recommended.includes(e));
 
   const toggle = (key, value) =>
     setFilters((f) => ({ ...f, [key]: f[key].includes(value) ? f[key].filter((x) => x !== value) : [...f[key], value] }));
