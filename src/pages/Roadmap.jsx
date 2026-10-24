@@ -1,8 +1,9 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate, Link } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, Compass, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3 } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import ResearchTabs from "@/components/ResearchTabs";
 import ConstraintsBar from "@/components/ConstraintsBar";
 import YearRoadmap from "@/components/roadmap/YearRoadmap";
 import DoingNowPanel, { seedActivities } from "@/components/roadmap/DoingNowPanel";
@@ -38,6 +39,7 @@ const REMIX_OPTIONS = [
 
 export default function Roadmap() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [roadmap, setRoadmapState] = React.useState(storage.getRoadmap());
   const [answers] = React.useState(storage.getAnswers() || {});
   const [constraints, setConstraints] = React.useState(storage.getConstraints() || {});
@@ -59,6 +61,16 @@ export default function Roadmap() {
   }, []);
 
   React.useEffect(() => () => window.clearTimeout(undoTimer.current), []);
+
+  // Arriving from Explore ECs after a swap → offer Undo here.
+  React.useEffect(() => {
+    const u = location.state?.undo;
+    if (!u) return;
+    setUndo(u);
+    undoTimer.current = window.setTimeout(() => setUndo(null), 6000);
+    window.history.replaceState({}, "");
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const years = React.useMemo(() => visibleYears(answers.grade), [answers.grade]);
   const position = React.useMemo(
@@ -205,6 +217,8 @@ export default function Roadmap() {
           <h1 className="font-display text-3xl sm:text-5xl leading-tight text-balance">{roadmap.direction}</h1>
         </motion.div>
 
+        <ResearchTabs />
+
         {/* Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div role="radiogroup" aria-label="Roadmap layout" className="inline-flex rounded-full border border-border bg-card p-1">
@@ -224,12 +238,6 @@ export default function Roadmap() {
             >
               <Shuffle size={15} /> Remix
             </button>
-            <Link
-              to="/explore"
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
-            >
-              <Compass size={15} /> Explore ECs
-            </Link>
             <button
               onClick={() => setShowView(true)}
               className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
