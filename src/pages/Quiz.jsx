@@ -138,6 +138,11 @@ export default function Quiz() {
     if (under13) return;
     setSession({ ...session, answers: { ...session.answers, [id]: text } });
   };
+  const handleActivityName = (cat, text) => {
+    if (under13) return;
+    const names = { ...(session.answers.activity_names || {}), [cat]: text };
+    setSession({ ...session, answers: { ...session.answers, activity_names: names } });
+  };
   const handleLocation = (field, val) => {
     if (under13 && field === "zip") return;
     setSession({ ...session, answers: { ...session.answers, [field]: val } });
@@ -169,7 +174,7 @@ export default function Quiz() {
     // Guest mode (under 13): never keep open text or ZIP, even if present.
     const answers = { ...finalSession.answers };
     if (under13) {
-      ["hs_vision", "adp_direction_other", "adp_deepen_text", "zip"].forEach((k) => delete answers[k]);
+      ["hs_vision", "adp_direction_other", "adp_deepen_text", "zip", "activity_names"].forEach((k) => delete answers[k]);
     }
     finalSession = { ...finalSession, answers };
     track(EVENTS.QUIZ_COMPLETED, { questions_answered: finalSession.sequenceIds.length });
@@ -229,6 +234,7 @@ export default function Quiz() {
         onAnswer={handleAnswer}
         onText={handleText}
         onLocation={handleLocation}
+        onActivityName={handleActivityName}
         onContinue={handleContinue}
         onBack={handleBack}
         canBack={session.index > 0}
