@@ -21,14 +21,14 @@ import { YEAR_LABELS, YEAR_NAMES, nodesByYear, isEarly } from "@/lib/roadmapYear
 
 /**
  * The year-based roadmap. One data model, two layouts:
- *  - horizontal: grade columns left → right with a gold trail across the top
- *  - vertical:   grade rows top → bottom with the trail running down the left
+ *  - vertical:   grade columns side by side, gold trail across the top
+ *  - horizontal: grade rows stacked top → bottom, trail running down the left
  * A "You are here" dot sits on the trail based on today's date.
  */
 export default function YearRoadmap({
   roadmap,
   years,
-  layout = "horizontal",
+  layout = "vertical",
   position,
   getSimilar,
   getSuggestions,
@@ -43,7 +43,9 @@ export default function YearRoadmap({
   const byYear = React.useMemo(() => nodesByYear(roadmap, years), [roadmap, years]);
   const shared = { roadmap, years, getSimilar, getSuggestions, onOpenDetails, onSwap, onMove, onStatus, onRemove, onAdd, onRate };
 
-  if (layout === "vertical") {
+  // "Horizontal roadmap" = each year is a horizontal band, stacked top to bottom.
+  // "Vertical roadmap"   = each year is a vertical column, side by side.
+  if (layout === "horizontal") {
     return (
       <div className="relative pl-8 sm:pl-10">
         {/* Trail */}
