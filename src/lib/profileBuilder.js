@@ -114,7 +114,7 @@ export function buildProfile(answers) {
     traits.push({
       label: "Goal",
       value: goal,
-      evidence: `You said you ${optionLabel("certainty", answers.certainty).toLowerCase().replace(/^i /, "")} — so the first steps focus on finding out what you enjoy.`,
+      evidence: `You said you ${certaintyPhrase(answers.certainty)} — so the first steps focus on finding out what you enjoy.`,
       icon: "Target",
     });
   }
