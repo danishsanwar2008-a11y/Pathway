@@ -12,6 +12,8 @@ import {
   Search,
   CalendarRange,
   Sparkles,
+  ThumbsUp,
+  ThumbsDown,
 } from "lucide-react";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
@@ -36,9 +38,10 @@ export default function YearRoadmap({
   onStatus,
   onRemove,
   onAdd,
+  onRate,
 }) {
   const byYear = React.useMemo(() => nodesByYear(roadmap, years), [roadmap, years]);
-  const shared = { roadmap, years, getSimilar, getSuggestions, onOpenDetails, onSwap, onMove, onStatus, onRemove, onAdd };
+  const shared = { roadmap, years, getSimilar, getSuggestions, onOpenDetails, onSwap, onMove, onStatus, onRemove, onAdd, onRate };
 
   if (layout === "vertical") {
     return (
@@ -150,9 +153,10 @@ function YouAreHere({ position }) {
   );
 }
 
-function EcCard({ node, year, roadmap, years, getSimilar, onOpenDetails, onSwap, onMove, onStatus, onRemove }) {
+function EcCard({ node, year, roadmap, years, getSimilar, onOpenDetails, onSwap, onMove, onStatus, onRemove, onRate }) {
   const [open, setOpen] = React.useState(false);
   const status = roadmap.status?.[node.id];
+  const rating = roadmap.ratings?.[node.id];
   const similar = open ? getSimilar(node.id) : [];
   const early = isEarly(node, year);
 
@@ -250,6 +254,28 @@ function EcCard({ node, year, roadmap, years, getSimilar, onOpenDetails, onSwap,
             </div>
           </div>
         )}
+
+        <div className="px-3 py-2.5 border-b border-border flex items-center justify-between">
+          <span className="text-xs text-muted-foreground">Is this a good fit for you?</span>
+          <span className="flex items-center gap-1">
+            <button
+              onClick={() => onRate?.(node.id, "up")}
+              aria-label="Good fit"
+              aria-pressed={rating === "up"}
+              className={`p-1.5 rounded-lg transition-colors ${rating === "up" ? "bg-foreground text-background" : "hover:bg-secondary/60 text-muted-foreground"}`}
+            >
+              <ThumbsUp size={14} />
+            </button>
+            <button
+              onClick={() => onRate?.(node.id, "down")}
+              aria-label="Not a good fit"
+              aria-pressed={rating === "down"}
+              className={`p-1.5 rounded-lg transition-colors ${rating === "down" ? "bg-foreground text-background" : "hover:bg-secondary/60 text-muted-foreground"}`}
+            >
+              <ThumbsDown size={14} />
+            </button>
+          </span>
+        </div>
 
         <div className="p-1.5">
           <MenuItem
