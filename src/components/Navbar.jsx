@@ -138,11 +138,12 @@ export default function Navbar() {
                   Guides <ChevronDown size={16} className="transition-transform group-open:rotate-180" />
                 </summary>
                 <div className="pb-2">
+                  <Link to="/guides" className="flex px-6 py-2 text-sm font-medium">All guides</Link>
                   {GUIDE_GROUPS.flatMap((g) => g.items).map((item) => (
-                    <a key={item.slug} href={guideHref(item)} className="flex items-center justify-between px-6 py-2 text-sm text-foreground/80">
+                    <Link key={item.slug} to={guideHref(item)} className="flex items-center justify-between px-6 py-2 text-sm text-foreground/80">
                       {item.title}
                       {!item.ready && <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Soon</span>}
-                    </a>
+                    </Link>
                   ))}
                 </div>
               </details>
@@ -191,19 +192,20 @@ function GuidesMenu() {
             className="absolute left-1/2 -translate-x-1/2 top-full pt-3 w-[440px]"
           >
             <div className="rounded-2xl border border-line bg-white p-4 shadow-xl grid grid-cols-2 gap-x-6 gap-y-4">
+              <Link to="/guides" className="col-span-2 flex items-center justify-between rounded-xl bg-secondary/50 px-3 py-2 text-sm font-medium hover:bg-secondary">All guides <span className="text-gold-deep">→</span></Link>
               {GUIDE_GROUPS.map((g) => (
                 <div key={g.label} className={g.label === "Help" ? "col-span-2 border-t border-line pt-3" : ""}>
                   <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-gold-deep mb-2">{g.label}</div>
                   <ul className="space-y-0.5">
                     {g.items.map((item) => (
                       <li key={item.slug}>
-                        <a
-                          href={guideHref(item)}
+                        <Link
+                          to={guideHref(item)}
                           className="flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 text-sm text-foreground/85 hover:bg-secondary/60"
                         >
                           {item.title}
                           {!item.ready && <span className="text-[10px] uppercase tracking-wider text-muted-foreground">Soon</span>}
-                        </a>
+                        </Link>
                       </li>
                     ))}
                   </ul>
