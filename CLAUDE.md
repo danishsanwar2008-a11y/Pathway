@@ -92,7 +92,16 @@ Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap"
 - Explore ECs (`src/pages/Explore.jsx`): search bar, nested dropdown filters (`ExploreFilters.jsx`: Categories → each field opens its types; Budget, Time per week, Level, Format, Location dropdowns), active filter chips, mobile filter sheet. Add flow asks which year (suggested year preselected). Swap-back: `/explore?replace=<ecId>` shows "Replacing: … · Cancel", buttons read "Swap into my roadmap", swap keeps that year (`replaceNodeWithExperience`), then returns to the roadmap with Undo.
 - Categories in Explore currently come from the generic experience library; they'll expand to the full field/subfield taxonomy with the EC database.
 
-**Still to build:** PDF export; EC database + full filter taxonomy; landing search bar wired to the database; Guides pages (founder-written).
+**Built Oct 24, 2026 (batch 3 — "everything in place, placeholders where data isn't ready"):**
+- Founder rule: every agreed feature must exist in the UI now; anything waiting on the database or the founder's writing is a clearly labeled placeholder ("Soon", "Coming soon", "being written") that gets filled in later.
+- Guides: `/guides` (`src/pages/Guides.jsx`) with By year + By college guide cards, Starting moves (general advice), Mentors placeholders (contact via form only, never public email/phone); `/guides/:slug` (`GuideDetail.jsx`) shows "This guide is being written" until the founder writes it. Guide list lives in `src/lib/guides.js`.
+- Meet the Founder section on the landing page (`FounderSection.jsx`) — set `FOUNDER.photoUrl` and `FOUNDER.bio` to fill it.
+- Course planner tab + `/course-planner` placeholder page (second roadmap type, later round).
+- Roadmap: Download PDF (`src/lib/roadmapPdf.js`, jsPDF) and Rate fit (thumbs up/down in the EC card menu, saved as `roadmap.ratings`).
+- `Opportunity` entity extended with the full EC field set (organization, application_url, fields[], subfields[], experience_types[], skills[], format, state, cost_verified, season, usual_deadline_month, team_or_individual, prerequisites, leads_to, how_to_start, featured, …). Still empty. Landing hero search, the credibility panel, and /search already query this entity, so they fill in automatically once ECs are loaded.
+- Pending founder approval: Explore ECs filter dropdown redesign (mockup shown in chat: 12 fields with subfields + Experience type, Budget, Time, Grade, When, Format and location, Application, Team or solo).
+
+**Still to build:** filter dropdown redesign (after mockup approval); load ~1,000 real ECs; point Explore/roadmap at the database; AI "Why you" using the student's free-text answers; Guides content (founder-written).
 
 Original agreed spec:
 
