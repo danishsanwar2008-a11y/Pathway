@@ -80,4 +80,29 @@ export const EVENTS = {
   AGE_GATE_PASSED: "age_gate_passed",
   GUEST_MODE: "guest_mode",
   CLEAR_DATA: "clear_data",
+  EC_VIEWED: "ec_viewed",
+  EC_ADDED: "ec_added",
+  EC_SWAPPED: "ec_swapped",
 };
+
+// ---- Progress page: personal stats from this device's own events ----
+// ec_id values are library IDs (e.g. "eng_stem_club"), never personal data.
+export function progressStats() {
+  const events = getQueue();
+  const viewed = new Set();
+  const added = new Set();
+  const byDay = {};
+  for (const e of events) {
+    const id = e.props?.ec_id;
+    if ((e.event === EVENTS.EC_VIEWED || e.event === EVENTS.ROADMAP_NODE_OPENED) && id) {
+      if (!viewed.has(id)) {
+        const day = new Date(e.ts).toISOString().slice(0, 10);
+        byDay[day] = (byDay[day] || 0) + 1;
+      }
+      viewed.add(id);
+    }
+    if ((e.event === EVENTS.EC_ADDED || e.event === EVENTS.EC_SWAPPED) && id) added.add(id);
+  }
+  const firstVisit = storage.getSession()?.firstVisit || Date.now();
+  return { viewedCount: viewed.size, addedCount: added.size, viewedByDay: byDay, firstVisit };
+}
