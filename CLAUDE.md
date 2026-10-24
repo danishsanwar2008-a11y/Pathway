@@ -45,7 +45,7 @@ Top nav (black bar, gold primary CTA "Build My Roadmap"):
 - Free-text answers: optional, show "Don't include names or personal info", never shown in admin analytics.
 - Feedback and analytics are anonymous and aggregate only (`src/lib/analytics.js`). "Clear my data" must erase everything local.
 
-## 5. Quiz (current agreed design)
+## 5. Quiz (BUILT Oct 24, 2026)
 
 One question at a time, progress bar, Back + explicit Continue. Data in `src/lib/quizData.js`, session logic in `src/lib/quizSession.js`, UI in `src/components/quiz/QuizQuestion.jsx`, page `src/pages/Quiz.jsx`. Multiple choice drives all branching; free text never decides the path.
 
@@ -70,16 +70,35 @@ Flow:
 
 Cut on purpose: "How do you prefer to learn", "What should we prioritize", multiple-choice "What do you hope high school gives you".
 
+Implementation notes:
+- Subfield options live in `FIELD_SUBFIELDS` in `quizData.js` (each has "Not sure yet"); branch questions are `adp_sub_<field>`.
+- Branch questions are inserted right after the question that triggers them (`advanceSession` in `quizSession.js`). The session stores question IDs only (`SESSION_VERSION` 3).
+- Multi-select answers are arrays; `answersToTags` accepts both strings (old saved data) and arrays.
+- Learning style and priority are no longer asked: learning style is derived internally for scoring only (never shown as a trait); priority comes from Remix or the "held you back" answer.
+- Text answers: `adp_direction_other`, `adp_deepen_text`, `hs_vision`; location: `zip` (13+) or `state` (under 13). All stripped for under-13 on completion.
+
 Every answer value is a tag. Quiz values, Explore filters, and database fields must use the same vocabulary.
 
-## 6. Roadmap + Explore ECs (agreed, not all built yet)
+## 6. Roadmap + Explore ECs (agreed Oct 24, 2026 — not built yet)
 
-- Roadmap becomes a horizontal map (subway-map feel): columns = stages left→right in strict stage order, rows = lanes/paths, ECs = stations, lines converge. Fits one screen on desktop; vertical on mobile.
-- Click a station → menu: View details · Swap this EC (3 same-stage, same-lane alternatives) · Pick something else (goes to Explore ECs) · Not for me (asks why, replaces) · Rate fit (thumbs up/down) · Mark started/done (feeds Progress) · Remove.
-- Swap flow: Pick something else → Explore ECs shows "Replacing: <EC> · Cancel" → student filters, opens an EC → "Swap into my roadmap" replaces the station. If the new EC is a different stage: small note ("This is a Selective-level EC. It'll go in your Selective column."), Continue / Pick another; it moves to its own stage column and the vacated spot becomes an empty dotted "+ Add an EC" box (no auto-fill). Undo toast for a few seconds after any change. Already-added ECs show "Already on your roadmap". Keep editing simple.
-- Opening Explore ECs from the tab (not a station) = "Add this to my roadmap" (adds, doesn't replace).
-- Remix my roadmap stays (whole-roadmap regenerate: more hands-on, more research, etc.).
-- Roadmap shows only real ECs once the database exists. Generic activity types move to the Advice content in Guides, with a small "New to this? Start here" link from the roadmap for unsure students.
+The founder's notebook sketch replaced the stage-column map. Agreed:
+- **Top:** "Your Direction" — their theme (e.g. "Engineering & Technology · Space / aerospace").
+- **Columns are grades (9th–12th)** and adapt to the student's grade: 9th sees 9–12, 10th sees 10–12, 11th sees 11–12, 12th sees 12. 8th or younger sees all four years.
+- **Each year shows ECs only.** Generic activities (join a club, start something) are NOT on the roadmap; they live in an **Advice** panel (side drawer or per-year button — founder leaning toward a side arrow that opens a sidebar).
+- **Stage stays as a small label on each EC.** The engine places beginner ECs in earlier years and Selective/Signature ECs in 11th–12th, but students can place any EC in any year. If an EC is unusually early, show a short note ("Most students do this in 11th–12th"). Students are ambitious: never block early placement. A "Get me ahead" option is wanted only if it doesn't clutter the roadmap.
+- **Items per year: the student decides.** Pathway suggests a starting set (lighter 12th grade); students add/remove freely. Editing is the core feature.
+- **Click an EC → dropdown** with similar ECs to swap in, plus the actions (details, swap, pick something else via Explore ECs, not for me, rate fit, mark started/done, remove). Swap flow via Explore ECs: "Replacing: <EC> · Cancel" → "Swap into my roadmap". Undo toast after any change. Already-added ECs show "Already on your roadmap".
+- **Between the year columns (the summers):** what's coming up — summer programs and general reminders (e.g. "Summer before senior year: start college essays"). Never invent specific deadlines; only verified dates from the database.
+- **"What you're already doing" side section:** shows quiz activity categories, and an organizer where 13+ students can add their real activities ("Add an activity"). Under-13: pick from preset categories only, no free text.
+- **Export:** download the roadmap as a PDF (Word later, maybe).
+- Remix my roadmap stays (whole-roadmap regenerate).
+- Founder wants the look to combine the linear year plan with a more engaging, aesthetic map/flowchart feel in ONE view, while staying simple and easy to read.
+- **Later (not this round):** extra roadmap types such as a course planner page.
+
+Explore ECs (tab next to Roadmap):
+- Search bar by EC name.
+- Nested dropdowns instead of a wall of chips: pick a category (business, engineering, research, medical, …) → dropdown with more specific filters (type, budget, …) → deeper dropdowns.
+- Opening Explore ECs from the tab (not from an EC) = "Add this to my roadmap" (adds, doesn't replace).
 
 ## 7. Database plan (next major build)
 
