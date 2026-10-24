@@ -28,7 +28,7 @@ export function defaultPlacements(roadmap, years) {
   const map = {};
   nodes.forEach((node, i) => {
     let idx = n <= 1 ? 0 : Math.floor((i * Y) / n);
-    if (roadmap?.getAhead) idx = Math.floor(idx * 0.6);
+    if (roadmap?.getAhead) idx = Math.floor(idx * 0.7);
     map[node.id] = years[Math.max(0, Math.min(Y - 1, idx))];
   });
   return map;
