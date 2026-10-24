@@ -1,16 +1,30 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, Link } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, CheckCircle2, Lightbulb, Compass, GitBranch } from "lucide-react";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, Compass, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ConstraintsBar from "@/components/ConstraintsBar";
-import RoadmapView from "@/components/roadmap/RoadmapView";
+import YearRoadmap from "@/components/roadmap/YearRoadmap";
+import DoingNowPanel, { seedActivities } from "@/components/roadmap/DoingNowPanel";
+import ViewDrawer from "@/components/roadmap/ViewDrawer";
 import NodeDetailPanel from "@/components/roadmap/NodeDetailPanel";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
-import { generateRoadmap, remixRoadmap, replaceNode, findAlternatives } from "@/lib/recommendationEngine";
+import { STAGE_LABELS } from "@/lib/experienceLibrary";
+import { visibleYears, timelinePosition, upcomingItems, yearOf, YEAR_LABELS } from "@/lib/roadmapYears";
+import {
+  generateRoadmap,
+  remixRoadmap,
+  replaceNode,
+  findAlternatives,
+  suggestForYear,
+  addExperienceToRoadmap,
+  removeNodeFromRoadmap,
+  swapNodeInRoadmap,
+} from "@/lib/recommendationEngine";
 
 const REMIX_OPTIONS = [
+  { value: "get_ahead", label: "Get me ahead", hint: "More selective work, earlier" },
   { value: "more_hands_on", label: "More hands-on" },
   { value: "more_research", label: "More research" },
   { value: "more_leadership", label: "More leadership" },
@@ -24,18 +38,33 @@ const REMIX_OPTIONS = [
 
 export default function Roadmap() {
   const navigate = useNavigate();
-  const [roadmap, setRoadmap] = React.useState(storage.getRoadmap());
-  const [answers, setAnswers] = React.useState(storage.getAnswers() || {});
+  const [roadmap, setRoadmapState] = React.useState(storage.getRoadmap());
+  const [answers] = React.useState(storage.getAnswers() || {});
   const [constraints, setConstraints] = React.useState(storage.getConstraints() || {});
   const [activeNode, setActiveNode] = React.useState(null);
   const [rebuilding, setRebuilding] = React.useState(false);
   const [showRemix, setShowRemix] = React.useState(false);
+  const [showUpcoming, setShowUpcoming] = React.useState(false);
+  const [showView, setShowView] = React.useState(false);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
-  const [interested, setInterested] = React.useState(storage.getEdits()?.interested || []);
+  const [layout, setLayoutState] = React.useState(() => storage.getRoadmapLayout() || "horizontal");
+  const [undo, setUndo] = React.useState(null); // { roadmap, label }
+  const undoTimer = React.useRef(null);
+  const under13 = storage.getAgeGate()?.is13 === false;
+  const [activities, setActivitiesState] = React.useState(() => storage.getActivities() ?? seedActivities(storage.getAnswers() || {}));
 
   React.useEffect(() => {
     if (roadmap) track(EVENTS.ROADMAP_VIEWED, { node_count: roadmap.nodes?.length });
-  }, [roadmap]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  React.useEffect(() => () => window.clearTimeout(undoTimer.current), []);
+
+  const years = React.useMemo(() => visibleYears(answers.grade), [answers.grade]);
+  const position = React.useMemo(
+    () => timelinePosition(answers.grade, answers.quiz_date || roadmap?.generatedAt, years),
+    [answers.grade, answers.quiz_date, roadmap?.generatedAt, years]
+  );
 
   if (!roadmap) {
     return (
@@ -50,12 +79,41 @@ export default function Roadmap() {
     );
   }
 
-  // Merge constraints from overrides + answers defaults
   const effectiveConstraints = {
     budget: constraints.budget || answers.budget || "moderate",
     weekly_hours: constraints.weekly_hours || answers.weekly_hours || "3-5",
     travel: constraints.travel || answers.travel || "nearby",
     online: constraints.online !== undefined ? constraints.online : answers.travel === "online",
+  };
+
+  const saveRoadmap = (next) => {
+    setRoadmapState(next);
+    storage.setRoadmap(next);
+  };
+
+  // Every hand edit can be undone for a few seconds.
+  const editRoadmap = (next, label) => {
+    if (!next || next === roadmap) return;
+    setUndo({ roadmap, label });
+    window.clearTimeout(undoTimer.current);
+    undoTimer.current = window.setTimeout(() => setUndo(null), 6000);
+    saveRoadmap(next);
+  };
+
+  const handleUndo = () => {
+    if (!undo) return;
+    saveRoadmap(undo.roadmap);
+    setUndo(null);
+  };
+
+  const setLayout = (l) => {
+    setLayoutState(l);
+    storage.setRoadmapLayout(l);
+  };
+
+  const setActivities = (a) => {
+    setActivitiesState(a);
+    storage.setActivities(a);
   };
 
   const rebuild = (newConstraints) => {
@@ -65,9 +123,7 @@ export default function Roadmap() {
     storage.setConstraints(merged);
     track(EVENTS.CONSTRAINT_CHANGED, { ...newConstraints });
     setTimeout(() => {
-      const newRoadmap = generateRoadmap(answers, merged);
-      setRoadmap(newRoadmap);
-      storage.setRoadmap(newRoadmap);
+      saveRoadmap(generateRoadmap(answers, merged));
       setRebuilding(false);
     }, 500);
   };
@@ -76,32 +132,44 @@ export default function Roadmap() {
     setRebuilding(true);
     track(EVENTS.REMIX_USED, { preference: pref });
     setTimeout(() => {
-      const newRoadmap = remixRoadmap(answers, roadmap, pref, effectiveConstraints);
-      setRoadmap(newRoadmap);
-      storage.setRoadmap(newRoadmap);
+      editRoadmap(remixRoadmap(answers, roadmap, pref, effectiveConstraints), "Roadmap remixed");
       setRebuilding(false);
       setShowRemix(false);
     }, 500);
   };
 
-  // Same-purpose alternatives for a rejected node (shown in the detail panel)
-  const getAlternatives = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints);
+  // ---- Hand edits from the roadmap cards ----
+  const getSimilar = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints, 3);
+  const getSuggestions = (yearIndex, yearCount) => suggestForYear(answers, roadmap, effectiveConstraints, yearIndex, yearCount, 5);
+  const handleSwap = (nodeId, replacementId, year) =>
+    editRoadmap(swapNodeInRoadmap(answers, roadmap, nodeId, replacementId, effectiveConstraints, year), "EC swapped");
+  const handleMove = (nodeId, year) =>
+    editRoadmap({ ...roadmap, placements: { ...(roadmap.placements || {}), [nodeId]: year } }, `Moved to ${YEAR_LABELS[year]} grade`);
+  const handleStatus = (nodeId, status) => {
+    const next = { ...(roadmap.status || {}) };
+    if (status) next[nodeId] = status;
+    else delete next[nodeId];
+    saveRoadmap({ ...roadmap, status: next });
+  };
+  const handleRemove = (nodeId) => editRoadmap(removeNodeFromRoadmap(roadmap, nodeId), "EC removed");
+  const handleAdd = (expId, year) => editRoadmap(addExperienceToRoadmap(roadmap, expId, year), `Added to ${YEAR_LABELS[year]} grade`);
 
+  // Detail-panel "Not for me" keeps working, and keeps the EC's year.
+  const getAlternatives = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints);
   const handleNotForMe = (nodeId, reason, replacementId) => {
     track(EVENTS.NOT_FOR_ME_USED, { stage: roadmap.nodes.find((n) => n.id === nodeId)?.stage });
     track(EVENTS.NOT_FOR_ME_REASON, { reason });
-    const newRoadmap = replaceNode(answers, roadmap, nodeId, effectiveConstraints, replacementId);
-    setRoadmap(newRoadmap);
-    storage.setRoadmap(newRoadmap);
+    const node = roadmap.nodes.find((n) => n.id === nodeId);
+    const year = node ? yearOf(node, roadmap, years) : null;
+    const next = replacementId
+      ? swapNodeInRoadmap(answers, roadmap, nodeId, replacementId, effectiveConstraints, year)
+      : replaceNode(answers, roadmap, nodeId, effectiveConstraints);
+    editRoadmap(next, "EC replaced");
     setActiveNode(null);
   };
-
   const handleActionClick = (node) => {
     track(EVENTS.FIRST_STEP_ACTION_CLICKED, { stage: node.stage, is_first: node.order === 0 });
-    const newInterested = [...new Set([...interested, node.id])];
-    setInterested(newInterested);
-    const edits = storage.getEdits();
-    storage.setEdits({ ...edits, interested: newInterested });
+    handleStatus(node.id, "started");
     setActiveNode(null);
   };
 
@@ -111,83 +179,110 @@ export default function Roadmap() {
     navigate("/");
   };
 
+  const upcoming = showUpcoming ? upcomingItems(roadmap, years, position) : null;
   const firstNode = roadmap.nodes[0];
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-24 pb-20">
-        {/* Header */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <div className="text-sm font-semibold uppercase tracking-wider text-accent mb-2">Your Path</div>
-          <h1 className="font-display text-2xl sm:text-4xl font-semibold leading-snug text-balance max-w-2xl">
-            Based on what you've told us, here's what we think you should do next.
-          </h1>
-          <div className="mt-3 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-foreground text-background">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-background/60">
-              {roadmap.tags?.explorer ? "Your current direction" : "Your direction"}:
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wider">{roadmap.direction}</span>
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-24 pb-24">
+        {/* Header: your direction */}
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-6 text-center">
+          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent mb-2">
+            {roadmap.tags?.explorer ? "Your current direction" : "Your direction"}
           </div>
+          <h1 className="font-display text-3xl sm:text-5xl leading-tight text-balance">{roadmap.direction}</h1>
         </motion.div>
 
+        {/* Toolbar */}
+        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div role="radiogroup" aria-label="Roadmap layout" className="inline-flex rounded-full border border-border bg-card p-1">
+            <LayoutButton active={layout === "horizontal"} onClick={() => setLayout("horizontal")} icon={<Columns3 size={14} />} label="Horizontal roadmap" />
+            <LayoutButton active={layout === "vertical"} onClick={() => setLayout("vertical")} icon={<Rows3 size={14} />} label="Vertical roadmap" />
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              onClick={() => setShowUpcoming(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:scale-[1.02] transition-transform"
+            >
+              <Telescope size={15} /> See what's upcoming
+            </button>
+            <button
+              onClick={() => setShowRemix(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
+            >
+              <Shuffle size={15} /> Remix
+            </button>
+            <Link
+              to="/explore"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
+            >
+              <Compass size={15} /> Explore ECs
+            </Link>
+            <button
+              onClick={() => setShowView(true)}
+              className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
+            >
+              <Lightbulb size={15} /> View
+            </button>
+          </div>
+        </div>
+
         {/* Constraints */}
-        <div className="mb-8">
-          <ConstraintsBar
-            constraints={effectiveConstraints}
-            onChange={rebuild}
-            rebuilding={rebuilding}
-          />
+        <div className="mb-6">
+          <ConstraintsBar constraints={effectiveConstraints} onChange={rebuild} rebuilding={rebuilding} />
+        </div>
+
+        {/* Doing now + the roadmap */}
+        <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)] items-start mb-10">
+          <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />
+          <motion.div
+            key={layout}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: rebuilding ? 0.4 : 1 }}
+            transition={{ duration: 0.3 }}
+            className="min-w-0"
+          >
+            <YearRoadmap
+              roadmap={roadmap}
+              years={years}
+              layout={layout}
+              position={position}
+              getSimilar={getSimilar}
+              getSuggestions={getSuggestions}
+              onOpenDetails={(n) => {
+                track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage });
+                setActiveNode(n);
+              }}
+              onSwap={handleSwap}
+              onMove={handleMove}
+              onStatus={handleStatus}
+              onRemove={handleRemove}
+              onAdd={handleAdd}
+            />
+            {roadmap.nodes.length === 0 && (
+              <p className="mt-4 text-sm text-muted-foreground text-center">
+                Your roadmap is empty. Use "Add an EC" in any year, or Remix to start fresh.
+              </p>
+            )}
+          </motion.div>
         </div>
 
         {/* Why this order? */}
         {roadmap.whyThisOrder && (
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-border bg-card p-5 mb-8"
-          >
+          <div className="rounded-2xl border border-border bg-card p-5 mb-8">
             <div className="flex items-center gap-2 mb-2 text-accent">
               <GitBranch size={15} />
               <span className="text-xs font-semibold uppercase tracking-wider">Why this order?</span>
             </div>
             <p className="text-sm text-foreground/80 leading-relaxed">{roadmap.whyThisOrder}</p>
-          </motion.div>
+          </div>
         )}
-
-        {/* Roadmap */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.2 }}
-          className="mb-10"
-        >
-          <AnimatePresence mode="wait">
-            <motion.div key={roadmap.nodes.map((n) => n.id).join("-")} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.4 }}>
-              <RoadmapView
-                nodes={roadmap.nodes}
-                branches={roadmap.branches}
-                pairings={roadmap.pairings}
-                direction={roadmap.direction}
-                onSelectNode={setActiveNode}
-                activeNodeId={activeNode?.id}
-              />
-            </motion.div>
-          </AnimatePresence>
-        </motion.div>
 
         {/* Pairings */}
         {roadmap.pairings && roadmap.pairings.length > 0 && (
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="rounded-2xl border border-accent/30 bg-accent/5 p-5 mb-8"
-          >
+          <div className="rounded-2xl border border-accent/30 bg-accent/5 p-5 mb-8">
             <div className="flex items-center gap-2 mb-2 text-accent">
               <Sparkles size={16} />
               <span className="text-xs font-semibold uppercase tracking-wider">Why these work together</span>
@@ -195,54 +290,37 @@ export default function Roadmap() {
             <p className="text-sm text-foreground/80 leading-relaxed">
               {roadmap.pairings[0].reason} Going deeper in a few connected experiences beats collecting many unrelated ones.
             </p>
-          </motion.div>
+          </div>
         )}
 
-        {/* Action plan */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          className="rounded-3xl bg-foreground text-background p-6 sm:p-8 mb-8"
-        >
-          <div className="text-xs font-semibold uppercase tracking-wider text-background/50 mb-2">Your next move</div>
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold leading-tight mb-4 text-balance">
-            {firstNode?.name}
-          </h3>
-          <p className="text-background/70 text-sm leading-relaxed mb-5 max-w-xl">{firstNode?.purpose}</p>
-          <div className="text-xs font-semibold uppercase tracking-wider text-background/50 mb-3">This week</div>
-          <ul className="space-y-2 mb-6">
-            {firstNode && parseThisWeekSteps(firstNode.howToStart).map((step, i) => (
-              <li key={i} className="flex items-start gap-2.5 text-sm text-background/80">
-                <span className="flex-shrink-0 w-5 h-5 rounded-full bg-background/15 flex items-center justify-center text-[10px] font-bold mt-0.5">
-                  {i + 1}
-                </span>
-                <span>{step}</span>
-              </li>
-            ))}
-          </ul>
-          <button
-            onClick={() => setActiveNode(firstNode)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-background text-foreground text-sm font-medium hover:scale-[1.02] transition-all"
-          >
-            See full details <ArrowRight size={15} />
-          </button>
-        </motion.div>
+        {/* Next move */}
+        {firstNode && (
+          <div className="rounded-3xl bg-foreground text-background p-6 sm:p-8 mb-8">
+            <div className="text-xs font-semibold uppercase tracking-wider text-background/50 mb-2">Your next move</div>
+            <h3 className="font-display text-2xl sm:text-3xl leading-tight mb-4 text-balance">{firstNode.name}</h3>
+            <p className="text-background/70 text-sm leading-relaxed mb-5 max-w-xl">{firstNode.purpose}</p>
+            <div className="text-xs font-semibold uppercase tracking-wider text-background/50 mb-3">This week</div>
+            <ul className="space-y-2 mb-6">
+              {parseThisWeekSteps(firstNode.howToStart).map((step, i) => (
+                <li key={i} className="flex items-start gap-2.5 text-sm text-background/80">
+                  <span className="flex-shrink-0 w-5 h-5 rounded-full bg-background/15 flex items-center justify-center text-[10px] font-bold mt-0.5">
+                    {i + 1}
+                  </span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ul>
+            <button
+              onClick={() => setActiveNode(firstNode)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-background text-foreground text-sm font-medium hover:scale-[1.02] transition-all"
+            >
+              See full details <ArrowRight size={15} />
+            </button>
+          </div>
+        )}
 
-        {/* Actions row */}
-        <div className="flex flex-wrap gap-3 mb-10">
-          <button
-            onClick={() => setShowRemix(true)}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-card hover:border-foreground/30 transition-all text-sm font-medium"
-          >
-            <Shuffle size={15} /> Remix my roadmap
-          </button>
-          <Link
-            to="/explore"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-card hover:border-foreground/30 transition-all text-sm font-medium"
-          >
-            <Compass size={15} /> Explore ECs
-          </Link>
+        {/* Secondary actions */}
+        <div className="flex flex-wrap gap-3">
           <button
             onClick={() => navigate("/feedback")}
             className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border bg-card hover:border-foreground/30 transition-all text-sm font-medium"
@@ -256,20 +334,36 @@ export default function Roadmap() {
             <Trash2 size={15} /> Clear my data
           </button>
         </div>
-
-        {/* Interested markers */}
-        {interested.length > 0 && (
-          <div className="rounded-2xl border border-border bg-card p-4 mb-8">
-            <div className="flex items-center gap-2 mb-2 text-emerald-700">
-              <CheckCircle2 size={15} />
-              <span className="text-xs font-semibold uppercase tracking-wider">Marked as interested</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              {interested.length} step{interested.length > 1 ? "s" : ""} you said you'd act on. (Saved on your device.)
-            </p>
-          </div>
-        )}
       </div>
+
+      {/* "View" pull-out tab on the right edge (desktop) */}
+      <button
+        onClick={() => setShowView(true)}
+        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 items-center gap-1.5 rounded-l-2xl bg-foreground text-background px-2.5 py-4 shadow-lg hover:pr-4 transition-all"
+        aria-label="Open guides and starting moves"
+      >
+        <ChevronLeft size={16} className="text-accent" />
+        <span className="text-sm font-medium [writing-mode:vertical-rl] rotate-180">View</span>
+      </button>
+      <ViewDrawer open={showView} onOpenChange={setShowView} roadmap={roadmap} />
+
+      {/* Undo bar */}
+      <AnimatePresence>
+        {undo && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 20 }}
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-4 rounded-full bg-foreground text-background pl-5 pr-2 py-2 shadow-xl"
+            role="status"
+          >
+            <span className="text-sm">{undo.label}</span>
+            <button onClick={handleUndo} className="inline-flex items-center gap-1.5 rounded-full bg-background/15 hover:bg-background/25 px-3 py-1.5 text-sm font-medium">
+              <Undo2 size={14} /> Undo
+            </button>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Node detail panel */}
       <AnimatePresence>
@@ -286,19 +380,68 @@ export default function Roadmap() {
         )}
       </AnimatePresence>
 
+      {/* See what's upcoming */}
+      <AnimatePresence>
+        {showUpcoming && upcoming && (
+          <Modal onClose={() => setShowUpcoming(false)} title="What's upcoming">
+            <p className="text-sm text-muted-foreground mb-4">
+              <span className="font-medium text-accent">You are here:</span> {position.label}
+            </p>
+            {upcoming.steps.length > 0 ? (
+              <ul className="space-y-2 mb-5">
+                {upcoming.steps.map(({ node, year, now, started }) => (
+                  <li key={node.id}>
+                    <button
+                      onClick={() => {
+                        setShowUpcoming(false);
+                        setActiveNode(node);
+                      }}
+                      className="w-full text-left rounded-xl border border-border p-3 hover:border-foreground/30 transition-colors"
+                    >
+                      <div className="flex items-center justify-between gap-2 mb-0.5">
+                        <span className="text-[10px] font-semibold uppercase tracking-wider text-accent">
+                          {now ? "Now" : `${YEAR_LABELS[year]} grade`} · {STAGE_LABELS[node.stage]}
+                        </span>
+                        {started && <span className="text-[10px] font-semibold text-accent">Started</span>}
+                      </div>
+                      <div className="text-sm font-medium">{node.name}</div>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-muted-foreground mb-5">Everything on your roadmap is done. Add your next EC from any year.</p>
+            )}
+            {upcoming.reminders.length > 0 && (
+              <div className="rounded-xl bg-secondary/40 p-4">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-2">Good to know</div>
+                <ul className="space-y-2">
+                  {upcoming.reminders.map((r) => (
+                    <li key={r} className="text-sm leading-relaxed">{r}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </Modal>
+        )}
+      </AnimatePresence>
+
       {/* Remix modal */}
       <AnimatePresence>
         {showRemix && (
           <Modal onClose={() => setShowRemix(false)} title="What would you like to change?">
-            <p className="text-sm text-muted-foreground mb-4">We'll reshape your roadmap while keeping the same logic.</p>
+            <p className="text-sm text-muted-foreground mb-4">We'll rebuild your roadmap around this, keeping the same logic.</p>
             <div className="grid grid-cols-2 gap-2">
               {REMIX_OPTIONS.map((o) => (
                 <button
                   key={o.value}
                   onClick={() => handleRemix(o.value)}
-                  className="text-left text-sm px-4 py-3 rounded-xl border border-border hover:border-foreground hover:bg-secondary/50 transition-all"
+                  className={`text-left text-sm px-4 py-3 rounded-xl border transition-all hover:border-foreground hover:bg-secondary/50 ${
+                    o.value === "get_ahead" ? "col-span-2 border-accent/50 bg-accent/5" : "border-border"
+                  }`}
                 >
-                  {o.label}
+                  <span className="font-medium">{o.label}</span>
+                  {o.hint && <span className="block text-xs text-muted-foreground mt-0.5">{o.hint}</span>}
                 </button>
               ))}
             </div>
@@ -311,7 +454,7 @@ export default function Roadmap() {
         {showClearConfirm && (
           <Modal onClose={() => setShowClearConfirm(false)} title="Clear all your data?">
             <p className="text-sm text-muted-foreground mb-5">
-              This erases your quiz answers, profile, roadmap, and feedback from this device. This can't be undone.
+              This erases your quiz answers, profile, roadmap, activities, and feedback from this device. This can't be undone.
             </p>
             <div className="flex gap-3">
               <button
@@ -334,6 +477,22 @@ export default function Roadmap() {
   );
 }
 
+function LayoutButton({ active, onClick, icon, label }) {
+  return (
+    <button
+      role="radio"
+      aria-checked={active}
+      onClick={onClick}
+      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
+        active ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
+      }`}
+    >
+      {icon}
+      {label}
+    </button>
+  );
+}
+
 function Modal({ children, onClose, title }) {
   return (
     <motion.div
@@ -352,7 +511,7 @@ function Modal({ children, onClose, title }) {
       >
         <div className="flex items-center justify-between mb-4">
           <h3 className="font-display text-xl font-semibold">{title}</h3>
-          <button onClick={onClose} className="p-2 -mr-2 text-muted-foreground hover:text-foreground">
+          <button onClick={onClose} className="p-2 -mr-2 text-muted-foreground hover:text-foreground" aria-label="Close">
             <X size={18} />
           </button>
         </div>
@@ -364,7 +523,6 @@ function Modal({ children, onClose, title }) {
 
 function parseThisWeekSteps(howToStart) {
   if (!howToStart) return ["Take the first small step this week."];
-  // Split into steps by sentences or numbered hints
   const sentences = howToStart.match(/[^.!?]+[.!?]+/g) || [howToStart];
   return sentences.slice(0, 4).map((s) => s.trim());
 }
