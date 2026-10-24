@@ -20,37 +20,28 @@ import { visibleYears, yearOf, freezePlacements, STAGE_RANK, YEAR_LABELS } from 
 import { track, EVENTS } from "@/lib/analytics";
 import { storage } from "@/lib/storage";
 
-const EMPTY = { fields: [], types: [], cost: null, time: null, level: [], format: [], location: [] };
-
-const GROUPS = [
-  { key: "cost", label: "Budget", single: true, options: [["free", "Free"], ["under100", "Under $100"], ["under500", "Under $500"], ["under2000", "Under $2,000"]] },
-  { key: "time", label: "Time per week", single: true, options: [["lt2", "Under 2 hours"], ["2-5", "2–5 hours"], ["5-10", "5–10 hours"], ["10+", "10+ hours"]] },
-  { key: "level", label: "Level", options: [["accessible", "Beginner"], ["development", "Intermediate"], ["real_world", "Advanced"], ["selective", "Selective"], ["signature", "Signature"]] },
-  { key: "format", label: "Format", options: [["in_person", "In person"], ["online", "Online"], ["hybrid", "Hybrid"]] },
-  { key: "location", label: "Location", options: [["local", "Local"], ["nearby", "Nearby"], ["regional", "Regional"], ["online", "Online"]] },
-];
-
 const formatOf = (e) => (e.onlineAvailable ? (e.travelRequired === "none" ? "online" : "hybrid") : "in_person");
+const LOCATION_OF = { none: "local", local: "local", nearby: "nearby", regional: "regional", travel: "national" };
+const COST_CAP = { free: 0, under100: 100, under500: 500, under2000: 2000 };
 
+// Does one experience match the active filters + search? Any option inside a
+// filter can match (OR); different filters must all match (AND).
 function matches(e, f, q) {
   if (q) {
     const hay = `${e.name} ${e.description} ${e.subCategory} ${FIELD_LABELS[e.category] || ""}`.toLowerCase();
     if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
   }
-  if (f.fields.length || f.types.length) {
-    const inField = f.fields.includes(e.category);
-    const inType = f.types.includes(`${e.category}::${e.subCategory}`);
-    if (!inField && !inType) return false;
-    // If a field is picked AND some of its types are picked, narrow to those types.
-    const pickedTypesInField = f.types.filter((t) => t.startsWith(`${e.category}::`));
-    if (inField && pickedTypesInField.length && !inType) return false;
+  if (f.fields.length || f.subfields.length) {
+    const cats = FIELDS.filter((fd) => f.fields.includes(fd.key)).flatMap((fd) => fd.library);
+    const inField = cats.includes(e.category);
+    // Subfields live on database ECs (e.subfields); the generic library has none yet.
+    const inSub = (e.subfields || []).some((s) => f.subfields.includes(s));
+    if (!inField && !inSub) return false;
   }
-  if (f.level.length && !f.level.includes(e.difficulty)) return false;
-  if (f.cost) {
-    const max = e.cost?.max ?? 0;
-    const cap = { free: 0, under100: 100, under500: 500, under2000: 2000 }[f.cost];
-    if (max > cap) return false;
-  }
+  if (f.types.length && !EXPERIENCE_TYPES_FILTER.some((t) => f.types.includes(t.key) && t.test(e))) return false;
+  if (f.cost && (e.cost?.max ?? 0) > COST_CAP[f.cost]) return false;
+  if (f.aid && !e.cost?.financialAid) return false;
+  if (f.stipend && !e.cost?.stipend) return false;
   if (f.time) {
     const max = e.weeklyHours?.max ?? 0;
     if (f.time === "lt2" && max > 2) return false;
@@ -58,23 +49,33 @@ function matches(e, f, q) {
     if (f.time === "5-10" && max > 10) return false;
     if (f.time === "10+" && max < 10) return false;
   }
+  if (f.grade.length) {
+    const fit = e.gradeFit || { min: 6, max: 12 };
+    if (!f.grade.some((g) => Number(g) >= fit.min && Number(g) <= fit.max)) return false;
+  }
+  // Season is stored on database ECs only (e.season).
+  if (f.season.length && !f.season.includes(e.season)) return false;
   if (f.format.length && !f.format.includes(formatOf(e))) return false;
-  if (f.location.length) {
-    const ok = f.location.some((l) => (l === "online" ? e.onlineAvailable : e.travelRequired === l || (l === "local" && e.travelRequired === "none")));
+  if (f.location.length && !f.location.includes(LOCATION_OF[e.travelRequired] || "local")) return false;
+  if (f.application.length) {
+    const ok = f.application.some((a) =>
+      a === "none" ? !e.applicationRequired : a === "required" ? !!e.applicationRequired : ["selective", "very_selective"].includes(e.selectivity)
+    );
     if (!ok) return false;
   }
+  if (f.team.length && !f.team.includes(e.individual ? "individual" : "team")) return false;
+  if (f.level.length && !f.level.includes(e.difficulty)) return false;
   return true;
 }
 
 export default function Explore() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
-  const [filters, setFilters] = React.useState(EMPTY);
+  const [filters, setFilters] = React.useState(EMPTY_FILTERS);
   const [query, setQuery] = React.useState("");
   const [detail, setDetail] = React.useState(null);
   const [pending, setPending] = React.useState(null); // exp waiting for confirmation
   const [justAdded, setJustAdded] = React.useState(null); // { name, year }
-  const [mobileFilters, setMobileFilters] = React.useState(false);
   const [roadmap, setRoadmap] = React.useState(() => storage.getRoadmap());
 
   const profile = storage.getProfile();
