@@ -99,7 +99,8 @@ Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap"
 - Course planner tab + `/course-planner` placeholder page (second roadmap type, later round).
 - Roadmap: Download PDF (`src/lib/roadmapPdf.js`, jsPDF) and Rate fit (thumbs up/down in the EC card menu, saved as `roadmap.ratings`).
 - `Opportunity` entity extended with the full EC field set (organization, application_url, fields[], subfields[], experience_types[], skills[], format, state, cost_verified, season, usual_deadline_month, team_or_individual, prerequisites, leads_to, how_to_start, featured, …). Still empty. Landing hero search, the credibility panel, and /search already query this entity, so they fill in automatically once ECs are loaded.
-- Pending founder approval: Explore ECs filter dropdown redesign (mockup shown in chat: 12 fields with subfields + Experience type, Budget, Time, Grade, When, Format and location, Application, Team or solo).
+- Explore ECs filters (Oct 24, founder feedback): a **horizontal row of dropdown buttons above the EC list** (no sidebar), so students see more ECs: Field and interest (wide panel, each field expands into its subfields), Experience type, Budget (+ financial aid, stipend), Time per week, Grade, When, Format, Location, Application, Team or solo, Level. Taxonomy in `src/lib/taxonomy.js`. Options with no ECs yet show "Soon" and fill in automatically from the database. Results grid is up to 3 columns.
+- Founder tweaks (Oct 24): "What do you most want to develop?" allows up to 4. Toggle naming: **Horizontal roadmap = years as stacked horizontal rows; Vertical roadmap = years as side-by-side vertical columns** (default). Nav "Research Tool" goes straight to `/explore`.
 
 **Still to build:** filter dropdown redesign (after mockup approval); load ~1,000 real ECs; point Explore/roadmap at the database; AI "Why you" using the student's free-text answers; Guides content (founder-written).
 
