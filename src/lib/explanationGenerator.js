@@ -36,14 +36,16 @@ function whyYou(node, profile, roadmap) {
   if (shared.length > 0) {
     interestParts.push(`your interest in ${shared.map(capitalize).join(" and ")}`);
   }
-  if (tags.environment && node.matchTags?.environments?.includes(tags.environment)) {
-    interestParts.push(`your preference for ${envLabel(tags.environment)} environments`);
+  // Answers can hold several picks; mention the first one that matches this experience.
+  const envs = tags.environments || (tags.environment ? [tags.environment] : []);
+  const env = envs.find((e) => node.matchTags?.environments?.includes(e));
+  if (env) {
+    interestParts.push(`your preference for ${envLabel(env)} environments`);
   }
-  if (tags.motivation && node.matchTags?.motivations?.includes(tags.motivation)) {
-    interestParts.push(`that you find ${motivationLabel(tags.motivation)} satisfying`);
-  }
-  if (tags.learningStyle && node.matchTags?.learningStyles?.includes(tags.learningStyle)) {
-    interestParts.push(`your ${learningLabel(tags.learningStyle)} learning style`);
+  const mots = tags.motivations || (tags.motivation ? [tags.motivation] : []);
+  const mot = mots.find((m) => node.matchTags?.motivations?.includes(m));
+  if (mot) {
+    interestParts.push(`that you find ${motivationLabel(mot)} satisfying`);
   }
 
   const interestClause = interestParts.length > 0 ? interestParts.join(", ") : "your overall direction";
