@@ -120,7 +120,7 @@ export default function Explore() {
   ];
 
   const narrowing = !!q || activeChips.length > 0;
-  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 4) : [];
+  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 3) : [];
   const rest = results.filter((e) => !recommended.includes(e));
 
   const removeChip = (c) =>
