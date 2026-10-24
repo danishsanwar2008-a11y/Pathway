@@ -83,6 +83,8 @@ export const EVENTS = {
   EC_VIEWED: "ec_viewed",
   EC_ADDED: "ec_added",
   EC_SWAPPED: "ec_swapped",
+  EC_RATED: "ec_rated",
+  ROADMAP_EXPORTED: "roadmap_exported",
 };
 
 // ---- Progress page: personal stats from this device's own events ----
