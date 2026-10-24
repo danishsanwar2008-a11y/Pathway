@@ -144,8 +144,10 @@ export default function Roadmap() {
   const frozen = () => freezePlacements(roadmap, years);
   const getSimilar = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints, 3);
   const getSuggestions = (yearIndex, yearCount) => suggestForYear(answers, roadmap, effectiveConstraints, yearIndex, yearCount, 5);
-  const handleSwap = (nodeId, replacementId, year) =>
+  const handleSwap = (nodeId, replacementId, year) => {
+    track(EVENTS.EC_SWAPPED, { ec_id: replacementId });
     editRoadmap(swapNodeInRoadmap(answers, frozen(), nodeId, replacementId, effectiveConstraints, year), "EC swapped");
+  };
   const handleMove = (nodeId, year) => {
     const base = frozen();
     editRoadmap({ ...base, placements: { ...base.placements, [nodeId]: year } }, `Moved to ${YEAR_LABELS[year]} grade`);
@@ -157,7 +159,10 @@ export default function Roadmap() {
     saveRoadmap({ ...roadmap, status: next });
   };
   const handleRemove = (nodeId) => editRoadmap(removeNodeFromRoadmap(frozen(), nodeId), "EC removed");
-  const handleAdd = (expId, year) => editRoadmap(addExperienceToRoadmap(frozen(), expId, year), `Added to ${YEAR_LABELS[year]} grade`);
+  const handleAdd = (expId, year) => {
+    track(EVENTS.EC_ADDED, { ec_id: expId });
+    editRoadmap(addExperienceToRoadmap(frozen(), expId, year), `Added to ${YEAR_LABELS[year]} grade`);
+  };
 
   // Detail-panel "Not for me" keeps working, and keeps the EC's year.
   const getAlternatives = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints);
@@ -257,7 +262,7 @@ export default function Roadmap() {
               getSimilar={getSimilar}
               getSuggestions={getSuggestions}
               onOpenDetails={(n) => {
-                track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage });
+                track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage, ec_id: n.id });
                 setActiveNode(n);
               }}
               onSwap={handleSwap}
