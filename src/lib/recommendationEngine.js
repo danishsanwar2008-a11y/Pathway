@@ -788,11 +788,20 @@ export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides
       adjustedAnswers.satisfying = ["creating"];
       adjustedAnswers.environment = ["studio"];
       break;
+    case "get_ahead": {
+      // Ambitious students: favor selective/real-world work and place it earlier.
+      const xt = Array.isArray(answers.experience_type) ? answers.experience_type : answers.experience_type ? [answers.experience_type] : [];
+      adjustedAnswers.experience_type = [...new Set([...xt, "research", "summer_program"])].slice(0, 3);
+      adjustedAnswers.priority = "competition";
+      adjustedAnswers.high_school_goal = "expertise";
+      break;
+    }
     default:
       break;
   }
 
-  return generateRoadmap(adjustedAnswers, adjustedOverrides);
+  const result = generateRoadmap(adjustedAnswers, adjustedOverrides);
+  return remixPreference === "get_ahead" ? { ...result, getAhead: true } : result;
 }
 
 // ---- Not for me: alternatives that serve the SAME developmental purpose ----
