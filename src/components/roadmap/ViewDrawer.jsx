@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { BookOpen, ArrowRight, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
 import { scoreExperiences } from "@/lib/recommendationEngine";
@@ -29,12 +30,12 @@ export default function ViewDrawer({ open, onOpenChange, roadmap }) {
               Practical guides on choosing, starting, and going deep in an activity.
             </SheetDescription>
           </SheetHeader>
-          <a
-            href="/#guides"
+          <Link
+            to="/guides"
             className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-foreground text-background text-sm font-medium hover:scale-[1.02] transition-transform"
           >
             <BookOpen size={15} /> Go to Guides <ArrowRight size={14} className="text-accent" />
-          </a>
+          </Link>
         </div>
 
         <div className="p-6">
