@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { X, CheckCircle2 } from "lucide-react";
 import AgeGate from "@/components/AgeGate";
 import QuizQuestion from "@/components/quiz/QuizQuestion";
-import { CORE_QUESTIONS } from "@/lib/quizData";
-import { createSession, findNewAdaptive, findNextCore } from "@/lib/quizSession";
+import { activeCoreQuestions } from "@/lib/quizData";
+import { createSession, questionById, advanceSession, isLastStep, SESSION_VERSION } from "@/lib/quizSession";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap } from "@/lib/recommendationEngine";
@@ -25,8 +25,15 @@ export default function Quiz() {
   // Persisted locally so a refresh doesn't destroy progress.
   const [session, setSessionState] = React.useState(() => {
     const saved = storage.getQuizSession();
-    // v2 sessions only — older saved sessions predate the stable-sequence logic.
-    if (saved && saved.version === 2 && !saved.completed && saved.sequence?.length) {
+    // Only resume sessions saved by the current quiz version — older ones used
+    // different questions and are discarded.
+    if (
+      saved &&
+      saved.version === SESSION_VERSION &&
+      !saved.completed &&
+      saved.sequenceIds?.length &&
+      saved.sequenceIds.every((id) => questionById(id))
+    ) {
       return { ...saved, maxIndex: Math.max(saved.maxIndex ?? 0, saved.index) };
     }
     return createSession();
@@ -35,6 +42,8 @@ export default function Quiz() {
   const [loading, setLoading] = React.useState(false);
   const [loadingStep, setLoadingStep] = React.useState(0);
   const [ready, setReady] = React.useState(false);
+  const under13 = !!ageGate && ageGate.is13 === false;
+  const ctx = React.useMemo(() => ({ under13 }), [under13]);
 
   const setSession = React.useCallback((s) => {
     setSessionState(s);
@@ -52,7 +61,7 @@ export default function Quiz() {
 
   // Track question viewed
   React.useEffect(() => {
-    const q = session.sequence[session.index];
+    const q = questionById(session.sequenceIds[session.index]);
     if (started && !loading && q) {
       track(EVENTS.QUIZ_QUESTION_VIEWED, { question_id: q.id, index: session.index });
     }
@@ -63,7 +72,7 @@ export default function Quiz() {
     return () => {
       if (started && !loading && !session.completed) {
         track(EVENTS.QUIZ_DROPOFF_QUESTION, {
-          question_id: session.sequence[session.index]?.id,
+          question_id: session.sequenceIds[session.index],
           index: session.index,
         });
       }
@@ -71,25 +80,16 @@ export default function Quiz() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  const question = session.sequence[session.index];
+  const question = questionById(session.sequenceIds[session.index]);
 
   const progressPercent = React.useMemo(() => {
-    // Denominator: all core questions + adaptive questions locked so far.
-    // Never shows a total that could still grow behind the user's back.
-    const denom = CORE_QUESTIONS.length + session.lockedAdaptiveIds.length;
+    // Denominator: applicable core questions + branch questions added so far.
+    const denom = activeCoreQuestions(ctx).length + session.lockedAdaptiveIds.length;
     return ((session.index + 1) / denom) * 100;
-  }, [session]);
+  }, [session, ctx]);
 
   // "Build My Roadmap" appears only when continuing from here completes the quiz.
-  const isLast = React.useMemo(() => {
-    if (!question) return false;
-    const answersPlus = { ...session.answers };
-    const newAdaptive = findNewAdaptive(answersPlus, session.lockedAdaptiveIds).filter(
-      (q) => !session.sequence.some((s) => s.id === q.id)
-    );
-    // The quiz is only complete when every core question is in the sequence.
-    return newAdaptive.length === 0 && !findNextCore(session.sequence);
-  }, [session, question]);
+  const isLast = React.useMemo(() => (question ? isLastStep(session, ctx) : false), [session, question, ctx]);
 
   if (!ageGate) {
     return <AgeGate onDone={() => setAgeGate(storage.getAgeGate())} />;
@@ -110,23 +110,37 @@ export default function Quiz() {
     if (!same && reachedBefore) {
       // Deliberately changed an EARLIER answer: recalculate only the FUTURE.
       // Past questions and their answers stay exactly as they were.
-      const removedIds = session.sequence.slice(session.index + 1).map((s) => s.id);
+      const removedIds = session.sequenceIds.slice(session.index + 1);
       const answers = { ...next.answers };
       removedIds.forEach((id) => {
-        // Adaptive answers depend on the changed condition — drop those.
+        // Branch answers depend on the changed answer — drop those (and their text boxes).
         // Core questions reappear in the regenerated sequence and keep answers.
-        if (id.startsWith("adp_")) delete answers[id];
+        if (id.startsWith("adp_")) {
+          delete answers[id];
+          const fu = questionById(id)?.followupText;
+          if (fu) delete answers[fu.id];
+        }
       });
       next = {
         ...next,
         answers,
-        sequence: session.sequence.slice(0, session.index + 1),
+        sequenceIds: session.sequenceIds.slice(0, session.index + 1),
         lockedAdaptiveIds: session.lockedAdaptiveIds.filter((id) => !removedIds.includes(id)),
         maxIndex: session.index,
         notice: "We updated a few later questions based on your answer.",
       };
     }
     setSession(next);
+  };
+
+  // Free-text boxes and location never change the path — just store the value.
+  const handleText = (id, text) => {
+    if (under13) return;
+    setSession({ ...session, answers: { ...session.answers, [id]: text } });
+  };
+  const handleLocation = (field, val) => {
+    if (under13 && field === "zip") return;
+    setSession({ ...session, answers: { ...session.answers, [field]: val } });
   };
 
   const handleBack = () => {
@@ -140,41 +154,26 @@ export default function Quiz() {
 
   const handleContinue = () => {
     const val = session.answers[question.id];
-    if (val === undefined || (Array.isArray(val) && val.length === 0)) return;
+    const optional = question.type === "text";
+    if (!optional && (val === undefined || val === "" || (Array.isArray(val) && val.length === 0))) return;
 
-    // Next question already locked in this session — stable replay, just advance.
-    if (session.index < session.sequence.length - 1) {
-      const next = { ...session, index: session.index + 1, maxIndex: Math.max(session.maxIndex ?? 0, session.index + 1), notice: null };
-      setSession(next);
-      return;
-    }
-
-    // Continuing past the newest question: lock any adaptive questions triggered
-    // by answers so far (inserted right after this question, forward-only),
-    // then append the next core question if one remains.
-    const seq = [...session.sequence];
-    const locked = [...session.lockedAdaptiveIds];
-    for (const adp of findNewAdaptive(session.answers, locked)) {
-      if (!seq.some((s) => s.id === adp.id)) {
-        seq.push(adp);
-        locked.push(adp.id);
-      }
-    }
-    // Always append the next UNASKED core question — this guarantees the full
-    // 15-question assessment runs to completion, whatever the sequence tail is.
-    const nextCore = findNextCore(seq);
-    if (nextCore) seq.push(nextCore);
-
-    if (nextCore || seq.length > session.sequence.length) {
-      setSession({ ...session, sequence: seq, lockedAdaptiveIds: locked, index: session.index + 1, maxIndex: Math.max(session.maxIndex ?? 0, session.index + 1), notice: null });
+    const { session: nextSession, done } = advanceSession(session, ctx);
+    if (done) {
+      completeQuiz(nextSession);
     } else {
-      completeQuiz();
+      setSession(nextSession);
     }
   };
 
-  const completeQuiz = () => {
-    track(EVENTS.QUIZ_COMPLETED, { questions_answered: session.sequence.length });
-    setSession({ ...session, completed: true });
+  const completeQuiz = (finalSession = session) => {
+    // Guest mode (under 13): never keep open text or ZIP, even if present.
+    const answers = { ...finalSession.answers };
+    if (under13) {
+      ["hs_vision", "adp_direction_other", "adp_deepen_text", "zip"].forEach((k) => delete answers[k]);
+    }
+    finalSession = { ...finalSession, answers };
+    track(EVENTS.QUIZ_COMPLETED, { questions_answered: finalSession.sequenceIds.length });
+    setSession({ ...finalSession, completed: true });
     setLoading(true);
     setLoadingStep(0);
     const iv = setInterval(() => {
@@ -189,8 +188,8 @@ export default function Quiz() {
 
     setTimeout(() => {
       clearInterval(iv);
-      const profile = buildProfile(session.answers);
-      const roadmap = generateRoadmap(session.answers);
+      const profile = buildProfile(finalSession.answers);
+      const roadmap = generateRoadmap(finalSession.answers);
       storage.setProfile(profile);
       storage.setRoadmap(roadmap);
       storage.setConstraints({});
@@ -224,8 +223,12 @@ export default function Quiz() {
         index={session.index}
         progressPercent={progressPercent}
         value={session.answers[question.id]}
+        answers={session.answers}
+        under13={under13}
         notice={session.notice}
         onAnswer={handleAnswer}
+        onText={handleText}
+        onLocation={handleLocation}
         onContinue={handleContinue}
         onBack={handleBack}
         canBack={session.index > 0}
