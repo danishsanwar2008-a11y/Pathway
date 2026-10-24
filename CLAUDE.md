@@ -79,7 +79,15 @@ Implementation notes:
 
 Every answer value is a tag. Quiz values, Explore filters, and database fields must use the same vocabulary.
 
-## 6. Roadmap + Explore ECs (agreed Oct 24, 2026 — not built yet)
+## 6. Roadmap + Explore ECs
+
+**Built Oct 24, 2026 (roadmap page):** `src/pages/Roadmap.jsx`, `src/components/roadmap/YearRoadmap.jsx` (horizontal + vertical layouts, card dropdown, add per year), `DoingNowPanel.jsx` (organizer seeded from quiz `current_activities` + `activity_names`, stored in `pathway.activities`), `ViewDrawer.jsx` ("Guides to get started" + Go to Guides button + starting moves), `src/lib/roadmapYears.js` (visible years, default year spread, `freezePlacements` before edits, timeline "You are here", upcoming items + date-free reminders). Roadmap state adds `placements {ecId: grade}`, `status {ecId: started|done}`, `getAhead`. Layout choice saved in `pathway.roadmapLayout`. Old MindMapView/MobileBranchFlow files are no longer used by the page.
+
+Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap" / "Vertical roadmap"; the side drawer button is called **View**, its top says "Guides to get started" with a button to the Guides section; no "summer"/"essays" words between columns — instead a timeline dot ("You are here") plus a **See what's upcoming** button; "What you're already doing" loads from the quiz; "Get me ahead" lives in the Remix menu.
+
+**Still to build:** top nav (Research Tool / Guides dropdown / My Roadmap / Progress), Roadmap | Explore ECs tabs, Progress page (fun stats from real local data: ECs explored, added, started, done), Explore ECs nested dropdown filters + search + replace mode (`/explore?replace=<id>`), PDF export.
+
+Original agreed spec:
 
 The founder's notebook sketch replaced the stage-column map. Agreed:
 - **Top:** "Your Direction" — their theme (e.g. "Engineering & Technology · Space / aerospace").
