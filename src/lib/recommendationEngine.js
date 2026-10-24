@@ -259,14 +259,32 @@ function scoreFit(exp, tags) {
   for (const interest of tags.interests) {
     if (expCats.has(interest) || exp.matchTags.interests?.includes(interest)) score += 3;
   }
-  // Environment match
-  if (exp.matchTags.environments?.includes(tags.environment)) score += 2;
-  // Motivation match
-  if (exp.matchTags.motivations?.includes(tags.motivation)) score += 2;
-  // Learning style match
-  if (tags.learningStyle !== "mix" && exp.matchTags.learningStyles?.includes(tags.learningStyle)) score += 1.5;
-  // Develop match
-  if (exp.builds?.includes(tags.develop)) score += 2;
+  // Environment match (student may pick up to 2)
+  const envs = tags.environments || (tags.environment ? [tags.environment] : []);
+  if (envs.some((e) => exp.matchTags.environments?.includes(e))) score += 2;
+  // Motivation match (up to 3)
+  const mots = tags.motivations || (tags.motivation ? [tags.motivation] : []);
+  const motHits = mots.filter((m) => exp.matchTags.motivations?.includes(m)).length;
+  score += Math.min(motHits, 2) * 1.5;
+  // Learning style match (derived signal)
+  if (tags.learningStyle && tags.learningStyle !== "mix" && exp.matchTags.learningStyles?.includes(tags.learningStyle)) score += 1.5;
+  // Develop match (up to 2)
+  const devs = tags.develops || (tags.develop ? [tags.develop] : []);
+  if (devs.some((d) => exp.builds?.includes(d))) score += 2;
+  // Kind of experience the student is excited about (up to 2)
+  const xt = tags.experienceTypes || [];
+  if (xt.includes("competition") && (exp.category === "competition" || exp.selectivity === "moderate" || exp.selectivity === "selective")) score += 1;
+  if (xt.includes("independent_project") && exp.individual) score += 1;
+  if (xt.includes("local_hands_on") && exp.matchTags.learningStyles?.includes("doing") && exp.travelRequired !== "travel") score += 1;
+  if ((xt.includes("internship") || xt.includes("summer_program")) && (exp.stage === "REAL_WORLD" || exp.stage === "SELECTIVE")) score += 1;
+  if (xt.includes("mentorship") && exp.matchTags.learningStyles?.includes("mentor")) score += 1;
+  // What held them back / what they want to do next
+  if (tags.barrier === "no_idea" || tags.barrier === "havent_tried") {
+    if (exp.difficulty === "accessible") score += 1;
+  }
+  if (tags.barrier === "nothing_at_school" && (exp.onlineAvailable || exp.individual)) score += 1;
+  if (tags.deepen === "same_area" && ["DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"].includes(exp.stage)) score += 1;
+  if (tags.deepen === "different" && exp.category === "general") score += 1;
   // Competition appetite
   if (tags.competitionAppetite === "love" || tags.competitionAppetite === "like") {
     if (exp.category === "competition" || exp.selectivity === "moderate" || exp.selectivity === "selective") score += 1;
@@ -732,14 +750,15 @@ export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides
     case "more_hands_on":
       adjustedAnswers.learning_style = "doing";
       adjustedAnswers.priority = "hands_on";
+      adjustedAnswers.experience_type = ["local_hands_on"];
       break;
     case "more_research":
       adjustedAnswers.priority = "research";
-      adjustedAnswers.experience_type = "research";
+      adjustedAnswers.experience_type = ["research"];
       break;
     case "more_leadership":
       adjustedAnswers.priority = "leadership";
-      adjustedAnswers.develop = "leadership";
+      adjustedAnswers.develop = ["leadership"];
       break;
     case "more_local":
       adjustedOverrides.travel = "local";
@@ -758,9 +777,9 @@ export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides
       adjustedAnswers.certainty = "exploring";
       break;
     case "more_creative":
-      adjustedAnswers.develop = "creativity";
-      adjustedAnswers.satisfying = "creating";
-      adjustedAnswers.environment = "studio";
+      adjustedAnswers.develop = ["creativity"];
+      adjustedAnswers.satisfying = ["creating"];
+      adjustedAnswers.environment = ["studio"];
       break;
     default:
       break;
