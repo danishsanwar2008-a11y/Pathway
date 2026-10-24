@@ -12,6 +12,18 @@ const REASSURANCES = [
 
 const PRIVACY_NOTE = "Please don't include names, your school, or other personal info.";
 
+const ACTIVITY_PLACEHOLDERS = {
+  sports: "Varsity soccer",
+  clubs: "Robotics club, Key Club",
+  volunteering: "Food bank on weekends",
+  research: "Summer lab project",
+  work: "Part-time at a bakery",
+  arts: "Orchestra, violin",
+  projects: "Built a weather station",
+  competitions: "Science Olympiad",
+  leadership: "Class treasurer",
+};
+
 export default function QuizQuestion({
   question,
   index,
@@ -23,6 +35,7 @@ export default function QuizQuestion({
   onAnswer,
   onText,
   onLocation,
+  onActivityName,
   onContinue,
   onBack,
   canBack,
@@ -243,6 +256,45 @@ export default function QuizQuestion({
                     <p className="mt-1.5 text-xs text-muted-foreground flex items-center gap-1.5">
                       <Lock size={12} /> Optional. {PRIVACY_NOTE}
                     </p>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              {/* Name your activities (13+, optional) — shows up in "What you're already doing" */}
+              <AnimatePresence>
+                {question.activityNames && !under13 && selected.filter((v) => v !== "none").length > 0 && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-5 overflow-hidden"
+                  >
+                    <div className="rounded-2xl border border-border bg-card/60 p-4">
+                      <p className="text-sm font-medium mb-1">What are they, specifically? <span className="text-muted-foreground font-normal">(optional)</span></p>
+                      <p className="text-xs text-muted-foreground mb-3">These show up on your roadmap under "What you're already doing."</p>
+                      <div className="space-y-2">
+                        {selected
+                          .filter((v) => v !== "none")
+                          .map((cat) => {
+                            const opt = question.options.find((o) => o.value === cat);
+                            return (
+                              <div key={cat} className="flex items-center gap-3">
+                                <span className="w-28 flex-shrink-0 text-sm text-muted-foreground">{opt?.label}</span>
+                                <input
+                                  value={answers.activity_names?.[cat] || ""}
+                                  onChange={(e) => onActivityName?.(cat, e.target.value.slice(0, 80))}
+                                  placeholder={ACTIVITY_PLACEHOLDERS[cat] || "What is it?"}
+                                  maxLength={80}
+                                  className="flex-1 min-w-0 rounded-xl border border-border bg-background px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-ring/50"
+                                />
+                              </div>
+                            );
+                          })}
+                      </div>
+                      <p className="mt-2 text-xs text-muted-foreground flex items-center gap-1.5">
+                        <Lock size={12} /> Activity names only — no school or personal names.
+                      </p>
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
