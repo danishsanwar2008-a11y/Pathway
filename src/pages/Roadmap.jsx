@@ -1,7 +1,9 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3 } from "lucide-react";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3, Download } from "lucide-react";
+import { downloadRoadmapPdf } from "@/lib/roadmapPdf";
+import { optionLabel } from "@/lib/quizData";
 import Navbar from "@/components/Navbar";
 import ResearchTabs from "@/components/ResearchTabs";
 import ConstraintsBar from "@/components/ConstraintsBar";
@@ -170,6 +172,17 @@ export default function Roadmap() {
     else delete next[nodeId];
     saveRoadmap({ ...roadmap, status: next });
   };
+  const handleRate = (nodeId, rating) => {
+    const ratings = { ...(roadmap.ratings || {}) };
+    if (ratings[nodeId] === rating) delete ratings[nodeId];
+    else ratings[nodeId] = rating;
+    track(EVENTS.EC_RATED, { ec_id: nodeId, rating: ratings[nodeId] || "cleared" });
+    saveRoadmap({ ...roadmap, ratings });
+  };
+  const handleDownloadPdf = () => {
+    track(EVENTS.ROADMAP_EXPORTED, { format: "pdf" });
+    downloadRoadmapPdf({ roadmap, years, activities, activityLabel: (c) => optionLabel("current_activities", c) });
+  };
   const handleRemove = (nodeId) => editRoadmap(removeNodeFromRoadmap(frozen(), nodeId), "EC removed");
   const handleAdd = (expId, year) => {
     track(EVENTS.EC_ADDED, { ec_id: expId });
@@ -239,6 +252,12 @@ export default function Roadmap() {
               <Shuffle size={15} /> Remix
             </button>
             <button
+              onClick={handleDownloadPdf}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
+            >
+              <Download size={15} /> Download PDF
+            </button>
+            <button
               onClick={() => setShowView(true)}
               className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
             >
@@ -278,6 +297,7 @@ export default function Roadmap() {
               onStatus={handleStatus}
               onRemove={handleRemove}
               onAdd={handleAdd}
+              onRate={handleRate}
             />
             {roadmap.nodes.length === 0 && (
               <p className="mt-4 text-sm text-muted-foreground text-center">
