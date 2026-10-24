@@ -14,6 +14,7 @@ import Roadmap from '@/pages/Roadmap';
 import Feedback from '@/pages/Feedback';
 import Explore from '@/pages/Explore';
 import SearchResults from '@/pages/SearchResults';
+import Progress from '@/pages/Progress';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -44,6 +45,7 @@ const AuthenticatedApp = () => {
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/explore" element={<Explore />} />
       <Route path="/search" element={<SearchResults />} />
+      <Route path="/progress" element={<Progress />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
