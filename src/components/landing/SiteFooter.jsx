@@ -1,10 +1,12 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const LINKS = [
-  { label: "Guides", href: "#guides" },
-  { label: "Research", href: "#research" },
-  { label: "How it works", href: "#how-it-works" },
-  { label: "Privacy", href: "#" },
+  { label: "Research Tool", to: "/#research" },
+  { label: "Guides", to: "/guides" },
+  { label: "My Roadmap", to: "/roadmap" },
+  { label: "Progress", to: "/progress" },
+  { label: "Privacy", to: "/#" },
 ];
 
 export default function SiteFooter() {
@@ -17,13 +19,9 @@ export default function SiteFooter() {
         </div>
         <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
           {LINKS.map((l) => (
-            <a
-              key={l.label}
-              href={l.href}
-              className="text-sm text-foreground/70 transition-colors hover:text-foreground"
-            >
+            <Link key={l.label} to={l.to} className="text-sm text-foreground/70 transition-colors hover:text-foreground">
               {l.label}
-            </a>
+            </Link>
           ))}
         </nav>
         <p className="text-xs text-muted-foreground">© 2026 Pathway. All rights reserved.</p>
