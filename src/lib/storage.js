@@ -12,7 +12,7 @@ const KEYS = {
   session: "pathway.session",
   quizSession: "pathway.quizSession",
   activities: "pathway.activities",
-  roadmapLayout: "pathway.roadmapLayout",
+  roadmapLayout: "pathway.roadmapView",
 };
 
 function safeGet(key, fallback) {
@@ -74,7 +74,7 @@ export const storage = {
   getActivities: () => safeGet(KEYS.activities, null),
   setActivities: (a) => safeSet(KEYS.activities, a),
 
-  // Roadmap layout preference: "horizontal" | "vertical"
+  // Roadmap layout preference: "horizontal" (year rows) | "vertical" (year columns)
   getRoadmapLayout: () => safeGet(KEYS.roadmapLayout, null),
   setRoadmapLayout: (l) => safeSet(KEYS.roadmapLayout, l),
 
