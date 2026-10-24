@@ -45,19 +45,25 @@ export default function YearRoadmap({
       <div className="relative pl-8 sm:pl-10">
         {/* Trail */}
         <div className="absolute left-3 sm:left-4 top-2 bottom-2 border-l-2 border-dashed border-accent/60" aria-hidden="true" />
-        <YouAreHere position={position} orientation="vertical" />
         <div className="space-y-8">
+          {position?.beforeStart && <VerticalMarker label={position.label} />}
           {years.map((y, i) => (
-            <section key={y} aria-label={YEAR_NAMES[y]} className="relative">
-              <span className="absolute -left-[26px] sm:-left-[30px] top-1 w-3.5 h-3.5 rounded-full bg-foreground ring-4 ring-background" aria-hidden="true" />
-              <YearHeader year={y} count={byYear[y].length} />
-              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {byYear[y].map((n) => (
-                  <EcCard key={n.id} node={n} year={y} {...shared} />
-                ))}
-                <AddButton year={y} yearIndex={i} {...shared} />
-              </div>
-            </section>
+            <React.Fragment key={y}>
+              <section aria-label={YEAR_NAMES[y]} className="relative">
+                <span className="absolute -left-[26px] sm:-left-[30px] top-1 w-3.5 h-3.5 rounded-full bg-foreground ring-4 ring-background" aria-hidden="true" />
+                {position && !position.done && !position.beforeStart && position.grade === y && position.season !== "summer" && (
+                  <VerticalMarker label={position.label} />
+                )}
+                <YearHeader year={y} count={byYear[y].length} />
+                <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {byYear[y].map((n) => (
+                    <EcCard key={n.id} node={n} year={y} {...shared} />
+                  ))}
+                  <AddButton year={y} yearIndex={i} {...shared} />
+                </div>
+              </section>
+              {position && position.season === "summer" && position.grade === y && <VerticalMarker label={position.label} />}
+            </React.Fragment>
           ))}
         </div>
       </div>
@@ -81,7 +87,7 @@ export default function YearRoadmap({
               </div>
             ))}
           </div>
-          <YouAreHere position={position} orientation="horizontal" />
+          <YouAreHere position={position} />
         </div>
 
         <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}>
@@ -113,19 +119,22 @@ function YearHeader({ year, count }) {
   );
 }
 
-function YouAreHere({ position, orientation }) {
+function VerticalMarker({ label }) {
+  return (
+    <div className="relative mb-3 flex items-center gap-2">
+      <span className="absolute -left-[31px] sm:-left-[35px] flex w-6 h-6 items-center justify-center" aria-hidden="true">
+        <span className="absolute inset-0 rounded-full bg-accent/30 animate-ping motion-reduce:animate-none" />
+        <span className="relative w-3.5 h-3.5 rounded-full bg-accent ring-2 ring-background" />
+      </span>
+      <span className="text-[11px] font-semibold uppercase tracking-wider text-accent">You are here</span>
+      <span className="text-xs text-muted-foreground">· {label}</span>
+    </div>
+  );
+}
+
+function YouAreHere({ position }) {
   if (!position || position.done) return null;
   const pct = Math.max(1.5, Math.min(98.5, position.percent));
-  if (orientation === "vertical") {
-    return (
-      <div className="absolute left-0 sm:left-1 z-[2]" style={{ top: `${pct}%` }} title={position.label}>
-        <span className="relative flex w-6 h-6 items-center justify-center -translate-y-1/2">
-          <span className="absolute inset-0 rounded-full bg-accent/30 animate-ping motion-reduce:animate-none" />
-          <span className="relative w-3.5 h-3.5 rounded-full bg-accent ring-2 ring-background" />
-        </span>
-      </div>
-    );
-  }
   return (
     <div className="absolute top-1/2 z-[2] -translate-x-1/2 -translate-y-1/2" style={{ left: `${pct}%` }}>
       <div className="flex flex-col items-center">
