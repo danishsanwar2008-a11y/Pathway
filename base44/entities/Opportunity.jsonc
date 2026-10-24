@@ -3,13 +3,24 @@
   "type": "object",
   "properties": {
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "Official program name"
+    },
+    "organization": {
+      "type": "string",
+      "description": "Who runs it (e.g. MIT, NASA, a university)"
     },
     "description": {
-      "type": "string"
+      "type": "string",
+      "description": "Two sentences in Pathway's own words"
     },
     "official_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Official program page"
+    },
+    "application_url": {
+      "type": "string",
+      "description": "Where to apply, if different"
     },
     "source": {
       "type": "string",
@@ -20,6 +31,34 @@
     },
     "sub_category": {
       "type": "string"
+    },
+    "fields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Field keys, e.g. engineering_tech, medicine_health, business_entrepreneurship, law_politics, science_research, arts_design, media_communications"
+    },
+    "subfields": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Subfield keys, e.g. space_aerospace, robotics, biology, debate_speech"
+    },
+    "experience_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "competition, research, internship, summer_program, mentorship, club, independent_project, volunteering, leadership_role, course_camp, performance_exhibition, publication, fellowship_scholarship"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What it develops: technical, communication, leadership, problem_solving, creativity, confidence, research, teamwork"
     },
     "stage": {
       "type": "string",
@@ -38,7 +77,19 @@
         "experience_type",
         "named_opportunity"
       ],
-      "description": "TYPE A vs TYPE B"
+      "description": "TYPE A (general action) vs TYPE B (real named program)"
+    },
+    "selectivity": {
+      "type": "string",
+      "enum": [
+        "open",
+        "moderate",
+        "selective",
+        "very_selective"
+      ]
+    },
+    "application_required": {
+      "type": "boolean"
     },
     "minimum_grade": {
       "type": "integer"
@@ -46,17 +97,34 @@
     "maximum_grade": {
       "type": "integer"
     },
-    "location": {
-      "type": "string"
+    "minimum_age": {
+      "type": "integer"
     },
-    "state": {
-      "type": "string"
+    "format": {
+      "type": "string",
+      "enum": [
+        "in_person",
+        "online",
+        "hybrid"
+      ]
     },
     "online_available": {
       "type": "boolean"
     },
+    "location": {
+      "type": "string",
+      "description": "City / campus, if in person"
+    },
+    "state": {
+      "type": "string",
+      "description": "Two-letter state, or 'national'"
+    },
+    "travel_required": {
+      "type": "string"
+    },
     "cost": {
-      "type": "number"
+      "type": "number",
+      "description": "Total verified cost in USD (tuition + housing + required fees)"
     },
     "cost_type": {
       "type": "string",
@@ -67,6 +135,9 @@
         "high",
         "variable"
       ]
+    },
+    "cost_verified": {
+      "type": "boolean"
     },
     "financial_aid": {
       "type": "boolean"
@@ -80,31 +151,53 @@
     "weekly_hours_max": {
       "type": "integer"
     },
-    "travel_required": {
-      "type": "string"
-    },
-    "application_required": {
-      "type": "boolean"
-    },
-    "selectivity": {
+    "season": {
       "type": "string",
       "enum": [
-        "open",
-        "moderate",
-        "selective",
-        "very_selective"
+        "summer",
+        "school_year",
+        "year_round"
       ]
+    },
+    "usual_deadline_month": {
+      "type": "string",
+      "description": "e.g. 'February' \u2014 use instead of a guessed date"
     },
     "deadline": {
       "type": "string",
-      "format": "date"
+      "format": "date",
+      "description": "Only when verified for the current cycle"
+    },
+    "team_or_individual": {
+      "type": "string",
+      "enum": [
+        "team",
+        "individual",
+        "either"
+      ]
+    },
+    "prerequisites": {
+      "type": "string",
+      "description": "What to do before this"
+    },
+    "leads_to": {
+      "type": "string",
+      "description": "What this sets you up for next"
+    },
+    "how_to_start": {
+      "type": "string"
     },
     "last_verified": {
       "type": "string",
       "format": "date"
     },
     "active": {
-      "type": "boolean"
+      "type": "boolean",
+      "default": true
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
     }
   },
   "required": [
