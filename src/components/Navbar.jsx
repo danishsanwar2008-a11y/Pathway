@@ -71,11 +71,11 @@ export default function Navbar() {
 
   const Links = ({ tight }) => (
     <div className={`hidden md:flex items-center ${tight ? "gap-5" : "gap-7"}`}>
-      <button onClick={() => goSection("research")} className={linkClass(false)}>
+      <Link to="/explore" className={linkClass(location.pathname === "/explore")}>
         Research Tool
-      </button>
+      </Link>
       <GuidesMenu />
-      <button onClick={goRoadmap} className={linkClass(location.pathname === "/roadmap" || location.pathname === "/explore")}>
+      <button onClick={goRoadmap} className={linkClass(location.pathname === "/roadmap")}>
         My Roadmap
       </button>
       <Link to="/progress" className={linkClass(location.pathname === "/progress")}>
@@ -132,7 +132,7 @@ export default function Navbar() {
               exit={{ opacity: 0, y: -8 }}
               className="md:hidden absolute left-3 right-3 top-[76px] rounded-3xl border border-line bg-white p-3 shadow-xl"
             >
-              <MobileItem onClick={() => goSection("research")}>Research Tool</MobileItem>
+              <MobileItem onClick={() => navigate("/explore")}>Research Tool</MobileItem>
               <details className="group">
                 <summary className="list-none flex items-center justify-between px-4 py-3 rounded-2xl text-[15px] font-medium hover:bg-secondary/50 cursor-pointer">
                   Guides <ChevronDown size={16} className="transition-transform group-open:rotate-180" />

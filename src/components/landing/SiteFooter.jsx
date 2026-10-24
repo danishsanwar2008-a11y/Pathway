@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const LINKS = [
-  { label: "Research Tool", to: "/#research" },
+  { label: "Research Tool", to: "/explore" },
   { label: "Guides", to: "/guides" },
   { label: "My Roadmap", to: "/roadmap" },
   { label: "Progress", to: "/progress" },
