@@ -958,3 +958,52 @@ export function scoreExperiences(tags, constraints = null) {
     _total: scoreFit(e, tags) + scoreFeasibility(e, tags, c) + scoreProgression(e, tags),
   })).sort((a, b) => b._total - a._total);
 }
+// ---- Year-based roadmap editing ----
+// Suggestions for a specific year column: fits the student's constraints,
+// isn't already on the map, and suits the point in high school.
+export function suggestForYear(answers, roadmap, overrides = {}, yearIndex = 0, yearCount = 4, count = 5) {
+  const tags = answersToTags(answers);
+  const constraints = parseConstraints(answers, overrides);
+  const used = new Set((roadmap?.nodes || []).map((n) => n.id));
+  const target = yearCount <= 1 ? 4 : (yearIndex / (yearCount - 1)) * 5; // ideal stage rank for this year
+  return EXPERIENCE_TYPES.filter((e) => !used.has(e.id) && passesHardConstraints(e, constraints, tags))
+    .map((e) => {
+      const total = scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) + scoreProgression(e, tags);
+      const stageGap = Math.abs((STAGE_RANK[e.stage] ?? 1) - target);
+      return { e, score: total - stageGap * 1.5 };
+    })
+    .sort((a, b) => b.score - a.score)
+    .slice(0, count)
+    .map(({ e }) => ({ id: e.id, name: e.name, stage: e.stage, description: e.description }));
+}
+
+export function addExperienceToRoadmap(roadmap, experienceId, year = null) {
+  const exp = getExperienceById(experienceId);
+  if (!exp || roadmap.nodes.some((n) => n.id === exp.id)) return roadmap;
+  const node = { ...nodeFields(exp, null), order: roadmap.nodes.length };
+  const placements = { ...(roadmap.placements || {}) };
+  if (year) placements[exp.id] = year;
+  return { ...roadmap, nodes: [...roadmap.nodes, node], placements };
+}
+
+export function removeNodeFromRoadmap(roadmap, nodeId) {
+  const nodes = roadmap.nodes.filter((n) => n.id !== nodeId).map((n, i) => ({ ...n, order: i }));
+  const branches = (roadmap.branches || []).map((b) => ({ ...b, nodeIds: b.nodeIds.filter((id) => id !== nodeId) }));
+  const placements = { ...(roadmap.placements || {}) };
+  delete placements[nodeId];
+  const status = { ...(roadmap.status || {}) };
+  delete status[nodeId];
+  return { ...roadmap, nodes, branches, placements, status };
+}
+
+// Swap keeps the old EC's year so the student's plan doesn't jump around.
+export function swapNodeInRoadmap(answers, roadmap, nodeId, replacementId, overrides = {}, year = null) {
+  const next = replaceNode(answers, roadmap, nodeId, overrides, replacementId);
+  if (next === roadmap) return roadmap;
+  const placements = { ...(roadmap.placements || {}) };
+  delete placements[nodeId];
+  if (year) placements[replacementId] = year;
+  const status = { ...(roadmap.status || {}) };
+  delete status[nodeId];
+  return { ...next, placements, status };
+}
