@@ -34,7 +34,8 @@ export default function CoursePlanner() {
           <Link to="/roadmap" className="text-sm font-medium underline underline-offset-4">Back to my roadmap</Link>
         </div>
 
-        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))` }}>
+        <div className="overflow-x-auto pb-2">
+        <div className="grid gap-4" style={{ gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))`, minWidth: years.length * 200 }}>
           {years.map((y) => (
             <section key={y} className="rounded-3xl border border-border bg-card p-4">
               <div className="text-center mb-4">
@@ -51,6 +52,7 @@ export default function CoursePlanner() {
               </button>
             </section>
           ))}
+        </div>
         </div>
       </div>
     </div>
