@@ -51,7 +51,7 @@ export default function Roadmap() {
   const [showUpcoming, setShowUpcoming] = React.useState(false);
   const [showView, setShowView] = React.useState(false);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
-  const [layout, setLayoutState] = React.useState(() => storage.getRoadmapLayout() || "horizontal");
+  const [layout, setLayoutState] = React.useState(() => storage.getRoadmapLayout() || "vertical");
   const [undo, setUndo] = React.useState(null); // { roadmap, label }
   const undoTimer = React.useRef(null);
   const under13 = storage.getAgeGate()?.is13 === false;
@@ -235,8 +235,8 @@ export default function Roadmap() {
         {/* Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
           <div role="radiogroup" aria-label="Roadmap layout" className="inline-flex rounded-full border border-border bg-card p-1">
-            <LayoutButton active={layout === "horizontal"} onClick={() => setLayout("horizontal")} icon={<Columns3 size={14} />} label="Horizontal roadmap" />
-            <LayoutButton active={layout === "vertical"} onClick={() => setLayout("vertical")} icon={<Rows3 size={14} />} label="Vertical roadmap" />
+            <LayoutButton active={layout === "horizontal"} onClick={() => setLayout("horizontal")} icon={<Rows3 size={14} />} label="Horizontal roadmap" />
+            <LayoutButton active={layout === "vertical"} onClick={() => setLayout("vertical")} icon={<Columns3 size={14} />} label="Vertical roadmap" />
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <button
