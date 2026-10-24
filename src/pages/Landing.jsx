@@ -7,6 +7,7 @@ import QuizSection from "@/components/landing/QuizSection";
 import ComparisonSection from "@/components/landing/ComparisonSection";
 import DeepDiveSection from "@/components/landing/DeepDiveSection";
 import FinalCta from "@/components/landing/FinalCta";
+import FounderSection from "@/components/landing/FounderSection";
 import SiteFooter from "@/components/landing/SiteFooter";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
@@ -45,6 +46,7 @@ export default function Landing() {
       <QuizSection />
       <ComparisonSection />
       <DeepDiveSection />
+      <FounderSection />
       <FinalCta onStart={start} />
       <SiteFooter />
     </div>
