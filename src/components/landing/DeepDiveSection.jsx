@@ -1,19 +1,22 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
 const CARDS = [
   {
-    id: "guides",
+    id: "guides-card",
     title: "Guides",
     text: "Honest, practical guides on choosing, starting, and going deep in an activity.",
     cta: "Read the guides",
+    href: "#guides",
   },
   {
     id: "research",
     title: "Research tool",
-    text: "Look up any activity or program and see what it involves, what it takes, and where it fits in a roadmap.",
-    cta: "Explore research",
+    text: "Take the quiz, get a roadmap built around you, then explore and swap in the ECs that fit.",
+    cta: "Take the quiz",
+    to: "/quiz",
   },
 ];
 
@@ -47,12 +50,21 @@ export default function DeepDiveSection() {
             >
               <h3 className="font-display text-2xl font-semibold">{c.title}</h3>
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{c.text}</p>
-              <a
-                href={`#${c.id}`}
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep transition-colors hover:text-foreground"
-              >
-                {c.cta} <ArrowRight size={14} />
-              </a>
+              {c.to ? (
+                <Link
+                  to={c.to}
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep transition-colors hover:text-foreground"
+                >
+                  {c.cta} <ArrowRight size={14} />
+                </Link>
+              ) : (
+                <a
+                  href={c.href}
+                  className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-gold-deep transition-colors hover:text-foreground"
+                >
+                  {c.cta} <ArrowRight size={14} />
+                </a>
+              )}
             </motion.div>
           ))}
         </div>
