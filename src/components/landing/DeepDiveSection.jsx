@@ -9,7 +9,7 @@ const CARDS = [
     title: "Guides",
     text: "Honest, practical guides on choosing, starting, and going deep in an activity.",
     cta: "Read the guides",
-    href: "#guides",
+    to: "/guides",
   },
   {
     id: "research",
