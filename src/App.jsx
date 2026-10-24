@@ -15,6 +15,9 @@ import Feedback from '@/pages/Feedback';
 import Explore from '@/pages/Explore';
 import SearchResults from '@/pages/SearchResults';
 import Progress from '@/pages/Progress';
+import Guides from '@/pages/Guides';
+import GuideDetail from '@/pages/GuideDetail';
+import CoursePlanner from '@/pages/CoursePlanner';
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
@@ -46,6 +49,9 @@ const AuthenticatedApp = () => {
       <Route path="/explore" element={<Explore />} />
       <Route path="/search" element={<SearchResults />} />
       <Route path="/progress" element={<Progress />} />
+      <Route path="/guides" element={<Guides />} />
+      <Route path="/guides/:slug" element={<GuideDetail />} />
+      <Route path="/course-planner" element={<CoursePlanner />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
