@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/landing/Hero";
 import ScrollStory from "@/components/landing/ScrollStory";
@@ -13,10 +13,22 @@ import { track, EVENTS } from "@/lib/analytics";
 
 export default function Landing() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   React.useEffect(() => {
     if (storage.hasRoadmap()) track(EVENTS.RETURN_VISIT, {});
   }, []);
+
+  // Arriving from another page with a #section (nav links) → scroll to it.
+  React.useEffect(() => {
+    if (!location.hash) return;
+    const id = location.hash.slice(1);
+    const t = window.setTimeout(() => {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }, 150);
+    return () => window.clearTimeout(t);
+  }, [location.hash]);
 
   const start = () => {
     const hasRoadmap = storage.hasRoadmap();
