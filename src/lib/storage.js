@@ -11,6 +11,8 @@ const KEYS = {
   survey: "pathway.survey",
   session: "pathway.session",
   quizSession: "pathway.quizSession",
+  activities: "pathway.activities",
+  roadmapLayout: "pathway.roadmapLayout",
 };
 
 function safeGet(key, fallback) {
@@ -67,6 +69,14 @@ export const storage = {
   // Edits (removed nodes, interested marks, etc.)
   getEdits: () => safeGet(KEYS.edits, { removed: [], interested: [] }),
   setEdits: (e) => safeSet(KEYS.edits, e),
+
+  // "What you're already doing" organizer: [{ id, category, name }]
+  getActivities: () => safeGet(KEYS.activities, null),
+  setActivities: (a) => safeSet(KEYS.activities, a),
+
+  // Roadmap layout preference: "horizontal" | "vertical"
+  getRoadmapLayout: () => safeGet(KEYS.roadmapLayout, null),
+  setRoadmapLayout: (l) => safeSet(KEYS.roadmapLayout, l),
 
   // Survey state
   getSurvey: () => safeGet(KEYS.survey, null),
