@@ -19,7 +19,7 @@ const FAN = [
 
 export default function QuizSection() {
   return (
-    <section className="bg-background px-5 py-20 sm:px-8 sm:py-28">
+    <section id="take-the-quiz" className="bg-background px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-3xl text-center">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
