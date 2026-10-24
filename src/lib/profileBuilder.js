@@ -2,18 +2,30 @@
 // Every displayed trait comes directly from quiz responses. No invented personality traits.
 
 import { answersToTags } from "./recommendationEngine";
+import { optionLabel, subfieldLabel, FIELD_SUBFIELDS } from "./quizData";
+
+const arr = (v) => (Array.isArray(v) ? v : v === undefined || v === null || v === "" ? [] : [v]);
+
+// "A", "A and B", "A, B and C"
+function list(labels) {
+  const l = labels.filter(Boolean);
+  if (l.length <= 1) return l[0] || "";
+  return `${l.slice(0, -1).join(", ")} and ${l[l.length - 1]}`;
+}
+
+function labels(questionId, value) {
+  return arr(value).map((v) => optionLabel(questionId, v));
+}
 
 export function buildProfile(answers) {
   const tags = answersToTags(answers);
 
   const direction = tags.explorer ? "Exploring" : primaryDirection(tags);
   const interests = tagInterestLabels(tags.interests);
-  const learningStyle = learningStyleLabel(tags.learningStyle);
   const experience = experienceLabel(tags.experienceLevel);
-  const environment = environmentLabel(tags.environment);
-  const goal = goalLabel(tags.goal, tags.explorer);
+  const environment = labels("environment", answers.environment).join(" · ") || "Flexible";
+  const goal = tags.explorer ? "Discover a direction while building useful skills" : null;
 
-  // Build traits with evidence
   const traits = [];
 
   traits.push({
@@ -23,18 +35,32 @@ export function buildProfile(answers) {
     icon: "Compass",
   });
 
+  // Subfields the student picked within their field(s)
+  if (tags.subfields.length) {
+    const byField = Object.entries(FIELD_SUBFIELDS)
+      .map(([field, f]) => {
+        const picks = arr(answers[`adp_sub_${field}`]).filter((v) => v !== "not_sure");
+        return picks.length ? `${list(picks.map(subfieldLabel))} within ${f.label}` : null;
+      })
+      .filter(Boolean);
+    traits.push({
+      label: "Focus",
+      value: tags.subfields.slice(0, 3).map(subfieldLabel).join(" • "),
+      evidence: `You picked ${list(byField)}.`,
+      icon: "Target",
+    });
+  }
+
+  const envL = labels("environment", answers.environment);
+  const satL = labels("satisfying", answers.satisfying);
   traits.push({
     label: "Interests",
-    value: interests.join(" • "),
-    evidence: `You chose "${answerLabel(answers.environment, "environment")}" as where you'd enjoy spending time, and "${answerLabel(answers.satisfying, "satisfying")}" as what sounds most satisfying.`,
+    value: interests.join(" • ") || "Still forming",
+    evidence:
+      envL.length || satL.length
+        ? `You chose ${envL.length ? `"${list(envL)}" as where you'd enjoy spending time` : ""}${envL.length && satL.length ? ", and " : ""}${satL.length ? `"${list(satL)}" as most satisfying` : ""}.`
+        : "Based on your answers so far.",
     icon: "Sparkles",
-  });
-
-  traits.push({
-    label: "Learning Style",
-    value: learningStyle,
-    evidence: `You selected "${answerLabel(answers.learning_style, "learning_style")}" as how you prefer to learn.`,
-    icon: "BookOpen",
   });
 
   traits.push({
@@ -44,18 +70,24 @@ export function buildProfile(answers) {
     icon: "TrendingUp",
   });
 
-  traits.push({
-    label: "Best Environment",
-    value: environment,
-    evidence: `You chose "${answerLabel(answers.environment, "environment")}" as where you'd most enjoy spending your time.`,
-    icon: "MapPin",
-  });
+  if (envL.length) {
+    traits.push({
+      label: "Best Environment",
+      value: environment,
+      evidence: `You chose "${list(envL)}" as where you'd most enjoy spending your time.`,
+      icon: "MapPin",
+    });
+  }
 
+  const devL = labels("develop", answers.develop);
   if (tags.leadershipInterest) {
+    const bits = [];
+    if (devL.length) bits.push(`want to develop "${list(devL)}"`);
+    if (satL.length) bits.push(`find "${list(satL)}" satisfying`);
     traits.push({
       label: "Leadership",
       value: "Drawn to leadership",
-      evidence: `You selected "${answerLabel(answers.develop, "develop")}" to develop and "${answerLabel(answers.satisfying, "satisfying")}" as satisfying.`,
+      evidence: bits.length ? `You said you ${bits.join(" and ")}.` : "Based on the fields and skills you picked.",
       icon: "Users",
     });
   }
@@ -64,7 +96,7 @@ export function buildProfile(answers) {
     traits.push({
       label: "Competition",
       value: tags.competitionAppetite === "love" ? "Energized by competition" : "Open to competition",
-      evidence: `You said you ${answerLabel(answers.competition, "competition")} competition.`,
+      evidence: `You said you ${competitionPhrase(answers.competition)} competition.`,
       icon: "Trophy",
     });
   }
@@ -73,17 +105,29 @@ export function buildProfile(answers) {
     traits.push({
       label: "Creativity",
       value: "Creative-leaning",
-      evidence: `You chose "${answerLabel(answers.satisfying, "satisfying")}" and want to develop "${answerLabel(answers.develop, "develop")}".`,
+      evidence: `You chose ${[satL.length ? `"${list(satL)}"` : null, devL.length ? `to develop "${list(devL)}"` : null].filter(Boolean).join(" and ") || "a creative environment"}.`,
       icon: "Palette",
     });
   }
 
-  traits.push({
-    label: "Goal",
-    value: goal,
-    evidence: `You said you hope high school gives you "${answerLabel(answers.high_school_goal, "high_school_goal")}".`,
-    icon: "Target",
-  });
+  if (goal) {
+    traits.push({
+      label: "Goal",
+      value: goal,
+      evidence: `You said you ${optionLabel("certainty", answers.certainty).toLowerCase().replace(/^i /, "")} — so the first steps focus on finding out what you enjoy.`,
+      icon: "Target",
+    });
+  }
+
+  // Their own words (13+ only, optional)
+  if (typeof answers.hs_vision === "string" && answers.hs_vision.trim()) {
+    traits.push({
+      label: "In your words",
+      value: "Your vision",
+      evidence: answers.hs_vision.trim(),
+      icon: "Quote",
+    });
+  }
 
   // Constraints summary
   const constraints = {
@@ -96,7 +140,7 @@ export function buildProfile(answers) {
   return {
     direction,
     interests,
-    learningStyle,
+    learningStyle: null,
     experience,
     environment,
     goal,
@@ -104,10 +148,22 @@ export function buildProfile(answers) {
     constraints,
     tags,
     explorer: tags.explorer,
+    location: { zip: answers.zip || null, state: answers.state || null },
   };
 }
 
 function primaryDirection(tags) {
+  const fieldMap = {
+    engineering_tech: "Engineering + Technology",
+    medicine_health: "Medicine + Health",
+    business_entrepreneurship: "Business + Entrepreneurship",
+    law_politics: "Law + Public Policy",
+    science_research: "Science + Research",
+    arts_design: "Arts + Design",
+    media_communications: "Media + Communications",
+  };
+  const fields = (tags.directionFields || []).map((f) => fieldMap[f]).filter(Boolean);
+  if (fields.length) return fields.join(" & ");
   const labelMap = {
     engineering: "Engineering + Technology",
     technology: "Technology",
@@ -137,17 +193,6 @@ function tagInterestLabels(interests) {
   return interests.map((i) => map[i] || i).slice(0, 4);
 }
 
-function learningStyleLabel(style) {
-  const map = {
-    doing: "Hands-on",
-    reading: "Research-oriented",
-    mentor: "Mentor-guided",
-    team: "Team-oriented",
-    mix: "A mix of styles",
-  };
-  return map[style] || "Hands-on";
-}
-
 function experienceLabel(level) {
   const map = {
     beginner: "Beginner",
@@ -158,61 +203,39 @@ function experienceLabel(level) {
   return map[level] || "Beginner";
 }
 
-function environmentLabel(env) {
-  const map = {
-    lab: "Lab / Research",
-    workshop: "Workshop / Building",
-    business: "Business / Startup",
-    community: "Community / People",
-    studio: "Studio / Creative",
-    outdoors: "Outdoors / Field",
-    computer: "Computer / Technology",
-  };
-  return map[env] || "Flexible";
+function competitionPhrase(v) {
+  const map = { love: "love", like: "like", neutral: "are neutral about", collab: "prefer collaboration over", unsure: "are unsure about" };
+  return map[v] || "feel neutral about";
 }
 
-function goalLabel(goal, explorer) {
-  if (explorer) return "Discover a direction while building useful skills";
+function certaintyPhrase(v) {
   const map = {
-    direction: "Find clear direction",
-    expertise: "Develop deep expertise",
-    real_world: "Gain real-world experience",
-    leadership: "Build leadership",
-    meaningful: "Have meaningful experiences",
-    combination: "A combination of everything",
+    exact: "know exactly",
+    general: "have a general direction",
+    several: "have several interests",
+    exploring: "are exploring",
+    none: "honestly have no idea",
   };
-  return map[goal] || "Build meaningful experience";
+  return map[v] || "are figuring it out";
 }
 
 function directionEvidence(answers, tags) {
   if (tags.explorer) {
-    return `You said you're "${answerLabel(answers.certainty, "certainty")}" about your direction. That's completely valid — we'll focus on exploration and transferable skills first.`;
+    const tries = labels("adp_explore_try", answers.adp_explore_try);
+    const tryPart = tries.length ? ` You'd be willing to try ${list(tries.map((t) => t.toLowerCase()))} for a month, so we'll start there.` : "";
+    return `You said you ${certaintyPhrase(answers.certainty)} about your direction. That's completely valid — we'll focus on exploration and transferable skills first.${tryPart}`;
   }
-  return `You said you "${answerLabel(answers.certainty, "certainty")}" about your direction, and your answers point toward ${primaryDirection(tags)}.`;
+  const fields = labels("adp_direction", answers.adp_direction).filter((f) => f !== "Something else");
+  const other = typeof answers.adp_direction_other === "string" && answers.adp_direction_other.trim();
+  const fieldPart = fields.length ? ` You picked ${list(fields)}.` : "";
+  const otherPart = other ? ` You also mentioned "${other}".` : "";
+  return `You said you ${certaintyPhrase(answers.certainty)} about your direction.${fieldPart}${otherPart}`;
 }
 
 function experienceEvidence(answers) {
-  const acts = (answers.current_activities || []).filter((a) => a !== "none");
+  const acts = arr(answers.current_activities).filter((a) => a !== "none");
   if (acts.length === 0) return `You selected "Nothing yet" for current activities — so we'll start you with accessible first steps.`;
-  return `You're already doing: ${acts.map((a) => answerLabel(a, "current_activities")).join(", ")}.`;
-}
-
-function answerLabel(value, questionId) {
-  // Import-free lookup against quiz data would create a cycle; inline minimal maps.
-  const maps = {
-    grade: { "8": "8th or younger", "9": "9th", "10": "10th", "11": "11th", "12": "12th" },
-    certainty: { exact: "know exactly", general: "have a general direction", several: "have several interests", exploring: "are exploring", none: "honestly have no idea" },
-    current_activities: { sports: "Sports", clubs: "Clubs", volunteering: "Volunteering", research: "Research", work: "Work", arts: "Arts / music", projects: "Projects", competitions: "Competitions", leadership: "Leadership" },
-    satisfying: { building: "building something", solving: "solving something difficult", helping: "helping people", leading: "leading people", creating: "creating something", understanding: "understanding something deeply", winning: "winning / achieving" },
-    environment: { lab: "Laboratory / research", workshop: "Workshop / building", business: "Business / startup", community: "Community / people", studio: "Studio / creative", outdoors: "Outdoors / field work", computer: "Computer / technology" },
-    learning_style: { doing: "Doing", reading: "Reading / research", mentor: "Working with a mentor", team: "Working with a team", mix: "A mix" },
-    competition: { love: "love", like: "like", neutral: "are neutral about", collab: "prefer collaboration over", unsure: "are unsure about" },
-    develop: { technical: "Technical ability", communication: "Communication", leadership: "Leadership", problem_solving: "Problem solving", creativity: "Creativity", confidence: "Confidence" },
-    high_school_goal: { direction: "Clear direction", expertise: "Deep expertise", real_world: "Real-world experience", leadership: "Leadership", meaningful: "Meaningful experiences", combination: "A combination" },
-  };
-  const m = maps[questionId];
-  if (m && m[value]) return m[value];
-  return value;
+  return `You're already doing: ${labels("current_activities", acts).join(", ")}.`;
 }
 
 function budgetLabel(b) {
