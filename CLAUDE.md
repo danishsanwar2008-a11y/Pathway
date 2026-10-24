@@ -85,7 +85,14 @@ Every answer value is a tag. Quiz values, Explore filters, and database fields m
 
 Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap" / "Vertical roadmap"; the side drawer button is called **View**, its top says "Guides to get started" with a button to the Guides section; no "summer"/"essays" words between columns — instead a timeline dot ("You are here") plus a **See what's upcoming** button; "What you're already doing" loads from the quiz; "Get me ahead" lives in the Remix menu.
 
-**Still to build:** top nav (Research Tool / Guides dropdown / My Roadmap / Progress), Roadmap | Explore ECs tabs, Progress page (fun stats from real local data: ECs explored, added, started, done), Explore ECs nested dropdown filters + search + replace mode (`/explore?replace=<id>`), PDF export.
+**Built Oct 24, 2026 (batch 2):**
+- Nav (`src/components/Navbar.jsx`): Research Tool (scrolls to `#research`), Guides hover/tap dropdown (list in `src/lib/guides.js` — every guide is `ready: false` / "Soon" until the founder writes it; flip `ready` + set `href`), My Roadmap (roadmap if quiz done, else `#take-the-quiz`), Progress (`/progress`), mobile menu. Landing scrolls to `location.hash` on arrival.
+- Progress page (`src/pages/Progress.jsx`): stat cards, completion ring, ECs by year (planned/started/done), ECs explored over 14 days, stage mix — all from this device's data (`progressStats()` in `analytics.js`, events `ec_viewed`, `ec_added`, `ec_swapped`, `roadmap_node_opened` carry `ec_id`).
+- Roadmap | Explore ECs tabs (`src/components/ResearchTabs.jsx`) on both pages.
+- Explore ECs (`src/pages/Explore.jsx`): search bar, nested dropdown filters (`ExploreFilters.jsx`: Categories → each field opens its types; Budget, Time per week, Level, Format, Location dropdowns), active filter chips, mobile filter sheet. Add flow asks which year (suggested year preselected). Swap-back: `/explore?replace=<ecId>` shows "Replacing: … · Cancel", buttons read "Swap into my roadmap", swap keeps that year (`replaceNodeWithExperience`), then returns to the roadmap with Undo.
+- Categories in Explore currently come from the generic experience library; they'll expand to the full field/subfield taxonomy with the EC database.
+
+**Still to build:** PDF export; EC database + full filter taxonomy; landing search bar wired to the database; Guides pages (founder-written).
 
 Original agreed spec:
 
