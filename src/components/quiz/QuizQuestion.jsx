@@ -1,6 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, Lock } from "lucide-react";
+import { US_STATES } from "@/lib/quizData";
 
 const REASSURANCES = [
   "There's no wrong answer.",
@@ -9,21 +10,29 @@ const REASSURANCES = [
   "Pick what actually sounds interesting to you.",
 ];
 
+const PRIVACY_NOTE = "Please don't include names, your school, or other personal info.";
+
 export default function QuizQuestion({
   question,
   index,
   progressPercent,
   value,
+  answers = {},
+  under13 = false,
   notice,
   onAnswer,
+  onText,
+  onLocation,
   onContinue,
   onBack,
   canBack,
   isLast,
 }) {
   const isMulti = question.type === "multi";
+  const isText = question.type === "text";
   const maxSelect = isMulti ? question.maxSelect || 5 : 0;
-  const selected = isMulti ? value || [] : value;
+  const selected = isMulti ? (Array.isArray(value) ? value : []) : value;
+  const exclusive = isMulti ? [...(question.exclusive || []), "none"] : [];
   const noneSelected = isMulti && question.allowNone && selected.includes("none");
   const [limitMsg, setLimitMsg] = React.useState(false);
   const limitTimer = React.useRef(null);
@@ -40,11 +49,12 @@ export default function QuizQuestion({
   };
 
   const toggleMulti = (val) => {
-    if (val === "none") {
-      onAnswer(["none"]);
+    // "Nothing yet" / "Not sure yet" can't be combined with other picks.
+    if (exclusive.includes(val)) {
+      onAnswer(selected.includes(val) ? [] : [val]);
       return;
     }
-    let next = selected.filter((v) => v !== "none");
+    let next = selected.filter((v) => !exclusive.includes(v));
     if (next.includes(val)) {
       next = next.filter((v) => v !== val);
     } else if (next.length >= maxSelect) {
@@ -56,7 +66,20 @@ export default function QuizQuestion({
     onAnswer(next);
   };
 
-  const canContinue = isMulti ? selected.length > 0 : !!selected;
+  const canContinue = isText ? true : isMulti ? selected.length > 0 : !!selected;
+  const textValue = isText ? answers[question.id] || "" : "";
+
+  const subtitle = question.hint
+    ? question.hint
+    : isMulti
+      ? `Select up to ${maxSelect}.`
+      : REASSURANCES[index % REASSURANCES.length];
+
+  const fu = question.followupText;
+  const showFollowup = !!fu && !under13 && (fu.showWhen ? fu.showWhen(value) : true);
+
+  let continueLabel = isLast ? "Build My Roadmap" : "Continue";
+  if (isText && !textValue.trim() && !isLast) continueLabel = "Skip";
 
   return (
     <div className="min-h-screen flex flex-col">
@@ -70,7 +93,7 @@ export default function QuizQuestion({
               </span>
               {isMulti && (
                 <span className="text-xs font-semibold text-muted-foreground tabular-nums">
-                  {selected.length} / {maxSelect} selected
+                  {selected.filter((v) => !exclusive.includes(v)).length} / {maxSelect} selected
                 </span>
               )}
             </div>
@@ -107,77 +130,164 @@ export default function QuizQuestion({
               <h2 className="font-display text-2xl sm:text-3xl md:text-4xl font-semibold leading-tight text-balance mb-2">
                 {question.text}
               </h2>
-              {isMulti ? (
-                <p className="text-sm text-muted-foreground mb-6">Select up to {maxSelect}.</p>
-              ) : (
-                <p className="text-sm text-muted-foreground mb-6">
-                  {REASSURANCES[index % REASSURANCES.length]}
-                </p>
-              )}
+              <p className="text-sm text-muted-foreground mb-6">
+                {subtitle}
+                {isMulti && question.hint && !/up to/i.test(question.hint) ? ` Select up to ${maxSelect}.` : ""}
+              </p>
 
-              <div className={`grid gap-2.5 ${isMulti ? "sm:grid-cols-2" : ""}`}>
-                {question.options.map((opt, i) => {
-                  const isSelected = isMulti ? selected.includes(opt.value) : selected === opt.value;
-                  const isNone = opt.value === "none" || (question.noneLabel && opt.label === question.noneLabel);
-                  return (
+              {isText ? (
+                <div>
+                  <textarea
+                    value={textValue}
+                    onChange={(e) => onText?.(question.id, e.target.value.slice(0, question.maxLength || 1000))}
+                    placeholder={question.placeholder}
+                    rows={5}
+                    maxLength={question.maxLength || 1000}
+                    className="w-full rounded-2xl border border-border bg-card p-4 text-base leading-relaxed placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/50 focus:border-primary/40 resize-y"
+                  />
+                  <div className="mt-2 flex items-start justify-between gap-4 text-xs text-muted-foreground">
+                    <span className="flex items-center gap-1.5">
+                      <Lock size={12} /> {PRIVACY_NOTE}
+                    </span>
+                    <span className="tabular-nums flex-shrink-0">
+                      {textValue.length} / {question.maxLength || 1000}
+                    </span>
+                  </div>
+                </div>
+              ) : (
+                <div className={`grid gap-2.5 ${isMulti ? "sm:grid-cols-2" : ""}`}>
+                  {question.options.map((opt, i) => {
+                    const isSelected = isMulti ? selected.includes(opt.value) : selected === opt.value;
+                    const isWide = opt.value === "none" || exclusive.includes(opt.value);
+                    return (
+                      <motion.button
+                        key={opt.value}
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.04 * i + 0.08, duration: 0.28 }}
+                        onClick={() => (isMulti ? toggleMulti(opt.value) : onAnswer(opt.value))}
+                        aria-pressed={isSelected}
+                        className={`group relative text-left p-4 rounded-2xl border transition-all duration-200 ${
+                          isMulti
+                            ? isSelected
+                              ? "border-primary bg-accent/10 shadow-sm"
+                              : "border-border bg-card hover:border-primary/40 hover:shadow-md"
+                            : isSelected
+                              ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/20"
+                              : "border-border bg-card hover:border-primary/40 hover:shadow-md"
+                        } ${isMulti && isWide ? "sm:col-span-2" : ""}`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <span className="text-base font-medium pr-3">{opt.label}</span>
+                          <span
+                            className={`flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
+                              isMulti
+                                ? isSelected
+                                  ? "border-accent bg-accent text-accent-foreground"
+                                  : "border-border group-hover:border-primary/40"
+                                : isSelected
+                                  ? "border-primary-foreground/40 bg-primary-foreground/15"
+                                  : "border-border group-hover:border-primary/40"
+                            }`}
+                          >
+                            {isSelected && <Check size={12} strokeWidth={3} />}
+                          </span>
+                        </div>
+                      </motion.button>
+                    );
+                  })}
+                  {isMulti && question.allowNone && !question.options.some((o) => o.value === "none") && (
                     <motion.button
-                      key={opt.value}
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.04 * i + 0.08, duration: 0.28 }}
-                      onClick={() => (isMulti ? toggleMulti(opt.value) : onAnswer(opt.value))}
-                      className={`group relative text-left p-4 rounded-2xl border transition-all duration-200 ${
-                        isMulti
-                          ? isSelected
-                            ? "border-primary bg-accent/10 shadow-sm"
-                            : "border-border bg-card hover:border-primary/40 hover:shadow-md"
-                          : isSelected
-                            ? "border-primary bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                            : "border-border bg-card hover:border-primary/40 hover:shadow-md"
-                      } ${isNone ? "sm:col-span-2" : ""}`}
+                      transition={{ delay: 0.04 * question.options.length + 0.08 }}
+                      onClick={() => toggleMulti("none")}
+                      aria-pressed={noneSelected}
+                      className={`sm:col-span-2 text-left p-4 rounded-2xl border transition-all ${
+                        noneSelected ? "border-primary bg-accent/10 shadow-sm" : "border-border bg-card hover:border-primary/40"
+                      }`}
                     >
                       <div className="flex items-center justify-between">
-                        <span className="text-base font-medium pr-3">{opt.label}</span>
+                        <span className="text-base font-medium">{question.noneLabel || "Nothing yet"}</span>
                         <span
-                          className={`flex-shrink-0 w-5 h-5 rounded-full border-2 flex items-center justify-center transition-all ${
-                            isMulti
-                              ? isSelected
-                                ? "border-accent bg-accent text-accent-foreground"
-                                : "border-border group-hover:border-primary/40"
-                              : isSelected
-                                ? "border-primary-foreground/40 bg-primary-foreground/15"
-                                : "border-border group-hover:border-primary/40"
+                          className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
+                            noneSelected ? "border-accent bg-accent text-accent-foreground" : "border-border"
                           }`}
                         >
-                          {isSelected && <Check size={12} strokeWidth={3} />}
+                          {noneSelected && <Check size={12} strokeWidth={3} />}
                         </span>
                       </div>
                     </motion.button>
-                  );
-                })}
-                {isMulti && question.allowNone && !question.options.some((o) => o.value === "none") && (
-                  <motion.button
-                    initial={{ opacity: 0, y: 12 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 0.04 * question.options.length + 0.08 }}
-                    onClick={() => toggleMulti("none")}
-                    className={`sm:col-span-2 text-left p-4 rounded-2xl border transition-all ${
-                      noneSelected ? "border-primary bg-accent/10 shadow-sm" : "border-border bg-card hover:border-primary/40"
-                    }`}
+                  )}
+                </div>
+              )}
+
+              {/* Optional text box under the options (e.g. "Something else", "Tell us about it") */}
+              <AnimatePresence>
+                {showFollowup && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: "auto" }}
+                    exit={{ opacity: 0, height: 0 }}
+                    className="mt-5 overflow-hidden"
                   >
-                    <div className="flex items-center justify-between">
-                      <span className="text-base font-medium">{question.noneLabel || "Nothing yet"}</span>
-                      <span
-                        className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          noneSelected ? "border-accent bg-accent text-accent-foreground" : "border-border"
-                        }`}
-                      >
-                        {noneSelected && <Check size={12} strokeWidth={3} />}
-                      </span>
-                    </div>
-                  </motion.button>
+                    <label className="block text-sm font-medium mb-2">{fu.label}</label>
+                    <textarea
+                      value={answers[fu.id] || ""}
+                      onChange={(e) => onText?.(fu.id, e.target.value.slice(0, fu.maxLength || 600))}
+                      placeholder={fu.placeholder}
+                      rows={fu.maxLength && fu.maxLength <= 150 ? 1 : 3}
+                      maxLength={fu.maxLength || 600}
+                      className="w-full rounded-2xl border border-border bg-card p-3.5 text-base placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/50 focus:border-primary/40 resize-y"
+                    />
+                    <p className="mt-1.5 text-xs text-muted-foreground flex items-center gap-1.5">
+                      <Lock size={12} /> Optional. {PRIVACY_NOTE}
+                    </p>
+                  </motion.div>
                 )}
-              </div>
+              </AnimatePresence>
+
+              {/* Location: ZIP (13+, optional) or state (under 13, optional) */}
+              {question.location && (
+                <div className="mt-5 rounded-2xl border border-border bg-card/60 p-4">
+                  {under13 ? (
+                    <>
+                      <label htmlFor="quiz-state" className="block text-sm font-medium mb-2">
+                        Your state <span className="text-muted-foreground font-normal">(optional)</span>
+                      </label>
+                      <select
+                        id="quiz-state"
+                        value={answers.state || ""}
+                        onChange={(e) => onLocation?.("state", e.target.value)}
+                        className="w-full sm:w-48 rounded-xl border border-border bg-background px-3 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-ring/50"
+                      >
+                        <option value="">Select a state</option>
+                        {US_STATES.map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </>
+                  ) : (
+                    <>
+                      <label htmlFor="quiz-zip" className="block text-sm font-medium mb-2">
+                        ZIP code <span className="text-muted-foreground font-normal">(optional — helps us find local options)</span>
+                      </label>
+                      <input
+                        id="quiz-zip"
+                        inputMode="numeric"
+                        autoComplete="off"
+                        value={answers.zip || ""}
+                        onChange={(e) => onLocation?.("zip", e.target.value.replace(/\D/g, "").slice(0, 5))}
+                        placeholder="e.g. 77479"
+                        className="w-full sm:w-40 rounded-xl border border-border bg-background px-3 py-2.5 text-base tabular-nums focus:outline-none focus:ring-2 focus:ring-ring/50"
+                      />
+                    </>
+                  )}
+                  <p className="mt-2 text-xs text-muted-foreground">We never ask for your address.</p>
+                </div>
+              )}
 
               <AnimatePresence>
                 {limitMsg && (
@@ -217,7 +327,7 @@ export default function QuizQuestion({
                 : "bg-secondary text-muted-foreground/60 cursor-not-allowed"
             }`}
           >
-            {isLast ? "Build My Roadmap" : "Continue"} <ArrowRight size={16} />
+            {continueLabel} <ArrowRight size={16} />
           </button>
         </div>
       </div>
