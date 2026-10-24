@@ -1,12 +1,12 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, Palette, Target, ArrowRight } from "lucide-react";
+import { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, Palette, Target, Quote, ArrowRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 
-const ICONS = { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, Palette, Target };
+const ICONS = { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, Palette, Target, Quote };
 
 export default function Profile() {
   const navigate = useNavigate();
