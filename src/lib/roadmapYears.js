@@ -16,27 +16,47 @@ export function visibleYears(grade) {
   return years;
 }
 
-// Default year for an EC: spread stages across the visible years.
+// Default years: spread the roadmap across the visible years in stage order,
+// so every year gets something and earlier stages land in earlier years.
 // "Get me ahead" pulls everything earlier.
-export function defaultYearFor(stage, years, getAhead = false) {
-  if (years.length === 1) return years[0];
-  const rank = STAGE_RANK[stage] ?? 1;
-  let pos = (rank / 5) * (years.length - 1);
-  if (getAhead) pos = pos * 0.55;
-  const idx = Math.max(0, Math.min(years.length - 1, Math.round(pos)));
-  return years[idx];
+export function defaultPlacements(roadmap, years) {
+  const nodes = [...(roadmap?.nodes || [])].sort(
+    (a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0) || (a.order ?? 0) - (b.order ?? 0)
+  );
+  const n = nodes.length;
+  const Y = years.length;
+  const map = {};
+  nodes.forEach((node, i) => {
+    let idx = n <= 1 ? 0 : Math.floor((i * Y) / n);
+    if (roadmap?.getAhead) idx = Math.floor(idx * 0.6);
+    map[node.id] = years[Math.max(0, Math.min(Y - 1, idx))];
+  });
+  return map;
 }
 
 export function yearOf(node, roadmap, years) {
   const placed = roadmap?.placements?.[node.id];
   if (placed && years.includes(placed)) return placed;
-  return defaultYearFor(node.stage, years, !!roadmap?.getAhead);
+  return defaultPlacements(roadmap, years)[node.id] ?? years[0];
+}
+
+// Before a hand edit, lock every EC's current year so nothing else jumps around.
+export function freezePlacements(roadmap, years) {
+  const defaults = defaultPlacements(roadmap, years);
+  const placements = {};
+  for (const n of roadmap?.nodes || []) {
+    const placed = roadmap?.placements?.[n.id];
+    placements[n.id] = placed && years.includes(placed) ? placed : defaults[n.id] ?? years[0];
+  }
+  return { ...roadmap, placements };
 }
 
 export function nodesByYear(roadmap, years) {
   const map = Object.fromEntries(years.map((y) => [y, []]));
+  const defaults = defaultPlacements(roadmap, years);
   for (const n of roadmap?.nodes || []) {
-    const y = yearOf(n, roadmap, years);
+    const placed = roadmap?.placements?.[n.id];
+    const y = placed && years.includes(placed) ? placed : defaults[n.id] ?? years[0];
     (map[y] || map[years[0]]).push(n);
   }
   for (const y of years) map[y].sort((a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0));
