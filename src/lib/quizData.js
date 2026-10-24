@@ -1,11 +1,113 @@
-// Quiz data — 15 core questions + adaptive question definitions.
-// Each question has an id, text, type (single|multi), and options.
-// Adaptive questions are triggered by conditions on prior answers.
+// Quiz data — core questions + adaptive (branching) question definitions.
+// Multiple choice drives every branch. Free-text answers are optional, never
+// decide the path, and are hidden for under-13 users (guest mode).
+//
+// Question shape:
+//   id, text, type: "single" | "multi" | "text"
+//   maxSelect (multi), allowNone/noneLabel (multi), exclusive: [values] (multi)
+//   hint: subtitle under the question
+//   followupText: { id, label, placeholder, maxLength, showWhen?(value) } — optional text box under the options
+//   location: true — shows ZIP (13+) or state (under 13) under the options
+//   skipIf(ctx): core question is skipped when true (ctx = { under13 })
+//   condition(answers, ctx): adaptive question is inserted when true
+
+export const NOT_SURE = { value: "not_sure", label: "Not sure yet" };
+
+// Subfields for each field the student can pick. Values become tags shared
+// with the Explore filters and (later) the EC database.
+export const FIELD_SUBFIELDS = {
+  engineering_tech: {
+    label: "Engineering / Technology",
+    options: [
+      { value: "coding", label: "Coding / software" },
+      { value: "physical_building", label: "Physical building" },
+      { value: "design_cad", label: "Design / CAD" },
+      { value: "robotics", label: "Robotics" },
+      { value: "space_aerospace", label: "Space / aerospace" },
+      { value: "electronics", label: "Electronics" },
+      { value: "eng_research", label: "Research" },
+    ],
+  },
+  medicine_health: {
+    label: "Medicine / Health",
+    options: [
+      { value: "patient_care", label: "Patient care" },
+      { value: "medical_research", label: "Medical research" },
+      { value: "public_health", label: "Public health" },
+      { value: "neuro_psych", label: "Neuroscience / psychology" },
+      { value: "biotech_genetics", label: "Biotech / genetics" },
+      { value: "sports_medicine", label: "Sports medicine" },
+    ],
+  },
+  business_entrepreneurship: {
+    label: "Business / Entrepreneurship",
+    options: [
+      { value: "starting", label: "Starting something" },
+      { value: "selling", label: "Selling" },
+      { value: "marketing", label: "Marketing" },
+      { value: "investing_finance", label: "Investing / finance" },
+      { value: "leading_team", label: "Leading a team" },
+      { value: "economics", label: "Economics" },
+    ],
+  },
+  law_politics: {
+    label: "Law / Public Policy",
+    options: [
+      { value: "debate_speech", label: "Debate / speech" },
+      { value: "mock_trial_law", label: "Mock trial / law" },
+      { value: "government_politics", label: "Government / politics" },
+      { value: "model_un", label: "Model UN / international" },
+      { value: "advocacy", label: "Advocacy" },
+    ],
+  },
+  science_research: {
+    label: "Science / Research",
+    options: [
+      { value: "biology", label: "Biology" },
+      { value: "chemistry", label: "Chemistry" },
+      { value: "physics", label: "Physics" },
+      { value: "earth_environment", label: "Earth / environment" },
+      { value: "astronomy", label: "Astronomy" },
+      { value: "math", label: "Math" },
+      { value: "psych_social", label: "Psychology / social science" },
+    ],
+  },
+  arts_design: {
+    label: "Arts / Design",
+    options: [
+      { value: "visual_art", label: "Visual art" },
+      { value: "graphic_digital", label: "Graphic / digital design" },
+      { value: "music", label: "Music" },
+      { value: "theater_performance", label: "Theater / performance" },
+      { value: "film_photo", label: "Film / photography" },
+      { value: "architecture", label: "Architecture" },
+      { value: "fashion", label: "Fashion" },
+    ],
+  },
+  media_communications: {
+    label: "Media / Communications",
+    options: [
+      { value: "journalism_writing", label: "Journalism / writing" },
+      { value: "film_video", label: "Film / video" },
+      { value: "podcasting", label: "Podcasting" },
+      { value: "social_content", label: "Social media / content" },
+      { value: "public_speaking", label: "Public speaking" },
+      { value: "marketing_pr", label: "Marketing / PR" },
+    ],
+  },
+};
+
+export const US_STATES = [
+  "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL", "IN", "IA", "KS",
+  "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC",
+  "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
+];
 
 export const CORE_QUESTIONS = [
   {
     id: "grade",
     text: "What grade are you in?",
+    hint: "There's no wrong answer.",
     type: "single",
     options: [
       { value: "8", label: "8th or younger" },
@@ -18,6 +120,7 @@ export const CORE_QUESTIONS = [
   {
     id: "certainty",
     text: "How certain are you about what you want to pursue after high school?",
+    hint: "You don't need to know yet.",
     type: "single",
     options: [
       { value: "exact", label: "I know exactly" },
@@ -49,7 +152,8 @@ export const CORE_QUESTIONS = [
   {
     id: "satisfying",
     text: "What sounds most satisfying to you?",
-    type: "single",
+    type: "multi",
+    maxSelect: 3,
     options: [
       { value: "building", label: "Building something" },
       { value: "solving", label: "Solving something difficult" },
@@ -63,7 +167,8 @@ export const CORE_QUESTIONS = [
   {
     id: "environment",
     text: "Where would you most enjoy spending your time?",
-    type: "single",
+    type: "multi",
+    maxSelect: 2,
     options: [
       { value: "lab", label: "Laboratory / research" },
       { value: "workshop", label: "Workshop / building" },
@@ -75,20 +180,9 @@ export const CORE_QUESTIONS = [
     ],
   },
   {
-    id: "learning_style",
-    text: "How do you prefer to learn?",
-    type: "single",
-    options: [
-      { value: "doing", label: "Doing" },
-      { value: "reading", label: "Reading / research" },
-      { value: "mentor", label: "Working with a mentor" },
-      { value: "team", label: "Working with a team" },
-      { value: "mix", label: "A mix" },
-    ],
-  },
-  {
     id: "competition",
     text: "How do you feel about competition?",
+    hint: "Be honest — this helps us build a better path.",
     type: "single",
     options: [
       { value: "love", label: "I love it" },
@@ -101,6 +195,7 @@ export const CORE_QUESTIONS = [
   {
     id: "join_create",
     text: "Would you rather join something established or create something of your own?",
+    hint: "There's no wrong answer.",
     type: "single",
     options: [
       { value: "join", label: "Join" },
@@ -112,7 +207,8 @@ export const CORE_QUESTIONS = [
   {
     id: "develop",
     text: "What do you most want to develop?",
-    type: "single",
+    type: "multi",
+    maxSelect: 2,
     options: [
       { value: "technical", label: "Technical ability" },
       { value: "communication", label: "Communication" },
@@ -125,7 +221,8 @@ export const CORE_QUESTIONS = [
   {
     id: "experience_type",
     text: "What kind of experience sounds most exciting?",
-    type: "single",
+    type: "multi",
+    maxSelect: 2,
     options: [
       { value: "local_hands_on", label: "Local hands-on opportunity" },
       { value: "internship", label: "Internship" },
@@ -139,6 +236,7 @@ export const CORE_QUESTIONS = [
   {
     id: "weekly_hours",
     text: "How much time can you realistically commit each week?",
+    hint: "Be realistic — you can change this later.",
     type: "single",
     options: [
       { value: "1-2", label: "1–2 hours" },
@@ -150,6 +248,7 @@ export const CORE_QUESTIONS = [
   {
     id: "budget",
     text: "How much could you realistically spend on a single opportunity?",
+    hint: "You can change this later.",
     type: "single",
     options: [
       { value: "free", label: "Free only" },
@@ -161,24 +260,11 @@ export const CORE_QUESTIONS = [
     ],
   },
   {
-    id: "priority",
-    text: "What should we prioritize when recommending opportunities?",
-    type: "single",
-    options: [
-      { value: "location", label: "Location" },
-      { value: "cost", label: "Cost" },
-      { value: "time", label: "Time" },
-      { value: "hands_on", label: "Hands-on experience" },
-      { value: "competition", label: "Competition" },
-      { value: "research", label: "Research" },
-      { value: "leadership", label: "Leadership" },
-      { value: "exploration", label: "Exploration" },
-    ],
-  },
-  {
     id: "travel",
     text: "How far are you willing to travel?",
+    hint: "We use this to find realistic local options.",
     type: "single",
+    location: true,
     options: [
       { value: "local", label: "Local" },
       { value: "nearby", label: "Nearby" },
@@ -188,43 +274,48 @@ export const CORE_QUESTIONS = [
     ],
   },
   {
-    id: "high_school_goal",
-    text: "What do you hope high school gives you?",
-    type: "single",
-    options: [
-      { value: "direction", label: "Clear direction" },
-      { value: "expertise", label: "Deep expertise" },
-      { value: "real_world", label: "Real-world experience" },
-      { value: "leadership", label: "Leadership" },
-      { value: "meaningful", label: "Meaningful experiences" },
-      { value: "combination", label: "A combination" },
-    ],
+    id: "hs_vision",
+    text: "If high school went perfectly, what would you have built, done, or become known for?",
+    hint: "Optional — dream big. Skip it if you're not sure.",
+    type: "text",
+    placeholder: "e.g. I'd have built a rocket that actually flew, or started a tutoring program at my school…",
+    maxLength: 1000,
+    skipIf: (ctx) => !!ctx?.under13,
   },
 ];
 
-// Adaptive questions — shown based on prior answers. Each has a condition function.
+const FOCUSED = ["exact", "general"];
+const EXPLORING = ["none", "exploring", "several"];
+const realActivities = (a) => (a.current_activities || []).filter((v) => v !== "none");
+
+// Adaptive questions — inserted right after the question whose answer triggers them.
 export const ADAPTIVE_QUESTIONS = [
   {
     id: "adp_direction",
     text: "Which field is closest to the direction you have in mind?",
-    type: "single",
-    condition: (a) => ["exact", "general"].includes(a.certainty),
+    hint: "Be honest — this helps us build a better path.",
+    type: "multi",
+    maxSelect: 2,
+    condition: (a) => FOCUSED.includes(a.certainty),
     options: [
-      { value: "engineering_tech", label: "Engineering / Technology" },
-      { value: "medicine_health", label: "Medicine / Health" },
-      { value: "business_entrepreneurship", label: "Business / Entrepreneurship" },
-      { value: "law_politics", label: "Law / Public Policy" },
-      { value: "science_research", label: "Science / Research" },
-      { value: "arts_design", label: "Arts / Design" },
-      { value: "media_communications", label: "Media / Communications" },
+      ...Object.entries(FIELD_SUBFIELDS).map(([value, f]) => ({ value, label: f.label })),
       { value: "other", label: "Something else" },
     ],
+    followupText: {
+      id: "adp_direction_other",
+      label: "What field?",
+      placeholder: "e.g. Agriculture, architecture, sports science…",
+      maxLength: 120,
+      showWhen: (v) => Array.isArray(v) && v.includes("other"),
+    },
   },
   {
     id: "adp_explore_try",
     text: "What would you be most willing to try for one month just to see if you like it?",
-    type: "single",
-    condition: (a) => ["none", "exploring", "several"].includes(a.certainty),
+    hint: "Be honest — this helps us build a better path.",
+    type: "multi",
+    maxSelect: 2,
+    condition: (a) => EXPLORING.includes(a.certainty),
     options: [
       { value: "building", label: "Building something with my hands" },
       { value: "coding", label: "Coding something small" },
@@ -235,74 +326,76 @@ export const ADAPTIVE_QUESTIONS = [
       { value: "starting", label: "Starting something small" },
     ],
   },
+  // One subfield question per chosen field (up to 2).
+  ...Object.entries(FIELD_SUBFIELDS).map(([field, f]) => ({
+    id: `adp_sub_${field}`,
+    field,
+    text: `Within ${f.label}, what pulls you in most?`,
+    hint: "Pick up to 2.",
+    type: "multi",
+    maxSelect: 2,
+    exclusive: [NOT_SURE.value],
+    condition: (a) => FOCUSED.includes(a.certainty) && Array.isArray(a.adp_direction) && a.adp_direction.includes(field),
+    options: [...f.options, NOT_SURE],
+  })),
   {
-    id: "adp_engineering_focus",
-    text: "Which sounds more interesting to you?",
+    id: "adp_barrier",
+    text: "What's held you back so far?",
+    hint: "No judgment — this shapes your first step.",
     type: "single",
-    condition: (a) => {
-      const engSignal = a.environment === "workshop" || a.environment === "computer" || a.satisfying === "building";
-      return engSignal && a.certainty !== "none";
-    },
+    condition: (a) => Array.isArray(a.current_activities) && realActivities(a).length <= 2,
     options: [
-      { value: "coding", label: "Coding" },
-      { value: "physical_building", label: "Physical building" },
-      { value: "design_cad", label: "Design / CAD" },
-      { value: "research", label: "Research" },
-      { value: "robotics", label: "Robotics" },
-      { value: "space_aerospace", label: "Space / aerospace" },
-    ],
-  },
-  {
-    id: "adp_business_focus",
-    text: "Which sounds more exciting to you?",
-    type: "single",
-    condition: (a) => {
-      const busSignal = a.environment === "business" || a.satisfying === "leading" || a.develop === "leadership";
-      return busSignal && a.certainty !== "none";
-    },
-    options: [
-      { value: "starting", label: "Starting something" },
-      { value: "selling", label: "Selling something" },
-      { value: "marketing", label: "Marketing" },
-      { value: "investing", label: "Investing" },
-      { value: "leading_team", label: "Leading a team" },
+      { value: "no_idea", label: "I didn't know where to start" },
+      { value: "no_time", label: "Not enough time" },
+      { value: "nothing_at_school", label: "Nothing at my school interests me" },
+      { value: "cost", label: "Cost" },
+      { value: "havent_tried", label: "I just haven't tried yet" },
     ],
   },
   {
     id: "adp_deepen",
-    text: "What are you already doing that you'd like to go deeper into?",
+    text: "What do you want to do with what you're already doing?",
+    hint: "There's no wrong answer.",
     type: "single",
-    condition: (a) => {
-      const acts = a.current_activities || [];
-      return acts.length >= 3 && !acts.includes("none");
-    },
+    condition: (a) => realActivities(a).length >= 3,
     options: [
-      { value: "same_area", label: "Go deeper in what I'm already doing" },
-      { value: "adjacent", label: "Try something adjacent to it" },
+      { value: "same_area", label: "Go deeper in it" },
+      { value: "adjacent", label: "Try something related" },
       { value: "different", label: "Try something totally different" },
       { value: "unsure", label: "Not sure" },
     ],
+    followupText: {
+      id: "adp_deepen_text",
+      label: "Tell us about the activity you care most about (optional)",
+      placeholder: "What is it, what do you do there, what do you like about it?",
+      maxLength: 600,
+    },
   },
 ];
 
-// Returns the full ordered list of questions to ask, including adaptive ones inserted
-// after the relevant core question. Avoids duplicates and respects conditions.
-export function buildQuizSequence(answers = {}) {
-  const sequence = [];
-  for (const q of CORE_QUESTIONS) {
-    sequence.push(q);
-    // Insert adaptive questions whose condition is met by answers so far
-    for (const adp of ADAPTIVE_QUESTIONS) {
-      if (adp.condition(answers) && !sequence.some((s) => s.id === adp.id)) {
-        sequence.push(adp);
-      }
-    }
+export const ALL_QUESTIONS = [...CORE_QUESTIONS, ...ADAPTIVE_QUESTIONS];
+
+export function isCoreSkipped(q, ctx) {
+  return typeof q.skipIf === "function" && q.skipIf(ctx);
+}
+
+export function activeCoreQuestions(ctx) {
+  return CORE_QUESTIONS.filter((q) => !isCoreSkipped(q, ctx));
+}
+
+// Label lookup for any question/value (used by the profile and explanations).
+export function optionLabel(questionId, value) {
+  const q = ALL_QUESTIONS.find((x) => x.id === questionId);
+  const opt = q?.options?.find((o) => o.value === value);
+  if (opt) return opt.label;
+  if (value === "none") return "Nothing yet";
+  return value;
+}
+
+export function subfieldLabel(value) {
+  for (const f of Object.values(FIELD_SUBFIELDS)) {
+    const opt = f.options.find((o) => o.value === value);
+    if (opt) return opt.label;
   }
-  // Add any adaptive questions not yet inserted (condition met by final answers)
-  for (const adp of ADAPTIVE_QUESTIONS) {
-    if (adp.condition(answers) && !sequence.some((s) => s.id === adp.id)) {
-      sequence.push(adp);
-    }
-  }
-  return sequence;
+  return value;
 }
