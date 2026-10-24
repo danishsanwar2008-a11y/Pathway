@@ -1,9 +1,9 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Eye, Plus, Check, Sparkles } from "lucide-react";
+import { Eye, Plus, Check, Sparkles, ArrowRightLeft } from "lucide-react";
 import { formatCost } from "@/lib/explanationGenerator";
 
-export default function ExploreCard({ exp, fieldLabel, levelLabel, fitReason, added, onView, onAdd, index = 0 }) {
+export default function ExploreCard({ exp, fieldLabel, levelLabel, fitReason, added, onView, onAdd, index = 0, swapMode = false }) {
   const format = exp.onlineAvailable ? (exp.travelRequired === "none" ? "Online" : "Hybrid") : "In person";
   return (
     <motion.div
@@ -55,7 +55,11 @@ export default function ExploreCard({ exp, fieldLabel, levelLabel, fitReason, ad
         >
           {added ? (
             <>
-              <Check size={14} /> On my roadmap
+              <Check size={14} /> On your roadmap
+            </>
+          ) : swapMode ? (
+            <>
+              <ArrowRightLeft size={14} /> Swap into my roadmap
             </>
           ) : (
             <>
