@@ -5,14 +5,14 @@
 import React from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { SearchX, ArrowRight, Search, SlidersHorizontal, X, ArrowRightLeft, Check } from "lucide-react";
+import { SearchX, ArrowRight, Search, X, ArrowRightLeft, Check } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ResearchTabs from "@/components/ResearchTabs";
-import ExploreFilters from "@/components/explore/ExploreFilters";
+import ExploreFilters, { EMPTY_FILTERS, SIMPLE_GROUPS, COST_OPTIONS } from "@/components/explore/ExploreFilters";
+import { FIELDS, EXPERIENCE_TYPES_FILTER } from "@/lib/taxonomy";
 import ExploreCard from "@/components/explore/ExploreCard";
 import AddToRoadmapModal from "@/components/explore/AddToRoadmapModal";
 import NodeDetailPanel from "@/components/roadmap/NodeDetailPanel";
-import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { EXPERIENCE_TYPES, FIELD_LABELS, LEVEL_LABELS } from "@/lib/experienceLibrary";
 import { parseConstraints, scoreExperiences, addExperienceToRoadmap, replaceNodeWithExperience } from "@/lib/recommendationEngine";
 import { fitSummary } from "@/lib/explanationGenerator";
@@ -90,24 +90,8 @@ export default function Explore() {
 
   const onRoadmapIds = React.useMemo(() => new Set((roadmap?.nodes || []).map((n) => n.id)), [roadmap]);
 
-  const categories = React.useMemo(() => {
-    const byCat = {};
-    for (const e of EXPERIENCE_TYPES) {
-      byCat[e.category] = byCat[e.category] || { count: 0, types: {} };
-      byCat[e.category].count++;
-      byCat[e.category].types[e.subCategory] = (byCat[e.category].types[e.subCategory] || 0) + 1;
-    }
-    return Object.entries(FIELD_LABELS)
-      .filter(([v]) => byCat[v])
-      .map(([value, label]) => ({
-        value,
-        label,
-        count: byCat[value].count,
-        types: Object.entries(byCat[value].types)
-          .sort((a, b) => a[0].localeCompare(b[0]))
-          .map(([t, count]) => ({ value: `${value}::${t}`, label: t, count })),
-      }));
-  }, []);
+  // How many ECs match one filter option on its own (drives counts and "Soon").
+  const countOf = React.useCallback((partial) => EXPERIENCE_TYPES.filter((e) => matches(e, { ...EMPTY_FILTERS, ...partial }, "")).length, []);
 
   const q = query.trim().toLowerCase();
   const ranked = React.useMemo(
@@ -119,13 +103,18 @@ export default function Explore() {
   );
   const results = ranked.filter((e) => matches(e, filters, q));
 
+  const optLabel = (key, v) => SIMPLE_GROUPS.find((g) => g.key === key)?.options.find((o) => o[0] === v)?.[1] || v;
+  const allSubfields = FIELDS.flatMap((f) => f.subfields);
   const activeChips = [
-    ...filters.fields.map((v) => ({ key: "fields", v, label: FIELD_LABELS[v] })),
-    ...filters.types.map((v) => ({ key: "types", v, label: v.split("::")[1] })),
-    ...(filters.cost ? [{ key: "cost", v: filters.cost, label: GROUPS[0].options.find((o) => o[0] === filters.cost)[1] }] : []),
-    ...(filters.time ? [{ key: "time", v: filters.time, label: GROUPS[1].options.find((o) => o[0] === filters.time)[1] }] : []),
-    ...["level", "format", "location"].flatMap((k) =>
-      filters[k].map((v) => ({ key: k, v, label: GROUPS.find((g) => g.key === k).options.find((o) => o[0] === v)[1] }))
+    ...filters.fields.map((v) => ({ key: "fields", v, label: FIELDS.find((f) => f.key === v)?.label })),
+    ...filters.subfields.map((v) => ({ key: "subfields", v, label: allSubfields.find((s) => s.key === v)?.label })),
+    ...filters.types.map((v) => ({ key: "types", v, label: EXPERIENCE_TYPES_FILTER.find((t) => t.key === v)?.label })),
+    ...(filters.cost ? [{ key: "cost", v: filters.cost, label: COST_OPTIONS.find((o) => o[0] === filters.cost)[1] }] : []),
+    ...(filters.aid ? [{ key: "aid", v: true, label: "Financial aid" }] : []),
+    ...(filters.stipend ? [{ key: "stipend", v: true, label: "Pays a stipend" }] : []),
+    ...(filters.time ? [{ key: "time", v: filters.time, label: optLabel("time", filters.time) }] : []),
+    ...["grade", "season", "format", "location", "application", "team", "level"].flatMap((k) =>
+      filters[k].map((v) => ({ key: k, v, label: k === "grade" ? `${optLabel(k, v)} grade` : optLabel(k, v) }))
     ),
   ];
 
@@ -133,10 +122,12 @@ export default function Explore() {
   const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 4) : [];
   const rest = results.filter((e) => !recommended.includes(e));
 
-  const toggle = (key, value) =>
-    setFilters((f) => ({ ...f, [key]: f[key].includes(value) ? f[key].filter((x) => x !== value) : [...f[key], value] }));
-  const setOne = (key, value) => setFilters((f) => ({ ...f, [key]: value }));
-  const removeChip = (c) => (c.key === "cost" || c.key === "time" ? setOne(c.key, null) : toggle(c.key, c.v));
+  const removeChip = (c) =>
+    setFilters((f) => {
+      if (c.key === "cost" || c.key === "time") return { ...f, [c.key]: null };
+      if (c.key === "aid" || c.key === "stipend") return { ...f, [c.key]: false };
+      return { ...f, [c.key]: f[c.key].filter((x) => x !== c.v) };
+    });
 
   const suggestedYearFor = (exp) => {
     if (years.length === 1) return years[0];
