@@ -1007,3 +1007,19 @@ export function swapNodeInRoadmap(answers, roadmap, nodeId, replacementId, overr
   delete status[nodeId];
   return { ...next, placements, status };
 }
+
+// Explore ECs "swap back": replace a roadmap EC with ANY chosen experience,
+// keeping the old EC's year (the student picked it on purpose).
+export function replaceNodeWithExperience(roadmap, nodeId, experienceId, year = null) {
+  const exp = getExperienceById(experienceId);
+  const old = roadmap.nodes.find((n) => n.id === nodeId);
+  if (!exp || !old || roadmap.nodes.some((n) => n.id === exp.id)) return roadmap;
+  const nodes = roadmap.nodes.map((n) => (n.id === nodeId ? { ...nodeFields(exp, n.branch), order: n.order } : n));
+  const branches = (roadmap.branches || []).map((b) => ({ ...b, nodeIds: b.nodeIds.map((id) => (id === nodeId ? exp.id : id)) }));
+  const placements = { ...(roadmap.placements || {}) };
+  delete placements[nodeId];
+  if (year) placements[exp.id] = year;
+  const status = { ...(roadmap.status || {}) };
+  delete status[nodeId];
+  return { ...roadmap, nodes, branches, placements, status };
+}
