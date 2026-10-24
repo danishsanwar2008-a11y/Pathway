@@ -176,7 +176,10 @@ export default function Quiz() {
     if (under13) {
       ["hs_vision", "adp_direction_other", "adp_deepen_text", "zip", "activity_names"].forEach((k) => delete answers[k]);
     }
+    answers.quiz_date = new Date().toISOString();
     finalSession = { ...finalSession, answers };
+    // A new quiz resets the activity organizer so it re-seeds from these answers.
+    storage.setActivities(null);
     track(EVENTS.QUIZ_COMPLETED, { questions_answered: finalSession.sequenceIds.length });
     setSession({ ...finalSession, completed: true });
     setLoading(true);
