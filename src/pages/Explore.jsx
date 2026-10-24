@@ -176,9 +176,6 @@ export default function Explore() {
     />
   );
 
-  const filterPanel = (
-    <ExploreFilters categories={categories} groups={GROUPS} filters={filters} onToggle={toggle} onSet={setOne} onClear={() => setFilters(EMPTY)} />
-  );
 
   return (
     <div className="min-h-screen bg-background">
@@ -208,7 +205,7 @@ export default function Explore() {
         )}
 
         {/* Search */}
-        <div className="flex gap-2 mb-6">
+        <div className="flex gap-2 mb-4">
           <div className="relative flex-1">
             <Search size={18} className="absolute left-4 top-1/2 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -224,17 +221,12 @@ export default function Explore() {
               </button>
             )}
           </div>
-          <button
-            onClick={() => setMobileFilters(true)}
-            className="lg:hidden inline-flex items-center gap-2 h-14 px-5 rounded-full border border-border bg-card text-sm font-medium"
-          >
-            <SlidersHorizontal size={16} /> Filters{activeChips.length ? ` (${activeChips.length})` : ""}
-          </button>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-[290px_minmax(0,1fr)] items-start">
-          <div className="hidden lg:block sticky top-24">{filterPanel}</div>
+        {/* Filters: one horizontal row of dropdowns above the ECs */}
+        <ExploreFilters filters={filters} setFilters={setFilters} countOf={countOf} />
 
+        <div>
           <div className="min-w-0">
             {/* Active filters */}
             {activeChips.length > 0 && (
@@ -248,7 +240,7 @@ export default function Explore() {
                     {c.label} <X size={12} />
                   </button>
                 ))}
-                <button onClick={() => setFilters(EMPTY)} className="text-xs text-muted-foreground hover:text-foreground ml-1">
+                <button onClick={() => setFilters(EMPTY_FILTERS)} className="text-xs text-muted-foreground hover:text-foreground ml-1">
                   Clear all
                 </button>
               </div>
@@ -264,7 +256,7 @@ export default function Explore() {
                 {recommended.length > 0 && (
                   <section className="mb-10">
                     <h2 className="font-display text-2xl mb-4">Recommended for you</h2>
-                    <div className="grid md:grid-cols-2 gap-4">{recommended.map(card)}</div>
+                    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{recommended.map(card)}</div>
                   </section>
                 )}
                 <section>
@@ -274,28 +266,13 @@ export default function Explore() {
                       {narrowing ? results.length : rest.length} EC{(narrowing ? results.length : rest.length) === 1 ? "" : "s"}
                     </span>
                   </div>
-                  <div className="grid md:grid-cols-2 gap-4">{rest.map(card)}</div>
+                  <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{rest.map(card)}</div>
                 </section>
               </>
             )}
           </div>
         </div>
       </div>
-
-      {/* Mobile filters */}
-      <Sheet open={mobileFilters} onOpenChange={setMobileFilters}>
-        <SheetContent side="right" className="w-full sm:max-w-sm overflow-y-auto p-0">
-          <SheetHeader className="px-5 pt-5 pb-3 text-left">
-            <SheetTitle className="font-display text-2xl font-normal">Filters</SheetTitle>
-          </SheetHeader>
-          <div className="px-4 pb-6">{filterPanel}</div>
-          <div className="sticky bottom-0 bg-background border-t border-border p-4">
-            <button onClick={() => setMobileFilters(false)} className="w-full rounded-full bg-foreground text-background py-3 text-sm font-medium">
-              Show {results.length} EC{results.length === 1 ? "" : "s"}
-            </button>
-          </div>
-        </SheetContent>
-      </Sheet>
 
       {/* Added confirmation */}
       <AnimatePresence>
