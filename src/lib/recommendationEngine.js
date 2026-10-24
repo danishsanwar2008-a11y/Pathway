@@ -5,6 +5,7 @@
 
 import { EXPERIENCE_TYPES, STAGES, BUDGET_TIERS, getExperienceById } from "./experienceLibrary";
 import { generateWhyOrder } from "./explanationGenerator";
+import { subfieldLabel } from "./quizData";
 
 // ---- Tag conversion ----
 // Answers may be strings (older saved quizzes) or arrays (current multi-select
@@ -718,6 +719,12 @@ const EXPLORER_DOMAINS = [
 ];
 
 function deriveDirection(tags) {
+  const fieldLabels = (tags.directionFields || []).map((f) => DIRECTION_FIELD_LABELS[f]).filter(Boolean);
+  if (fieldLabels.length) {
+    const subs = (tags.subfields || []).slice(0, 2).map(subfieldLabel);
+    const base = fieldLabels.join(" + ");
+    return subs.length ? `${base} · ${subs.join(", ")}` : base;
+  }
   if (tags.directionField && DIRECTION_FIELD_LABELS[tags.directionField]) {
     return DIRECTION_FIELD_LABELS[tags.directionField];
   }
