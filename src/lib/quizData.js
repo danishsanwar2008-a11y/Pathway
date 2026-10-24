@@ -137,6 +137,8 @@ export const CORE_QUESTIONS = [
     maxSelect: 5,
     allowNone: true,
     noneLabel: "Nothing yet",
+    // Optional: name each selected activity (13+). Feeds "What you're already doing" on the roadmap.
+    activityNames: true,
     options: [
       { value: "sports", label: "Sports" },
       { value: "clubs", label: "Clubs" },
