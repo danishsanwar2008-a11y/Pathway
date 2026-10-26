@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const ROWS = [
-  ["Thousands of listings to sort through", "A focused set chosen for you"],
+  ["Thousands of listings to sort through", "A focused set of activities chosen for you!"],
   ["Same results for everyone", "Built from your background and goals"],
   ["No order", "A clear sequence: foundation → signature"],
   ["You figure out the next step", "Your next step is always shown"],
