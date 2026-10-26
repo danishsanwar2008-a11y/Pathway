@@ -1,7 +1,8 @@
 import { Toaster } from "@/components/ui/toaster"
 import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { lazy, Suspense } from 'react';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import ScrollToTop from './components/ScrollToTop';
 // Add page imports here
@@ -36,6 +37,22 @@ const AppRoutes = () => {
   );
 };
 
+// Agentation UI-feedback toolbar, development only. Loaded lazily so it is
+// left out of the production bundle entirely.
+const Agentation = import.meta.env.DEV
+  ? lazy(() => import('agentation').then((m) => ({ default: m.Agentation })))
+  : null;
+
+// Re-renders on route changes so annotations follow the current page.
+const DevToolbar = () => {
+  useLocation();
+  return (
+    <Suspense fallback={null}>
+      <Agentation endpoint="http://localhost:4747" />
+    </Suspense>
+  );
+};
+
 
 function App() {
   return (
@@ -43,6 +60,7 @@ function App() {
       <Router>
         <ScrollToTop />
         <AppRoutes />
+        {Agentation && <DevToolbar />}
       </Router>
       <Toaster />
     </QueryClientProvider>
