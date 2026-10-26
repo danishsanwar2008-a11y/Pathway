@@ -33,15 +33,7 @@ export function track(eventName, properties = {}) {
   const q = getQueue();
   q.push(event);
   persistQueue(q);
-
-  // Fire-and-forget to analytics backend if available
-  try {
-    if (window.base44?.analytics?.track) {
-      window.base44.analytics.track({ eventName, properties: sanitize(properties) });
-    }
-  } catch {
-    /* noop */
-  }
+  // Later: also send to an aggregate analytics backend (PostHog / Plausible).
 }
 
 function sanitize(props) {
