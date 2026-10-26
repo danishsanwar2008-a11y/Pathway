@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { Check, Pause, Play } from "lucide-react";
-import { base44 } from "@/api/base44Client";
+import { count as countOpportunities, featured } from "@/api/db";
 import { stageLabel } from "@/lib/searchUtils";
 
 const TRUST_LINES = [
@@ -44,20 +44,14 @@ export default function CredibilityPanel() {
   React.useEffect(() => {
     let cancelled = false;
     (async () => {
-      const page = await base44.entities.Opportunity.filter(
-        { active: true },
-        {
-          limit: 30,
-          fields: ["name", "category", "sub_category", "description", "source", "online_available", "location", "stage", "opportunity_type", "official_url"],
-        }
-      );
+      const page = await featured(30);
       if (cancelled) return;
-      const complete = (page.items || [])
+      const complete = page
         .filter((o) => o.description && o.stage && o.category)
         .sort((a, b) => (b.opportunity_type === "named_opportunity" ? 1 : 0) - (a.opportunity_type === "named_opportunity" ? 1 : 0));
       setItems(complete.slice(0, 5));
     })();
-    base44.entities.Opportunity.count({ active: true }).then((c) => {
+    countOpportunities().then((c) => {
       if (!cancelled) setCount(c);
     });
     return () => {

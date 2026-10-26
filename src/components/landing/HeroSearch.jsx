@@ -2,8 +2,8 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
-import { base44 } from "@/api/base44Client";
-import { escapeRe, stageLabel } from "@/lib/searchUtils";
+import { searchOpportunities } from "@/api/db";
+import { stageLabel } from "@/lib/searchUtils";
 
 const PLACEHOLDERS = [
   'Search an activity — try "robotics"',
@@ -42,19 +42,7 @@ export default function HeroSearch() {
       setResults(null);
       return;
     }
-    const re = escapeRe(q);
-    const page = await base44.entities.Opportunity.filter(
-      {
-        active: true,
-        $or: [
-          { name: { $regex: re, $options: "i" } },
-          { category: { $regex: re, $options: "i" } },
-          { sub_category: { $regex: re, $options: "i" } },
-        ],
-      },
-      { limit: 6 }
-    );
-    setResults(page.items || []);
+    setResults(await searchOpportunities(q, { limit: 6 }));
   };
 
   const onChange = (e) => {

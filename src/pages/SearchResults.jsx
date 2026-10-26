@@ -3,8 +3,8 @@ import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import { base44 } from "@/api/base44Client";
-import { escapeRe, stageLabel } from "@/lib/searchUtils";
+import { searchOpportunities } from "@/api/db";
+import { stageLabel } from "@/lib/searchUtils";
 
 export default function SearchResults() {
   const navigate = useNavigate();
@@ -18,19 +18,8 @@ export default function SearchResults() {
         setResults([]);
         return;
       }
-      const re = escapeRe(q);
-      const page = await base44.entities.Opportunity.filter(
-        {
-          active: true,
-          $or: [
-            { name: { $regex: re, $options: "i" } },
-            { category: { $regex: re, $options: "i" } },
-            { sub_category: { $regex: re, $options: "i" } },
-          ],
-        },
-        { limit: 50 }
-      );
-      if (!cancelled) setResults(page.items || []);
+      const page = await searchOpportunities(q, { limit: 50 });
+      if (!cancelled) setResults(page);
     })();
     return () => {
       cancelled = true;
