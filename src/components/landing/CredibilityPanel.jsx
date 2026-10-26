@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { Check, Pause, Play } from "lucide-react";
-import { count as countOpportunities, featured } from "@/api/db";
+import { count as countOpportunities, featured as featuredOpportunities } from "@/api/db";
 import { stageLabel } from "@/lib/searchUtils";
 
 const TRUST_LINES = [
@@ -44,7 +44,7 @@ export default function CredibilityPanel() {
   React.useEffect(() => {
     let cancelled = false;
     (async () => {
-      const page = await featured(30);
+      const page = await featuredOpportunities(30);
       if (cancelled) return;
       const complete = page
         .filter((o) => o.description && o.stage && o.category)
