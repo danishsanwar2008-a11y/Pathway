@@ -1,6 +1,6 @@
 # CLAUDE.md — Pathway
 
-Also follow `AGENTS.md` (Base44 repo conventions). This file is the project brief: read it fully before any work on this app, and update it when a decision changes.
+This file is the project brief: read it fully before any work on this app, and update it when a decision changes.
 
 ## 1. What Pathway is
 
@@ -98,7 +98,7 @@ Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap"
 - Meet the Founder section on the landing page (`FounderSection.jsx`) — set `FOUNDER.photoUrl` and `FOUNDER.bio` to fill it.
 - Course planner tab + `/course-planner` placeholder page (second roadmap type, later round).
 - Roadmap: Download PDF (`src/lib/roadmapPdf.js`, jsPDF) and Rate fit (thumbs up/down in the EC card menu, saved as `roadmap.ratings`).
-- `Opportunity` entity extended with the full EC field set (organization, application_url, fields[], subfields[], experience_types[], skills[], format, state, cost_verified, season, usual_deadline_month, team_or_individual, prerequisites, leads_to, how_to_start, featured, …). Still empty. Landing hero search, the credibility panel, and /search already query this entity, so they fill in automatically once ECs are loaded.
+- `Opportunity` entity extended with the full EC field set (organization, application_url, fields[], subfields[], experience_types[], skills[], format, state, cost_verified, season, usual_deadline_month, team_or_individual, prerequisites, leads_to, how_to_start, featured, …). Still empty. Landing hero search, the credibility panel, and /search already query it through `src/api/db.js`, so they fill in automatically once ECs are loaded.
 - Explore ECs filters (Oct 24, founder feedback): a **horizontal row of dropdown buttons above the EC list** (no sidebar), so students see more ECs: Field and interest (wide panel, each field expands into its subfields), Experience type, Budget (+ financial aid, stipend), Time per week, Grade, When, Format, Location, Application, Team or solo, Level. Taxonomy in `src/lib/taxonomy.js`. Options with no ECs yet show "Soon" and fill in automatically from the database. Results grid is up to 3 columns.
 - Founder tweaks (Oct 24): "What do you most want to develop?" allows up to 4. Toggle naming: **Horizontal roadmap = years as stacked horizontal rows; Vertical roadmap = years as side-by-side vertical columns** (default). Nav "Research Tool" goes straight to `/explore`.
 
@@ -127,7 +127,7 @@ Explore ECs (tab next to Roadmap):
 
 ## 7. Database plan (next major build)
 
-- Order: lock the shared tag list (fields, subfields, experience types, other filters) → build ~1,000 real ECs in the `Opportunity` entity (`base44/entities/Opportunity.jsonc`) in batches from official sources → overhaul Explore filters → enable the landing-page search bar.
+- Order: lock the shared tag list (fields, subfields, experience types, other filters) → build ~1,000 real ECs in the opportunities data (schema: `docs/entities/Opportunity.jsonc`; served through `src/api/db.js`) in batches from official sources → overhaul Explore filters → enable the landing-page search bar.
 - Each EC needs at least: name, organization, official_url, application_url, field + subfields, experience type, stage, selectivity, grade range, format, location/state, cost + financial aid + stipend, timing/season, hours/week, application required, prerequisites, leads_to, own-words description, last_verified, active, featured.
 - When the database goes live, explicitly override the old Phase 1 rules "use experience types only" and "no searchable database".
 
@@ -147,15 +147,18 @@ Explore ECs (tab next to Roadmap):
 - Roadmap UI: `src/components/roadmap/` (MindMapView, MobileBranchFlow, NodeDetailPanel, RoadmapNode, branchMeta).
 - Explore UI: `src/components/explore/`.
 - Landing: `src/components/landing/`.
-- Entities: `base44/entities/`.
+- EC data access: `src/api/db.js` (`searchOpportunities`, `featured`, `count`, `listOpportunities`), currently backed by `src/data/opportunities.json`. Swap the source (e.g. Supabase) inside `db.js` only.
+- Data schemas (reference for future database tables): `docs/entities/`.
 
 ## 10. How to work on this app (for Claude)
 
-1. Read this file, then orient with list_directory / read_file / grep before changing anything.
+Stack: plain React 18 + Vite + Tailwind + shadcn/ui. No Base44 (removed Oct 26, 2026); no login or backend in Phase 1.
+
+1. Read this file, then orient with the file/search tools before changing anything.
 2. Show the founder the plan for any non-trivial change before editing.
-3. Checkpoint before a set of changes and after finishing it (`create_checkpoint` with a clear name). Auto-commits are not restore points.
-4. Pick one path per change: direct code edits, or a Base44 builder turn (uses credits). Never both for the same change, and never edit files while the app status is `processing`.
-5. Writing a file is the deploy. Do not run `base44 deploy` / push commands.
+3. Work on a git branch (or worktree) per set of changes and commit after each step with a clear message. `main` is what gets deployed.
+4. Preview locally with `npm run dev` (http://localhost:5173). Use Agentation for UI feedback.
+5. Do not push or deploy without the founder's go-ahead.
 6. Verify with `npm run build` (and a preview check) before reporting done.
 7. Keep changes focused; when changing an answer's shape (single → multi), update every consumer: `recommendationEngine.js`, `profileBuilder.js`, `explanationGenerator.js`, remix logic.
 8. Explain changes to the founder in plain language.
