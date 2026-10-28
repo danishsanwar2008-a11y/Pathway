@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, GitMerge } from "lucide-react";
+import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, GitMerge, Building2, CalendarDays, ExternalLink } from "lucide-react";
 import { STAGE_ACTIONS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
 import {
   generateExplanations,
@@ -78,7 +78,7 @@ export default function NodeDetailPanel({
           <div className="sticky top-0 z-10 bg-background/90 backdrop-blur-xl border-b border-border px-6 py-4 flex items-start justify-between gap-4">
             <div>
               <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
-                {STAGE_ACTIONS[node.stage] || node.stage} · Step {node.order + 1}
+                {[STAGE_ACTIONS[node.stage] || node.stage, `Step ${node.order + 1}`].filter(Boolean).join(" · ")}
               </span>
               <h2 className="font-display text-xl font-semibold leading-tight mt-1 text-balance">{node.name}</h2>
             </div>
@@ -110,17 +110,39 @@ export default function NodeDetailPanel({
             <div className="rounded-2xl border border-border bg-card/50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">The details</h3>
               <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-                <Fact icon={<Clock size={13} />} label="Time" value={formatHours(node.weeklyHours)} />
+                {/* Database ECs (node.fromDatabase) hide any fact that's still empty. */}
+                {node.organization && <Fact icon={<Building2 size={13} />} label="Organization" value={node.organization} />}
+                {node.weeklyHours && <Fact icon={<Clock size={13} />} label="Time" value={formatHours(node.weeklyHours)} />}
                 <Fact icon={<DollarSign size={13} />} label="Cost" value={formatCost(node.cost)} />
-                <Fact icon={<MapPin size={13} />} label="Travel" value={formatTravel(node.travelRequired)} />
-                <Fact icon={<GraduationCap size={13} />} label="Grade fit" value={`${node.gradeFit.min}–${node.gradeFit.max}`} />
-                <Fact icon={<Lock size={13} />} label="Selectivity" value={formatSelectivity(node.selectivity)} />
-                <Fact icon={<FileText size={13} />} label="Application" value={node.applicationRequired ? "Required" : "None"} />
+                {node.travelRequired && <Fact icon={<MapPin size={13} />} label="Travel" value={formatTravel(node.travelRequired)} />}
+                {node.gradeFit && <Fact icon={<GraduationCap size={13} />} label="Grade fit" value={`${node.gradeFit.min}–${node.gradeFit.max}`} />}
+                {node.minimumAge != null && <Fact icon={<User size={13} />} label="Minimum age" value={node.minimumAge} />}
+                {node.selectivity && <Fact icon={<Lock size={13} />} label="Selectivity" value={formatSelectivity(node.selectivity)} />}
+                {(!node.fromDatabase || node.applicationRequired != null) && (
+                  <Fact icon={<FileText size={13} />} label="Application" value={node.applicationRequired ? "Required" : "None"} />
+                )}
                 <Fact icon={node.onlineAvailable ? <Globe size={13} /> : <MapPin size={13} />} label="Format" value={node.onlineAvailable ? "Online / In-person" : "In-person"} />
-                <Fact icon={node.individual ? <User size={13} /> : <Users size={13} />} label="Style" value={node.individual ? "Individual" : "Team"} />
-                <Fact icon={<DollarSign size={13} />} label="Paid" value={node.cost.stipend ? "Pays stipend" : "Unpaid"} />
-                <Fact icon={<CheckCircle2 size={13} />} label="Level" value={DIFFICULTY_LABELS[node.difficulty]} />
+                {(!node.fromDatabase || node.teamLabel) && (
+                  <Fact icon={node.individual ? <User size={13} /> : <Users size={13} />} label="Style" value={node.teamLabel || (node.individual ? "Individual" : "Team")} />
+                )}
+                {node.seasonLabel && <Fact icon={<CalendarDays size={13} />} label="When" value={node.seasonLabel} />}
+                {node.deadlineMonth && <Fact icon={<CalendarDays size={13} />} label="Usual deadline" value={node.deadlineMonth} />}
+                {(!node.fromDatabase || node.cost.stipend != null) && (
+                  <Fact icon={<DollarSign size={13} />} label="Paid" value={node.cost.stipend ? "Pays stipend" : "Unpaid"} />
+                )}
+                {node.difficulty && <Fact icon={<CheckCircle2 size={13} />} label="Level" value={DIFFICULTY_LABELS[node.difficulty]} />}
+                {node.location && <Fact icon={<MapPin size={13} />} label="Location" value={node.location} wide />}
               </div>
+              {node.officialUrl && (
+                <a
+                  href={node.officialUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 pt-3 border-t border-border flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent"
+                >
+                  Official site <ExternalLink size={12} />
+                </a>
+              )}
               {node.cost.financialAid && (
                 <div className="mt-3 pt-3 border-t border-border text-xs text-emerald-700 font-medium">
                   ✓ Financial aid available
@@ -134,7 +156,12 @@ export default function NodeDetailPanel({
             </div>
 
             {/* Prerequisites */}
-            {node.prerequisites && node.prerequisites.length > 0 && (
+            {node.prerequisitesText ? (
+              <div>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What to do before this</h3>
+                <p className="text-sm text-muted-foreground leading-relaxed">{node.prerequisitesText}</p>
+              </div>
+            ) : node.prerequisites && node.prerequisites.length > 0 && (
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What to do before this</h3>
                 <p className="text-sm text-muted-foreground leading-relaxed">
@@ -156,14 +183,16 @@ export default function NodeDetailPanel({
             </div>
 
             {/* What comes next */}
-            <ExplanationBlock label="What comes next" icon={<ArrowRight size={14} />} accent>
-              {explanations.whatNext}
-              {isBranchEnd && roadmap.nodes.some((n) => n.stage === "SELECTIVE" || n.stage === "SIGNATURE") && (
-                <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
-                  <GitMerge size={12} /> Feeds your convergence step
-                </div>
-              )}
-            </ExplanationBlock>
+            {(!node.fromDatabase || node.leadsToText) && (
+              <ExplanationBlock label="What comes next" icon={<ArrowRight size={14} />} accent>
+                {node.leadsToText || explanations.whatNext}
+                {isBranchEnd && roadmap.nodes.some((n) => n.stage === "SELECTIVE" || n.stage === "SIGNATURE") && (
+                  <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
+                    <GitMerge size={12} /> Feeds your convergence step
+                  </div>
+                )}
+              </ExplanationBlock>
+            )}
 
             {/* Not for me → same-purpose alternatives */}
             {showNotForMe && nfStage === null && (
@@ -262,9 +291,9 @@ function ExplanationBlock({ label, icon, children, accent }) {
   );
 }
 
-function Fact({ icon, label, value }) {
+function Fact({ icon, label, value, wide = false }) {
   return (
-    <div className="flex items-start gap-2">
+    <div className={`flex items-start gap-2${wide ? " col-span-2" : ""}`}>
       <span className="text-muted-foreground mt-0.5">{icon}</span>
       <div>
         <div className="text-[11px] uppercase tracking-wider text-muted-foreground">{label}</div>

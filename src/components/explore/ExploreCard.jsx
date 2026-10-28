@@ -16,18 +16,22 @@ export default function ExploreCard({ exp, fieldLabel, levelLabel, fitReason, ad
         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-secondary text-secondary-foreground">
           {fieldLabel}
         </span>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-border text-muted-foreground">
-          {exp.subCategory}
-        </span>
-        <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-accent/40 text-accent">
-          {levelLabel}
-        </span>
+        {exp.subCategory && (
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-border text-muted-foreground">
+            {exp.subCategory}
+          </span>
+        )}
+        {levelLabel && (
+          <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border border-accent/40 text-accent">
+            {levelLabel}
+          </span>
+        )}
       </div>
       <h3 className="font-display text-lg font-semibold leading-snug mb-1.5 text-balance">{exp.name}</h3>
       <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2 mb-3">{exp.description}</p>
 
-      <div className="grid grid-cols-3 gap-2 text-xs mb-3">
-        <Meta label="Time" value={`${exp.weeklyHours?.min}–${exp.weeklyHours?.max} hrs/wk`} />
+      <div className={`grid ${exp.weeklyHours ? "grid-cols-3" : "grid-cols-2"} gap-2 text-xs mb-3`}>
+        {exp.weeklyHours && <Meta label="Time" value={`${exp.weeklyHours.min}–${exp.weeklyHours.max} hrs/wk`} />}
         <Meta label="Cost" value={formatCost(exp.cost)} />
         <Meta label="Format" value={format} />
       </div>

@@ -19,6 +19,11 @@ import { fitSummary } from "@/lib/explanationGenerator";
 import { visibleYears, yearOf, freezePlacements, STAGE_RANK, YEAR_LABELS } from "@/lib/roadmapYears";
 import { track, EVENTS } from "@/lib/analytics";
 import { storage } from "@/lib/storage";
+import { listOpportunities } from "@/api/db";
+import { opportunityToExperience } from "@/lib/opportunityCard";
+
+// Placeholder card that the real Regeneron ISEF entry (from Supabase) replaces.
+const ISEF_REPLACES = "sci_fair";
 
 const formatOf = (e) => (e.onlineAvailable ? (e.travelRequired === "none" ? "online" : "hybrid") : "in_person");
 const LOCATION_OF = { none: "local", local: "local", nearby: "nearby", regional: "regional", travel: "national" };
@@ -77,6 +82,18 @@ export default function Explore() {
   const [pending, setPending] = React.useState(null); // exp waiting for confirmation
   const [justAdded, setJustAdded] = React.useState(null); // { name, year }
   const [roadmap, setRoadmap] = React.useState(() => storage.getRoadmap());
+  const [isef, setIsef] = React.useState(null);
+
+  React.useEffect(() => {
+    let cancelled = false;
+    listOpportunities({ opportunity_type: "named_opportunity" }).then((rows) => {
+      const row = rows.find((o) => o.name?.includes("ISEF"));
+      if (!cancelled && row) setIsef(opportunityToExperience(row));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const profile = storage.getProfile();
   const answers = storage.getAnswers() || {};
@@ -95,13 +112,12 @@ export default function Explore() {
   const countOf = React.useCallback((partial) => EXPERIENCE_TYPES.filter((e) => matches(e, { ...EMPTY_FILTERS, ...partial }, "")).length, []);
 
   const q = query.trim().toLowerCase();
-  const ranked = React.useMemo(
-    () =>
-      tags
-        ? scoreExperiences(tags, constraints)
-        : EXPERIENCE_TYPES.slice().sort((a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0)),
-    [tags, constraints]
-  );
+  const ranked = React.useMemo(() => {
+    const list = tags
+      ? scoreExperiences(tags, constraints)
+      : EXPERIENCE_TYPES.slice().sort((a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0));
+    return isef ? list.map((e) => (e.id === ISEF_REPLACES ? isef : e)) : list;
+  }, [tags, constraints, isef]);
   const results = ranked.filter((e) => matches(e, filters, q));
 
   const optLabel = (key, v) => SIMPLE_GROUPS.find((g) => g.key === key)?.options.find((o) => o[0] === v)?.[1] || v;
@@ -143,12 +159,14 @@ export default function Explore() {
     const base = freezePlacements(roadmap, years);
     if (replacing) {
       const next = replaceNodeWithExperience(base, replacing.id, exp.id, replacingYear);
+      if (next === base) return; // database ECs can't go on the roadmap yet
       storage.setRoadmap(next);
       track(EVENTS.EC_SWAPPED, { ec_id: exp.id });
       navigate("/roadmap", { state: { undo: { roadmap, label: `Swapped in "${exp.name}"` } } });
       return;
     }
     const next = addExperienceToRoadmap(base, exp.id, year);
+    if (next === base) return;
     storage.setRoadmap(next);
     setRoadmap(next);
     track(EVENTS.EC_ADDED, { ec_id: exp.id });
@@ -166,7 +184,7 @@ export default function Explore() {
       key={e.id}
       exp={e}
       index={i}
-      fieldLabel={FIELD_LABELS[e.category] || e.category}
+      fieldLabel={e.fieldLabel || FIELD_LABELS[e.category] || e.category}
       levelLabel={LEVEL_LABELS[e.difficulty] || e.difficulty}
       fitReason={fitSummary(e, profile)}
       added={onRoadmapIds.has(e.id)}
