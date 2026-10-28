@@ -1,39 +1,73 @@
 // EC library data access. Every page reads Opportunities through these
-// functions, so the source can move from the static JSON file to a real
-// database (e.g. Supabase) later without touching any UI code.
+// functions, so the source can change without touching any UI code.
+// Backed by the Supabase `opportunities` table (supabase/001_opportunities.sql).
 // Field shape: docs/entities/Opportunity.jsonc.
+//
+// These never throw: if Supabase is unreachable or not configured, they log
+// and return empty results so the rest of the site keeps working.
 
-import opportunities from "@/data/opportunities.json";
+import { createClient } from "@supabase/supabase-js";
 
-const active = () => opportunities.filter((o) => o.active === true);
+const url = import.meta.env.VITE_SUPABASE_URL;
+const anonKey = import.meta.env.VITE_SUPABASE_ANON_KEY;
 
-const matches = (value, term) =>
-  typeof value === "string" && value.toLowerCase().includes(term);
+// No login in Phase 1, so don't keep an auth session in localStorage.
+const supabase =
+  url && anonKey ? createClient(url, anonKey, { auth: { persistSession: false } }) : null;
+
+if (!supabase) {
+  console.warn("[db] VITE_SUPABASE_URL / VITE_SUPABASE_ANON_KEY not set; EC data will be empty.");
+}
+
+const ARRAY_COLUMNS = new Set(["fields", "subfields", "experience_types", "skills"]);
+
+const active = (columns = "*", options) =>
+  supabase.from("opportunities").select(columns, options).eq("active", true);
+
+async function run(query, fallback) {
+  if (!supabase) return fallback;
+  const { data, count, error } = await query();
+  if (error) {
+    console.error("[db]", error.message);
+    return fallback;
+  }
+  return count ?? data ?? fallback;
+}
 
 // Case-insensitive match on name, category or sub_category.
 export async function searchOpportunities(q, { limit = 50 } = {}) {
-  const term = (q || "").trim().toLowerCase();
+  // Drop LIKE wildcards and characters that would break the quoted filter value.
+  const term = (q || "").replace(/[\\"%_*]/g, "").trim();
   if (!term) return [];
-  return active()
-    .filter((o) => matches(o.name, term) || matches(o.category, term) || matches(o.sub_category, term))
-    .slice(0, limit);
+  const pattern = `"%${term}%"`;
+  return run(
+    () =>
+      active()
+        .or(`name.ilike.${pattern},category.ilike.${pattern},sub_category.ilike.${pattern}`)
+        .order("name")
+        .limit(limit),
+    []
+  );
 }
 
 export async function featured(limit = 30) {
-  return active().slice(0, limit);
+  return run(
+    () => active().order("featured", { ascending: false }).order("name").limit(limit),
+    []
+  );
 }
 
 export async function count() {
-  return active().length;
+  return run(() => active("id", { count: "exact", head: true }), 0);
 }
 
 // Exact-match filters; an array field matches when it contains the value.
 export async function listOpportunities(filters = {}, { limit = 50 } = {}) {
-  return active()
-    .filter((o) =>
-      Object.entries(filters).every(([k, v]) =>
-        Array.isArray(o[k]) ? o[k].includes(v) : o[k] === v
-      )
-    )
-    .slice(0, limit);
+  return run(() => {
+    let query = active();
+    for (const [k, v] of Object.entries(filters)) {
+      query = ARRAY_COLUMNS.has(k) ? query.contains(k, [v]) : query.eq(k, v);
+    }
+    return query.order("name").limit(limit);
+  }, []);
 }

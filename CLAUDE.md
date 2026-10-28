@@ -127,7 +127,7 @@ Explore ECs (tab next to Roadmap):
 
 ## 7. Database plan (next major build)
 
-- Order: lock the shared tag list (fields, subfields, experience types, other filters) → build ~1,000 real ECs in the opportunities data (schema: `docs/entities/Opportunity.jsonc`; served through `src/api/db.js`) in batches from official sources → overhaul Explore filters → enable the landing-page search bar.
+- Order: lock the shared tag list (fields, subfields, experience types, other filters) → build ~1,000 real ECs in the Supabase `opportunities` table (schema: `docs/entities/Opportunity.jsonc`; served through `src/api/db.js`) in batches from official sources → overhaul Explore filters → enable the landing-page search bar.
 - Each EC needs at least: name, organization, official_url, application_url, field + subfields, experience type, stage, selectivity, grade range, format, location/state, cost + financial aid + stipend, timing/season, hours/week, application required, prerequisites, leads_to, own-words description, last_verified, active, featured.
 - When the database goes live, explicitly override the old Phase 1 rules "use experience types only" and "no searchable database".
 
@@ -147,7 +147,7 @@ Explore ECs (tab next to Roadmap):
 - Roadmap UI: `src/components/roadmap/` (MindMapView, MobileBranchFlow, NodeDetailPanel, RoadmapNode, branchMeta).
 - Explore UI: `src/components/explore/`.
 - Landing: `src/components/landing/`.
-- EC data access: `src/api/db.js` (`searchOpportunities`, `featured`, `count`, `listOpportunities`), currently backed by `src/data/opportunities.json`. Swap the source (e.g. Supabase) inside `db.js` only.
+- EC data access: `src/api/db.js` (`searchOpportunities`, `featured`, `count`, `listOpportunities`), backed by the Supabase `opportunities` table (SQL in `supabase/001_opportunities.sql`; env `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` in `.env.local`, never committed). The anon role can only SELECT active rows (RLS). These functions never throw; they return empty results if Supabase is down. Change the source inside `db.js` only.
 - Data schemas (reference for future database tables): `docs/entities/`.
 
 ## 10. How to work on this app (for Claude)

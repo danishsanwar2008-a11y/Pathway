@@ -31,5 +31,8 @@ output directory `dist`. Add an SPA rewrite so routes like `/roadmap` serve
 
 - Student data (quiz, profile, roadmap) stays in the browser's localStorage
   (`src/lib/storage.js`). There is no login or backend in Phase 1.
-- The EC library is read through `src/api/db.js`, currently backed by
-  `src/data/opportunities.json`. Field definitions: `docs/entities/`.
+- The EC library is read through `src/api/db.js`, backed by the Supabase
+  `opportunities` table (read-only for the public `anon` role). Table SQL:
+  `supabase/001_opportunities.sql`. Field definitions: `docs/entities/`.
+- Copy `.env.example` to `.env.local` and add `VITE_SUPABASE_ANON_KEY`. Set the
+  same two `VITE_SUPABASE_*` variables in Vercel for deploys.
