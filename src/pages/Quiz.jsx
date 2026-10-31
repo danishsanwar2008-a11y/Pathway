@@ -4,6 +4,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { X, CheckCircle2 } from "lucide-react";
 import AgeGate from "@/components/AgeGate";
 import QuizQuestion from "@/components/quiz/QuizQuestion";
+import HeardScreen from "@/components/quiz/HeardScreen";
 import { seedActivities } from "@/components/roadmap/DoingNowPanel";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { activeCoreQuestions, isAnswered, UNDER13_REMOVED_ANSWERS } from "@/lib/quizData";
@@ -13,6 +14,7 @@ import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap } from "@/lib/recommendationEngine";
 import { buildProfile } from "@/lib/profileBuilder";
 import { rebuildKeepingEdits, carryConstraints } from "@/lib/roadmapMerge";
+import { confirmedTags, hasTags, interpret, preloadInterpreter, releaseInterpreter, startingTags } from "@/lib/interpret";
 
 const LOADING_STEPS = [
   "Understanding your interests...",
@@ -53,6 +55,8 @@ export default function Quiz() {
   const [ready, setReady] = React.useState(false);
   const [finishedEdit, setFinishedEdit] = React.useState(null); // edit session waiting for the dialog
   const [confirmStartOver, setConfirmStartOver] = React.useState(false);
+  const [reading, setReading] = React.useState(false); // reading the student's written answers
+  const [heard, setHeard] = React.useState(null); // { session, found, tags } for "Here's what we heard"
   // This quiz replaces a finished one, rather than being the student's first.
   const replacesFinishedQuiz = session.editing || session.restarting;
   const under13 = !!ageGate && ageGate.is13 === false;
@@ -66,6 +70,12 @@ export default function Quiz() {
     // the saved roadmap.
     if (!s.editing && !s.restarting) storage.setAnswers(s.answers);
   }, []);
+
+  // Quietly get the on-device model ready. Under-13 users have no text boxes, so it
+  // never loads for them.
+  React.useEffect(() => {
+    if (ageGate && !under13) preloadInterpreter();
+  }, [ageGate, under13]);
 
   // Start tracking
   React.useEffect(() => {
@@ -179,13 +189,47 @@ export default function Quiz() {
     if (!isAnswered(question, session.answers, ctx)) return;
 
     const { session: nextSession, done } = advanceSession(session, ctx);
-    if (!done) {
-      setSession(nextSession);
-    } else if (replacesFinishedQuiz) {
-      setFinishedEdit(nextSession);
+    if (done) {
+      finishQuestions(nextSession);
     } else {
-      completeQuiz(nextSession);
+      setSession(nextSession);
     }
+  };
+
+  // The last step before the roadmap: a replacement quiz asks what to keep.
+  const submitQuiz = (finalSession) => {
+    if (replacesFinishedQuiz) setFinishedEdit(finalSession);
+    else completeQuiz(finalSession);
+  };
+
+  // After the last question: show "Here's what we heard" if the student's writing
+  // gave us anything to confirm.
+  const finishQuestions = async (finalSession) => {
+    if (under13) {
+      submitQuiz(finalSession);
+      return;
+    }
+    setReading(true);
+    const found = await interpret(finalSession.answers);
+    setReading(false);
+    const tags = startingTags(found, finalSession.answers.ai_tags);
+    if (hasTags(tags)) setHeard({ session: finalSession, found, tags });
+    else submitQuiz(finalSession);
+  };
+
+  const confirmHeard = (selected) => {
+    const { session: finalSession, found } = heard;
+    const ai_tags = confirmedTags(selected, found, finalSession.answers.ai_tags);
+    setHeard(null);
+    submitQuiz({ ...finalSession, answers: { ...finalSession.answers, ai_tags } });
+  };
+
+  const skipHeard = () => {
+    const answers = { ...heard.session.answers };
+    delete answers.ai_tags;
+    const finalSession = { ...heard.session, answers };
+    setHeard(null);
+    submitQuiz(finalSession);
   };
 
   const exitQuiz = () => {
@@ -230,6 +274,7 @@ export default function Quiz() {
       // A new quiz resets the activity organizer so it re-seeds from these answers.
       storage.setActivities(null);
     }
+    releaseInterpreter();
     if (editChoice) track(EVENTS.QUIZ_EDITED, { choice: editChoice });
     track(EVENTS.QUIZ_COMPLETED, { questions_answered: finalSession.sequenceIds.length });
     setSession({ ...finalSession, completed: true });
@@ -268,6 +313,18 @@ export default function Quiz() {
 
   if (loading) {
     return <LoadingTransition step={loadingStep} ready={ready} />;
+  }
+
+  if (reading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-5 bg-background">
+        <div className="font-display text-3xl sm:text-4xl font-semibold">Got it.</div>
+      </div>
+    );
+  }
+
+  if (heard) {
+    return <HeardScreen initialTags={heard.tags} onConfirm={confirmHeard} onSkip={skipHeard} />;
   }
 
   return (

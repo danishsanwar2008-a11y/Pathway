@@ -1,17 +1,34 @@
 // Explanation Generator — deterministic templates for WHY YOU / WHY NOW / WHAT NEXT.
-// These are fallback templates generated from structured recommendation data.
-// AI may enhance these later, but the site must work without AI.
+// When the student confirmed tags from their writing, the templates mention them and
+// quote the student's own words. The site works the same without them.
 
 import { getExperienceById, DIFFICULTY_LABELS, STAGE_LABELS } from "./experienceLibrary";
+import { goalById } from "../data/goals";
 
 export function generateExplanations(node, roadmap, profile) {
   return {
     whyYou: whyYou(node, profile, roadmap),
     whyNow: whyNow(node, roadmap, profile),
     whatYoullLearn: whatYoullLearn(node),
-    whatNext: whatNext(node, roadmap),
+    whatNext: whatNext(node, roadmap, profile),
     thisWeek: thisWeek(node),
   };
+}
+
+// Confirmed tags from the student's writing that relate to this item. An item with
+// none of them never gets a quote, so we never quote something unrelated.
+function heardFor(node, profile) {
+  const related = node.matchTags?.interests || [node.category];
+  const shared = (profile?.tags?.aiInterests || []).filter((i) => related.includes(i));
+  const quote = (profile?.aiQuotes || []).find((q) => q.interests.some((i) => shared.includes(i)));
+  return { shared, quote };
+}
+
+function heardLine(node, profile) {
+  const { shared, quote } = heardFor(node, profile);
+  if (quote) return `You told us "${quote.text}", and this connects to that. `;
+  if (shared.length > 0) return `This connects to what you told us about ${shared.map(capitalize).join(" and ")}. `;
+  return "";
 }
 
 // A node's place on the branching map: which parallel path it sits on, the
@@ -70,12 +87,17 @@ function whyYou(node, profile, roadmap) {
     pathClause = `This is the start of your "${branch.label}" path. `;
   }
 
-  return `${pathClause}You're seeing this because of ${interestClause}. ${capitalizeFirst(expClause)} ${node.purpose ? `Its purpose: ${cleanSentence(lowercaseFirst(node.purpose))}.` : ""}`;
+  return `${pathClause}${heardLine(node, profile)}You're seeing this because of ${interestClause}. ${capitalizeFirst(expClause)} ${node.purpose ? `Its purpose: ${cleanSentence(lowercaseFirst(node.purpose))}.` : ""}`;
 }
 
 function whyNow(node, roadmap, profile) {
-  const tags = profile?.tags || {};
-  const { prevInBranch, pathCount, branch } = branchContext(node, roadmap);
+  const { shared } = heardFor(node, profile);
+  const note = shared.length > 0 ? ` It's a good moment for this, since you said you're into ${shared.map(capitalize).join(" and ")}.` : "";
+  return `${whyNowForStage(node, roadmap)}${note}`;
+}
+
+function whyNowForStage(node, roadmap) {
+  const { prevInBranch, branch } = branchContext(node, roadmap);
 
   if (node.stage === "EXPLORE") {
     return `You're still exploring, so now is the right time to gather real evidence about what you enjoy — before committing to a single direction. This step is designed to be low-cost and low-risk so you can try without pressure.`;
@@ -112,7 +134,15 @@ function whatYoullLearn(node) {
   return `This develops ${labeled.slice(0, -1).join(", ")} and ${labeled[labeled.length - 1]}. ${node.description}`;
 }
 
-function whatNext(node, roadmap) {
+function whatNext(node, roadmap, profile) {
+  const { shared } = heardFor(node, profile);
+  if (shared.length === 0) return nextStepFor(node, roadmap);
+  const goal = goalById(profile?.tags?.aiGoal)?.label || profile?.aiGoalText;
+  const tail = goal ? ` Keep your goal in mind: ${goal}.` : ` That keeps building on your interest in ${shared.map(capitalize).join(" and ")}.`;
+  return `${nextStepFor(node, roadmap)}${tail}`;
+}
+
+function nextStepFor(node, roadmap) {
   const nodes = roadmap.nodes || [];
   const { branch } = branchContext(node, roadmap);
   const selective = nodes.find((n) => n.stage === "SELECTIVE");

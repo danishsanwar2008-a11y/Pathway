@@ -147,6 +147,9 @@ export function buildProfile(answers) {
     traits,
     constraints,
     tags,
+    // Kept out of `tags` so a reworded answer alone doesn't rebuild the roadmap.
+    aiQuotes: answers.ai_tags?.quotes || [],
+    aiGoalText: answers.ai_tags?.goal?.text || null,
     explorer: tags.explorer,
     location: { zip: answers.zip || null, state: answers.state || null },
   };

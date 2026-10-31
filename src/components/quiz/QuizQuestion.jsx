@@ -10,7 +10,7 @@ const REASSURANCES = [
   "Pick what actually sounds interesting to you.",
 ];
 
-const PRIVACY_NOTE = "Please don't include names, your school, or other personal info.";
+const PRIVACY_NOTE = "Your written answers stay on your device and help personalize your roadmap. Don't include names or personal info.";
 
 const ACTIVITY_PLACEHOLDERS = {
   sports: "Varsity soccer",
@@ -256,7 +256,7 @@ export default function QuizQuestion({
                       className="w-full rounded-2xl border border-border bg-card p-3.5 text-base placeholder:text-muted-foreground/70 focus:outline-none focus:ring-2 focus:ring-ring/50 focus:border-primary/40 resize-y"
                     />
                     <p className="mt-1.5 text-xs text-muted-foreground flex items-center gap-1.5">
-                      <Lock size={12} /> Optional. {PRIVACY_NOTE}
+                      <Lock size={12} /> {PRIVACY_NOTE}
                     </p>
                   </motion.div>
                 )}
@@ -294,7 +294,7 @@ export default function QuizQuestion({
                           })}
                       </div>
                       <p className="mt-2 text-xs text-muted-foreground flex items-center gap-1.5">
-                        <Lock size={12} /> Activity names only — no school or personal names.
+                        <Lock size={12} /> {PRIVACY_NOTE}
                       </p>
                     </div>
                   </motion.div>

@@ -95,6 +95,12 @@ export const storage = {
   // Clear all local student data
   clearAll: () => {
     Object.values(KEYS).forEach(safeRemove);
+    // The on-device model's files and vocabulary. Nothing personal, but "clear" means all of it.
+    try {
+      ["transformers-cache", "pathway-vocabulary"].forEach((name) => caches.delete(name).catch(() => {}));
+    } catch {
+      /* no Cache API here */
+    }
   },
 
   hasRoadmap: () => !!safeGet(KEYS.roadmap, null),

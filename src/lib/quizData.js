@@ -27,6 +27,7 @@ export const UNDER13_REMOVED_ANSWERS = [
   "goal_text",
   "zip",
   "activity_names",
+  "ai_tags",
 ];
 
 const goalOption = (g) => ({ value: g.id, label: g.label });

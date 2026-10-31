@@ -13,7 +13,7 @@ import { subfieldLabel } from "./quizData";
 const arr = (v) => (Array.isArray(v) ? v : v === undefined || v === null || v === "" ? [] : [v]);
 
 // Subfield answers → broad interest tags used by the current experience library.
-const SUBFIELD_INTERESTS = {
+export const SUBFIELD_INTERESTS = {
   coding: ["technology"],
   physical_building: ["engineering"],
   design_cad: ["engineering", "arts"],
@@ -85,6 +85,11 @@ export function answersToTags(answers) {
   // Priority is no longer asked; it can come from Remix or from the "held you back" answer.
   const barrierPriority = { no_time: "time", cost: "cost" }[answers.adp_barrier];
 
+  // Tags the student confirmed from their writing. They only add to scores: direction
+  // and tracks still come from the buttons.
+  const aiTags = answers.ai_tags || {};
+  const aiSubfields = arr(aiTags.subfields);
+
   const tags = {
     interests: [],
     explorer: false,
@@ -118,6 +123,10 @@ export function answersToTags(answers) {
     subfields,
     barrier: answers.adp_barrier || null,
     deepen: answers.adp_deepen || null,
+    aiInterests: [...new Set([...arr(aiTags.interests), ...aiSubfields.flatMap((s) => SUBFIELD_INTERESTS[s] || [])])],
+    aiSubfields,
+    aiExperienceTypes: arr(aiTags.experience_types),
+    aiGoal: aiTags.goal?.goal_id || null,
   };
 
   // Explorer vs Focused
@@ -279,6 +288,10 @@ function scoreFit(exp, tags) {
   for (const interest of tags.interests) {
     if (expCats.has(interest) || exp.matchTags.interests?.includes(interest)) score += 3;
   }
+  // Confirmed tags from the student's writing: a smaller boost than their button answers.
+  for (const interest of tags.aiInterests || []) {
+    if (expCats.has(interest)) score += 1.5;
+  }
   // Environment match (student may pick up to 2)
   const envs = tags.environments || (tags.environment ? [tags.environment] : []);
   if (envs.some((e) => exp.matchTags.environments?.includes(e))) score += 2;
@@ -292,7 +305,7 @@ function scoreFit(exp, tags) {
   const devs = tags.develops || (tags.develop ? [tags.develop] : []);
   if (devs.some((d) => exp.builds?.includes(d))) score += 2;
   // Kind of experience the student is excited about (up to 2)
-  const xt = tags.experienceTypes || [];
+  const xt = [...(tags.experienceTypes || []), ...(tags.aiExperienceTypes || [])];
   if (xt.includes("competition") && (exp.category === "competition" || exp.selectivity === "moderate" || exp.selectivity === "selective")) score += 1;
   if (xt.includes("independent_project") && exp.individual) score += 1;
   if (xt.includes("local_hands_on") && exp.matchTags.learningStyles?.includes("doing") && exp.travelRequired !== "travel") score += 1;
