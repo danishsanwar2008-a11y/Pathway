@@ -1,13 +1,28 @@
 // Runs the sentence-embedding model off the main thread so the quiz never freezes.
-// The student's text comes in here and only here, and is never sent anywhere: the
-// only network use is downloading the model files, which the browser then caches.
+// The student's text comes in here and only here, and is never sent anywhere. The
+// model and runtime are served from our own site, so no third party sees a request.
+// Model files are in public/models (Apache-2.0, from Xenova/all-MiniLM-L6-v2).
 import { env, pipeline } from "@huggingface/transformers";
+import asyncifyMjs from "onnxruntime-web/ort-wasm-simd-threaded.asyncify.mjs?url";
+import asyncifyWasm from "onnxruntime-web/ort-wasm-simd-threaded.asyncify.wasm?url";
+import plainMjs from "onnxruntime-web/ort-wasm-simd-threaded.mjs?url";
+import plainWasm from "onnxruntime-web/ort-wasm-simd-threaded.wasm?url";
 import { VOCABULARY, VOCABULARY_VERSION } from "../data/interpretVocabulary";
 
 const MODEL = "Xenova/all-MiniLM-L6-v2";
 const VOCABULARY_CACHE = "pathway-vocabulary";
 
-env.allowLocalModels = false;
+env.allowRemoteModels = false;
+env.allowLocalModels = true;
+env.localModelPath = "/models/";
+
+// Same choice the library makes on its own: Safari below 26 without WebGPU can't run
+// the asyncify build. Only those devices ever download the plain one.
+const safariVersion = Number(self.navigator.userAgent.match(/Version\/(\d+).*Safari/)?.[1]);
+const needsPlainBuild = safariVersion < 26 && !self.navigator.gpu;
+env.backends.onnx.wasm.wasmPaths = needsPlainBuild
+  ? { mjs: plainMjs, wasm: plainWasm }
+  : { mjs: asyncifyMjs, wasm: asyncifyWasm };
 
 let extractor = null;
 let vocabulary = null; // { vectors: Float32Array, size: embedding length }

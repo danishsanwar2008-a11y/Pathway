@@ -90,13 +90,13 @@ const pending = new Map();
 function closeWorker() {
   worker?.terminate();
   worker = null;
-  modelReady = null;
   pending.forEach((resolve) => resolve(null));
   pending.clear();
 }
 
 // Quietly starts loading the model. Resolves to true once it's usable, false if it
-// can't be, and never shows the student anything or throws.
+// can't be, and never shows the student anything or throws. It's called on every
+// keystroke, so a failed load stays failed for this visit instead of retrying.
 export function preloadInterpreter() {
   if (modelReady) return modelReady;
   const under13 = storage.getAgeGate()?.is13 === false;
@@ -129,7 +129,10 @@ export function preloadInterpreter() {
 }
 
 // Frees the model's memory. It reloads from the browser's cache when next needed.
-export const releaseInterpreter = closeWorker;
+export function releaseInterpreter() {
+  closeWorker();
+  modelReady = null;
+}
 
 async function scoreWithModel(fragments) {
   const usable = await preloadInterpreter();

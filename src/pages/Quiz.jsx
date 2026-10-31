@@ -71,12 +71,6 @@ export default function Quiz() {
     if (!s.editing && !s.restarting) storage.setAnswers(s.answers);
   }, []);
 
-  // Quietly get the on-device model ready. Under-13 users have no text boxes, so it
-  // never loads for them.
-  React.useEffect(() => {
-    if (ageGate && !under13) preloadInterpreter();
-  }, [ageGate, under13]);
-
   // Start tracking
   React.useEffect(() => {
     if (ageGate && !started) {
@@ -162,12 +156,16 @@ export default function Quiz() {
   };
 
   // Free-text boxes and location never change the path — just store the value.
+  // The first typed character quietly starts loading the on-device model, so a
+  // student who never types never downloads it.
   const handleText = (id, text) => {
     if (under13) return;
+    preloadInterpreter();
     setSession({ ...session, answers: { ...session.answers, [id]: text } });
   };
   const handleActivityName = (cat, text) => {
     if (under13) return;
+    preloadInterpreter();
     const names = { ...(session.answers.activity_names || {}), [cat]: text };
     setSession({ ...session, answers: { ...session.answers, activity_names: names } });
   };
