@@ -750,8 +750,8 @@ function deriveDirection(tags) {
 }
 
 // ---- Remix ----
-export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides = {}) {
-  // Adjust tags based on remix preference, then regenerate
+// A remix is a rebuild from adjusted answers and constraints.
+export function remixInputs(answers, remixPreference, overrides = {}) {
   const adjustedAnswers = { ...answers };
   const adjustedOverrides = { ...overrides };
 
@@ -802,7 +802,12 @@ export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides
       break;
   }
 
-  const result = generateRoadmap(adjustedAnswers, adjustedOverrides);
+  return { answers: adjustedAnswers, overrides: adjustedOverrides };
+}
+
+export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides = {}) {
+  const remix = remixInputs(answers, remixPreference, overrides);
+  const result = generateRoadmap(remix.answers, remix.overrides);
   return remixPreference === "get_ahead" ? { ...result, getAhead: true } : result;
 }
 

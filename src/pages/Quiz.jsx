@@ -38,9 +38,10 @@ export default function Quiz() {
       saved.sequenceIds?.length &&
       saved.sequenceIds.every((id) => questionById(id));
 
-    // "Edit my answers": prefill from saved answers, or pick up an edit in progress.
+    // A finished quiz always reopens as "Edit my answers", from any link, so a
+    // student can't overwrite their roadmap without seeing the dialog.
     const savedAnswers = storage.getAnswers();
-    if (params.get("edit") === "1" && savedAnswers && storage.hasRoadmap() && !(resumable && saved.editing)) {
+    if (savedAnswers && storage.hasRoadmap() && !(resumable && saved.editing)) {
       return createEditSession(savedAnswers, { under13: storage.getAgeGate()?.is13 === false });
     }
     if (resumable) return { ...saved, maxIndex: Math.max(saved.maxIndex ?? 0, saved.index) };
@@ -53,7 +54,7 @@ export default function Quiz() {
   const [finishedEdit, setFinishedEdit] = React.useState(null); // edit session waiting for the dialog
   const under13 = !!ageGate && ageGate.is13 === false;
   const ctx = React.useMemo(() => ({ under13 }), [under13]);
-  const editReturnPath = params.get("from") === "roadmap" ? "/roadmap" : "/profile";
+  const cameFrom = { roadmap: "/roadmap", profile: "/profile" }[params.get("from")];
 
   const setSession = React.useCallback((s) => {
     setSessionState(s);
@@ -190,7 +191,7 @@ export default function Quiz() {
     }
     // Leaving an edit discards it: the saved answers and roadmap were never changed.
     storage.setQuizSession(null);
-    navigate(editReturnPath);
+    navigate(cameFrom || "/");
   };
 
   // `editChoice` is set when resubmitting an edit: "keep" or "fresh".
@@ -252,7 +253,7 @@ export default function Quiz() {
       storage.setRoadmap(roadmap);
       storage.setConstraints(constraints);
       setReady(true);
-      setTimeout(() => navigate(editChoice ? editReturnPath : "/profile"), 1500);
+      setTimeout(() => navigate(cameFrom || "/profile"), 1500);
     }, 3200);
   };
 

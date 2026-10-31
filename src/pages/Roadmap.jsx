@@ -15,8 +15,8 @@ import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { visibleYears, timelinePosition, upcomingItems, yearOf, freezePlacements, YEAR_LABELS } from "@/lib/roadmapYears";
+import { rebuildKeepingEdits, remixKeepingEdits } from "@/lib/roadmapMerge";
 import {
-  generateRoadmap,
   remixRoadmap,
   replaceNode,
   findAlternatives,
@@ -49,6 +49,7 @@ export default function Roadmap() {
   const [activeNode, setActiveNode] = React.useState(null);
   const [rebuilding, setRebuilding] = React.useState(false);
   const [showRemix, setShowRemix] = React.useState(false);
+  const [remixPref, setRemixPref] = React.useState(null); // chosen remix, waiting for the confirm
   const [showUpcoming, setShowUpcoming] = React.useState(false);
   const [showView, setShowView] = React.useState(false);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
@@ -138,18 +139,35 @@ export default function Roadmap() {
     storage.setConstraints(merged);
     track(EVENTS.CONSTRAINT_CHANGED, { ...newConstraints });
     setTimeout(() => {
-      saveRoadmap(generateRoadmap(answers, merged));
+      saveRoadmap(
+        rebuildKeepingEdits({
+          roadmap,
+          oldAnswers: answers,
+          newAnswers: answers,
+          oldOverrides: effectiveConstraints,
+          newOverrides: merged,
+        })
+      );
       setRebuilding(false);
     }, 500);
   };
 
-  const handleRemix = (pref) => {
+  const closeRemix = () => {
+    setShowRemix(false);
+    setRemixPref(null);
+  };
+
+  const handleRemix = (keepEdits) => {
+    const preference = remixPref;
     setRebuilding(true);
-    track(EVENTS.REMIX_USED, { preference: pref });
+    track(EVENTS.REMIX_USED, { preference });
     setTimeout(() => {
-      editRoadmap(remixRoadmap(answers, roadmap, pref, effectiveConstraints), "Roadmap remixed");
+      const next = keepEdits
+        ? remixKeepingEdits({ roadmap, answers, preference, overrides: effectiveConstraints })
+        : remixRoadmap(answers, roadmap, preference, effectiveConstraints);
+      editRoadmap(next, "Roadmap remixed");
       setRebuilding(false);
-      setShowRemix(false);
+      closeRemix();
     }, 500);
   };
 
@@ -252,7 +270,7 @@ export default function Roadmap() {
               <Shuffle size={15} /> Remix
             </button>
             <button
-              onClick={() => navigate("/quiz?edit=1&from=roadmap")}
+              onClick={() => navigate("/quiz?from=roadmap")}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
             >
               <Pencil size={15} /> Edit my answers
@@ -472,14 +490,14 @@ export default function Roadmap() {
 
       {/* Remix modal */}
       <AnimatePresence>
-        {showRemix && (
-          <Modal onClose={() => setShowRemix(false)} title="What would you like to change?">
+        {showRemix && !remixPref && (
+          <Modal onClose={closeRemix} title="What would you like to change?">
             <p className="text-sm text-muted-foreground mb-4">We'll rebuild your roadmap around this, keeping the same logic.</p>
             <div className="grid grid-cols-2 gap-2">
               {REMIX_OPTIONS.map((o) => (
                 <button
                   key={o.value}
-                  onClick={() => handleRemix(o.value)}
+                  onClick={() => setRemixPref(o.value)}
                   className={`text-left text-sm px-4 py-3 rounded-xl border transition-all hover:border-foreground hover:bg-secondary/50 ${
                     o.value === "get_ahead" ? "col-span-2 border-accent/50 bg-accent/5" : "border-border"
                   }`}
@@ -488,6 +506,26 @@ export default function Roadmap() {
                   {o.hint && <span className="block text-xs text-muted-foreground mt-0.5">{o.hint}</span>}
                 </button>
               ))}
+            </div>
+          </Modal>
+        )}
+        {showRemix && remixPref && (
+          <Modal onClose={closeRemix} title="Remix rebuilds your roadmap">
+            <div className="flex flex-col gap-2.5">
+              <button
+                onClick={() => handleRemix(true)}
+                disabled={rebuilding}
+                className="w-full px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+              >
+                Keep my edits
+              </button>
+              <button
+                onClick={() => handleRemix(false)}
+                disabled={rebuilding}
+                className="w-full px-5 py-3 rounded-full border border-border bg-card text-sm font-medium hover:border-foreground/30 transition-colors"
+              >
+                Remix everything
+              </button>
             </div>
           </Modal>
         )}

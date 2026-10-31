@@ -1,7 +1,7 @@
-// "Keep my edits": rebuild a roadmap from new quiz answers without losing what the
-// student did to it. Touched items stay as they are; only untouched items are
-// rebuilt. Items the student removed stay removed.
-import { answersToTags, generateRoadmap, parseConstraints } from "./recommendationEngine";
+// "Keep my edits": rebuild a roadmap without losing what the student did to it,
+// after new quiz answers, a constraint change, or a remix. Touched items stay as
+// they are; only untouched items are rebuilt. Items the student removed stay removed.
+import { answersToTags, generateRoadmap, parseConstraints, remixInputs } from "./recommendationEngine";
 import { generateWhyOrder } from "./explanationGenerator";
 import { STAGE_RANK, visibleYears, yearOf } from "./roadmapYears";
 
@@ -39,7 +39,15 @@ const sameEngineInputs = (oldAnswers, newAnswers, oldOverrides, newOverrides) =>
   JSON.stringify(answersToTags(oldAnswers)) === JSON.stringify(answersToTags(newAnswers)) &&
   JSON.stringify(parseConstraints(oldAnswers, oldOverrides)) === JSON.stringify(parseConstraints(newAnswers, newOverrides));
 
-export function rebuildKeepingEdits({ roadmap, oldAnswers, newAnswers, oldOverrides = {}, newOverrides = {} }) {
+export function rebuildKeepingEdits({
+  roadmap,
+  oldAnswers,
+  newAnswers,
+  oldOverrides = {},
+  newOverrides = {},
+  getAhead = roadmap.getAhead,
+  preferCurrentItems = true,
+}) {
   // Nothing the engine reads has changed (for example, only a text box did).
   if (sameEngineInputs(oldAnswers, newAnswers, oldOverrides, newOverrides)) return roadmap;
 
@@ -56,10 +64,11 @@ export function rebuildKeepingEdits({ roadmap, oldAnswers, newAnswers, oldOverri
   // Rebuild to the size a fresh roadmap would be, less what the student removed,
   // but never fewer than the untouched items being replaced (so what they added
   // doesn't crowd anything out). If they touched everything, nothing is rebuilt.
-  // Items that still fit go first.
+  // Items that still fit go first, unless this is a remix, where change is the point.
   const slots = untouched.length && Math.max(untouched.length, fresh.nodes.length - kept.length - removed.length);
+  const currentFirst = (a, b) => (preferCurrentItems ? wasUntouched.has(b.id) - wasUntouched.has(a.id) : 0);
   const rebuilt = [...fresh.nodes]
-    .sort((a, b) => wasUntouched.has(b.id) - wasUntouched.has(a.id) || (b.fitScore || 0) - (a.fitScore || 0))
+    .sort((a, b) => currentFirst(a, b) || (b.fitScore || 0) - (a.fitScore || 0))
     .slice(0, slots);
 
   const placements = {};
@@ -67,8 +76,10 @@ export function rebuildKeepingEdits({ roadmap, oldAnswers, newAnswers, oldOverri
   kept.forEach((n) => (placements[n.id] = yearInOldRoadmap(n)));
 
   // Same grade: items that stayed keep their year, and new items take the years
-  // that opened up, earliest stages first. New grade: let the default spread place them.
-  if (years.join() === oldYears.join()) {
+  // that opened up, earliest stages first. New grade, or newly "Get me ahead": let
+  // the default spread place them, since that's what pulls them earlier.
+  const justGotAhead = getAhead && !roadmap.getAhead;
+  if (years.join() === oldYears.join() && !justGotAhead) {
     const stayed = new Set(rebuilt.filter((n) => wasUntouched.has(n.id)).map((n) => n.id));
     untouched.filter((n) => stayed.has(n.id)).forEach((n) => (placements[n.id] = yearInOldRoadmap(n)));
     const openYears = untouched.filter((n) => !stayed.has(n.id)).map(yearInOldRoadmap).sort((a, b) => a - b);
@@ -105,10 +116,23 @@ export function rebuildKeepingEdits({ roadmap, oldAnswers, newAnswers, oldOverri
     status: roadmap.status || {},
     ratings: roadmap.ratings || {},
     prereqChecks: roadmap.prereqChecks || {},
-    getAhead: roadmap.getAhead,
+    getAhead,
     edits: {
       touched: isUntrackedEdit(roadmap) ? [...touched] : roadmap.edits?.touched || [],
       removed,
     },
   };
+}
+
+export function remixKeepingEdits({ roadmap, answers, preference, overrides = {} }) {
+  const remix = remixInputs(answers, preference, overrides);
+  return rebuildKeepingEdits({
+    roadmap,
+    oldAnswers: answers,
+    newAnswers: remix.answers,
+    oldOverrides: overrides,
+    newOverrides: remix.overrides,
+    getAhead: preference === "get_ahead",
+    preferCurrentItems: false,
+  });
 }
