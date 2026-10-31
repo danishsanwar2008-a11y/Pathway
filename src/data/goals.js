@@ -1,12 +1,16 @@
 // Goal chips for the "What's a goal you're working toward?" quiz question.
 // A goal is something a student can achieve in high school, not a career.
 //
-// Shape: { id, label, fields[], relatedTags[], typicalYear }
+// Shape: { id, label, fields[], relatedTags[], typicalYear, earliestYear }
 //   fields: FIELD_SUBFIELDS keys this goal is offered under. Empty = every field.
 //   relatedTags: quiz vocabulary (subfields, experience types, skills) the engine
 //     can use to plan backward from the goal.
-//   typicalYear: internal planning hint only (a grade, 9-12). Not a verified fact
-//     about any program, so it is never shown to students as one.
+//   typicalYear: the grade most students reach this goal. Sets default placement.
+//   earliestYear: the earliest a strong, ambitious student could realistically
+//     reach it. "Get me ahead" moves toward this.
+//
+// Both years are soft planning hints: never a limit on earlier or later placement,
+// and not verified facts about any program, so never shown to students as facts.
 
 export const GOALS = [
   {
@@ -15,6 +19,7 @@ export const GOALS = [
     fields: ["science_research", "engineering_tech", "medicine_health"],
     relatedTags: ["research", "competition", "eng_research", "medical_research", "biotech_genetics", "biology", "chemistry", "physics"],
     typicalYear: 11,
+    earliestYear: 9,
   },
   {
     id: "research_paper",
@@ -22,13 +27,15 @@ export const GOALS = [
     fields: ["science_research", "medicine_health", "engineering_tech"],
     relatedTags: ["research", "mentorship", "eng_research", "medical_research", "neuro_psych", "psych_social"],
     typicalYear: 11,
+    earliestYear: 10,
   },
   {
     id: "aime",
     label: "Qualify for AIME",
     fields: ["science_research", "engineering_tech"],
     relatedTags: ["competition", "math", "problem_solving"],
-    typicalYear: 10,
+    typicalYear: 11,
+    earliestYear: 9,
   },
   {
     id: "american_rocketry_challenge",
@@ -36,6 +43,7 @@ export const GOALS = [
     fields: ["engineering_tech"],
     relatedTags: ["competition", "space_aerospace", "physical_building", "design_cad"],
     typicalYear: 10,
+    earliestYear: 9,
   },
   {
     id: "robotics_state",
@@ -43,6 +51,7 @@ export const GOALS = [
     fields: ["engineering_tech"],
     relatedTags: ["competition", "robotics", "electronics", "coding"],
     typicalYear: 11,
+    earliestYear: 10,
   },
   {
     id: "first_sale",
@@ -50,6 +59,7 @@ export const GOALS = [
     fields: ["business_entrepreneurship"],
     relatedTags: ["independent_project", "starting", "selling", "marketing"],
     typicalYear: 10,
+    earliestYear: 9,
   },
   {
     id: "publish_writing",
@@ -57,6 +67,7 @@ export const GOALS = [
     fields: ["media_communications", "arts_design", "law_politics"],
     relatedTags: ["independent_project", "journalism_writing", "communication"],
     typicalYear: 10,
+    earliestYear: 9,
   },
   {
     id: "debate_state",
@@ -64,13 +75,15 @@ export const GOALS = [
     fields: ["law_politics", "media_communications"],
     relatedTags: ["competition", "debate_speech", "mock_trial_law", "public_speaking"],
     typicalYear: 11,
+    earliestYear: 10,
   },
   {
     id: "show_work",
     label: "Show my work in a public exhibition or festival",
     fields: ["arts_design", "media_communications"],
     relatedTags: ["independent_project", "visual_art", "film_photo", "film_video", "music", "creativity"],
-    typicalYear: 11,
+    typicalYear: 10,
+    earliestYear: 9,
   },
   {
     id: "community_health_project",
@@ -78,6 +91,7 @@ export const GOALS = [
     fields: ["medicine_health"],
     relatedTags: ["local_hands_on", "public_health", "patient_care", "leadership"],
     typicalYear: 11,
+    earliestYear: 10,
   },
   // Offered for every field.
   {
@@ -86,13 +100,15 @@ export const GOALS = [
     fields: [],
     relatedTags: ["summer_program"],
     typicalYear: 11,
+    earliestYear: 10,
   },
   {
     id: "club_to_competition",
     label: "Lead a club to a state or national competition",
     fields: [],
     relatedTags: ["competition", "leadership", "leading_team"],
-    typicalYear: 11,
+    typicalYear: 12,
+    earliestYear: 11,
   },
   {
     id: "launch_project",
@@ -100,6 +116,7 @@ export const GOALS = [
     fields: [],
     relatedTags: ["independent_project", "starting"],
     typicalYear: 11,
+    earliestYear: 9,
   },
 ];
 

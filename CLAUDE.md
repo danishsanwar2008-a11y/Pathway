@@ -81,7 +81,7 @@ Implementation notes:
 - Multi-select answers are arrays; `answersToTags` accepts both strings (old saved data) and arrays.
 - Learning style and priority are no longer asked: learning style is derived internally for scoring only (never shown as a trait); priority comes from Remix or the "held you back" answer.
 - Text answers: `adp_direction_other`, `adp_deepen_text`, `certainty_text`, `goal_text`, `hs_vision`; location: `zip` (13+) or `state` (under 13). All stripped for under-13 on completion (`UNDER13_REMOVED_ANSWERS` in `quizData.js`).
-- Goals live in `src/data/goals.js` (`{ id, label, fields[], relatedTags[], typicalYear }`; empty `fields` = every field; `typicalYear` is an internal planning hint, never shown as fact). The answer is `hs_goal`. A question with `optionsFor(answers)` shows options based on earlier answers; `options` stays the full list for label lookups, and saved choices that no longer apply are dropped when the question appears.
+- Goals live in `src/data/goals.js` (`{ id, label, fields[], relatedTags[], typicalYear, earliestYear }`; empty `fields` = every field; the two years are soft internal hints, never shown as fact). The answer is `hs_goal`. A question with `optionsFor(answers)` shows options based on earlier answers; `options` stays the full list for label lookups, and saved choices that no longer apply are dropped when the question appears.
 
 Every answer value is a tag. Quiz values, Explore filters, and database fields must use the same vocabulary.
 
@@ -92,6 +92,7 @@ Every answer value is a tag. Quiz values, Explore filters, and database fields m
 
 **Decided Oct 31, 2026 (not built yet):**
 - **The goal shapes the roadmap:** the goal question is built and saved, but the engine doesn't use it yet. It becomes the end node of the roadmap, and the engine plans backward from it. An achievement such as "Qualify for Regeneron ISEF" or "Write a research paper", not a career. With "Not sure yet", the end node is "Your signature project", chosen from their interests, and the student can edit it later.
+- **Goal years are soft hints only:** default placement uses `typicalYear` (the grade most students reach the goal), "Get me ahead" moves toward `earliestYear` (the earliest a strong, ambitious student could realistically reach it), and nothing ever blocks earlier or later placement.
 - **"Here's what we heard" screen:** the in-browser AI model turns text answers into tags, and the student confirms them here. Only confirmed tags reach the engine and the "Why you / Why now" templates. If the model isn't available, the silent keyword backup produces the tags instead. Under 13: no text answers, so the model never loads (section 4).
 
 ## 6. Roadmap + Explore ECs
