@@ -33,7 +33,7 @@ Landing hero (decided Oct 31, not built yet): full-width search at the top with 
 - **Never fabricate** programs, organizations, costs, deadlines, requirements, selectivity, or acceptance rates. Unknown = "Not verified". Never assume an unverified cost is free.
 - Named opportunities need: official URL, source, last verified date. Stale data is labeled.
 - No admissions scores, no "colleges love this", no "MIT looks for X" unless an authoritative source says so.
-- Never encourage EC collecting. "Go deeper", not "do more". About 5–6 core experiences per roadmap.
+- Never encourage EC collecting. "Go deeper", not "do more". Suggest 2–3 items per year (path steps and ECs together), never more than 3, so the total scales with how many years the student has left. Students can add or remove freely.
 - Stages (in order): EXPLORE → FOUNDATION → DEVELOPMENT → REAL_WORLD → SELECTIVE → SIGNATURE. Not every student needs every stage. First step is accessible unless the student has real experience. No Selective step before a preparation step.
 - Constraints (budget, hours/week, travel, online) are hard limits, editable on the roadmap, and rebuild it. Replacement at the same stage; never show "No recommendation available" when an alternative exists.
 - "I don't know" is always a valid answer.
@@ -83,9 +83,10 @@ Implementation notes:
 Every answer value is a tag. Quiz values, Explore filters, and database fields must use the same vocabulary.
 
 **Decided Oct 31, 2026 (not built yet):**
-- **New question, the student's concrete GOAL:** an achievement such as "Qualify for Regeneron ISEF" or "Write a research paper", not a career. It is the end node of the roadmap, and the engine plans backward from it. Under 13: no text box (section 4).
+- **New question, the student's concrete GOAL:** an achievement such as "Qualify for Regeneron ISEF" or "Write a research paper", not a career. It is the end node of the roadmap, and the engine plans backward from it. "Not sure yet" stays valid: the end node is then "Your signature project", chosen from their interests, and the student can edit it later. Under 13: preset goal chips only, no text box (section 4).
 - **"Here's what we heard" screen:** the in-browser AI model turns text answers into tags, and the student confirms them here. Only confirmed tags reach the engine and the "Why you / Why now" templates. If the model isn't available, the silent keyword backup produces the tags instead. Under 13: no text answers, so the model never loads (section 4).
 - **Quiz answers can be edited:** "Edit my answers" reopens the quiz prefilled and resubmits. Saved on the device for now; database saving comes later with accounts.
+- **Resubmitting keeps the student's edits:** everything they touched stays (added, swapped, moved, or removed items, started/done status, ticked prerequisites, ratings), and only items they never touched are rebuilt. The confirm dialog offers "Keep my edits (recommended)" and "Start fresh".
 
 ## 6. Roadmap + Explore ECs
 
@@ -130,7 +131,7 @@ The founder's notebook sketch replaced the stage-column map. Agreed:
 - **Columns are grades (9th–12th)** and adapt to the student's grade: 9th sees 9–12, 10th sees 10–12, 11th sees 11–12, 12th sees 12. 8th or younger sees all four years.
 - **Each year mixes path steps and ECs** (changed Oct 31, see the top of this section). This replaces the original "ECs only" rule, which kept generic activities in an Advice panel.
 - **Stage stays as a small label on each EC.** The engine places beginner ECs in earlier years and Selective/Signature ECs in 11th–12th, but students can place any EC in any year. If an EC is unusually early, show a short note ("Most students do this in 11th–12th"). Students are ambitious: never block early placement. A "Get me ahead" option is wanted only if it doesn't clutter the roadmap.
-- **Items per year: the student decides.** Pathway suggests a starting set (lighter 12th grade); students add/remove freely. Editing is the core feature.
+- **Items per year: the student decides.** Pathway suggests a starting set of 2–3 items per year, never more than 3 (lighter 12th grade); students add/remove freely. Editing is the core feature.
 - **Click an EC → dropdown** with similar ECs to swap in, plus the actions (details, swap, pick something else via Explore ECs, not for me, rate fit, mark started/done, remove). Swap flow via Explore ECs: "Replacing: <EC> · Cancel" → "Swap into my roadmap". Undo toast after any change. Already-added ECs show "Already on your roadmap".
 - **Between the year columns (the summers):** what's coming up — summer programs and general reminders (e.g. "Summer before senior year: start college essays"). Never invent specific deadlines; only verified dates from the database.
 - **"What you're already doing" section (below the map since Oct 31):** shows quiz activity categories, and an organizer where 13+ students can add their real activities ("Add an activity"). Under-13: pick from preset categories only, no free text.

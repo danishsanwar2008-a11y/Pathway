@@ -36,3 +36,6 @@ dist-ssr
 .env
 .vite
 
+# Old local clone of this repo (pre-Supabase, still on Base44). Not part of the app.
+/Pathway/
+
