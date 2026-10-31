@@ -1,0 +1,156 @@
+<!doctype html>
+<!--
+  PATHWAY — ROADMAP VISUAL REFERENCE (approved mockup, Oct 28, 2026)
+  Use this for the LOOK ONLY: layout, spacing, card style, prerequisite checklist
+  under each card, dashed timeline with year pills, "You are here" dot, animated
+  curved arrows, gold goal card, slim "Already doing" strip, compact header.
+  The CONTENT here is placeholder (one rocketry path). Real content comes from the
+  roadmap builder: a mix of path steps and ECs across all of high school, planned
+  backward from the student's goal.
+  Open this file in a browser to see it. Tap a circle to tick a first step.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Pathway roadmap mockup</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+<style>
+  :root {
+    /* Pathway tokens (gold / black / white, light-first) */
+    --background: #F7F5F0;
+    --surface-1: #EFECE4;
+    --surface-2: #FFFFFF;
+    --border: #E7E3DA;
+    --border-strong: #D6D1C4;
+    --text-primary: #0A0A0A;
+    --text-secondary: #6B6B6B;
+    --text-muted: #8A8A8A;
+    --fill-primary: #0A0A0A;
+    --on-primary: #FFFFFF;
+    --g: #9C7A2E;        /* deep gold: lines, labels, dots */
+    --gs: #F6EEDC;       /* gold tint: goal card */
+    --font-voice: "Instrument Serif", Georgia, serif;
+    --font-sans: "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--background); font-family: var(--font-sans); color: var(--text-primary); }
+  .page { max-width: 1440px; margin: 0 auto; padding: 32px 40px 48px; min-height: 100vh; }
+
+  .rm { position: relative; }
+  .rm-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: 64px; row-gap: 28px; position: relative; z-index: 1; }
+  .rm-card { background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 16px; padding: 16px 16px 12px; transition: border-color .15s, box-shadow .15s; }
+  .rm-card:hover { border-color: var(--g); box-shadow: 0 6px 20px rgba(10,10,10,.06); }
+  .rm-sel { border-left: 3px solid var(--g); }
+  .rm-sig { background: var(--gs); border-color: var(--g); }
+  .rm-stage { font-size: 11px; letter-spacing: .1em; color: var(--g); font-weight: 600; }
+  .rm-name { font-family: var(--font-voice); font-size: 22px; line-height: 1.2; margin: 4px 0 0; }
+  .rm-meta { font-size: 12px; color: var(--text-muted); margin-top: 6px; }
+  .rm-pre { margin: 10px 0 0 9px; padding-left: 16px; border-left: 1.5px dashed var(--border-strong); }
+  .rm-step { display: flex; align-items: center; gap: 10px; padding: 5px 0; font: 13px var(--font-sans); color: var(--text-secondary); cursor: pointer; background: none; border: none; width: 100%; text-align: left; margin-left: -25px; }
+  .rm-dot { width: 17px; height: 17px; border-radius: 50%; border: 1.5px solid var(--g); background: var(--surface-2); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: #fff; }
+  .rm-step.done .rm-dot { background: var(--g); }
+  .rm-step.done span:last-child { text-decoration: line-through; color: var(--text-muted); }
+  .rm-flow { fill: none; stroke: var(--g); stroke-width: 2; stroke-dasharray: 6 6; animation: rmd 1.4s linear infinite; }
+  @keyframes rmd { to { stroke-dashoffset: -24; } }
+  .rm-ping { animation: rmp 1.8s ease-out infinite; }
+  @keyframes rmp { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.6); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .rm-flow, .rm-ping { animation: none; } }
+  .pill { font-size: 13px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--border-strong); color: var(--text-secondary); background: var(--surface-2); display: inline-flex; align-items: center; gap: 6px; }
+  .pill.on { background: var(--fill-primary); color: var(--on-primary); border-color: var(--fill-primary); }
+  .year { position: relative; font-size: 13px; padding: 4px 14px; border-radius: 999px; background: var(--fill-primary); color: var(--on-primary); }
+</style>
+</head>
+<body>
+<div class="page rm">
+  <!-- Compact header: direction + toolbar on one line -->
+  <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+    <div>
+      <div style="font-size:11px;letter-spacing:.14em;color:var(--g);font-weight:600">YOUR DIRECTION</div>
+      <div style="font-family:var(--font-voice);font-size:32px">Engineering and technology · Space / aerospace</div>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <span class="pill">Horizontal</span>
+      <span class="pill on">Vertical</span>
+      <span class="pill"><i class="ti ti-telescope"></i> Upcoming</span>
+      <span class="pill"><i class="ti ti-arrows-shuffle"></i> Remix</span>
+      <span class="pill"><i class="ti ti-download"></i> PDF</span>
+      <span class="pill"><i class="ti ti-arrows-maximize"></i> Expand</span>
+    </div>
+  </div>
+
+  <!-- Slim "Already doing" strip -->
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--text-secondary);padding:10px 16px;border-radius:999px;background:var(--surface-1);margin-bottom:28px">
+    <span style="color:var(--text-primary);font-weight:500">Already doing</span>
+    <span style="padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)">Soccer</span>
+    <span style="padding:3px 10px;border-radius:999px;background:var(--surface-2);border:1px solid var(--border)">Math club</span>
+    <span><i class="ti ti-plus"></i> Add</span>
+  </div>
+
+  <!-- Dashed timeline with year pills + You are here -->
+  <div style="position:relative;height:34px;margin-bottom:18px">
+    <div style="position:absolute;left:0;right:0;top:15px;border-top:1.5px dashed var(--g);opacity:.6"></div>
+    <div style="position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:64px">
+      <div style="text-align:center"><span class="year">10th grade</span></div>
+      <div style="text-align:center"><span class="year">11th grade</span></div>
+      <div style="text-align:center"><span class="year">12th grade</span></div>
+    </div>
+    <div style="position:absolute;left:9%;top:9px"><span style="position:relative;display:block;width:13px;height:13px"><span class="rm-ping" style="position:absolute;inset:0;border-radius:50%;background:var(--g)"></span><span style="position:absolute;inset:1px;border-radius:50%;background:var(--g)"></span></span></div>
+    <div style="position:absolute;left:9%;top:28px;font-size:11px;color:var(--g);white-space:nowrap;font-weight:600;letter-spacing:.06em">YOU ARE HERE</div>
+  </div>
+
+  <div style="position:relative;margin-top:28px" id="rmWrap">
+    <svg id="rmSvg" style="position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:visible" aria-hidden="true"></svg>
+    <div class="rm-grid" id="rmGrid"></div>
+  </div>
+  <p style="font-size:12px;color:var(--text-muted);margin:24px 0 0">Visual reference only — content is placeholder. The real roadmap section fills the whole first screen, edge to edge; constraints, Why this order and Next move sit below it.</p>
+</div>
+<script>
+const CARDS = [
+  { id:'a1', col:1, row:1, stage:'Foundation', name:'Join a rocketry team', meta:'2–4 hrs/wk · Free', pre:['Find a school or local team','Email the coach'] },
+  { id:'b1', col:1, row:2, stage:'Development', name:'Regional science fair', meta:'3–6 hrs/wk · Low cost', pre:['Pick a question','Find a mentor teacher'] },
+  { id:'a2', col:2, row:1, stage:'Real-world', name:'Lead a rocketry build', meta:'4–8 hrs/wk', pre:['Learn CAD basics','Recruit 3 teammates'] },
+  { id:'b2', col:2, row:2, stage:'Selective', name:'Summer research program', meta:'Application required', pre:['Email 3 labs','Draft a one-page résumé'], sel:true },
+  { id:'s',  col:3, row:'1 / span 2', stage:'Goal', name:'Your own rocket project', meta:'Where it all comes together', pre:['Write a project plan','Budget the build','Find a launch site'], sig:true },
+];
+const LINKS = [['a1','a2'],['b1','b2'],['a2','s'],['b2','s'],['b1','a2']];
+const grid = document.getElementById('rmGrid');
+grid.innerHTML = CARDS.map(c => `
+  <div style="grid-column:${c.col};grid-row:${c.row};${c.sig ? 'align-self:center' : ''}">
+    <div class="rm-card ${c.sel ? 'rm-sel' : ''} ${c.sig ? 'rm-sig' : ''}" id="c-${c.id}">
+      <div style="display:flex;justify-content:space-between"><span class="rm-stage">${c.stage.toUpperCase()}</span><i class="ti ti-dots" style="color:var(--text-muted)"></i></div>
+      <div class="rm-name">${c.name}</div>
+      <div class="rm-meta">${c.meta}</div>
+      <div class="rm-meta" data-count="${c.id}">0 of ${c.pre.length} first steps done</div>
+    </div>
+    <div class="rm-pre">${c.pre.map(p => `<button class="rm-step" data-card="${c.id}"><span class="rm-dot"></span><span>${p}</span></button>`).join('')}</div>
+  </div>`).join('');
+grid.addEventListener('click', e => {
+  const s = e.target.closest('.rm-step'); if (!s) return;
+  s.classList.toggle('done');
+  s.querySelector('.rm-dot').innerHTML = s.classList.contains('done') ? '<i class="ti ti-check"></i>' : '';
+  const id = s.dataset.card, all = grid.querySelectorAll(`[data-card="${id}"]`);
+  const d = [...all].filter(x => x.classList.contains('done')).length;
+  grid.querySelector(`[data-count="${id}"]`).textContent = `${d} of ${all.length} first steps done`;
+  draw();
+});
+function draw() {
+  const w = document.getElementById('rmWrap').getBoundingClientRect();
+  const svg = document.getElementById('rmSvg');
+  let h = '<defs><marker id="rmA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#9C7A2E"/></marker></defs>';
+  LINKS.forEach(([a, b]) => {
+    const r1 = document.getElementById('c-' + a).getBoundingClientRect(), r2 = document.getElementById('c-' + b).getBoundingClientRect();
+    const x1 = r1.right - w.left, y1 = r1.top + r1.height / 2 - w.top, x2 = r2.left - w.left - 2;
+    const y2 = r2.top + Math.min(r2.height / 2, 44) - w.top + (a === 'b1' && b === 'a2' ? 12 : 0);
+    const mx = (x1 + x2) / 2;
+    h += `<path class="rm-flow" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}" marker-end="url(#rmA)"/>`;
+  });
+  svg.innerHTML = h;
+}
+requestAnimationFrame(draw);
+new ResizeObserver(draw).observe(document.getElementById('rmWrap'));
+</script>
+</body>
+</html>

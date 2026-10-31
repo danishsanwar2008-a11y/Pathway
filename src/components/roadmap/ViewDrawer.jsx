@@ -2,23 +2,28 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, ArrowRight, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import { scoreExperiences } from "@/lib/recommendationEngine";
+import { PATH_STEPS } from "@/data/pathSteps";
+import { studentFields } from "@/data/goals";
+import { scorePathStep } from "@/lib/recommendationEngine";
 
 /**
  * The "View" side drawer: general starting moves (join a club, start a small
- * project, …) that help any student get going. These are advice, not roadmap
- * items. Top of the drawer links to the founder-written Guides.
+ * project, …) that help any student get going, leaving out any already on their
+ * map. Top of the drawer links to the founder-written Guides.
  */
-export default function ViewDrawer({ open, onOpenChange, roadmap }) {
+export default function ViewDrawer({ open, onOpenChange, roadmap, answers }) {
   const [expanded, setExpanded] = React.useState(null);
 
   const moves = React.useMemo(() => {
     if (!open || !roadmap?.tags) return [];
     const onMap = new Set((roadmap.nodes || []).map((n) => n.id));
-    return scoreExperiences(roadmap.tags)
-      .filter((e) => (e.stage === "EXPLORE" || e.stage === "FOUNDATION") && !onMap.has(e.id))
-      .slice(0, 8);
-  }, [open, roadmap]);
+    const fields = studentFields(answers);
+    return PATH_STEPS.filter((s) => s.yearBand === "early" && !onMap.has(s.id))
+      .map((s) => ({ s, score: scorePathStep(s, roadmap.tags, fields) }))
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 8)
+      .map(({ s }) => s);
+  }, [open, roadmap, answers]);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>

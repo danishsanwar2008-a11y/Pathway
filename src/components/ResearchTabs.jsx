@@ -4,13 +4,13 @@ import { Map, Compass, BookMarked } from "lucide-react";
 
 // The Research Tool tabs, shown at the top of each of its pages.
 // Course planner is a placeholder for the second roadmap type (coming later).
-export default function ResearchTabs() {
+export default function ResearchTabs({ className = "mb-8" }) {
   const tab = ({ isActive }) =>
     `inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all ${
       isActive ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:text-foreground"
     }`;
   return (
-    <div className="flex justify-center mb-8 overflow-x-auto">
+    <div className={`flex justify-center overflow-x-auto ${className}`}>
       <nav aria-label="Research tool" className="inline-flex rounded-full border border-border bg-card p-1">
         <NavLink to="/roadmap" className={tab}>
           <Map size={15} /> Roadmap

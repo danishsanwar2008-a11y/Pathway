@@ -59,12 +59,15 @@ export function nodesByYear(roadmap, years) {
     const y = placed && years.includes(placed) ? placed : defaults[n.id] ?? years[0];
     (map[y] || map[years[0]]).push(n);
   }
-  for (const y of years) map[y].sort((a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0));
+  // The goal comes last in its year, so the year's arrows converge on it.
+  const rank = (n) => (n.kind === "goal" ? 99 : STAGE_RANK[n.stage] ?? 0);
+  for (const y of years) map[y].sort((a, b) => rank(a) - rank(b));
   return map;
 }
 
 // Selective/Signature work placed in 9th or 10th gets a gentle note — never a block.
 export function isEarly(node, year) {
+  if (node.kind === "goal") return false;
   return (node.stage === "SELECTIVE" || node.stage === "SIGNATURE") && year <= 10;
 }
 

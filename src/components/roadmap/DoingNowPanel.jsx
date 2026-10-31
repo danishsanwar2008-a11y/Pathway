@@ -1,12 +1,13 @@
 import React from "react";
-import { Plus, X, Activity } from "lucide-react";
+import { Plus, X } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { CORE_QUESTIONS } from "@/lib/quizData";
 
 const CATEGORY_OPTIONS = CORE_QUESTIONS.find((q) => q.id === "current_activities")?.options || [];
 const catLabel = (v) => CATEGORY_OPTIONS.find((o) => o.value === v)?.label || v;
 const newId = () => `act-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 6)}`;
 
-// Seed the organizer from the quiz: each selected category, with the name the
+// Seed the strip from the quiz: each selected category, with the name the
 // student typed for it (13+ only).
 export function seedActivities(answers) {
   const cats = (Array.isArray(answers?.current_activities) ? answers.current_activities : []).filter((c) => c !== "none");
@@ -15,9 +16,8 @@ export function seedActivities(answers) {
 }
 
 /**
- * "What you're already doing" — a small organizer that shows where the student
- * is today. Loaded from the quiz; students can add or remove activities.
- * Under 13: pick a category only (no free text).
+ * "Already doing": a slim strip showing where the student is today. Loaded from the
+ * quiz; students can add or remove activities. Under 13: pick a category only.
  */
 export default function DoingNowPanel({ activities, onChange, under13 }) {
   const [adding, setAdding] = React.useState(false);
@@ -32,37 +32,31 @@ export default function DoingNowPanel({ activities, onChange, under13 }) {
   };
 
   return (
-    <aside className="rounded-2xl border border-border bg-card p-4">
-      <div className="flex items-center gap-2 mb-1">
-        <Activity size={14} className="text-accent" />
-        <h3 className="text-xs font-semibold uppercase tracking-wider">What you're already doing</h3>
-      </div>
-      <p className="text-xs text-muted-foreground mb-3">Where you are today.</p>
-
-      {activities.length === 0 && !adding && (
-        <p className="text-sm text-muted-foreground mb-3">Nothing yet — that's a fine place to start.</p>
-      )}
-
-      <ul className="space-y-2 mb-3">
-        {activities.map((a) => (
-          <li key={a.id} className="group flex items-start justify-between gap-2 rounded-xl bg-secondary/40 px-3 py-2">
-            <div className="min-w-0">
-              <div className="text-sm font-medium leading-snug truncate">{a.name || catLabel(a.category)}</div>
-              {a.name && <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{catLabel(a.category)}</div>}
-            </div>
+    <div className="flex flex-wrap items-center gap-2 rounded-3xl sm:rounded-full bg-foreground/[0.05] px-4 py-2 text-[13px] text-muted-foreground">
+      <span className="font-medium text-foreground">Already doing</span>
+      {activities.length === 0 && <span>Nothing yet, and that's a fine place to start.</span>}
+      {activities.map((a) => {
+        const label = a.name || catLabel(a.category);
+        return (
+          <span key={a.id} className="inline-flex items-center gap-1 rounded-full border border-border bg-card pl-2.5 pr-1 py-0.5">
+            <span className="max-w-[12rem] truncate">{label}</span>
             <button
               onClick={() => onChange(activities.filter((x) => x.id !== a.id))}
-              aria-label={`Remove ${a.name || catLabel(a.category)}`}
-              className="p-1 -mr-1 text-muted-foreground/60 hover:text-foreground opacity-70 group-hover:opacity-100"
+              aria-label={`Remove ${label}`}
+              className="p-0.5 rounded-full text-muted-foreground/70 hover:text-foreground"
             >
-              <X size={13} />
+              <X size={12} />
             </button>
-          </li>
-        ))}
-      </ul>
-
-      {adding ? (
-        <div className="space-y-2">
+          </span>
+        );
+      })}
+      <Popover open={adding} onOpenChange={setAdding}>
+        <PopoverTrigger asChild>
+          <button className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full hover:text-foreground">
+            <Plus size={14} /> Add
+          </button>
+        </PopoverTrigger>
+        <PopoverContent align="start" className="w-72 rounded-2xl p-3 space-y-2">
           <select
             value={cat}
             onChange={(e) => setCat(e.target.value)}
@@ -87,23 +81,11 @@ export default function DoingNowPanel({ activities, onChange, under13 }) {
               aria-label="Activity name"
             />
           )}
-          <div className="flex gap-2">
-            <button onClick={add} className="flex-1 rounded-full bg-foreground text-background text-xs font-medium py-2">
-              Add
-            </button>
-            <button onClick={() => setAdding(false)} className="flex-1 rounded-full border border-border text-xs font-medium py-2">
-              Cancel
-            </button>
-          </div>
-        </div>
-      ) : (
-        <button
-          onClick={() => setAdding(true)}
-          className="w-full flex items-center justify-center gap-1.5 rounded-xl border border-dashed border-border py-2 text-sm text-muted-foreground hover:text-foreground hover:border-foreground/40"
-        >
-          <Plus size={14} /> Add an activity
-        </button>
-      )}
-    </aside>
+          <button onClick={add} className="w-full rounded-full bg-foreground text-background text-xs font-medium py-2">
+            Add
+          </button>
+        </PopoverContent>
+      </Popover>
+    </div>
   );
 }

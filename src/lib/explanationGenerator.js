@@ -136,10 +136,13 @@ function whatYoullLearn(node) {
 
 function whatNext(node, roadmap, profile) {
   const { shared } = heardFor(node, profile);
-  if (shared.length === 0) return nextStepFor(node, roadmap);
+  const edge = (roadmap.edges || []).find((e) => e.from === node.id);
+  const onMap = edge && (roadmap.nodes || []).find((n) => n.id === edge.to);
+  const next = onMap ? `Next on your map: "${onMap.name}".` : nextStepFor(node, roadmap);
+  if (shared.length === 0) return next;
   const goal = goalById(profile?.tags?.aiGoal)?.label || profile?.aiGoalText;
   const tail = goal ? ` Keep your goal in mind: ${goal}.` : ` That keeps building on your interest in ${shared.map(capitalize).join(" and ")}.`;
-  return `${nextStepFor(node, roadmap)}${tail}`;
+  return `${next}${tail}`;
 }
 
 function nextStepFor(node, roadmap) {
@@ -272,7 +275,9 @@ export function generateWhyOrder(tags, roadmap) {
     : ", and each step builds on the one before it";
   let tail = "From there it moves from independent work into collaboration and real-world exposure";
   if (stages.includes("SELECTIVE")) tail += ", then converges into a selective opportunity";
-  if (stages.includes("SIGNATURE")) tail += " and, finally, a project that's entirely yours";
+  const goal = roadmap?.goal;
+  if (goal && !goal.signature) tail += `, finishing at your goal: ${goal.title}`;
+  else if (goal || stages.includes("SIGNATURE")) tail += " and, finally, a project that's entirely yours";
   tail += ".";
   return `${capitalizeFirst(opener)}${middle}. ${tail}`;
 }

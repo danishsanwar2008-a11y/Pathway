@@ -163,10 +163,12 @@ export default function NodeDetailPanel({
               </div>
             ) : node.prerequisites && node.prerequisites.length > 0 && (
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What to do before this</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">
-                  Build experience first — earlier steps in your roadmap prepare you for this one.
-                </p>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">First steps</h3>
+                <ul className="space-y-1 text-sm text-muted-foreground leading-relaxed list-disc pl-4">
+                  {node.prerequisites.map((step) => (
+                    <li key={step}>{step}</li>
+                  ))}
+                </ul>
               </div>
             )}
 

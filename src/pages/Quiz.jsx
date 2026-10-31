@@ -11,7 +11,7 @@ import { activeCoreQuestions, isAnswered, UNDER13_REMOVED_ANSWERS } from "@/lib/
 import { createSession, createEditSession, createRestartSession, questionById, advanceSession, isLastStep, SESSION_VERSION } from "@/lib/quizSession";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
-import { generateRoadmap } from "@/lib/recommendationEngine";
+import { generateRoadmap } from "@/lib/roadmapBuilder";
 import { buildProfile } from "@/lib/profileBuilder";
 import { rebuildKeepingEdits, carryConstraints } from "@/lib/roadmapMerge";
 import { confirmedTags, hasTags, interpret, preloadInterpreter, releaseInterpreter, startingTags } from "@/lib/interpret";

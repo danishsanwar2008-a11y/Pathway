@@ -39,6 +39,22 @@ export function downloadRoadmapPdf({ roadmap, years, activities = [], activityLa
   text(roadmap.direction || "", { size: 13, color: GOLD, gap: 6 });
   text(`Downloaded ${new Date().toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`, { size: 9, color: MUTED, gap: 18 });
 
+  // The goal everything builds toward
+  const goal = roadmap.nodes.find((n) => n.kind === "goal");
+  const done = roadmap.prereqDone || {};
+  const firstSteps = (node) => {
+    (node.prerequisites || []).forEach((step, i) => {
+      text(`[${(done[node.id] || []).includes(i) ? "x" : "  "}]  ${step}`, { size: 9, x: M + 8, width: W - 2 * M - 8, gap: 1 });
+    });
+    y += 8;
+  };
+  if (goal) {
+    text("My goal", { size: 12, style: "bold", gap: 4 });
+    text(goal.name, { size: 14, style: "bold", color: GOLD, gap: 4 });
+    if (goal.alsoGoal) text(`Also working toward: ${goal.alsoGoal}`, { size: 10, color: MUTED, gap: 4 });
+    y += 12;
+  }
+
   // What I'm already doing
   if (activities.length) {
     text("What I'm already doing", { size: 12, style: "bold", gap: 6 });
@@ -57,16 +73,17 @@ export function downloadRoadmapPdf({ roadmap, years, activities = [], activityLa
     y += 10;
     text(`${YEAR_LABELS[yr]} grade — ${YEAR_NAMES[yr]}`, { size: 14, style: "bold", gap: 8 });
     if (byYear[yr].length === 0) {
-      text("No ECs planned yet.", { size: 10, color: MUTED, gap: 12 });
+      text("Nothing planned yet.", { size: 10, color: MUTED, gap: 12 });
       return;
     }
     byYear[yr].forEach((n) => {
       const st = status[n.id] === "done" ? "  ·  Done" : status[n.id] === "started" ? "  ·  Started" : "";
+      const kind = n.kind === "goal" ? "Goal" : n.kind === "path_step" ? "Path step" : "EC";
       ensure(48);
-      text(`${STAGE_LABELS[n.stage] || n.stage}${st}`.toUpperCase(), { size: 8, color: GOLD, style: "bold", gap: 1 });
+      text(`${kind}  ·  ${STAGE_LABELS[n.stage] || n.stage}${st}`.toUpperCase(), { size: 8, color: GOLD, style: "bold", gap: 1 });
       text(n.name, { size: 12, style: "bold", gap: 2 });
-      if (n.purpose) text(n.purpose, { size: 10, color: MUTED, gap: 2 });
-      if (n.howToStart) text(`How to start: ${n.howToStart}`, { size: 9, color: MUTED, gap: 10 });
+      if (n.purpose) text(n.purpose, { size: 10, color: MUTED, gap: 3 });
+      firstSteps(n);
     });
     y += 6;
   });

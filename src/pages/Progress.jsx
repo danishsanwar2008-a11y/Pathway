@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Map, Eye, PlayCircle, CheckCircle2, Activity, CalendarDays } from "lucide-react";
+import { ArrowRight, Map, Eye, PlayCircle, CheckCircle2, Activity, CalendarDays, ListChecks } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, AreaChart, Area, CartesianGrid } from "recharts";
 import Navbar from "@/components/Navbar";
 import { storage } from "@/lib/storage";
@@ -22,7 +22,9 @@ export default function Progress() {
   const activities = storage.getActivities() || [];
   const stats = React.useMemo(() => progressStats(), []);
 
-  const nodes = roadmap?.nodes || [];
+  const nodes = (roadmap?.nodes || []).filter((n) => n.kind !== "goal");
+  const allFirstSteps = (roadmap?.nodes || []).reduce((sum, n) => sum + (n.prerequisites?.length || 0), 0);
+  const firstStepsDone = (roadmap?.nodes || []).reduce((sum, n) => sum + (roadmap?.prereqDone?.[n.id]?.length || 0), 0);
   const status = roadmap?.status || {};
   const started = nodes.filter((n) => status[n.id] === "started").length;
   const done = nodes.filter((n) => status[n.id] === "done").length;
@@ -31,12 +33,15 @@ export default function Progress() {
 
   const years = visibleYears(answers.grade);
   const byYear = roadmap ? nodesByYear(roadmap, years) : Object.fromEntries(years.map((y) => [y, []]));
-  const yearData = years.map((y) => ({
-    year: `${YEAR_LABELS[y]}`,
-    Planned: byYear[y].filter((n) => !status[n.id]).length,
-    Started: byYear[y].filter((n) => status[n.id] === "started").length,
-    Done: byYear[y].filter((n) => status[n.id] === "done").length,
-  }));
+  const yearData = years.map((y) => {
+    const items = byYear[y].filter((n) => n.kind !== "goal");
+    return {
+      year: `${YEAR_LABELS[y]}`,
+      Planned: items.filter((n) => !status[n.id]).length,
+      Started: items.filter((n) => status[n.id] === "started").length,
+      Done: items.filter((n) => status[n.id] === "done").length,
+    };
+  });
 
   const stageData = STAGES.map((s) => ({ stage: STAGE_LABELS[s], ECs: nodes.filter((n) => n.stage === s).length }));
 
@@ -60,7 +65,8 @@ export default function Progress() {
   }, [stats]);
 
   const cards = [
-    { label: "ECs on your roadmap", value: nodes.length, icon: <Map size={16} /> },
+    { label: "Items on your roadmap", value: nodes.length, icon: <Map size={16} /> },
+    { label: `First steps done of ${allFirstSteps}`, value: firstStepsDone, icon: <ListChecks size={16} /> },
     { label: "ECs explored", value: stats.viewedCount, icon: <Eye size={16} /> },
     { label: "Started", value: started, icon: <PlayCircle size={16} /> },
     { label: "Done", value: done, icon: <CheckCircle2 size={16} /> },
@@ -85,7 +91,7 @@ export default function Progress() {
         </motion.div>
 
         {/* Stat cards */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
           {cards.map((c, i) => (
             <motion.div
               key={c.label}
@@ -108,12 +114,12 @@ export default function Progress() {
               <Ring percent={pctDone} />
             </div>
             <p className="text-center text-sm text-muted-foreground">
-              {nodes.length ? `${done} of ${nodes.length} ECs done` : "Your roadmap will show up here."}
+              {nodes.length ? `${done} of ${nodes.length} items done` : "Your roadmap will show up here."}
             </p>
           </Panel>
 
           {/* ECs by year */}
-          <Panel title="Your ECs by year" className="lg:col-span-2">
+          <Panel title="Your items by year" className="lg:col-span-2">
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={yearData} margin={{ top: 8, right: 8, left: -18, bottom: 0 }}>

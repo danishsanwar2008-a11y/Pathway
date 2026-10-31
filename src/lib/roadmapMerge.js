@@ -1,26 +1,29 @@
 // "Keep my edits": rebuild a roadmap without losing what the student did to it,
-// after new quiz answers, a constraint change, or a remix. Touched items stay as
-// they are; only untouched items are rebuilt. Items the student removed stay removed.
-import { answersToTags, generateRoadmap, parseConstraints, remixInputs } from "./recommendationEngine";
+// after new quiz answers, a goal change, a constraint change, or a remix. Touched items
+// stay as they are; only untouched items are rebuilt. Items the student removed stay
+// removed. The goal always follows the student's current goal.
+import { answersToTags, getItemById, nodeFields, parseConstraints, remixInputs } from "./recommendationEngine";
+import { buildPlan, generateRoadmap } from "./roadmapBuilder";
 import { generateWhyOrder } from "./explanationGenerator";
+import { edgesFor } from "./roadmapEdges";
 import { STAGE_RANK, visibleYears, yearOf } from "./roadmapYears";
 
 // Roadmaps saved before edits were recorded lock every year after a hand edit, so
 // there's no telling what the student changed. Treat all of their items as touched.
-const isUntrackedEdit = (roadmap) => !roadmap.edits && Object.keys(roadmap.placements || {}).length > 0;
+const isUntrackedEdit = (roadmap) => !roadmap.edits && Object.keys(roadmap.placements || {}).length > 0 && !roadmap.version;
 
 const nonEmptyKeys = (map = {}) =>
   Object.keys(map).filter((id) => (Array.isArray(map[id]) ? map[id].length > 0 : !!map[id]));
 
 // Everything the student touched: added, swapped in, moved, started or done,
-// rated, or with a ticked prerequisite.
+// rated, or with a ticked first step.
 export function touchedIds(roadmap) {
   if (isUntrackedEdit(roadmap)) return new Set(roadmap.nodes.map((n) => n.id));
   return new Set([
     ...(roadmap.edits?.touched || []),
     ...nonEmptyKeys(roadmap.status),
     ...nonEmptyKeys(roadmap.ratings),
-    ...nonEmptyKeys(roadmap.prereqChecks),
+    ...nonEmptyKeys(roadmap.prereqDone),
   ]);
 }
 
@@ -37,7 +40,19 @@ const clampYear = (year, years) => Math.min(years[years.length - 1], Math.max(ye
 
 const sameEngineInputs = (oldAnswers, newAnswers, oldOverrides, newOverrides) =>
   JSON.stringify(answersToTags(oldAnswers)) === JSON.stringify(answersToTags(newAnswers)) &&
+  JSON.stringify(buildPlan(oldAnswers)) === JSON.stringify(buildPlan(newAnswers)) &&
   JSON.stringify(parseConstraints(oldAnswers, oldOverrides)) === JSON.stringify(parseConstraints(newAnswers, newOverrides));
+
+// What the student's items take up in each year, so the rebuild leaves room for them.
+function reservedByYear(kept, placements) {
+  const reserved = {};
+  for (const node of kept) {
+    const year = placements[node.id];
+    reserved[year] ||= { steps: 0, ecs: 0 };
+    reserved[year][node.kind === "path_step" ? "steps" : "ecs"] += 1;
+  }
+  return reserved;
+}
 
 export function rebuildKeepingEdits({
   roadmap,
@@ -45,83 +60,82 @@ export function rebuildKeepingEdits({
   newAnswers,
   oldOverrides = {},
   newOverrides = {},
-  getAhead = roadmap.getAhead,
+  getAhead = !!roadmap.getAhead,
   preferCurrentItems = true,
+  force = false,
 }) {
   // Nothing the engine reads has changed (for example, only a text box did).
-  if (sameEngineInputs(oldAnswers, newAnswers, oldOverrides, newOverrides)) return roadmap;
+  if (!force && getAhead === !!roadmap.getAhead && sameEngineInputs(oldAnswers, newAnswers, oldOverrides, newOverrides)) return roadmap;
 
   const oldYears = visibleYears(oldAnswers.grade);
   const years = visibleYears(newAnswers.grade);
   const touched = touchedIds(roadmap);
-  const removed = roadmap.edits?.removed || [];
-  const kept = roadmap.nodes.filter((n) => touched.has(n.id));
-  const untouched = roadmap.nodes.filter((n) => !touched.has(n.id));
+  const removed = (roadmap.edits?.removed || []).filter((id) => id !== "goal");
+  const oldGoal = roadmap.nodes.find((n) => n.kind === "goal");
+  const items = roadmap.nodes.filter((n) => n.kind !== "goal");
+  // Older saved items pick up their first steps and kind from the library.
+  const kept = items.filter((n) => touched.has(n.id)).map((n) => refreshed(n));
+  const untouched = items.filter((n) => !touched.has(n.id));
   const wasUntouched = new Set(untouched.map((n) => n.id));
 
-  const fresh = generateRoadmap(newAnswers, newOverrides, { exclude: new Set([...kept.map((n) => n.id), ...removed]) });
-
-  // Rebuild to the size a fresh roadmap would be, less what the student removed,
-  // but never fewer than the untouched items being replaced (so what they added
-  // doesn't crowd anything out). If they touched everything, nothing is rebuilt.
-  // Items that still fit go first, unless this is a remix, where change is the point.
-  const slots = untouched.length && Math.max(untouched.length, fresh.nodes.length - kept.length - removed.length);
-  const currentFirst = (a, b) => (preferCurrentItems ? wasUntouched.has(b.id) - wasUntouched.has(a.id) : 0);
-  const rebuilt = [...fresh.nodes]
-    .sort((a, b) => currentFirst(a, b) || (b.fitScore || 0) - (a.fitScore || 0))
-    .slice(0, slots);
-
   const placements = {};
-  const yearInOldRoadmap = (node) => clampYear(yearOf(node, roadmap, oldYears), years);
-  kept.forEach((n) => (placements[n.id] = yearInOldRoadmap(n)));
+  const oldYearOf = (node) => clampYear(yearOf(node, roadmap, oldYears), years);
+  kept.forEach((n) => (placements[n.id] = oldYearOf(n)));
 
-  // Same grade: items that stayed keep their year, and new items take the years
-  // that opened up, earliest stages first. New grade, or newly "Get me ahead": let
-  // the default spread place them, since that's what pulls them earlier.
-  const justGotAhead = getAhead && !roadmap.getAhead;
-  if (years.join() === oldYears.join() && !justGotAhead) {
-    const stayed = new Set(rebuilt.filter((n) => wasUntouched.has(n.id)).map((n) => n.id));
-    untouched.filter((n) => stayed.has(n.id)).forEach((n) => (placements[n.id] = yearInOldRoadmap(n)));
-    const openYears = untouched.filter((n) => !stayed.has(n.id)).map(yearInOldRoadmap).sort((a, b) => a - b);
-    rebuilt
-      .filter((n) => !stayed.has(n.id))
-      .sort((a, b) => STAGE_RANK[a.stage] - STAGE_RANK[b.stage])
-      .forEach((n, i) => {
-        if (openYears[i]) placements[n.id] = openYears[i];
-      });
-  }
+  const fresh = generateRoadmap(newAnswers, newOverrides, {
+    exclude: new Set([...kept.map((n) => n.id), ...removed]),
+    reserved: reservedByYear(kept, placements),
+    pace: getAhead ? "ahead" : "steady",
+  });
+  const freshGoal = fresh.nodes.find((n) => n.kind === "goal");
+  const freshItems = fresh.nodes.filter((n) => n.kind !== "goal");
 
-  const nodes = [...kept, ...rebuilt]
-    .sort((a, b) => STAGE_RANK[a.stage] - STAGE_RANK[b.stage] || (b.fitScore || 0) - (a.fitScore || 0))
-    .map((n, order) => ({ ...n, order }));
+  // Rebuild to the size a fresh roadmap would be, less what the student removed, but
+  // never fewer than the untouched items being replaced. Nothing is rebuilt if they
+  // touched everything. Items that still fit go first, unless this is a remix, where
+  // change is the point.
+  const slots = untouched.length && Math.max(untouched.length, freshItems.length - removed.length);
+  const currentFirst = (a, b) => (preferCurrentItems ? wasUntouched.has(b.id) - wasUntouched.has(a.id) : 0);
+  const rebuilt = [...freshItems].sort((a, b) => currentFirst(a, b) || (b.fitScore || 0) - (a.fitScore || 0)).slice(0, slots);
+  rebuilt.forEach((n) => (placements[n.id] = fresh.placements[n.id]));
 
+  // A goal the student moved keeps its year, unless the goal itself has changed.
+  const sameGoal = !!oldGoal && oldGoal.goalId === freshGoal.goalId && oldGoal.name === freshGoal.name;
+  const goalMoved = sameGoal && touched.has("goal") && (roadmap.edits?.touched || []).includes("goal");
+  placements.goal = goalMoved ? oldYearOf(oldGoal) : fresh.placements.goal;
+
+  const sortedItems = [...kept, ...rebuilt].sort(
+    (a, b) => placements[a.id] - placements[b.id] || STAGE_RANK[a.stage] - STAGE_RANK[b.stage]
+  );
+  const nodes = [...sortedItems, freshGoal].map((n, order) => ({ ...n, order }));
+
+  const withoutGoal = ({ goal: _goal, ...rest } = {}) => rest;
+  const keepGoalProgress = (map = {}) => (sameGoal ? map : withoutGoal(map));
   const onMap = new Set(nodes.map((n) => n.id));
-  const branches = fresh.branches
-    .map((b) => ({ ...b, nodeIds: b.nodeIds.filter((id) => onMap.has(id)) }))
-    .filter((b) => b.nodeIds.length > 0);
-  for (const node of nodes.filter((n) => touched.has(n.id))) {
-    const branch = branches.find((b) => b.id === node.branch);
-    if (branch) branch.nodeIds.push(node.id);
-    else node.branch = null;
-  }
 
   return {
     ...fresh,
     nodes,
-    branches,
-    connections: fresh.connections.filter((c) => (c.from === "__direction" || onMap.has(c.from)) && onMap.has(c.to)),
+    edges: edgesFor(nodes, placements),
     pairings: fresh.pairings.filter((p) => p.ids.every((id) => onMap.has(id))),
-    whyThisOrder: generateWhyOrder(fresh.tags, { nodes }),
+    whyThisOrder: generateWhyOrder(fresh.tags, { nodes, goal: fresh.goal }),
     placements,
-    status: roadmap.status || {},
-    ratings: roadmap.ratings || {},
-    prereqChecks: roadmap.prereqChecks || {},
+    status: keepGoalProgress(roadmap.status),
+    ratings: keepGoalProgress(roadmap.ratings),
+    prereqDone: keepGoalProgress(roadmap.prereqDone),
     getAhead,
     edits: {
-      touched: isUntrackedEdit(roadmap) ? [...touched] : roadmap.edits?.touched || [],
+      touched: (isUntrackedEdit(roadmap) ? [...touched] : roadmap.edits?.touched || []).filter((id) => id !== "goal" || goalMoved),
       removed,
     },
   };
+}
+
+// A saved item, with the latest first steps and kind from the library.
+function refreshed(node) {
+  const item = getItemById(node.id);
+  if (!item) return node;
+  return { ...nodeFields(item), fitScore: node.fitScore, order: node.order };
 }
 
 export function remixKeepingEdits({ roadmap, answers, preference, overrides = {} }) {
@@ -134,5 +148,12 @@ export function remixKeepingEdits({ roadmap, answers, preference, overrides = {}
     newOverrides: remix.overrides,
     getAhead: preference === "get_ahead",
     preferCurrentItems: false,
+    force: true,
   });
+}
+
+// Roadmaps saved before path steps and goals existed get both, keeping the student's work.
+export function upgradeRoadmap(roadmap, answers, overrides = {}) {
+  if (!roadmap || roadmap.version === 2) return roadmap;
+  return rebuildKeepingEdits({ roadmap, oldAnswers: answers, newAnswers: answers, oldOverrides: overrides, newOverrides: overrides, force: true });
 }

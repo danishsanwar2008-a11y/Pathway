@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3, Download, Pencil } from "lucide-react";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3, Download, Pencil, Maximize2, Minimize2 } from "lucide-react";
 import { downloadRoadmapPdf } from "@/lib/roadmapPdf";
 import { optionLabel } from "@/lib/quizData";
 import Navbar from "@/components/Navbar";
@@ -15,11 +15,12 @@ import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { visibleYears, timelinePosition, upcomingItems, yearOf, freezePlacements, YEAR_LABELS } from "@/lib/roadmapYears";
-import { rebuildKeepingEdits, remixKeepingEdits } from "@/lib/roadmapMerge";
+import { rebuildKeepingEdits, remixKeepingEdits, upgradeRoadmap } from "@/lib/roadmapMerge";
+import { remixRoadmap } from "@/lib/roadmapBuilder";
+import { buildProfile } from "@/lib/profileBuilder";
 import {
   constraintNotes,
   parseConstraints,
-  remixRoadmap,
   replaceNode,
   findAlternatives,
   suggestForYear,
@@ -45,9 +46,11 @@ const REMIX_OPTIONS = [
 export default function Roadmap() {
   const navigate = useNavigate();
   const location = useLocation();
-  const [roadmap, setRoadmapState] = React.useState(storage.getRoadmap());
-  const [answers] = React.useState(storage.getAnswers() || {});
+  const [answers, setAnswers] = React.useState(storage.getAnswers() || {});
   const [constraints, setConstraints] = React.useState(storage.getConstraints() || {});
+  // Roadmaps saved before path steps and goals existed get them, keeping the student's work.
+  const [roadmap, setRoadmapState] = React.useState(() => upgradeRoadmap(storage.getRoadmap(), storage.getAnswers() || {}, storage.getConstraints() || {}));
+  const [expanded, setExpanded] = React.useState(false);
   const [activeNode, setActiveNode] = React.useState(null);
   const [rebuilding, setRebuilding] = React.useState(false);
   const [showRemix, setShowRemix] = React.useState(false);
@@ -56,15 +59,32 @@ export default function Roadmap() {
   const [showView, setShowView] = React.useState(false);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
   const [layout, setLayoutState] = React.useState(() => storage.getRoadmapLayout() || "vertical");
-  const [undo, setUndo] = React.useState(null); // { roadmap, label }
+  const [undo, setUndo] = React.useState(null); // { roadmap, label, answers? }
   const undoTimer = React.useRef(null);
   const under13 = storage.getAgeGate()?.is13 === false;
   const [activities, setActivitiesState] = React.useState(() => storage.getActivities() ?? seedActivities(storage.getAnswers() || {}));
 
   React.useEffect(() => {
-    if (roadmap) track(EVENTS.ROADMAP_VIEWED, { node_count: roadmap.nodes?.length });
+    if (roadmap) {
+      storage.setRoadmap(roadmap);
+      track(EVENTS.ROADMAP_VIEWED, { node_count: roadmap.nodes?.length });
+    }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Expand: the map takes over the screen until Esc. A menu that's open closes first.
+  React.useEffect(() => {
+    if (!expanded) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape" && !document.querySelector("[data-radix-popper-content-wrapper]")) setExpanded(false);
+    };
+    window.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [expanded]);
 
   React.useEffect(() => () => window.clearTimeout(undoTimer.current), []);
 
@@ -110,17 +130,24 @@ export default function Roadmap() {
   };
 
   // Every hand edit can be undone for a few seconds.
-  const editRoadmap = (next, label) => {
+  const editRoadmap = (next, label, previousAnswers) => {
     if (!next || next === roadmap) return;
-    setUndo({ roadmap, label });
+    setUndo({ roadmap, label, answers: previousAnswers });
     window.clearTimeout(undoTimer.current);
     undoTimer.current = window.setTimeout(() => setUndo(null), 6000);
     saveRoadmap(next);
   };
 
+  const saveAnswers = (next) => {
+    setAnswers(next);
+    storage.setAnswers(next);
+    storage.setProfile(buildProfile(next));
+  };
+
   const handleUndo = () => {
     if (!undo) return;
     saveRoadmap(undo.roadmap);
+    if (undo.answers) saveAnswers(undo.answers);
     setUndo(null);
   };
 
@@ -154,6 +181,24 @@ export default function Roadmap() {
     }, 500);
   };
 
+  // A new goal only rebuilds items the student hasn't touched.
+  const handleGoalChange = ({ goalId, text }) => {
+    const next = { ...answers, hs_goal: goalId ? [goalId] : text ? [] : ["not_sure"] };
+    if (text) next.goal_text = text;
+    else delete next.goal_text;
+    if (next.ai_tags) next.ai_tags = { ...next.ai_tags, goal: { goal_id: null, text: null } };
+    const rebuilt = rebuildKeepingEdits({
+      roadmap,
+      oldAnswers: answers,
+      newAnswers: next,
+      oldOverrides: effectiveConstraints,
+      newOverrides: effectiveConstraints,
+    });
+    const previous = answers;
+    saveAnswers(next);
+    editRoadmap(rebuilt, "Goal updated", previous);
+  };
+
   const closeRemix = () => {
     setShowRemix(false);
     setRemixPref(null);
@@ -178,7 +223,7 @@ export default function Roadmap() {
   // so removing or adding one EC never shuffles the others.
   const frozen = () => freezePlacements(roadmap, years);
   const getSimilar = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints, 3);
-  const getSuggestions = (yearIndex, yearCount) => suggestForYear(answers, roadmap, effectiveConstraints, yearIndex, yearCount, 5);
+  const getSuggestions = (yearIndex, yearCount) => suggestForYear(answers, roadmap, effectiveConstraints, yearIndex, yearCount, 4);
   const getFitNotes = (node) => constraintNotes(node, parseConstraints(answers, effectiveConstraints));
   const handleSwap = (nodeId, replacementId, year) => {
     track(EVENTS.EC_SWAPPED, { ec_id: replacementId });
@@ -192,6 +237,13 @@ export default function Roadmap() {
     if (status) next[nodeId] = status;
     else delete next[nodeId];
     saveRoadmap({ ...roadmap, status: next });
+  };
+  const handleTick = (nodeId, stepIndex) => {
+    const done = roadmap.prereqDone?.[nodeId] || [];
+    const nextDone = done.includes(stepIndex) ? done.filter((i) => i !== stepIndex) : [...done, stepIndex];
+    const prereqDone = { ...(roadmap.prereqDone || {}), [nodeId]: nextDone };
+    if (nextDone.length === 0) delete prereqDone[nodeId];
+    saveRoadmap({ ...roadmap, prereqDone });
   };
   const handleRate = (nodeId, rating) => {
     const ratings = { ...(roadmap.ratings || {}) };
@@ -236,103 +288,84 @@ export default function Roadmap() {
   };
 
   const upcoming = showUpcoming ? upcomingItems(roadmap, years, position) : null;
-  const firstNode = roadmap.nodes[0];
+  const firstNode = roadmap.nodes.find((n) => n.kind !== "goal");
 
   return (
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-24 pb-24">
-        {/* Header: your direction */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="mb-6 text-center">
-          <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-accent mb-2">
-            {roadmap.tags?.explorer ? "Your current direction" : "Your direction"}
+      {/* The map: edge to edge, at least the whole first screen. */}
+      <section
+        aria-label="Your roadmap"
+        className={
+          expanded
+            ? "fixed inset-0 z-50 overflow-auto bg-background px-4 sm:px-8 py-5"
+            : "min-h-screen px-4 sm:px-8 lg:pr-16 pt-24 pb-10"
+        }
+      >
+        {!expanded && <ResearchTabs className="mb-5" />}
+
+        {/* Header: your direction + toolbar, on one line */}
+        <div className="flex flex-wrap xl:flex-nowrap items-end justify-between gap-3 mb-4">
+          <div className="min-w-0">
+            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
+              {roadmap.tags?.explorer ? "Your current direction" : "Your direction"}
+            </div>
+            <h1 className="font-display text-2xl sm:text-[32px] leading-tight">{roadmap.direction}</h1>
           </div>
-          <h1 className="font-display text-3xl sm:text-5xl leading-tight text-balance">{roadmap.direction}</h1>
-        </motion.div>
-
-        <ResearchTabs />
-
-        {/* Toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div role="radiogroup" aria-label="Roadmap layout" className="inline-flex rounded-full border border-border bg-card p-1">
-            <LayoutButton active={layout === "horizontal"} onClick={() => setLayout("horizontal")} icon={<Rows3 size={14} />} label="Horizontal roadmap" />
-            <LayoutButton active={layout === "vertical"} onClick={() => setLayout("vertical")} icon={<Columns3 size={14} />} label="Vertical roadmap" />
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <button
-              onClick={() => setShowUpcoming(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-foreground text-background text-sm font-medium hover:scale-[1.02] transition-transform"
-            >
-              <Telescope size={15} /> See what's upcoming
-            </button>
-            <button
-              onClick={() => setShowRemix(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
-            >
-              <Shuffle size={15} /> Remix
-            </button>
-            <button
-              onClick={() => navigate("/quiz?from=roadmap")}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
-            >
-              <Pencil size={15} /> Edit my answers
-            </button>
-            <button
-              onClick={handleDownloadPdf}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
-            >
-              <Download size={15} /> Download PDF
-            </button>
-            <button
-              onClick={() => setShowView(true)}
-              className="lg:hidden inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
-            >
-              <Lightbulb size={15} /> View
-            </button>
-          </div>
-        </div>
-
-        {/* Constraints */}
-        <div className="mb-6">
-          <ConstraintsBar constraints={effectiveConstraints} onChange={rebuild} rebuilding={rebuilding} />
-        </div>
-
-        {/* Doing now + the roadmap */}
-        <div className="grid gap-6 lg:grid-cols-[230px_minmax(0,1fr)] items-start mb-10">
-          <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />
-          <motion.div
-            key={layout}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: rebuilding ? 0.4 : 1 }}
-            transition={{ duration: 0.3 }}
-            className="min-w-0"
-          >
-            <YearRoadmap
-              roadmap={roadmap}
-              years={years}
-              layout={layout}
-              position={position}
-              getSimilar={getSimilar}
-              getSuggestions={getSuggestions}
-              getFitNotes={getFitNotes}
-              onOpenDetails={(n) => {
-                track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage, ec_id: n.id });
-                setActiveNode(n);
-              }}
-              onSwap={handleSwap}
-              onMove={handleMove}
-              onStatus={handleStatus}
-              onRemove={handleRemove}
-              onAdd={handleAdd}
-              onRate={handleRate}
-            />
-            {roadmap.nodes.length === 0 && (
-              <p className="mt-4 text-sm text-muted-foreground text-center">
-                Your roadmap is empty. Use "Add an EC" in any year, or Remix to start fresh.
-              </p>
+          <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 xl:flex-shrink-0">
+            <div role="radiogroup" aria-label="Roadmap layout" className="inline-flex rounded-full border border-border bg-card p-0.5">
+              <LayoutButton active={layout === "horizontal"} onClick={() => setLayout("horizontal")} icon={<Rows3 size={14} />} label="Horizontal" />
+              <LayoutButton active={layout === "vertical"} onClick={() => setLayout("vertical")} icon={<Columns3 size={14} />} label="Vertical" />
+            </div>
+            <ToolbarButton onClick={() => setShowUpcoming(true)} icon={<Telescope size={15} />} label="See what's upcoming" short="Upcoming" />
+            <ToolbarButton onClick={() => setShowRemix(true)} icon={<Shuffle size={15} />} label="Remix" />
+            <ToolbarButton onClick={() => navigate("/quiz?from=roadmap")} icon={<Pencil size={15} />} label="Edit my answers" short="Edit" />
+            <ToolbarButton onClick={handleDownloadPdf} icon={<Download size={15} />} label="Download PDF" short="PDF" />
+            <ToolbarButton onClick={() => setShowView(true)} icon={<Lightbulb size={15} />} label="View" className="lg:hidden" />
+            {expanded ? (
+              <ToolbarButton onClick={() => setExpanded(false)} icon={<Minimize2 size={15} />} label="Close" />
+            ) : (
+              <ToolbarButton onClick={() => setExpanded(true)} icon={<Maximize2 size={15} />} label="Expand" />
             )}
-          </motion.div>
+          </div>
+        </div>
+
+        <div className="mb-6">
+          <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />
+        </div>
+
+        <motion.div key={layout} initial={{ opacity: 0 }} animate={{ opacity: rebuilding ? 0.4 : 1 }} transition={{ duration: 0.3 }}>
+          <YearRoadmap
+            roadmap={roadmap}
+            years={years}
+            layout={layout}
+            position={position}
+            answers={answers}
+            under13={under13}
+            getSimilar={getSimilar}
+            getSuggestions={getSuggestions}
+            getFitNotes={getFitNotes}
+            onOpenDetails={(n) => {
+              track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage, ec_id: n.id });
+              setActiveNode(n);
+            }}
+            onSwap={handleSwap}
+            onMove={handleMove}
+            onStatus={handleStatus}
+            onRemove={handleRemove}
+            onAdd={handleAdd}
+            onRate={handleRate}
+            onTick={handleTick}
+            onGoalChange={handleGoalChange}
+          />
+        </motion.div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-24">
+        {/* Constraints */}
+        <div className="mb-8">
+          <ConstraintsBar constraints={effectiveConstraints} onChange={rebuild} rebuilding={rebuilding} />
         </div>
 
         {/* Why this order? */}
@@ -411,7 +444,7 @@ export default function Roadmap() {
         <ChevronLeft size={16} className="text-accent" />
         <span className="text-sm font-medium [writing-mode:vertical-rl] rotate-180">View</span>
       </button>
-      <ViewDrawer open={showView} onOpenChange={setShowView} roadmap={roadmap} />
+      <ViewDrawer open={showView} onOpenChange={setShowView} roadmap={roadmap} answers={answers} />
 
       {/* Undo bar */}
       <AnimatePresence>
@@ -420,7 +453,7 @@ export default function Roadmap() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 20 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 flex items-center gap-4 rounded-full bg-foreground text-background pl-5 pr-2 py-2 shadow-xl"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex items-center gap-4 rounded-full bg-foreground text-background pl-5 pr-2 py-2 shadow-xl"
             role="status"
           >
             <span className="text-sm">{undo.label}</span>
@@ -569,12 +602,34 @@ function LayoutButton({ active, onClick, icon, label }) {
       role="radio"
       aria-checked={active}
       onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-sm font-medium transition-all ${
+      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] transition-all ${
         active ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
       }`}
     >
       {icon}
       {label}
+    </button>
+  );
+}
+
+// Wide screens show the full label. Narrower ones use the short one, with the full
+// name kept for screen readers.
+function ToolbarButton({ onClick, icon, label, short, className = "" }) {
+  return (
+    <button
+      onClick={onClick}
+      aria-label={label}
+      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-card text-[13px] text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors ${className}`}
+    >
+      {icon}
+      {short ? (
+        <>
+          <span className="2xl:hidden">{short}</span>
+          <span className="hidden 2xl:inline">{label}</span>
+        </>
+      ) : (
+        label
+      )}
     </button>
   );
 }
