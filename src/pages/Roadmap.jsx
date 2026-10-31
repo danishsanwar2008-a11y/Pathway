@@ -17,6 +17,8 @@ import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { visibleYears, timelinePosition, upcomingItems, yearOf, freezePlacements, YEAR_LABELS } from "@/lib/roadmapYears";
 import { rebuildKeepingEdits, remixKeepingEdits } from "@/lib/roadmapMerge";
 import {
+  constraintNotes,
+  parseConstraints,
   remixRoadmap,
   replaceNode,
   findAlternatives,
@@ -177,6 +179,7 @@ export default function Roadmap() {
   const frozen = () => freezePlacements(roadmap, years);
   const getSimilar = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints, 3);
   const getSuggestions = (yearIndex, yearCount) => suggestForYear(answers, roadmap, effectiveConstraints, yearIndex, yearCount, 5);
+  const getFitNotes = (node) => constraintNotes(node, parseConstraints(answers, effectiveConstraints));
   const handleSwap = (nodeId, replacementId, year) => {
     track(EVENTS.EC_SWAPPED, { ec_id: replacementId });
     editRoadmap(swapNodeInRoadmap(answers, frozen(), nodeId, replacementId, effectiveConstraints, year), "EC swapped");
@@ -312,6 +315,7 @@ export default function Roadmap() {
               position={position}
               getSimilar={getSimilar}
               getSuggestions={getSuggestions}
+              getFitNotes={getFitNotes}
               onOpenDetails={(n) => {
                 track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage, ec_id: n.id });
                 setActiveNode(n);

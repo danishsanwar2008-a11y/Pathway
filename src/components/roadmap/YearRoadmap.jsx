@@ -14,6 +14,7 @@ import {
   Sparkles,
   ThumbsUp,
   ThumbsDown,
+  CircleAlert,
 } from "lucide-react";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
@@ -32,6 +33,7 @@ export default function YearRoadmap({
   position,
   getSimilar,
   getSuggestions,
+  getFitNotes,
   onOpenDetails,
   onSwap,
   onMove,
@@ -41,7 +43,7 @@ export default function YearRoadmap({
   onRate,
 }) {
   const byYear = React.useMemo(() => nodesByYear(roadmap, years), [roadmap, years]);
-  const shared = { roadmap, years, getSimilar, getSuggestions, onOpenDetails, onSwap, onMove, onStatus, onRemove, onAdd, onRate };
+  const shared = { roadmap, years, getSimilar, getSuggestions, getFitNotes, onOpenDetails, onSwap, onMove, onStatus, onRemove, onAdd, onRate };
 
   // "Horizontal roadmap" = each year is a horizontal band, stacked top to bottom.
   // "Vertical roadmap"   = each year is a vertical column, side by side.
@@ -155,50 +157,71 @@ function YouAreHere({ position }) {
   );
 }
 
-function EcCard({ node, year, roadmap, years, getSimilar, onOpenDetails, onSwap, onMove, onStatus, onRemove, onRate }) {
+function EcCard({ node, year, roadmap, years, getSimilar, getFitNotes, onOpenDetails, onSwap, onMove, onStatus, onRemove, onRate }) {
   const [open, setOpen] = React.useState(false);
   const status = roadmap.status?.[node.id];
   const rating = roadmap.ratings?.[node.id];
   const similar = open ? getSimilar(node.id) : [];
   const early = isEarly(node, year);
+  // A finished item can't go over a limit any more.
+  const fitNotes = status === "done" ? [] : getFitNotes?.(node) || [];
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
-      <PopoverTrigger asChild>
-        <motion.button
-          layout
-          initial={{ opacity: 0, y: 8 }}
-          animate={{ opacity: 1, y: 0 }}
-          className={`group w-full text-left rounded-2xl border bg-card p-3.5 transition-all hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-            open ? "border-accent shadow-md" : "border-border"
-          } ${status === "done" ? "opacity-70" : ""}`}
-        >
-          <div className="flex items-start justify-between gap-2 mb-1">
-            <span className="text-[10px] font-semibold uppercase tracking-wider text-accent">
-              {STAGE_LABELS[node.stage] || node.stage}
+      <div className="min-w-0">
+        <PopoverTrigger asChild>
+          <motion.button
+            layout
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            className={`group w-full text-left rounded-2xl border bg-card p-3.5 transition-all hover:shadow-md hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              open ? "border-accent shadow-md" : "border-border"
+            } ${status === "done" ? "opacity-70" : ""}`}
+          >
+            <div className="flex items-start justify-between gap-2 mb-1">
+              <span className="text-[10px] font-semibold uppercase tracking-wider text-accent">
+                {STAGE_LABELS[node.stage] || node.stage}
+              </span>
+              <span className="flex items-center gap-1 text-muted-foreground">
+                {status === "done" && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+                    <Check size={12} /> Done
+                  </span>
+                )}
+                {status === "started" && (
+                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-accent">
+                    <CircleDot size={12} /> Started
+                  </span>
+                )}
+                <MoreHorizontal size={16} className="opacity-60 group-hover:opacity-100" />
+              </span>
+            </div>
+            <div className={`font-display text-lg leading-snug ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</div>
+            {early && (
+              <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
+                Most students do this in 11th–12th. Great if you want to get ahead.
+              </p>
+            )}
+          </motion.button>
+        </PopoverTrigger>
+
+        {/* Beside the card, not inside it: the card is itself a button. */}
+        {fitNotes.length > 0 && (
+          <div className="mt-1.5 px-1 flex flex-wrap items-start justify-between gap-x-3 gap-y-0.5 text-[11px] leading-snug">
+            <span className="inline-flex items-start gap-1 text-muted-foreground">
+              <CircleAlert size={12} className="flex-shrink-0 mt-px" />
+              {fitNotes.join(" · ")}
             </span>
-            <span className="flex items-center gap-1 text-muted-foreground">
-              {status === "done" && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-                  <Check size={12} /> Done
-                </span>
-              )}
-              {status === "started" && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-accent">
-                  <CircleDot size={12} /> Started
-                </span>
-              )}
-              <MoreHorizontal size={16} className="opacity-60 group-hover:opacity-100" />
-            </span>
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="font-medium underline underline-offset-2 hover:text-accent"
+            >
+              Find a swap
+            </button>
           </div>
-          <div className={`font-display text-lg leading-snug ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</div>
-          {early && (
-            <p className="mt-1.5 text-[11px] leading-snug text-muted-foreground">
-              Most students do this in 11th–12th. Great if you want to get ahead.
-            </p>
-          )}
-        </motion.button>
-      </PopoverTrigger>
+        )}
+      </div>
 
       <PopoverContent align="start" className="w-80 p-0 rounded-2xl overflow-hidden">
         <div className="p-3 border-b border-border">

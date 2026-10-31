@@ -5,8 +5,10 @@
 // - Deliberately changing an earlier answer recalculates only the questions after it.
 // - The session stores question IDs only (functions can't be saved to localStorage);
 //   question objects are looked up fresh from quizData on every render.
-// - An edit session (`editing: true`) is rebuilt from saved answers, and nothing is
-//   written over those answers until the student submits it.
+// - An edit session (`editing: true`) is rebuilt from saved answers. A restart
+//   session (`restarting: true`) is a blank quiz taken over a finished one. Neither
+//   writes over the saved answers until it's submitted, because the saved roadmap
+//   depends on them.
 import { CORE_QUESTIONS, ADAPTIVE_QUESTIONS, ALL_QUESTIONS, UNDER13_REMOVED_ANSWERS, isCoreSkipped } from "./quizData";
 
 export const SESSION_VERSION = 4;
@@ -95,6 +97,10 @@ export function advanceSession(session, ctx = {}) {
     };
   }
   return { done: true, session: { ...session, sequenceIds: ids, lockedAdaptiveIds: locked } };
+}
+
+export function createRestartSession() {
+  return { ...createSession(), restarting: true };
 }
 
 // "Edit my answers": rebuild the question sequence from saved answers, the same

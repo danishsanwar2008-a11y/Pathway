@@ -223,33 +223,52 @@ const TRAVEL_RANK = { local: 1, nearby: 2, regional: 3, anywhere: 4, online: 4 }
 const EXP_TRAVEL = { none: 0, local: 1, nearby: 2, regional: 3, travel: 4 };
 
 // ---- Hard constraint filter ----
-function passesHardConstraints(exp, constraints, tags) {
-  // Budget ceiling
+// Which of the student's limits this experience goes past.
+function constraintMisses(exp, constraints) {
+  const misses = [];
+
+  // Budget ceiling. Exception: financial aid.
   const budgetCeiling = BUDGET_TIERS[constraints.budgetKey] ?? BUDGET_TIERS.moderate;
-  if (exp.cost.max > budgetCeiling) {
-    // exception: verified financial aid
-    if (!exp.cost.financialAid) return false;
-  }
+  const overCeiling = exp.cost.max > budgetCeiling && !exp.cost.financialAid;
   // Free only: nothing paid, except experience types offering financial aid
   // (flagged as unverified cost in the UI — students confirm directly).
-  if (constraints.budgetKey === "free") {
-    if (exp.cost.max > 0 && !exp.cost.financialAid) return false;
-    if (exp.cost.type !== "free" && !exp.cost.verified && !exp.cost.financialAid) return false;
-  }
+  const notFree =
+    constraints.budgetKey === "free" &&
+    !exp.cost.financialAid &&
+    (exp.cost.max > 0 || (exp.cost.type !== "free" && !exp.cost.verified));
+  if (overCeiling || notFree) misses.push("budget");
 
   // Weekly hours: the experience's min should not exceed the student's max
   const hoursMax = HOURS_MAX[constraints.weeklyHours] ?? 5;
-  if (exp.weeklyHours.min > hoursMax) return false;
+  if (exp.weeklyHours.min > hoursMax) misses.push("hours");
 
   // Travel: experience travel requirement must fit willingness
   const travelRank = TRAVEL_RANK[constraints.travel] ?? 1;
   const expTravel = EXP_TRAVEL[exp.travelRequired] ?? 0;
-  if (expTravel > travelRank && !(exp.onlineAvailable && constraints.online)) return false;
+  if (expTravel > travelRank && !(exp.onlineAvailable && constraints.online)) misses.push("travel");
+
+  return misses;
+}
+
+function passesHardConstraints(exp, constraints, tags) {
+  if (constraintMisses(exp, constraints).length > 0) return false;
 
   // Grade fit
   if (tags.grade < exp.gradeFit.min || tags.grade > exp.gradeFit.max) return false;
 
   return true;
+}
+
+// A student can keep an item past their limits. The engine never suggests one,
+// so these notes tell them it no longer fits. Never a block.
+const CONSTRAINT_NOTES = {
+  budget: "Over your budget",
+  hours: "More hours than you set",
+  travel: "Farther than you set",
+};
+
+export function constraintNotes(node, constraints) {
+  return constraintMisses(node, constraints).map((miss) => CONSTRAINT_NOTES[miss]);
 }
 
 // ---- Scoring ----

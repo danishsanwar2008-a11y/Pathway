@@ -7,7 +7,7 @@ import QuizQuestion from "@/components/quiz/QuizQuestion";
 import { seedActivities } from "@/components/roadmap/DoingNowPanel";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { activeCoreQuestions, isAnswered, UNDER13_REMOVED_ANSWERS } from "@/lib/quizData";
-import { createSession, createEditSession, questionById, advanceSession, isLastStep, SESSION_VERSION } from "@/lib/quizSession";
+import { createSession, createEditSession, createRestartSession, questionById, advanceSession, isLastStep, SESSION_VERSION } from "@/lib/quizSession";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap } from "@/lib/recommendationEngine";
@@ -41,7 +41,7 @@ export default function Quiz() {
     // A finished quiz always reopens as "Edit my answers", from any link, so a
     // student can't overwrite their roadmap without seeing the dialog.
     const savedAnswers = storage.getAnswers();
-    if (savedAnswers && storage.hasRoadmap() && !(resumable && saved.editing)) {
+    if (savedAnswers && storage.hasRoadmap() && !(resumable && (saved.editing || saved.restarting))) {
       return createEditSession(savedAnswers, { under13: storage.getAgeGate()?.is13 === false });
     }
     if (resumable) return { ...saved, maxIndex: Math.max(saved.maxIndex ?? 0, saved.index) };
@@ -52,6 +52,9 @@ export default function Quiz() {
   const [loadingStep, setLoadingStep] = React.useState(0);
   const [ready, setReady] = React.useState(false);
   const [finishedEdit, setFinishedEdit] = React.useState(null); // edit session waiting for the dialog
+  const [confirmStartOver, setConfirmStartOver] = React.useState(false);
+  // This quiz replaces a finished one, rather than being the student's first.
+  const replacesFinishedQuiz = session.editing || session.restarting;
   const under13 = !!ageGate && ageGate.is13 === false;
   const ctx = React.useMemo(() => ({ under13 }), [under13]);
   const cameFrom = { roadmap: "/roadmap", profile: "/profile" }[params.get("from")];
@@ -59,8 +62,9 @@ export default function Quiz() {
   const setSession = React.useCallback((s) => {
     setSessionState(s);
     storage.setQuizSession(s);
-    // While editing, the saved answers must keep matching the saved roadmap.
-    if (!s.editing) storage.setAnswers(s.answers);
+    // Until a replacement quiz is submitted, the saved answers must keep matching
+    // the saved roadmap.
+    if (!s.editing && !s.restarting) storage.setAnswers(s.answers);
   }, []);
 
   // Start tracking
@@ -177,7 +181,7 @@ export default function Quiz() {
     const { session: nextSession, done } = advanceSession(session, ctx);
     if (!done) {
       setSession(nextSession);
-    } else if (session.editing) {
+    } else if (replacesFinishedQuiz) {
       setFinishedEdit(nextSession);
     } else {
       completeQuiz(nextSession);
@@ -185,13 +189,18 @@ export default function Quiz() {
   };
 
   const exitQuiz = () => {
-    if (!session.editing) {
+    if (!replacesFinishedQuiz) {
       navigate("/");
       return;
     }
-    // Leaving an edit discards it: the saved answers and roadmap were never changed.
+    // Leaving discards it: the saved answers and roadmap were never changed.
     storage.setQuizSession(null);
     navigate(cameFrom || "/");
+  };
+
+  const startOver = () => {
+    setConfirmStartOver(false);
+    setSession(createRestartSession());
   };
 
   // `editChoice` is set when resubmitting an edit: "keep" or "fresh".
@@ -202,7 +211,7 @@ export default function Quiz() {
       UNDER13_REMOVED_ANSWERS.forEach((k) => delete answers[k]);
     }
     answers.quiz_date = new Date().toISOString();
-    finalSession = { ...finalSession, answers, editing: false };
+    finalSession = { ...finalSession, answers, editing: false, restarting: false };
 
     // Read these before saving the new answers below.
     const keepEdits = editChoice === "keep";
@@ -268,13 +277,23 @@ export default function Quiz() {
           <span className="font-display text-lg font-semibold">Pathway</span>
           <span className="h-1.5 w-1.5 rounded-full bg-accent mt-1" />
         </div>
-        <button
-          onClick={exitQuiz}
-          className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors"
-          aria-label="Exit quiz"
-        >
-          <X size={20} />
-        </button>
+        <div className="flex items-center gap-2 sm:gap-4">
+          {session.editing && (
+            <button
+              onClick={() => setConfirmStartOver(true)}
+              className="text-xs text-muted-foreground underline underline-offset-4 hover:text-foreground transition-colors"
+            >
+              Start over with a blank quiz
+            </button>
+          )}
+          <button
+            onClick={exitQuiz}
+            className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors"
+            aria-label="Exit quiz"
+          >
+            <X size={20} />
+          </button>
+        </div>
       </div>
 
       <QuizQuestion
@@ -293,8 +312,33 @@ export default function Quiz() {
         onBack={handleBack}
         canBack={session.index > 0}
         isLast={isLast}
-        finishLabel={session.editing ? "Update my roadmap" : undefined}
+        finishLabel={replacesFinishedQuiz ? "Update my roadmap" : undefined}
       />
+
+      <Dialog open={confirmStartOver} onOpenChange={setConfirmStartOver}>
+        <DialogContent className="max-w-md rounded-3xl">
+          <DialogHeader>
+            <DialogTitle className="font-display text-2xl font-semibold">Start over?</DialogTitle>
+            <DialogDescription className="leading-relaxed">
+              This clears your answers. Your roadmap stays until you finish the new quiz.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-2 flex flex-col gap-2.5">
+            <button
+              onClick={startOver}
+              className="w-full px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            >
+              Start over
+            </button>
+            <button
+              onClick={() => setConfirmStartOver(false)}
+              className="w-full px-5 py-3 rounded-full border border-border bg-card text-sm font-medium hover:border-foreground/30 transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <Dialog open={!!finishedEdit} onOpenChange={(open) => !open && setFinishedEdit(null)}>
         <DialogContent className="max-w-md rounded-3xl">
