@@ -25,9 +25,11 @@ Top nav (black bar, gold primary CTA "Build My Roadmap"):
 - **My Roadmap**: opens the roadmap only if the quiz is done; otherwise scrolls to the take-the-quiz CTA.
 - **Progress**: feel-good stats page (ECs explored, ECs added, stages filled, days since starting). Every number must be real; empty state points to the quiz before the quiz is taken.
 
+Landing hero (decided Oct 31, not built yet): full-width search at the top with a "Take me to the Research Tool" button under it. It must look unique, not like ExtracurricularHub.
+
 ## 3. Non-negotiable product rules
 
-- **Deterministic rules engine picks the roadmap** (`src/lib/recommendationEngine.js`). AI may only write "Why you / Why now / What next / This week" text, as validated JSON, with template fallbacks (`src/lib/explanationGenerator.js`). The site must work without AI.
+- **Deterministic rules engine picks the roadmap** (`src/lib/recommendationEngine.js`), and every item comes from our data. The only AI is a small model running in the student's browser that turns text answers into tags the student confirms (section 5); it never picks items and never writes roadmap text. "Why you / Why now / What next / This week" text is template-based (`src/lib/explanationGenerator.js`), personalized with the confirmed tags. The site must work without AI: if the model isn't available, a silent keyword backup does the tagging.
 - **Never fabricate** programs, organizations, costs, deadlines, requirements, selectivity, or acceptance rates. Unknown = "Not verified". Never assume an unverified cost is free.
 - Named opportunities need: official URL, source, last verified date. Stale data is labeled.
 - No admissions scores, no "colleges love this", no "MIT looks for X" unless an authoritative source says so.
@@ -43,11 +45,12 @@ Top nav (black bar, gold primary CTA "Build My Roadmap"):
 - **Under 13: guest mode** — state only (no ZIP), **no open-text questions anywhere**, open-text survey fields hidden.
 - 13+: ZIP optional. Never collect name, email, or exact address.
 - Free-text answers: optional, show "Don't include names or personal info", never shown in admin analytics.
+- In-browser AI model: free to run, and nothing the student types leaves the device. Under-13 users have no text boxes, so the model never loads for them.
 - Feedback and analytics are anonymous and aggregate only (`src/lib/analytics.js`). "Clear my data" must erase everything local.
 
 ## 5. Quiz (BUILT Oct 24, 2026)
 
-One question at a time, progress bar, Back + explicit Continue. Data in `src/lib/quizData.js`, session logic in `src/lib/quizSession.js`, UI in `src/components/quiz/QuizQuestion.jsx`, page `src/pages/Quiz.jsx`. Multiple choice drives all branching; free text never decides the path.
+One question at a time, progress bar, Back + explicit Continue. Data in `src/lib/quizData.js`, session logic in `src/lib/quizSession.js`, UI in `src/components/quiz/QuizQuestion.jsx`, page `src/pages/Quiz.jsx`. Multiple choice drives all branching; free text never decides the path on its own and reaches the engine only as tags the student confirms (see "Decided Oct 31" below).
 
 Flow:
 1. Grade
@@ -79,7 +82,23 @@ Implementation notes:
 
 Every answer value is a tag. Quiz values, Explore filters, and database fields must use the same vocabulary.
 
+**Decided Oct 31, 2026 (not built yet):**
+- **New question, the student's concrete GOAL:** an achievement such as "Qualify for Regeneron ISEF" or "Write a research paper", not a career. It is the end node of the roadmap, and the engine plans backward from it. Under 13: no text box (section 4).
+- **"Here's what we heard" screen:** the in-browser AI model turns text answers into tags, and the student confirms them here. Only confirmed tags reach the engine and the "Why you / Why now" templates. If the model isn't available, the silent keyword backup produces the tags instead. Under 13: no text answers, so the model never loads (section 4).
+- **Quiz answers can be edited:** "Edit my answers" reopens the quiz prefilled and resubmits. Saved on the device for now; database saving comes later with accounts.
+
 ## 6. Roadmap + Explore ECs
+
+**Decided Oct 31, 2026 (not built yet; overrides anything older in this section):**
+- **Path steps + ECs:** the roadmap covers all of high school and mixes PATH STEPS (generic starters such as "Join a robotics club", "Start a rocketry club", "Email two teachers") with ECs.
+- **Prerequisites on every item:** every roadmap item has PREREQUISITES (first steps) shown under it as a checklist. For named ECs, the no-fabrication rule in section 3 applies.
+- **The mix adapts to the certainty answer:**
+  - "Know exactly" / "General direction": fewer path steps, more ECs from 9th grade.
+  - "Several interests" / "Exploring" / "No idea": mostly path steps early, ECs from late 10th/11th.
+  - 9th grade always has at least one EC.
+- **Goal end node:** the student's goal (section 5) ends the roadmap, and the engine plans backward from it.
+- **Full-screen roadmap:** the roadmap gets the whole screen on the Roadmap tab, plus an Expand (full-screen) button. Other roadmap-page sections move below the map.
+- **Explore EC cards:** 2 per row with a logo. Clicking a card opens that EC's own detail page with the application link. No quick-view sidebar.
 
 **Built Oct 24, 2026 (roadmap page):** `src/pages/Roadmap.jsx`, `src/components/roadmap/YearRoadmap.jsx` (horizontal + vertical layouts, card dropdown, add per year), `DoingNowPanel.jsx` (organizer seeded from quiz `current_activities` + `activity_names`, stored in `pathway.activities`), `ViewDrawer.jsx` ("Guides to get started" + Go to Guides button + starting moves), `src/lib/roadmapYears.js` (visible years, default year spread, `freezePlacements` before edits, timeline "You are here", upcoming items + date-free reminders). Roadmap state adds `placements {ecId: grade}`, `status {ecId: started|done}`, `getAhead`. Layout choice saved in `pathway.roadmapLayout`. Old MindMapView/MobileBranchFlow files are no longer used by the page.
 
@@ -99,22 +118,22 @@ Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap"
 - Course planner tab + `/course-planner` placeholder page (second roadmap type, later round).
 - Roadmap: Download PDF (`src/lib/roadmapPdf.js`, jsPDF) and Rate fit (thumbs up/down in the EC card menu, saved as `roadmap.ratings`).
 - `Opportunity` entity extended with the full EC field set (organization, application_url, fields[], subfields[], experience_types[], skills[], format, state, cost_verified, season, usual_deadline_month, team_or_individual, prerequisites, leads_to, how_to_start, featured, …). Still empty. Landing hero search, the credibility panel, and /search already query it through `src/api/db.js`, so they fill in automatically once ECs are loaded.
-- Explore ECs filters (Oct 24, founder feedback): a **horizontal row of dropdown buttons above the EC list** (no sidebar), so students see more ECs: Field and interest (wide panel, each field expands into its subfields), Experience type, Budget (+ financial aid, stipend), Time per week, Grade, When, Format, Location, Application, Team or solo, Level. Taxonomy in `src/lib/taxonomy.js`. Options with no ECs yet show "Soon" and fill in automatically from the database. Results grid is up to 3 columns.
+- Explore ECs filters (Oct 24, founder feedback): a **horizontal row of dropdown buttons above the EC list** (no sidebar), so students see more ECs: Field and interest (wide panel, each field expands into its subfields), Experience type, Budget (+ financial aid, stipend), Time per week, Grade, When, Format, Location, Application, Team or solo, Level. Taxonomy in `src/lib/taxonomy.js`. Options with no ECs yet show "Soon" and fill in automatically from the database. Results grid: 2 per row (changed Oct 31, was up to 3 columns).
 - Founder tweaks (Oct 24): "What do you most want to develop?" allows up to 4. Toggle naming: **Horizontal roadmap = years as stacked horizontal rows; Vertical roadmap = years as side-by-side vertical columns** (default). Nav "Research Tool" goes straight to `/explore`.
 
-**Still to build:** filter dropdown redesign (after mockup approval); load ~1,000 real ECs; point Explore/roadmap at the database; AI "Why you" using the student's free-text answers; Guides content (founder-written).
+**Still to build:** the Oct 31 decisions (sections 2, 3, 5, 6); filter dropdown redesign (after mockup approval); Guides content (founder-written). Later, with the database: load ~1,000 real ECs; point Explore/roadmap at the database.
 
 Original agreed spec:
 
 The founder's notebook sketch replaced the stage-column map. Agreed:
 - **Top:** "Your Direction" — their theme (e.g. "Engineering & Technology · Space / aerospace").
 - **Columns are grades (9th–12th)** and adapt to the student's grade: 9th sees 9–12, 10th sees 10–12, 11th sees 11–12, 12th sees 12. 8th or younger sees all four years.
-- **Each year shows ECs only.** Generic activities (join a club, start something) are NOT on the roadmap; they live in an **Advice** panel (side drawer or per-year button — founder leaning toward a side arrow that opens a sidebar).
+- **Each year mixes path steps and ECs** (changed Oct 31, see the top of this section). This replaces the original "ECs only" rule, which kept generic activities in an Advice panel.
 - **Stage stays as a small label on each EC.** The engine places beginner ECs in earlier years and Selective/Signature ECs in 11th–12th, but students can place any EC in any year. If an EC is unusually early, show a short note ("Most students do this in 11th–12th"). Students are ambitious: never block early placement. A "Get me ahead" option is wanted only if it doesn't clutter the roadmap.
 - **Items per year: the student decides.** Pathway suggests a starting set (lighter 12th grade); students add/remove freely. Editing is the core feature.
 - **Click an EC → dropdown** with similar ECs to swap in, plus the actions (details, swap, pick something else via Explore ECs, not for me, rate fit, mark started/done, remove). Swap flow via Explore ECs: "Replacing: <EC> · Cancel" → "Swap into my roadmap". Undo toast after any change. Already-added ECs show "Already on your roadmap".
 - **Between the year columns (the summers):** what's coming up — summer programs and general reminders (e.g. "Summer before senior year: start college essays"). Never invent specific deadlines; only verified dates from the database.
-- **"What you're already doing" side section:** shows quiz activity categories, and an organizer where 13+ students can add their real activities ("Add an activity"). Under-13: pick from preset categories only, no free text.
+- **"What you're already doing" section (below the map since Oct 31):** shows quiz activity categories, and an organizer where 13+ students can add their real activities ("Add an activity"). Under-13: pick from preset categories only, no free text.
 - **Export:** download the roadmap as a PDF (Word later, maybe).
 - Remix my roadmap stays (whole-roadmap regenerate).
 - Founder wants the look to combine the linear year plan with a more engaging, aesthetic map/flowchart feel in ONE view, while staying simple and easy to read.
@@ -125,8 +144,9 @@ Explore ECs (tab next to Roadmap):
 - Nested dropdowns instead of a wall of chips: pick a category (business, engineering, research, medical, …) → dropdown with more specific filters (type, budget, …) → deeper dropdowns.
 - Opening Explore ECs from the tab (not from an EC) = "Add this to my roadmap" (adds, doesn't replace).
 
-## 7. Database plan (next major build)
+## 7. Database plan (later)
 
+- The Supabase database work comes after the Oct 31 build (section 6), and real named ECs arrive with it. The existing table and `src/api/db.js` (section 9) stay as they are.
 - Order: lock the shared tag list (fields, subfields, experience types, other filters) → build ~1,000 real ECs in the Supabase `opportunities` table (schema: `docs/entities/Opportunity.jsonc`; served through `src/api/db.js`) in batches from official sources → overhaul Explore filters → enable the landing-page search bar.
 - Each EC needs at least: name, organization, official_url, application_url, field + subfields, experience type, stage, selectivity, grade range, format, location/state, cost + financial aid + stipend, timing/season, hours/week, application required, prerequisites, leads_to, own-words description, last_verified, active, featured.
 - When the database goes live, explicitly override the old Phase 1 rules "use experience types only" and "no searchable database".
