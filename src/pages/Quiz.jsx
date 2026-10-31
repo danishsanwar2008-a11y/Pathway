@@ -320,7 +320,7 @@ export default function Quiz() {
           <DialogHeader>
             <DialogTitle className="font-display text-2xl font-semibold">Start over?</DialogTitle>
             <DialogDescription className="leading-relaxed">
-              This clears your answers. Your roadmap stays until you finish the new quiz.
+              This starts a new quiz. Your answers and roadmap stay until you finish it.
             </DialogDescription>
           </DialogHeader>
           <div className="mt-2 flex flex-col gap-2.5">
