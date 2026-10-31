@@ -184,7 +184,7 @@ Stack: plain React 18 + Vite + Tailwind + shadcn/ui. No Base44 (removed Oct 26, 
 
 1. Read this file, then orient with the file/search tools before changing anything.
 2. Show the founder the plan for any non-trivial change before editing.
-3. Use git instead of checkpoints: work on a branch (or a git worktree for parallel work) per set of changes, and commit after each step with a clear message. Commits are the restore points. `main` is what gets deployed.
+3. Use git instead of checkpoints: all work goes on the `roadmap-rebuild` branch, with no new branches unless the founder asks (decided Oct 31, 2026). Commit after each step with a clear message. Commits are the restore points. `main` is what gets deployed.
 4. Preview locally with `npm run dev` (http://localhost:5173).
 5. UI feedback comes through Agentation: the toolbar shows in dev only (`src/App.jsx`, server at http://localhost:4747). When the founder says **"watch mode"**, check pending annotations, then watch for new ones (`agentation_watch_annotations`), fix each, reply, and resolve only after the founder accepts the change. Stop when the founder says to cancel watch mode.
 6. Do not push or deploy without the founder's go-ahead. Hosting is Vercel (`vercel.json` rewrites every route to `index.html`).
