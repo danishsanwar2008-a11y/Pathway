@@ -57,6 +57,7 @@ Flow:
 2. Certainty
    - "Know exactly" / "General direction" → Field (up to 2) → subfield question for each chosen field. "Something else" → short text box.
    - "Several interests" / "Exploring" / "No idea" → "What would you try for one month?" (up to 2), mapped to fields.
+   - Optional text box under the options: "Anything to add? What have you tried, and what do you like so far?" (max 600, hidden for under-13, never affects branching).
 3. What do you already do outside of class? (up to 5)
    - 0–2 or "Nothing yet" → "What's held you back so far?"
    - 3–5 → "What do you want to do with what you're already doing?" (deeper / related / different / not sure) + optional text "Tell us about the activity you care most about."
@@ -69,24 +70,28 @@ Flow:
 10. Hours per week
 11. Budget
 12. Travel + location (ZIP optional for 13+, state only for under 13)
-13. Optional final free response: "If high school went perfectly, what would you have built, done, or become known for?"
+13. "What's a goal you're working toward in high school?" (up to 2 chips chosen by the student's fields, plus "Not sure yet"; optional "Or describe your own goal", max 200, which counts as an answer on its own for 13+). Under 13: chips only.
+14. Optional final free response: "If high school went perfectly, what would you have built, done, or become known for?"
 
 Cut on purpose: "How do you prefer to learn", "What should we prioritize", multiple-choice "What do you hope high school gives you".
 
 Implementation notes:
 - Subfield options live in `FIELD_SUBFIELDS` in `quizData.js` (each has "Not sure yet"); branch questions are `adp_sub_<field>`.
-- Branch questions are inserted right after the question that triggers them (`advanceSession` in `quizSession.js`). The session stores question IDs only (`SESSION_VERSION` 3).
+- Branch questions are inserted right after the question that triggers them (`advanceSession` in `quizSession.js`). Only answers to questions already reached can trigger a branch. The session stores question IDs only (`SESSION_VERSION` 4).
 - Multi-select answers are arrays; `answersToTags` accepts both strings (old saved data) and arrays.
 - Learning style and priority are no longer asked: learning style is derived internally for scoring only (never shown as a trait); priority comes from Remix or the "held you back" answer.
-- Text answers: `adp_direction_other`, `adp_deepen_text`, `hs_vision`; location: `zip` (13+) or `state` (under 13). All stripped for under-13 on completion.
+- Text answers: `adp_direction_other`, `adp_deepen_text`, `certainty_text`, `goal_text`, `hs_vision`; location: `zip` (13+) or `state` (under 13). All stripped for under-13 on completion (`UNDER13_REMOVED_ANSWERS` in `quizData.js`).
+- Goals live in `src/data/goals.js` (`{ id, label, fields[], relatedTags[], typicalYear }`; empty `fields` = every field; `typicalYear` is an internal planning hint, never shown as fact). The answer is `hs_goal`. A question with `optionsFor(answers)` shows options based on earlier answers; `options` stays the full list for label lookups, and saved choices that no longer apply are dropped when the question appears.
 
 Every answer value is a tag. Quiz values, Explore filters, and database fields must use the same vocabulary.
 
+**Built Oct 31, 2026:**
+- **Edit my answers:** a button on the Profile and Roadmap pages opens `/quiz?edit=1&from=profile|roadmap`. `createEditSession` (`quizSession.js`) rebuilds the question order from saved answers with everything prefilled. Saved answers are not touched until the student submits, so leaving an edit (the X) changes nothing. Changing an answer recalculates only later branch questions; in an edit, branch questions that still apply come back prefilled. Saved on the device for now; database saving comes later with accounts.
+- **Resubmitting keeps the student's edits:** the confirm dialog offers "Keep my edits (recommended)" and "Start fresh", and the profile is rebuilt either way. Keep my edits (`rebuildKeepingEdits` in `src/lib/roadmapMerge.js`) keeps everything they touched (added, swapped, moved, or removed items, started/done status, ticked prerequisites, ratings) and rebuilds only untouched items. The engine records hand edits in `roadmap.edits { touched, removed }` because `placements` locks every item on any edit; all roadmap edits must go through the engine functions so they get recorded. Ticked prerequisites are stored as `roadmap.prereqChecks { itemId: [...] }` (the checklist UI isn't built yet). It also keeps the "What you're already doing" organizer, and roadmap constraint overrides unless the student changed that quiz answer. If only text answers changed, the roadmap stays exactly as it was.
+
 **Decided Oct 31, 2026 (not built yet):**
-- **New question, the student's concrete GOAL:** an achievement such as "Qualify for Regeneron ISEF" or "Write a research paper", not a career. It is the end node of the roadmap, and the engine plans backward from it. "Not sure yet" stays valid: the end node is then "Your signature project", chosen from their interests, and the student can edit it later. Under 13: preset goal chips only, no text box (section 4).
+- **The goal shapes the roadmap:** the goal question is built and saved, but the engine doesn't use it yet. It becomes the end node of the roadmap, and the engine plans backward from it. An achievement such as "Qualify for Regeneron ISEF" or "Write a research paper", not a career. With "Not sure yet", the end node is "Your signature project", chosen from their interests, and the student can edit it later.
 - **"Here's what we heard" screen:** the in-browser AI model turns text answers into tags, and the student confirms them here. Only confirmed tags reach the engine and the "Why you / Why now" templates. If the model isn't available, the silent keyword backup produces the tags instead. Under 13: no text answers, so the model never loads (section 4).
-- **Quiz answers can be edited:** "Edit my answers" reopens the quiz prefilled and resubmits. Saved on the device for now; database saving comes later with accounts.
-- **Resubmitting keeps the student's edits:** everything they touched stays (added, swapped, moved, or removed items, started/done status, ticked prerequisites, ratings), and only items they never touched are rebuilt. The confirm dialog offers "Keep my edits (recommended)" and "Start fresh".
 
 ## 6. Roadmap + Explore ECs
 
@@ -164,6 +169,7 @@ Explore ECs (tab next to Roadmap):
 - Pages: `src/pages/` — Landing, Quiz, Profile, Roadmap, Explore, Feedback, SearchResults.
 - Engine: `src/lib/recommendationEngine.js` (`answersToTags`, constraints, scoring, `generateRoadmap`, `remixRoadmap`, `findAlternatives`).
 - Experience library (generic Type A experiences, temporary): `src/lib/experienceLibrary.js`.
+- Goal chips: `src/data/goals.js`. Keep-my-edits rebuild: `src/lib/roadmapMerge.js`.
 - Profile traits with evidence: `src/lib/profileBuilder.js`.
 - Roadmap UI: `src/components/roadmap/` (MindMapView, MobileBranchFlow, NodeDetailPanel, RoadmapNode, branchMeta).
 - Explore UI: `src/components/explore/`.

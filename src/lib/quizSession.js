@@ -5,9 +5,11 @@
 // - Deliberately changing an earlier answer recalculates only the questions after it.
 // - The session stores question IDs only (functions can't be saved to localStorage);
 //   question objects are looked up fresh from quizData on every render.
-import { CORE_QUESTIONS, ADAPTIVE_QUESTIONS, ALL_QUESTIONS, isCoreSkipped } from "./quizData";
+// - An edit session (`editing: true`) is rebuilt from saved answers, and nothing is
+//   written over those answers until the student submits it.
+import { CORE_QUESTIONS, ADAPTIVE_QUESTIONS, ALL_QUESTIONS, UNDER13_REMOVED_ANSWERS, isCoreSkipped } from "./quizData";
 
-export const SESSION_VERSION = 3;
+export const SESSION_VERSION = 4;
 
 export function createSession() {
   return {
@@ -42,13 +44,30 @@ export function findNextCore(sequenceIds, ctx = {}) {
   return CORE_QUESTIONS.find((q) => !ids.has(q.id) && !isCoreSkipped(q, ctx)) || null;
 }
 
+// Only answers to questions reached so far can trigger a branch. Later answers
+// can already exist (after a change, or when editing), and counting them would
+// insert a branch before the question that triggers it.
+function answersSoFar(session) {
+  const asked = new Set(session.sequenceIds.slice(0, session.index + 1));
+  return Object.fromEntries(Object.entries(session.answers).filter(([id]) => !questionById(id) || asked.has(id)));
+}
+
+// When options depend on earlier answers, a change can leave a saved choice with
+// no chip to show. Drop it before the question appears.
+function dropStaleChoices(answers, question) {
+  const saved = answers[question?.id];
+  if (!question?.optionsFor || !Array.isArray(saved)) return answers;
+  const valid = new Set(question.optionsFor(answers).map((o) => o.value));
+  return { ...answers, [question.id]: saved.filter((v) => valid.has(v)) };
+}
+
 // Advance one step. Returns { session, done }.
 export function advanceSession(session, ctx = {}) {
   const ids = [...session.sequenceIds];
   const locked = [...session.lockedAdaptiveIds];
 
   // 1. Insert newly triggered branch questions right after the current question.
-  const fresh = findNewAdaptive(session.answers, ids, ctx);
+  const fresh = findNewAdaptive(answersSoFar(session), ids, ctx);
   if (fresh.length) {
     ids.splice(session.index + 1, 0, ...fresh.map((q) => q.id));
     locked.push(...fresh.map((q) => q.id));
@@ -66,6 +85,7 @@ export function advanceSession(session, ctx = {}) {
       done: false,
       session: {
         ...session,
+        answers: dropStaleChoices(session.answers, questionById(ids[nextIndex])),
         sequenceIds: ids,
         lockedAdaptiveIds: locked,
         index: nextIndex,
@@ -77,10 +97,30 @@ export function advanceSession(session, ctx = {}) {
   return { done: true, session: { ...session, sequenceIds: ids, lockedAdaptiveIds: locked } };
 }
 
+// "Edit my answers": rebuild the question sequence from saved answers, the same
+// way the student walked it, then start again at the first question with every
+// answer prefilled.
+export function createEditSession(savedAnswers, ctx = {}) {
+  const answers = { ...savedAnswers };
+  if (ctx.under13) UNDER13_REMOVED_ANSWERS.forEach((k) => delete answers[k]);
+  // Older saved quizzes stored some multi-select answers as plain strings.
+  for (const q of ALL_QUESTIONS) {
+    if (q.type === "multi" && typeof answers[q.id] === "string") answers[q.id] = [answers[q.id]];
+  }
+
+  let session = { ...createSession(), answers, editing: true };
+  for (let step = 0; step <= ALL_QUESTIONS.length; step++) {
+    const result = advanceSession(session, ctx);
+    session = result.session;
+    if (result.done) break;
+  }
+  return { ...session, index: 0, maxIndex: session.sequenceIds.length - 1, notice: null };
+}
+
 // True when pressing Continue on the current question would finish the quiz.
 export function isLastStep(session, ctx = {}) {
   const ids = session.sequenceIds;
   if (session.index < ids.length - 1) return false;
-  if (findNewAdaptive(session.answers, ids, ctx).length) return false;
+  if (findNewAdaptive(answersSoFar(session), ids, ctx).length) return false;
   return !findNextCore(ids, ctx);
 }

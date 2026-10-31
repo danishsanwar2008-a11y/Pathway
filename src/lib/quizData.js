@@ -10,8 +10,26 @@
 //   location: true — shows ZIP (13+) or state (under 13) under the options
 //   skipIf(ctx): core question is skipped when true (ctx = { under13 })
 //   condition(answers, ctx): adaptive question is inserted when true
+//   optionsFor(answers): the options to show when they depend on earlier answers
+//     (`options` stays the full list so label lookups always work)
+//   textAnswers: true — the followupText box alone is a valid answer (13+)
+
+import { GOALS, goalsForFields, studentFields } from "../data/goals";
 
 export const NOT_SURE = { value: "not_sure", label: "Not sure yet" };
+
+// Open-text answers and ZIP. Never kept for under-13 guest mode.
+export const UNDER13_REMOVED_ANSWERS = [
+  "hs_vision",
+  "adp_direction_other",
+  "adp_deepen_text",
+  "certainty_text",
+  "goal_text",
+  "zip",
+  "activity_names",
+];
+
+const goalOption = (g) => ({ value: g.id, label: g.label });
 
 // Subfields for each field the student can pick. Values become tags shared
 // with the Explore filters and (later) the EC database.
@@ -129,6 +147,12 @@ export const CORE_QUESTIONS = [
       { value: "exploring", label: "I'm exploring" },
       { value: "none", label: "I honestly have no idea" },
     ],
+    followupText: {
+      id: "certainty_text",
+      label: "Anything to add? What have you tried, and what do you like so far?",
+      placeholder: "e.g. I tried a coding class and liked building things more than the math…",
+      maxLength: 600,
+    },
   },
   {
     id: "current_activities",
@@ -276,6 +300,23 @@ export const CORE_QUESTIONS = [
     ],
   },
   {
+    id: "hs_goal",
+    text: "What's a goal you're working toward in high school?",
+    hint: "Pick something you can actually achieve, like a competition, a paper, or a project. Not a dream job.",
+    type: "multi",
+    maxSelect: 2,
+    exclusive: [NOT_SURE.value],
+    options: [...GOALS.map(goalOption), NOT_SURE],
+    optionsFor: (a) => [...goalsForFields(studentFields(a)).map(goalOption), NOT_SURE],
+    textAnswers: true,
+    followupText: {
+      id: "goal_text",
+      label: "Or describe your own goal",
+      placeholder: "e.g. Get my app to 100 users",
+      maxLength: 200,
+    },
+  },
+  {
     id: "hs_vision",
     text: "If high school went perfectly, what would you have built, done, or become known for?",
     hint: "Optional — dream big. Skip it if you're not sure.",
@@ -383,6 +424,14 @@ export function isCoreSkipped(q, ctx) {
 
 export function activeCoreQuestions(ctx) {
   return CORE_QUESTIONS.filter((q) => !isCoreSkipped(q, ctx));
+}
+
+// Can the student continue past this question?
+export function isAnswered(q, answers, ctx = {}) {
+  if (q.type === "text") return true;
+  const v = answers[q.id];
+  if (v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0)) return true;
+  return !!q.textAnswers && !ctx.under13 && !!answers[q.followupText?.id]?.trim();
 }
 
 // Label lookup for any question/value (used by the profile and explanations).

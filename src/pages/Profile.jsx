@@ -1,7 +1,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, Palette, Target, Quote, ArrowRight } from "lucide-react";
+import { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, Palette, Target, Quote, ArrowRight, Pencil } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
@@ -124,6 +124,14 @@ export default function Profile() {
           >
             See my roadmap <ArrowRight size={18} />
           </button>
+          <div className="mt-4">
+            <button
+              onClick={() => navigate("/quiz?edit=1&from=profile")}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
+            >
+              <Pencil size={15} /> Edit my answers
+            </button>
+          </div>
         </motion.div>
       </div>
     </div>

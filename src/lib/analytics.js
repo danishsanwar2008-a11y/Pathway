@@ -59,6 +59,7 @@ export const EVENTS = {
   QUIZ_QUESTION_VIEWED: "quiz_question_viewed",
   QUIZ_DROPOFF_QUESTION: "quiz_dropoff_question",
   QUIZ_COMPLETED: "quiz_completed",
+  QUIZ_EDITED: "quiz_edited",
   PROFILE_VIEWED: "profile_viewed",
   ROADMAP_VIEWED: "roadmap_viewed",
   ROADMAP_NODE_OPENED: "roadmap_node_opened",

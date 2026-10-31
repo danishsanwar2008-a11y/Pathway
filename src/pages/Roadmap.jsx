@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3, Download } from "lucide-react";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3, Download, Pencil } from "lucide-react";
 import { downloadRoadmapPdf } from "@/lib/roadmapPdf";
 import { optionLabel } from "@/lib/quizData";
 import Navbar from "@/components/Navbar";
@@ -22,6 +22,7 @@ import {
   findAlternatives,
   suggestForYear,
   addExperienceToRoadmap,
+  moveNodeInRoadmap,
   removeNodeFromRoadmap,
   swapNodeInRoadmap,
 } from "@/lib/recommendationEngine";
@@ -163,8 +164,7 @@ export default function Roadmap() {
     editRoadmap(swapNodeInRoadmap(answers, frozen(), nodeId, replacementId, effectiveConstraints, year), "EC swapped");
   };
   const handleMove = (nodeId, year) => {
-    const base = frozen();
-    editRoadmap({ ...base, placements: { ...base.placements, [nodeId]: year } }, `Moved to ${YEAR_LABELS[year]} grade`);
+    editRoadmap(moveNodeInRoadmap(frozen(), nodeId, year), `Moved to ${YEAR_LABELS[year]} grade`);
   };
   const handleStatus = (nodeId, status) => {
     const next = { ...(roadmap.status || {}) };
@@ -250,6 +250,12 @@ export default function Roadmap() {
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
             >
               <Shuffle size={15} /> Remix
+            </button>
+            <button
+              onClick={() => navigate("/quiz?edit=1&from=roadmap")}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-border bg-card hover:border-foreground/30 text-sm font-medium"
+            >
+              <Pencil size={15} /> Edit my answers
             </button>
             <button
               onClick={handleDownloadPdf}

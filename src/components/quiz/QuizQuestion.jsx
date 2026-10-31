@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, ArrowRight, Check, Lock } from "lucide-react";
-import { US_STATES } from "@/lib/quizData";
+import { US_STATES, isAnswered } from "@/lib/quizData";
 
 const REASSURANCES = [
   "There's no wrong answer.",
@@ -40,7 +40,9 @@ export default function QuizQuestion({
   onBack,
   canBack,
   isLast,
+  finishLabel = "Build My Roadmap",
 }) {
+  const options = question.optionsFor ? question.optionsFor(answers) : question.options;
   const isMulti = question.type === "multi";
   const isText = question.type === "text";
   const maxSelect = isMulti ? question.maxSelect || 5 : 0;
@@ -79,7 +81,7 @@ export default function QuizQuestion({
     onAnswer(next);
   };
 
-  const canContinue = isText ? true : isMulti ? selected.length > 0 : !!selected;
+  const canContinue = isAnswered(question, answers, { under13 });
   const textValue = isText ? answers[question.id] || "" : "";
 
   const subtitle = question.hint
@@ -91,7 +93,7 @@ export default function QuizQuestion({
   const fu = question.followupText;
   const showFollowup = !!fu && !under13 && (fu.showWhen ? fu.showWhen(value) : true);
 
-  let continueLabel = isLast ? "Build My Roadmap" : "Continue";
+  let continueLabel = isLast ? finishLabel : "Continue";
   if (isText && !textValue.trim() && !isLast) continueLabel = "Skip";
 
   return (
@@ -169,7 +171,7 @@ export default function QuizQuestion({
                 </div>
               ) : (
                 <div className={`grid gap-2.5 ${isMulti ? "sm:grid-cols-2" : ""}`}>
-                  {question.options.map((opt, i) => {
+                  {options.map((opt, i) => {
                     const isSelected = isMulti ? selected.includes(opt.value) : selected === opt.value;
                     const isWide = opt.value === "none" || exclusive.includes(opt.value);
                     return (
@@ -209,11 +211,11 @@ export default function QuizQuestion({
                       </motion.button>
                     );
                   })}
-                  {isMulti && question.allowNone && !question.options.some((o) => o.value === "none") && (
+                  {isMulti && question.allowNone && !options.some((o) => o.value === "none") && (
                     <motion.button
                       initial={{ opacity: 0, y: 12 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.04 * question.options.length + 0.08 }}
+                      transition={{ delay: 0.04 * options.length + 0.08 }}
                       onClick={() => toggleMulti("none")}
                       aria-pressed={noneSelected}
                       className={`sm:col-span-2 text-left p-4 rounded-2xl border transition-all ${

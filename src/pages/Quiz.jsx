@@ -1,15 +1,18 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { X, CheckCircle2 } from "lucide-react";
 import AgeGate from "@/components/AgeGate";
 import QuizQuestion from "@/components/quiz/QuizQuestion";
-import { activeCoreQuestions } from "@/lib/quizData";
-import { createSession, questionById, advanceSession, isLastStep, SESSION_VERSION } from "@/lib/quizSession";
+import { seedActivities } from "@/components/roadmap/DoingNowPanel";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { activeCoreQuestions, isAnswered, UNDER13_REMOVED_ANSWERS } from "@/lib/quizData";
+import { createSession, createEditSession, questionById, advanceSession, isLastStep, SESSION_VERSION } from "@/lib/quizSession";
 import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap } from "@/lib/recommendationEngine";
 import { buildProfile } from "@/lib/profileBuilder";
+import { rebuildKeepingEdits, carryConstraints } from "@/lib/roadmapMerge";
 
 const LOADING_STEPS = [
   "Understanding your interests...",
@@ -20,6 +23,7 @@ const LOADING_STEPS = [
 
 export default function Quiz() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [ageGate, setAgeGate] = React.useState(storage.getAgeGate());
   // Quiz session state: sequence (core + locked adaptive), answers, position.
   // Persisted locally so a refresh doesn't destroy progress.
@@ -27,37 +31,44 @@ export default function Quiz() {
     const saved = storage.getQuizSession();
     // Only resume sessions saved by the current quiz version — older ones used
     // different questions and are discarded.
-    if (
+    const resumable =
       saved &&
       saved.version === SESSION_VERSION &&
       !saved.completed &&
       saved.sequenceIds?.length &&
-      saved.sequenceIds.every((id) => questionById(id))
-    ) {
-      return { ...saved, maxIndex: Math.max(saved.maxIndex ?? 0, saved.index) };
+      saved.sequenceIds.every((id) => questionById(id));
+
+    // "Edit my answers": prefill from saved answers, or pick up an edit in progress.
+    const savedAnswers = storage.getAnswers();
+    if (params.get("edit") === "1" && savedAnswers && storage.hasRoadmap() && !(resumable && saved.editing)) {
+      return createEditSession(savedAnswers, { under13: storage.getAgeGate()?.is13 === false });
     }
+    if (resumable) return { ...saved, maxIndex: Math.max(saved.maxIndex ?? 0, saved.index) };
     return createSession();
   });
   const [started, setStarted] = React.useState(false);
   const [loading, setLoading] = React.useState(false);
   const [loadingStep, setLoadingStep] = React.useState(0);
   const [ready, setReady] = React.useState(false);
+  const [finishedEdit, setFinishedEdit] = React.useState(null); // edit session waiting for the dialog
   const under13 = !!ageGate && ageGate.is13 === false;
   const ctx = React.useMemo(() => ({ under13 }), [under13]);
+  const editReturnPath = params.get("from") === "roadmap" ? "/roadmap" : "/profile";
 
   const setSession = React.useCallback((s) => {
     setSessionState(s);
     storage.setQuizSession(s);
-    storage.setAnswers(s.answers);
+    // While editing, the saved answers must keep matching the saved roadmap.
+    if (!s.editing) storage.setAnswers(s.answers);
   }, []);
 
   // Start tracking
   React.useEffect(() => {
     if (ageGate && !started) {
       setStarted(true);
-      track(EVENTS.QUIZ_STARTED, {});
+      if (!session.editing) track(EVENTS.QUIZ_STARTED, {});
     }
-  }, [ageGate, started]);
+  }, [ageGate, started, session.editing]);
 
   // Track question viewed
   React.useEffect(() => {
@@ -116,6 +127,8 @@ export default function Quiz() {
         // Branch answers depend on the changed answer — drop those (and their text boxes).
         // Core questions reappear in the regenerated sequence and keep answers.
         if (id.startsWith("adp_")) {
+          // When editing, a branch question that still applies comes back prefilled.
+          if (session.editing && questionById(id)?.condition(answers, ctx)) return;
           delete answers[id];
           const fu = questionById(id)?.followupText;
           if (fu) delete answers[fu.id];
@@ -158,28 +171,56 @@ export default function Quiz() {
   };
 
   const handleContinue = () => {
-    const val = session.answers[question.id];
-    const optional = question.type === "text";
-    if (!optional && (val === undefined || val === "" || (Array.isArray(val) && val.length === 0))) return;
+    if (!isAnswered(question, session.answers, ctx)) return;
 
     const { session: nextSession, done } = advanceSession(session, ctx);
-    if (done) {
-      completeQuiz(nextSession);
-    } else {
+    if (!done) {
       setSession(nextSession);
+    } else if (session.editing) {
+      setFinishedEdit(nextSession);
+    } else {
+      completeQuiz(nextSession);
     }
   };
 
-  const completeQuiz = (finalSession = session) => {
+  const exitQuiz = () => {
+    if (!session.editing) {
+      navigate("/");
+      return;
+    }
+    // Leaving an edit discards it: the saved answers and roadmap were never changed.
+    storage.setQuizSession(null);
+    navigate(editReturnPath);
+  };
+
+  // `editChoice` is set when resubmitting an edit: "keep" or "fresh".
+  const completeQuiz = (finalSession = session, editChoice = null) => {
     // Guest mode (under 13): never keep open text or ZIP, even if present.
     const answers = { ...finalSession.answers };
     if (under13) {
-      ["hs_vision", "adp_direction_other", "adp_deepen_text", "zip", "activity_names"].forEach((k) => delete answers[k]);
+      UNDER13_REMOVED_ANSWERS.forEach((k) => delete answers[k]);
     }
     answers.quiz_date = new Date().toISOString();
-    finalSession = { ...finalSession, answers };
-    // A new quiz resets the activity organizer so it re-seeds from these answers.
-    storage.setActivities(null);
+    finalSession = { ...finalSession, answers, editing: false };
+
+    // Read these before saving the new answers below.
+    const keepEdits = editChoice === "keep";
+    const previous = {
+      roadmap: storage.getRoadmap(),
+      answers: storage.getAnswers() || {},
+      constraints: storage.getConstraints(),
+    };
+
+    const editedActivities = storage.getActivities();
+    if (keepEdits && editedActivities) {
+      // Keep the student's organizer; add only activities new to this quiz.
+      const known = new Set(previous.answers.current_activities || []);
+      storage.setActivities([...editedActivities, ...seedActivities(answers).filter((a) => !known.has(a.category))]);
+    } else {
+      // A new quiz resets the activity organizer so it re-seeds from these answers.
+      storage.setActivities(null);
+    }
+    if (editChoice) track(EVENTS.QUIZ_EDITED, { choice: editChoice });
     track(EVENTS.QUIZ_COMPLETED, { questions_answered: finalSession.sequenceIds.length });
     setSession({ ...finalSession, completed: true });
     setLoading(true);
@@ -197,12 +238,21 @@ export default function Quiz() {
     setTimeout(() => {
       clearInterval(iv);
       const profile = buildProfile(finalSession.answers);
-      const roadmap = generateRoadmap(finalSession.answers);
+      const constraints = keepEdits ? carryConstraints(previous.constraints, previous.answers, answers) : {};
+      const roadmap = keepEdits
+        ? rebuildKeepingEdits({
+            roadmap: previous.roadmap,
+            oldAnswers: previous.answers,
+            newAnswers: answers,
+            oldOverrides: previous.constraints,
+            newOverrides: constraints,
+          })
+        : generateRoadmap(answers);
       storage.setProfile(profile);
       storage.setRoadmap(roadmap);
-      storage.setConstraints({});
+      storage.setConstraints(constraints);
       setReady(true);
-      setTimeout(() => navigate("/profile"), 1500);
+      setTimeout(() => navigate(editChoice ? editReturnPath : "/profile"), 1500);
     }, 3200);
   };
 
@@ -218,7 +268,7 @@ export default function Quiz() {
           <span className="h-1.5 w-1.5 rounded-full bg-accent mt-1" />
         </div>
         <button
-          onClick={() => navigate("/")}
+          onClick={exitQuiz}
           className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors"
           aria-label="Exit quiz"
         >
@@ -242,7 +292,34 @@ export default function Quiz() {
         onBack={handleBack}
         canBack={session.index > 0}
         isLast={isLast}
+        finishLabel={session.editing ? "Update my roadmap" : undefined}
       />
+
+      <Dialog open={!!finishedEdit} onOpenChange={(open) => !open && setFinishedEdit(null)}>
+        <DialogContent className="max-w-md rounded-3xl">
+          <DialogHeader>
+            <DialogTitle className="font-display text-2xl font-semibold">Update your roadmap?</DialogTitle>
+            <DialogDescription className="leading-relaxed">
+              Keep my edits saves everything you've changed on your roadmap and only rebuilds the rest. Start fresh
+              rebuilds the whole roadmap from your new answers, and your changes to it can't be recovered.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="mt-2 flex flex-col gap-2.5">
+            <button
+              onClick={() => completeQuiz(finishedEdit, "keep")}
+              className="w-full px-5 py-3 rounded-full bg-primary text-primary-foreground text-sm font-medium hover:bg-primary/90 transition-colors"
+            >
+              Keep my edits (recommended)
+            </button>
+            <button
+              onClick={() => completeQuiz(finishedEdit, "fresh")}
+              className="w-full px-5 py-3 rounded-full border border-border bg-card text-sm font-medium hover:border-foreground/30 transition-colors"
+            >
+              Start fresh
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

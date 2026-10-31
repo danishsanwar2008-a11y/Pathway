@@ -482,12 +482,14 @@ function nodeFields(exp, branch) {
 }
 
 // ---- Main recommendation ----
-export function generateRoadmap(answers, overrides = {}) {
+// `exclude` (a Set of ids) leaves experiences out of the running: "Keep my edits"
+// uses it for items the student kept or removed.
+export function generateRoadmap(answers, overrides = {}, { exclude } = {}) {
   const tags = answersToTags(answers);
   const constraints = parseConstraints(answers, overrides);
 
   // Filter by hard constraints
-  let candidates = EXPERIENCE_TYPES.filter((e) => passesHardConstraints(e, constraints, tags));
+  let candidates = EXPERIENCE_TYPES.filter((e) => !exclude?.has(e.id) && passesHardConstraints(e, constraints, tags));
 
   // Score every candidate
   candidates = candidates.map((e) => {
@@ -846,6 +848,18 @@ export function findAlternatives(answers, roadmap, nodeId, overrides = {}, count
     }));
 }
 
+// What the student changed by hand, so a quiz edit can keep it. `placements`
+// can't show this: every hand edit locks all items to their current year.
+//   touched: items they added, swapped in, or moved
+//   removed: items they took off the roadmap, which must not come back
+function recordEdit(roadmap, { touched = [], removed = [] }) {
+  const prev = roadmap.edits || { touched: [], removed: [] };
+  return {
+    touched: [...new Set([...prev.touched.filter((id) => !removed.includes(id)), ...touched])],
+    removed: [...new Set([...prev.removed.filter((id) => !touched.includes(id)), ...removed])],
+  };
+}
+
 export function replaceNode(answers, roadmap, nodeId, overrides = {}, replacementId = null) {
   const oldNode = roadmap.nodes.find((n) => n.id === nodeId);
   if (!oldNode) return roadmap;
@@ -864,7 +878,8 @@ export function replaceNode(answers, roadmap, nodeId, overrides = {}, replacemen
     nodeIds: b.nodeIds.map((id) => (id === nodeId ? replacement.id : id)),
   }));
 
-  return { ...roadmap, nodes: newNodes, branches };
+  const edits = recordEdit(roadmap, { touched: [replacement.id], removed: [nodeId] });
+  return { ...roadmap, nodes: newNodes, branches, edits };
 }
 
 // ---- Explore ECs: where would this experience fit on the roadmap? ----
@@ -983,7 +998,15 @@ export function addExperienceToRoadmap(roadmap, experienceId, year = null) {
   const node = { ...nodeFields(exp, null), order: roadmap.nodes.length };
   const placements = { ...(roadmap.placements || {}) };
   if (year) placements[exp.id] = year;
-  return { ...roadmap, nodes: [...roadmap.nodes, node], placements };
+  return { ...roadmap, nodes: [...roadmap.nodes, node], placements, edits: recordEdit(roadmap, { touched: [exp.id] }) };
+}
+
+export function moveNodeInRoadmap(roadmap, nodeId, year) {
+  return {
+    ...roadmap,
+    placements: { ...(roadmap.placements || {}), [nodeId]: year },
+    edits: recordEdit(roadmap, { touched: [nodeId] }),
+  };
 }
 
 export function removeNodeFromRoadmap(roadmap, nodeId) {
@@ -993,7 +1016,7 @@ export function removeNodeFromRoadmap(roadmap, nodeId) {
   delete placements[nodeId];
   const status = { ...(roadmap.status || {}) };
   delete status[nodeId];
-  return { ...roadmap, nodes, branches, placements, status };
+  return { ...roadmap, nodes, branches, placements, status, edits: recordEdit(roadmap, { removed: [nodeId] }) };
 }
 
 // Swap keeps the old EC's year so the student's plan doesn't jump around.
@@ -1021,5 +1044,6 @@ export function replaceNodeWithExperience(roadmap, nodeId, experienceId, year = 
   if (year) placements[exp.id] = year;
   const status = { ...(roadmap.status || {}) };
   delete status[nodeId];
-  return { ...roadmap, nodes, branches, placements, status };
+  const edits = recordEdit(roadmap, { touched: [exp.id], removed: [nodeId] });
+  return { ...roadmap, nodes, branches, placements, status, edits };
 }
