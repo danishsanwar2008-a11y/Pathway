@@ -20,7 +20,7 @@ export function opportunityToExperience(o) {
     fromDatabase: true,
     name: o.name,
     description: o.description,
-    stage: o.stage || null,
+    stage: o.stage ? o.stage.toUpperCase() : null,
     fieldLabel: list(o.fields),
     subCategory: list(o.experience_types),
     // Skills feed "What you'll gain" and the card's fit line.
@@ -44,6 +44,12 @@ export function opportunityToExperience(o) {
     prerequisitesText: o.prerequisites,
     leadsToText: o.leads_to,
     organization: o.organization,
+    logoUrl: o.logo_url,
+    applicationUrl: o.application_url,
+    // Only set in the database once verified for the current cycle.
+    deadline: o.deadline,
+    lastVerified: o.last_verified,
+    formatLabel: friendly(o.format),
     location: o.location,
     seasonLabel: friendly(o.season),
     deadlineMonth: o.usual_deadline_month,

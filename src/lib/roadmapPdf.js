@@ -80,7 +80,7 @@ export function downloadRoadmapPdf({ roadmap, years, activities = [], activityLa
       const st = status[n.id] === "done" ? "  ·  Done" : status[n.id] === "started" ? "  ·  Started" : "";
       const kind = n.kind === "goal" ? "Goal" : n.kind === "path_step" ? "Path step" : "EC";
       ensure(48);
-      text(`${kind}  ·  ${STAGE_LABELS[n.stage] || n.stage}${st}`.toUpperCase(), { size: 8, color: GOLD, style: "bold", gap: 1 });
+      text(`${[kind, STAGE_LABELS[n.stage]].filter(Boolean).join("  ·  ")}${st}`.toUpperCase(), { size: 8, color: GOLD, style: "bold", gap: 1 });
       text(n.name, { size: 12, style: "bold", gap: 2 });
       if (n.purpose) text(n.purpose, { size: 10, color: MUTED, gap: 3 });
       firstSteps(n);

@@ -50,6 +50,10 @@ export async function searchOpportunities(q, { limit = 50 } = {}) {
   );
 }
 
+export async function getOpportunity(id) {
+  return run(() => active().eq("id", id).maybeSingle(), null);
+}
+
 export async function featured(limit = 30) {
   return run(
     () => active().order("featured", { ascending: false }).order("name").limit(limit),

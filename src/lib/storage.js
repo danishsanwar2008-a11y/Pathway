@@ -12,8 +12,11 @@ const KEYS = {
   session: "pathway.session",
   quizSession: "pathway.quizSession",
   activities: "pathway.activities",
+  savedEcs: "pathway.savedEcs",
   roadmapLayout: "pathway.roadmapView",
 };
+
+const EXPLORE_VIEW = "pathway.exploreView";
 
 function safeGet(key, fallback) {
   try {
@@ -74,6 +77,27 @@ export const storage = {
   getActivities: () => safeGet(KEYS.activities, null),
   setActivities: (a) => safeSet(KEYS.activities, a),
 
+  // ECs the student hearted in Explore: [id]
+  getSavedEcs: () => safeGet(KEYS.savedEcs, []),
+  setSavedEcs: (ids) => safeSet(KEYS.savedEcs, ids),
+
+  // Explore's filters and scroll position, for coming back from an EC page. This
+  // visit only, so it lives in sessionStorage.
+  getExploreView: () => {
+    try {
+      return JSON.parse(sessionStorage.getItem(EXPLORE_VIEW)) || null;
+    } catch {
+      return null;
+    }
+  },
+  setExploreView: (view) => {
+    try {
+      sessionStorage.setItem(EXPLORE_VIEW, JSON.stringify(view));
+    } catch {
+      /* storage full or unavailable */
+    }
+  },
+
   // Roadmap layout preference: "horizontal" (year rows) | "vertical" (year columns)
   getRoadmapLayout: () => safeGet(KEYS.roadmapLayout, null),
   setRoadmapLayout: (l) => safeSet(KEYS.roadmapLayout, l),
@@ -95,6 +119,11 @@ export const storage = {
   // Clear all local student data
   clearAll: () => {
     Object.values(KEYS).forEach(safeRemove);
+    try {
+      sessionStorage.removeItem(EXPLORE_VIEW);
+    } catch {
+      /* unavailable */
+    }
     // The on-device model's files and vocabulary. Nothing personal, but "clear" means all of it.
     try {
       ["transformers-cache", "pathway-vocabulary"].forEach((name) => caches.delete(name).catch(() => {}));

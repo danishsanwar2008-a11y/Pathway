@@ -3,21 +3,19 @@
 // filters, and add an EC to a year — or, when you arrive from a roadmap card,
 // swap it in for the EC you came from.
 import React from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { SearchX, ArrowRight, Search, X, ArrowRightLeft, Check } from "lucide-react";
+import { SearchX, ArrowRight, Search, X, ArrowRightLeft, Check, Heart } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ResearchTabs from "@/components/ResearchTabs";
 import ExploreFilters, { EMPTY_FILTERS, SIMPLE_GROUPS, COST_OPTIONS } from "@/components/explore/ExploreFilters";
 import { FIELDS, EXPERIENCE_TYPES_FILTER } from "@/lib/taxonomy";
 import ExploreCard from "@/components/explore/ExploreCard";
 import AddToRoadmapModal from "@/components/explore/AddToRoadmapModal";
-import NodeDetailPanel from "@/components/roadmap/NodeDetailPanel";
 import { EXPERIENCE_TYPES, FIELD_LABELS, LEVEL_LABELS } from "@/lib/experienceLibrary";
-import { parseConstraints, scoreExperiences, addExperienceToRoadmap, replaceNodeWithExperience } from "@/lib/recommendationEngine";
-import { fitSummary } from "@/lib/explanationGenerator";
-import { visibleYears, yearOf, freezePlacements, STAGE_RANK, YEAR_LABELS } from "@/lib/roadmapYears";
-import { track, EVENTS } from "@/lib/analytics";
+import { parseConstraints, scoreExperiences } from "@/lib/recommendationEngine";
+import { STAGE_RANK, YEAR_LABELS } from "@/lib/roadmapYears";
+import { useAddToRoadmap } from "@/hooks/useAddToRoadmap";
 import { storage } from "@/lib/storage";
 import { listOpportunities } from "@/api/db";
 import { opportunityToExperience } from "@/lib/opportunityCard";
@@ -75,14 +73,25 @@ function matches(e, f, q) {
 
 export default function Explore() {
   const navigate = useNavigate();
+  const navigationType = useNavigationType();
   const [params] = useSearchParams();
-  const [filters, setFilters] = React.useState(EMPTY_FILTERS);
-  const [query, setQuery] = React.useState(params.get("q") || "");
-  const [detail, setDetail] = React.useState(null);
-  const [pending, setPending] = React.useState(null); // exp waiting for confirmation
-  const [justAdded, setJustAdded] = React.useState(null); // { name, year }
-  const [roadmap, setRoadmap] = React.useState(() => storage.getRoadmap());
+  // Coming back from an EC page restores the student's filters and scroll position.
+  const [returning] = React.useState(() => (navigationType === "POP" ? storage.getExploreView() : null));
+  const [filters, setFilters] = React.useState(returning?.filters || EMPTY_FILTERS);
+  const [query, setQuery] = React.useState(returning?.query ?? (params.get("q") || ""));
+  const [savedOnly, setSavedOnly] = React.useState(!!returning?.savedOnly);
+  const [savedIds, setSavedIds] = React.useState(() => storage.getSavedEcs());
   const [isef, setIsef] = React.useState(null);
+
+  // Swap mode: arrived from a roadmap card's "Find something else".
+  const replaceId = params.get("replace");
+  const { roadmap, years, onRoadmapIds, replacing, replacingYear, pending, setPending, justAdded, suggestedYearFor, confirm } = useAddToRoadmap(replaceId);
+
+  React.useEffect(() => {
+    if (!returning) return undefined;
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: returning.scrollY, behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [returning]);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -98,15 +107,7 @@ export default function Explore() {
   const profile = storage.getProfile();
   const answers = storage.getAnswers() || {};
   const tags = profile?.tags || null;
-  const years = React.useMemo(() => visibleYears(answers.grade), [answers.grade]);
   const constraints = React.useMemo(() => parseConstraints(answers, storage.getConstraints()), []); // eslint-disable-line react-hooks/exhaustive-deps
-
-  // Swap mode: arrived from a roadmap card's "Find something else".
-  const replaceId = params.get("replace");
-  const replacing = replaceId && roadmap ? roadmap.nodes.find((n) => n.id === replaceId) : null;
-  const replacingYear = replacing ? yearOf(replacing, roadmap, years) : null;
-
-  const onRoadmapIds = React.useMemo(() => new Set((roadmap?.nodes || []).map((n) => n.id)), [roadmap]);
 
   // How many ECs match one filter option on its own (drives counts and "Soon").
   const countOf = React.useCallback((partial) => EXPERIENCE_TYPES.filter((e) => matches(e, { ...EMPTY_FILTERS, ...partial }, "")).length, []);
@@ -118,7 +119,8 @@ export default function Explore() {
       : EXPERIENCE_TYPES.slice().sort((a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0));
     return isef ? list.map((e) => (e.id === ISEF_REPLACES ? isef : e)) : list;
   }, [tags, constraints, isef]);
-  const results = ranked.filter((e) => matches(e, filters, q));
+  const isSaved = (e) => savedIds.includes(e.id);
+  const results = ranked.filter((e) => matches(e, filters, q) && (!savedOnly || isSaved(e)));
 
   const optLabel = (key, v) => SIMPLE_GROUPS.find((g) => g.key === key)?.options.find((o) => o[0] === v)?.[1] || v;
   const allSubfields = FIELDS.flatMap((f) => f.subfields);
@@ -135,8 +137,8 @@ export default function Explore() {
     ),
   ];
 
-  const narrowing = !!q || activeChips.length > 0;
-  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 3) : [];
+  const narrowing = !!q || activeChips.length > 0 || savedOnly;
+  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 4) : [];
   const rest = results.filter((e) => !recommended.includes(e));
 
   const removeChip = (c) =>
@@ -146,37 +148,17 @@ export default function Explore() {
       return { ...f, [c.key]: f[c.key].filter((x) => x !== c.v) };
     });
 
-  const suggestedYearFor = (exp) => {
-    if (years.length === 1) return years[0];
-    const idx = Math.round(((STAGE_RANK[exp.stage] ?? 1) / 5) * (years.length - 1));
-    return years[Math.max(0, Math.min(years.length - 1, idx))];
+  const toggleSaved = (id) => {
+    const next = savedIds.includes(id) ? savedIds.filter((x) => x !== id) : [...savedIds, id];
+    setSavedIds(next);
+    storage.setSavedEcs(next);
   };
 
-  const confirm = (year) => {
-    const exp = pending;
-    setPending(null);
-    if (!exp || !roadmap) return;
-    const base = freezePlacements(roadmap, years);
-    if (replacing) {
-      const next = replaceNodeWithExperience(base, replacing.id, exp.id, replacingYear);
-      if (next === base) return; // database ECs can't go on the roadmap yet
-      storage.setRoadmap(next);
-      track(EVENTS.EC_SWAPPED, { ec_id: exp.id });
-      navigate("/roadmap", { state: { undo: { roadmap, label: `Swapped in "${exp.name}"` } } });
-      return;
-    }
-    const next = addExperienceToRoadmap(base, exp.id, year);
-    if (next === base) return;
-    storage.setRoadmap(next);
-    setRoadmap(next);
-    track(EVENTS.EC_ADDED, { ec_id: exp.id });
-    setJustAdded({ name: exp.name, year });
-    window.setTimeout(() => setJustAdded(null), 5000);
-  };
+  const ecPath = (id) => `/ecs/${encodeURIComponent(id)}${replaceId ? `?replace=${encodeURIComponent(replaceId)}` : ""}`;
 
-  const openDetail = (e) => {
-    track(EVENTS.EC_VIEWED, { ec_id: e.id });
-    setDetail(e);
+  const openEc = (id) => {
+    storage.setExploreView({ filters, query, savedOnly, scrollY: window.scrollY });
+    navigate(ecPath(id), { state: { fromExplore: true } });
   };
 
   const card = (e, i) => (
@@ -186,10 +168,12 @@ export default function Explore() {
       index={i}
       fieldLabel={e.fieldLabel || FIELD_LABELS[e.category] || e.category}
       levelLabel={LEVEL_LABELS[e.difficulty] || e.difficulty}
-      fitReason={fitSummary(e, profile)}
       added={onRoadmapIds.has(e.id)}
+      saved={isSaved(e)}
       swapMode={!!replacing}
-      onView={() => openDetail(e)}
+      to={ecPath(e.id)}
+      onOpen={() => openEc(e.id)}
+      onToggleSaved={toggleSaved}
       onAdd={() => setPending(e)}
     />
   );
@@ -246,9 +230,20 @@ export default function Explore() {
 
         <div>
           <div className="min-w-0">
-            {/* Active filters */}
-            {activeChips.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 mb-4">
+            {/* Saved, then active filters */}
+            <div className="flex flex-wrap items-center gap-2 mb-4">
+              <button
+                type="button"
+                onClick={() => setSavedOnly((on) => !on)}
+                aria-pressed={savedOnly}
+                className={`inline-flex items-center gap-1.5 rounded-full border text-xs font-medium px-3 py-1.5 transition-colors ${
+                  savedOnly ? "bg-foreground text-background border-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"
+                }`}
+              >
+                <Heart size={12} className={savedOnly ? "fill-gold text-gold" : ""} /> Saved ({savedIds.length})
+              </button>
+              {activeChips.length > 0 && (
+                <>
                 {activeChips.map((c) => (
                   <button
                     key={`${c.key}-${c.v}`}
@@ -261,20 +256,23 @@ export default function Explore() {
                 <button onClick={() => setFilters(EMPTY_FILTERS)} className="text-xs text-muted-foreground hover:text-foreground ml-1">
                   Clear all
                 </button>
-              </div>
-            )}
+                </>
+              )}
+            </div>
 
             {results.length === 0 ? (
               <div className="text-center py-20 text-muted-foreground">
                 <SearchX size={28} className="mx-auto mb-3 opacity-50" />
-                <p className="text-sm">Nothing matches yet. Try a different word or remove a filter.</p>
+                <p className="text-sm">
+                  {savedOnly && savedIds.length === 0 ? "Nothing saved yet. Tap the heart on any EC to keep it here." : "Nothing matches yet. Try a different word or remove a filter."}
+                </p>
               </div>
             ) : (
               <>
                 {recommended.length > 0 && (
                   <section className="mb-10">
                     <h2 className="font-display text-2xl mb-4">Recommended for you</h2>
-                    <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{recommended.map(card)}</div>
+                    <div className="grid md:grid-cols-2 gap-5">{recommended.map(card)}</div>
                   </section>
                 )}
                 <section>
@@ -284,7 +282,7 @@ export default function Explore() {
                       {narrowing ? results.length : rest.length} EC{(narrowing ? results.length : rest.length) === 1 ? "" : "s"}
                     </span>
                   </div>
-                  <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{rest.map(card)}</div>
+                  <div className="grid md:grid-cols-2 gap-5">{rest.map(card)}</div>
                 </section>
               </>
             )}
@@ -311,24 +309,6 @@ export default function Explore() {
           </motion.div>
         )}
       </AnimatePresence>
-
-      {/* Detail panel */}
-      {detail && (
-        <NodeDetailPanel
-          node={{ ...detail, order: 0 }}
-          roadmap={{ nodes: [{ ...detail, order: 0 }], branches: [], pairings: [] }}
-          profile={profile}
-          showNotForMe={false}
-          actionLabel={onRoadmapIds.has(detail.id) ? "Already on your roadmap" : replacing ? "Swap into my roadmap →" : "Add to my roadmap →"}
-          onClose={() => setDetail(null)}
-          onNotForMe={() => {}}
-          onActionClick={() => {
-            const exp = detail;
-            setDetail(null);
-            if (!onRoadmapIds.has(exp.id)) setPending(exp);
-          }}
-        />
-      )}
 
       {/* Confirm add / swap */}
       <AnimatePresence>

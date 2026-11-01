@@ -165,7 +165,7 @@ function cardStyle(node, open, done) {
 
 function stageLabelFor(node) {
   if (node.kind === "goal") return "GOAL";
-  const stage = (STAGE_LABELS[node.stage] || node.stage).toUpperCase();
+  const stage = (STAGE_LABELS[node.stage] || node.stage || "EC").toUpperCase();
   return node.kind === "path_step" ? `${stage} · PATH STEP` : stage;
 }
 

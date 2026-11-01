@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Map, Eye, PlayCircle, CheckCircle2, Activity, CalendarDays, ListChecks } from "lucide-react";
+import { ArrowRight, Map, Eye, Heart, PlayCircle, CheckCircle2, Activity, CalendarDays, ListChecks } from "lucide-react";
 import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, Tooltip, AreaChart, Area, CartesianGrid } from "recharts";
 import Navbar from "@/components/Navbar";
 import { storage } from "@/lib/storage";
@@ -68,6 +68,7 @@ export default function Progress() {
     { label: "Items on your roadmap", value: nodes.length, icon: <Map size={16} /> },
     { label: `First steps done of ${allFirstSteps}`, value: firstStepsDone, icon: <ListChecks size={16} /> },
     { label: "ECs explored", value: stats.viewedCount, icon: <Eye size={16} /> },
+    { label: "ECs saved", value: storage.getSavedEcs().length, icon: <Heart size={16} /> },
     { label: "Started", value: started, icon: <PlayCircle size={16} /> },
     { label: "Done", value: done, icon: <CheckCircle2 size={16} /> },
     { label: "Activities you're doing", value: activities.length, icon: <Activity size={16} /> },
@@ -91,7 +92,7 @@ export default function Progress() {
         </motion.div>
 
         {/* Stat cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
           {cards.map((c, i) => (
             <motion.div
               key={c.label}

@@ -234,24 +234,23 @@ const TRAVEL_RANK = { local: 1, nearby: 2, regional: 3, anywhere: 4, online: 4 }
 const EXP_TRAVEL = { none: 0, local: 1, nearby: 2, regional: 3, travel: 4 };
 
 // ---- Hard constraint filter ----
-// Which of the student's limits this experience goes past.
+// Which of the student's limits this experience goes past. Database ECs can have
+// unknown hours or cost, and something unknown can't be over a limit.
 function constraintMisses(exp, constraints) {
   const misses = [];
+  const cost = exp.cost || {};
 
   // Budget ceiling. Exception: financial aid.
   const budgetCeiling = BUDGET_TIERS[constraints.budgetKey] ?? BUDGET_TIERS.moderate;
-  const overCeiling = exp.cost.max > budgetCeiling && !exp.cost.financialAid;
+  const overCeiling = cost.max > budgetCeiling && !cost.financialAid;
   // Free only: nothing paid, except experience types offering financial aid
   // (flagged as unverified cost in the UI — students confirm directly).
-  const notFree =
-    constraints.budgetKey === "free" &&
-    !exp.cost.financialAid &&
-    (exp.cost.max > 0 || (exp.cost.type !== "free" && !exp.cost.verified));
+  const notFree = constraints.budgetKey === "free" && !cost.financialAid && cost.max > 0;
   if (overCeiling || notFree) misses.push("budget");
 
   // Weekly hours: the experience's min should not exceed the student's max
   const hoursMax = HOURS_MAX[constraints.weeklyHours] ?? 5;
-  if (exp.weeklyHours.min > hoursMax) misses.push("hours");
+  if (exp.weeklyHours?.min > hoursMax) misses.push("hours");
 
   // Travel: experience travel requirement must fit willingness
   const travelRank = TRAVEL_RANK[constraints.travel] ?? 1;
@@ -263,6 +262,11 @@ function constraintMisses(exp, constraints) {
 
 export function passesHardConstraints(exp, constraints, tags) {
   if (constraintMisses(exp, constraints).length > 0) return false;
+
+  // An unverified cost is never assumed free, so it isn't suggested on a free-only
+  // budget. It isn't flagged as over budget either, because we don't know that.
+  const { type, verified, financialAid } = exp.cost;
+  if (constraints.budgetKey === "free" && type !== "free" && !verified && !financialAid) return false;
 
   // Grade fit
   if (tags.grade < exp.gradeFit.min || tags.grade > exp.gradeFit.max) return false;
@@ -777,8 +781,9 @@ export function suggestForYear(answers, roadmap, overrides = {}, yearIndex = 0, 
   return [...steps, ...ecs];
 }
 
-export function addExperienceToRoadmap(roadmap, experienceId, year = null) {
-  const exp = getItemById(experienceId);
+// `item` carries a database EC, which isn't in the library.
+export function addExperienceToRoadmap(roadmap, experienceId, year = null, item = null) {
+  const exp = getItemById(experienceId) || item;
   if (!exp || roadmap.nodes.some((n) => n.id === exp.id)) return roadmap;
   const node = { ...nodeFields(exp, null), order: roadmap.nodes.length };
   const placements = { ...(roadmap.placements || {}) };
@@ -818,8 +823,8 @@ export function swapNodeInRoadmap(answers, roadmap, nodeId, replacementId, overr
 
 // Explore ECs "swap back": replace a roadmap EC with ANY chosen experience,
 // keeping the old EC's year (the student picked it on purpose).
-export function replaceNodeWithExperience(roadmap, nodeId, experienceId, year = null) {
-  const exp = getExperienceById(experienceId);
+export function replaceNodeWithExperience(roadmap, nodeId, experienceId, year = null, item = null) {
+  const exp = getItemById(experienceId) || item;
   const old = roadmap.nodes.find((n) => n.id === nodeId);
   if (!exp || !old || roadmap.nodes.some((n) => n.id === exp.id)) return roadmap;
   const nodes = roadmap.nodes.map((n) => (n.id === nodeId ? { ...nodeFields(exp, n.branch), order: n.order } : n));
