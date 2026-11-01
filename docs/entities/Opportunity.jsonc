@@ -18,6 +18,24 @@
       "type": "string",
       "description": "Organization logo. Without one, cards show the organization's initials"
     },
+    "slug": {
+      "type": "string",
+      "description": "Unique key for imports, e.g. regeneron-isef"
+    },
+    "logo_source_url": {
+      "type": "string",
+      "description": "Where import-logos.mjs downloads the logo from"
+    },
+    "first_steps": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Short first steps, shown as the roadmap checklist"
+    },
+    "source_urls": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Where each fact was verified"
+    },
     "official_url": {
       "type": "string",
       "description": "Official program page"

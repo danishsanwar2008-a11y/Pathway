@@ -6,7 +6,7 @@
 // library so filters work today. Fields/subfields with no matching ECs yet are
 // shown as "Soon" placeholders and fill in automatically once the database
 // has ECs tagged with these keys.
-import { FIELD_SUBFIELDS } from "./quizData";
+import { FIELD_SUBFIELDS } from "./quizData.js";
 
 const fromQuiz = (key) => FIELD_SUBFIELDS[key].options.map((o) => ({ key: o.value, label: o.label }));
 

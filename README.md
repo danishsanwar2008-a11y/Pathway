@@ -36,3 +36,39 @@ output directory `dist`. Add an SPA rewrite so routes like `/roadmap` serve
   `supabase/001_opportunities.sql`. Field definitions: `docs/entities/`.
 - Copy `.env.example` to `.env.local` and add `VITE_SUPABASE_ANON_KEY`. Set the
   same two `VITE_SUPABASE_*` variables in Vercel for deploys.
+
+## Import ECs
+
+One-time setup:
+
+1. Run `supabase/003_import_ready.sql` in the Supabase SQL Editor. It adds the import
+   columns and creates the public `ec-logos` bucket.
+2. Add `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to `.env.local`. The service
+   role key can change anything in the database, so never commit it, never give it a
+   `VITE_` prefix, and don't add it to Vercel. Check with `npm run check:secrets`.
+
+To import:
+
+1. Copy `data/ecs-template.csv` to `data/ecs.csv` and fill it in.
+2. `npm run import:ecs -- --dry-run` checks every row and writes nothing.
+3. `npm run import:ecs` adds and updates rows by `slug`, then prints what was added,
+   updated, and rejected, with a reason for each rejected row.
+4. `npm run import:logos` fetches a logo for rows with `logo_source_url` and no
+   `logo_url`. Add `-- --dry-run` to list them first.
+
+CSV rules:
+
+- Leave a cell blank when you don't know the value. It's saved as NULL, never 0 or false.
+- Blank overwrites: on an existing row, a blank cell clears that field. Leave a whole
+  column out of the CSV to keep what's there.
+- These columns can't be NULL, so a blank keeps the existing value (or the default on a
+  new row): `fields`, `subfields`, `experience_types`, `skills`, `first_steps`,
+  `cost_verified`, `active`, `featured`.
+- Lists go in one cell, separated by semicolons: `research; competition`.
+- `slug` is made from the name if blank. Don't change it later, or the import will add
+  a new row instead of updating the old one.
+- `logo_url` isn't a CSV column, because `import:logos` sets it.
+- Named opportunities need `official_url`, `last_verified`, and `source` or
+  `source_urls`.
+- Write dates as `YYYY-MM-DD`. Only set `deadline` when it's verified for the current
+  cycle, because the site shows a countdown to it.

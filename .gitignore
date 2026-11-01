@@ -1,6 +1,9 @@
 #env
+# .env.local holds SUPABASE_SERVICE_ROLE_KEY. It must never be committed, and that key
+# must never get a VITE_ prefix. Check with: npm run check:secrets
 .env
 .env.*
+.env.local
 !.env.example
 
 # Logs

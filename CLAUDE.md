@@ -189,6 +189,7 @@ Explore ECs (tab next to Roadmap):
 - Explore UI: `src/components/explore/`.
 - Landing: `src/components/landing/`.
 - EC data access: `src/api/db.js` (`searchOpportunities`, `featured`, `count`, `listOpportunities`), backed by the Supabase `opportunities` table (SQL in `supabase/001_opportunities.sql`; env `VITE_SUPABASE_URL` + `VITE_SUPABASE_ANON_KEY` in `.env.local`, never committed). The anon role can only SELECT active rows (RLS). These functions never throw; they return empty results if Supabase is down. Change the source inside `db.js` only.
+- Bulk EC import: `scripts/import-ecs.mjs` and `scripts/import-logos.mjs`, with rules in the README. Allowed values live in `scripts/lib/ec-rows.mjs` and must match the SQL and `src/lib/taxonomy.js`. Scripts use `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` from `.env.local`; that key is never committed, never gets a `VITE_` prefix, and is never used by site code. `npm run check:secrets` confirms it. Database ECs use `first_steps` for their checklist.
 - Data schemas (reference for future database tables): `docs/entities/`.
 
 ## 10. How to work on this app (for Claude)
@@ -197,7 +198,7 @@ Stack: plain React 18 + Vite + Tailwind + shadcn/ui. No Base44 (removed Oct 26, 
 
 1. Read this file, then orient with the file/search tools before changing anything.
 2. Show the founder the plan for any non-trivial change before editing.
-3. Use git instead of checkpoints: all work goes on the `roadmap-rebuild` branch, with no new branches unless the founder asks (decided Oct 31, 2026). Commit after each step with a clear message. Commits are the restore points. `main` is what gets deployed.
+3. Use git instead of checkpoints: work on `main` (founder, Nov 1, 2026; `roadmap-rebuild` is merged), with no new branches unless the founder asks. Commit after each step with a clear message. Commits are the restore points. `main` is what gets deployed.
 4. Preview locally with `npm run dev` (http://localhost:5173).
 5. UI feedback comes through Agentation: the toolbar shows in dev only (`src/App.jsx`, server at http://localhost:4747). When the founder says **"watch mode"**, check pending annotations, then watch for new ones (`agentation_watch_annotations`), fix each, reply, and resolve only after the founder accepts the change. Stop when the founder says to cancel watch mode.
 6. Do not push or deploy without the founder's go-ahead. Hosting is Vercel (`vercel.json` rewrites every route to `index.html`).

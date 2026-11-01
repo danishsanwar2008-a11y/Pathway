@@ -189,7 +189,7 @@ export default function EcDetail() {
 
           {(firstSteps.length > 0 || ec.prerequisitesText) && (
             <Section title="First steps">
-              {ec.prerequisitesText && <p className="text-[15px] leading-relaxed">{ec.prerequisitesText}</p>}
+              {firstSteps.length === 0 && <p className="text-[15px] leading-relaxed">{ec.prerequisitesText}</p>}
               {firstSteps.length > 0 && (
                 <ul className="ml-2.5 pl-4 border-l-[1.5px] border-dashed border-foreground/25 space-y-2.5">
                   {firstSteps.map((step) => (

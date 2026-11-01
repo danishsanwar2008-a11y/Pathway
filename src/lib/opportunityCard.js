@@ -42,6 +42,8 @@ export function opportunityToExperience(o) {
     howToStart: o.how_to_start,
     // Real text from the database, shown as-is in the detail panel.
     prerequisitesText: o.prerequisites,
+    // The tickable checklist on roadmap cards, and the list on EC pages.
+    prerequisites: o.first_steps || [],
     leadsToText: o.leads_to,
     organization: o.organization,
     logoUrl: o.logo_url,

@@ -14,7 +14,7 @@
 //     (`options` stays the full list so label lookups always work)
 //   textAnswers: true — the followupText box alone is a valid answer (13+)
 
-import { GOALS, goalsForFields, studentFields } from "../data/goals";
+import { GOALS, goalsForFields, studentFields } from "../data/goals.js";
 
 export const NOT_SURE = { value: "not_sure", label: "Not sure yet" };
 
