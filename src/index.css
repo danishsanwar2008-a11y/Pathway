@@ -36,6 +36,7 @@
     --gold-deep: 42 54% 40%;
     --champagne: 43 56% 81%;
     --line: 42 21% 88%;
+    --warm: 43 44% 98%;
     --destructive: 0 72% 51%;
     --destructive-foreground: 43 30% 95%;
     --border: 42 21% 88%;
@@ -52,6 +53,7 @@
     --background: 0 0% 6%;
     --foreground: 43 30% 95%;
     --card: 0 0% 9%;
+    --warm: 0 0% 11%;
     --card-foreground: 43 30% 95%;
     --popover: 0 0% 9%;
     --popover-foreground: 43 30% 95%;

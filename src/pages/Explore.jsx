@@ -77,7 +77,7 @@ export default function Explore() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [filters, setFilters] = React.useState(EMPTY_FILTERS);
-  const [query, setQuery] = React.useState("");
+  const [query, setQuery] = React.useState(params.get("q") || "");
   const [detail, setDetail] = React.useState(null);
   const [pending, setPending] = React.useState(null); // exp waiting for confirmation
   const [justAdded, setJustAdded] = React.useState(null); // { name, year }

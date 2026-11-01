@@ -40,6 +40,7 @@ module.exports = {
   			navy: 'hsl(var(--navy))',
   			ink: 'hsl(var(--ink))',
   			line: 'hsl(var(--line))',
+  			warm: 'hsl(var(--warm))',
   			gold: {
   				DEFAULT: 'hsl(var(--gold))',
   				deep: 'hsl(var(--gold-deep))'
