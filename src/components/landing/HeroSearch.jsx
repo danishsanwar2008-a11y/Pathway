@@ -6,13 +6,9 @@ import { searchOpportunities } from "@/api/db";
 import { EXPERIENCE_TYPES, FIELD_LABELS, STAGE_LABELS } from "@/lib/experienceLibrary";
 import { stageLabel } from "@/lib/searchUtils";
 
-// `short` fits a phone, where the full line would be cut off.
-const PLACEHOLDERS = [
-  { full: "Search any EC — try 'robotics' or 'MIT Beaver Works'", short: "Search any EC — try 'robotics'" },
-  { full: "Search any EC — try 'research internship'", short: "Try 'research'" },
-  { full: "Search any EC — try 'debate'", short: "Try 'debate'" },
-  { full: "Search any EC — try 'summer program'", short: "Try 'summer program'" },
-];
+// Every example must return results today. Once named programs are in the database,
+// switch back to examples like "MIT Beaver Works" (see CLAUDE.md).
+const SEARCH_EXAMPLES = ["robotics", "research", "debate", "summer program"];
 
 // Our EC library holds the generic ECs until the full database is loaded, so a search
 // finds those too. Each word has to appear somewhere in the EC.
@@ -37,14 +33,14 @@ export default function HeroSearch() {
   const [query, setQuery] = React.useState("");
   const [results, setResults] = React.useState(null); // null = dropdown closed
   const [focused, setFocused] = React.useState(false);
-  const [phIdx, setPhIdx] = React.useState(0);
+  const [exampleIdx, setExampleIdx] = React.useState(0);
   const boxRef = React.useRef(null);
   const timerRef = React.useRef(null);
 
   // rotating placeholder, every 3s
   React.useEffect(() => {
     if (reduceMotion) return undefined;
-    const t = setInterval(() => setPhIdx((i) => (i + 1) % PLACEHOLDERS.length), 3000);
+    const t = setInterval(() => setExampleIdx((i) => (i + 1) % SEARCH_EXAMPLES.length), 3000);
     return () => clearInterval(t);
   }, [reduceMotion]);
 
@@ -93,7 +89,7 @@ export default function HeroSearch() {
     navigate(result.fromLibrary ? inExplore(result.name) : inSearch(result.name));
   };
 
-  const placeholder = PLACEHOLDERS[phIdx];
+  const example = SEARCH_EXAMPLES[exampleIdx];
 
   return (
     <div ref={boxRef} className="relative">
@@ -123,15 +119,15 @@ export default function HeroSearch() {
             <div className="pointer-events-none absolute left-3 right-0 top-1/2 -translate-y-1/2 overflow-hidden sm:left-4">
               <AnimatePresence mode="wait">
                 <motion.span
-                  key={phIdx}
+                  key={example}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35 }}
                   className="block truncate text-base text-muted-foreground sm:text-lg"
                 >
-                  <span className="sm:hidden">{placeholder.short}</span>
-                  <span className="hidden sm:inline">{placeholder.full}</span>
+                  <span className="sm:hidden">Try '{example}'</span>
+                  <span className="hidden sm:inline">Search any EC — try '{example}'</span>
                 </motion.span>
               </AnimatePresence>
             </div>
