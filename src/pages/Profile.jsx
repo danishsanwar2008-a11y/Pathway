@@ -11,6 +11,8 @@ const ICONS = { Compass, Sparkles, BookOpen, TrendingUp, MapPin, Users, Trophy, 
 export default function Profile() {
   const navigate = useNavigate();
   const profile = storage.getProfile();
+  // The roadmap's direction, so this page always matches its header, even after a remix.
+  const direction = storage.getRoadmap()?.direction || profile?.direction;
 
   React.useEffect(() => {
     if (profile) track(EVENTS.PROFILE_VIEWED, {});
@@ -56,7 +58,7 @@ export default function Profile() {
           className="rounded-3xl bg-foreground text-background p-8 sm:p-10 mb-6 text-center"
         >
           <div className="text-xs font-semibold uppercase tracking-wider text-background/50 mb-2">Current direction</div>
-          <div className="font-display text-3xl sm:text-4xl font-semibold">{profile.direction}</div>
+          <div className="font-display text-3xl sm:text-4xl font-semibold">{direction}</div>
           {profile.explorer && (
             <p className="mt-3 text-background/60 text-sm max-w-md mx-auto">
               You don't need to know yet. We'll focus on exploration and transferable skills first.
@@ -82,7 +84,7 @@ export default function Profile() {
                   </div>
                   <div>
                     <div className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{trait.label}</div>
-                    <div className="font-medium">{trait.value}</div>
+                    <div className="font-medium">{trait.label === "Direction" ? direction : trait.value}</div>
                   </div>
                 </div>
                 <div className="pl-12">

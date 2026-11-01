@@ -205,7 +205,9 @@ function pickSteps(count, year, ctx) {
   const goalTags = plan.goal.relatedTags;
   const bands = year === years[0] ? ["early", ...BANDS_FOR_YEAR[year]] : BANDS_FOR_YEAR[year];
   const onlyOnce = (s) => !s.overlaps.some((id) => used.has(id));
-  const scored = PATH_STEPS.filter((s) => !used.has(s.id) && onlyOnce(s) && passesHardConstraints(s, constraints, tags))
+  // Later years are chosen first, so a goal's beginner steps are held for the first year.
+  const heldForFirstYear = (s) => s.yearBand === "early" && year > years[0] && year <= goalYear && goalMatch(s, goalTags) > 0;
+  const scored = PATH_STEPS.filter((s) => !used.has(s.id) && onlyOnce(s) && !heldForFirstYear(s) && passesHardConstraints(s, constraints, tags))
     .map((s) => {
       const laterTags = chosen.filter((c) => c.year > year).flatMap((c) => c.item.tags || []);
       // In the years before the goal, what leads to it comes first, then interests.

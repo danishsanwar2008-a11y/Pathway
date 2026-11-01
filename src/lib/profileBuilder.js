@@ -1,7 +1,7 @@
 // Profile Builder — converts quiz answers into an evidence-backed profile.
 // Every displayed trait comes directly from quiz responses. No invented personality traits.
 
-import { answersToTags } from "./recommendationEngine";
+import { answersToTags, deriveDirection } from "./recommendationEngine";
 import { optionLabel, subfieldLabel, FIELD_SUBFIELDS } from "./quizData";
 
 const arr = (v) => (Array.isArray(v) ? v : v === undefined || v === null || v === "" ? [] : [v]);
@@ -20,7 +20,7 @@ function labels(questionId, value) {
 export function buildProfile(answers) {
   const tags = answersToTags(answers);
 
-  const direction = tags.explorer ? "Exploring" : primaryDirection(tags);
+  const direction = deriveDirection(tags);
   const interests = tagInterestLabels(tags.interests);
   const experience = experienceLabel(tags.experienceLevel);
   const environment = labels("environment", answers.environment).join(" · ") || "Flexible";
@@ -153,32 +153,6 @@ export function buildProfile(answers) {
     explorer: tags.explorer,
     location: { zip: answers.zip || null, state: answers.state || null },
   };
-}
-
-function primaryDirection(tags) {
-  const fieldMap = {
-    engineering_tech: "Engineering + Technology",
-    medicine_health: "Medicine + Health",
-    business_entrepreneurship: "Business + Entrepreneurship",
-    law_politics: "Law + Public Policy",
-    science_research: "Science + Research",
-    arts_design: "Arts + Design",
-    media_communications: "Media + Communications",
-  };
-  const fields = (tags.directionFields || []).map((f) => fieldMap[f]).filter(Boolean);
-  if (fields.length) return fields.join(" & ");
-  const labelMap = {
-    engineering: "Engineering + Technology",
-    technology: "Technology",
-    science: "Science + Research",
-    business: "Business + Entrepreneurship",
-    arts: "Arts + Creative",
-    community: "Community + Service",
-    communication: "Communication + Leadership",
-    leadership: "Leadership",
-    competition: "Competition + Achievement",
-  };
-  return labelMap[tags.interests[0]] || "Building Your Direction";
 }
 
 function tagInterestLabels(interests) {

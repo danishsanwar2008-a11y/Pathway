@@ -165,8 +165,11 @@ export const PATH_STEPS = [
   step("enter_local_show", "Enter your work in a school or local show", [...ART, ...MEDIA], ["visual_art", "film_photo", "film_video", "music", "creativity"], "mid", "build", ["Ask a teacher what shows exist", "Check how to enter", "Pick finished work to share"], ["independent_project"]),
 
   // Leading a club, and summer programs
+  step("join_club_to_lead", "Join a club you could see yourself leading", ANY, ["leadership", "leading_team", "competition"], "early", "lead", ["Pick a club you'd stick with", "Show up every week for a month", "Ask how its leaders got started"], ["leadership", "competition"]),
+  step("pick_summer_subject", "Pick a subject you'd want a summer program in", ANY, ["summer_program", "exploration"], "early", "explore", ["List three subjects you like most", "Ask a teacher which fits you", "Choose one to go deeper in"], ["summer_program"]),
+  step("small_project_in_subject", "Do a small project in that subject", ANY, ["summer_program", "independent_project"], "mid", "build", ["Pick something small you can finish", "Ask a teacher for one idea", "Keep what you make to show later"], ["summer_program", "independent_project"]),
   step("ask_club_about_competing", "Ask your club about entering a competition", ANY, ["competition", "leadership", "leading_team"], "mid", "lead", ["Ask your advisor what's possible", "Find out what it would take", "Ask who else would join"], ["competition", "leadership"]),
-  step("list_summer_options", "List a few summer programs you'd want", ANY, ["summer_program"], "mid", "research", ["Ask a teacher or counselor for ideas", "Read each official page", "Note the rules, cost, and dates"], ["summer_program"]),
+  step("list_summer_options", "List a few summer programs you'd want", ANY, ["summer_program"], "late", "research", ["Ask a teacher or counselor for ideas", "Read each official page", "Note the rules, cost, and dates"], ["summer_program"]),
   step("ask_for_recommendation", "Ask a teacher who could recommend you", ANY, ["summer_program", "mentorship"], "late", "lead", ["Pick a teacher who knows your work", "Ask early and in person", "Share what you're applying to"], ["summer_program"]),
 ];
 

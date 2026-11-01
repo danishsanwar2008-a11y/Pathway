@@ -79,14 +79,14 @@ export default function YearRoadmap({ roadmap, years, layout = "vertical", posit
     );
   }
 
-  // Columns share the full width, and never get narrower than this: on a smaller
-  // laptop the map scrolls sideways instead of squishing.
-  const minColumn = 264;
-  const columnGap = 80;
-  const columns = { gridTemplateColumns: `repeat(${years.length}, minmax(${minColumn}px, 1fr))`, columnGap };
+  // Columns share the full width. The gap tightens below 1440px so four years fit on a
+  // 1280 laptop; below about 1100px they stop shrinking and the map scrolls sideways.
+  const minColumn = 210;
+  const count = years.length;
+  const columns = { gridTemplateColumns: `repeat(${count}, minmax(${minColumn}px, 1fr))`, columnGap: "var(--column-gap)" };
   return (
-    <div className="overflow-x-auto overscroll-x-contain snap-x snap-proximity scroll-smooth pb-4">
-      <div ref={boardRef} className="relative" style={{ minWidth: years.length * minColumn + (years.length - 1) * columnGap }}>
+    <div className="[--column-gap:56px] min-[1440px]:[--column-gap:80px] overflow-x-auto overscroll-x-contain snap-x snap-proximity scroll-smooth pb-4">
+      <div ref={boardRef} className="relative" style={{ minWidth: `calc(${count} * ${minColumn}px + ${count - 1} * var(--column-gap))` }}>
         {arrows}
         <div className="relative h-9 mb-9">
           <div className="absolute inset-x-0 top-[15px] border-t-[1.5px] border-dashed border-gold-deep/60" aria-hidden="true" />
@@ -152,7 +152,7 @@ function metaFor(node) {
 }
 
 function cardStyle(node, open, done) {
-  const base = "group w-full text-left rounded-2xl border p-5 pb-4 transition-colors hover:border-gold-deep hover:shadow-[0_6px_20px_rgba(10,10,10,.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const base = "group w-full text-left rounded-2xl border p-4 pb-3 min-[1440px]:p-5 min-[1440px]:pb-4 transition-colors hover:border-gold-deep hover:shadow-[0_6px_20px_rgba(10,10,10,.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   const look =
     node.kind === "goal"
       ? "bg-champagne/40 border-gold-deep"
@@ -202,7 +202,7 @@ function ItemBlock(props) {
                 <MoreHorizontal size={16} className="opacity-60 group-hover:opacity-100" />
               </span>
             </span>
-            <span className={`block font-display text-2xl leading-[1.2] mt-1 break-words ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</span>
+            <span className={`block font-display text-[22px] min-[1280px]:text-2xl leading-[1.2] mt-1 break-words ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</span>
             {metaFor(node) && <span className="block text-[13px] text-muted-foreground mt-2">{metaFor(node)}</span>}
             {steps.length > 0 && (
               <span className="block text-[13px] text-muted-foreground mt-1">
