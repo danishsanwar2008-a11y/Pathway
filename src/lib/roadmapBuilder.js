@@ -7,14 +7,14 @@
 import { EXPERIENCE_TYPES } from "./experienceLibrary";
 import { PATH_STEPS } from "../data/pathSteps";
 import { goalById, studentFields } from "../data/goals";
-import { FIELD_INTERESTS, INTEREST_LABELS } from "../data/interpretVocabulary";
+import { FIELD_INTERESTS } from "../data/interpretVocabulary";
 import { generateWhyOrder } from "./explanationGenerator";
 import { edgesFor } from "./roadmapEdges";
 import { STAGE_RANK, visibleYears } from "./roadmapYears";
-import { subfieldLabel } from "./quizData";
 import {
   answersToTags,
   deriveDirection,
+  directionFocus,
   laneOf,
   nodeFields,
   parseConstraints,
@@ -43,8 +43,7 @@ export function resolveGoal(answers, tags) {
   const text = textOf(answers.goal_text) || textOf(fromWriting.text) || null;
 
   if (!picked && !text) {
-    const focus = tags.subfields[0] ? subfieldLabel(tags.subfields[0]) : INTEREST_LABELS[tags.interests[0]] || null;
-    return { id: null, signature: true, title: "Your signature project", text: null, focus, also: null, typicalYear: 12, earliestYear: 11, relatedTags: [] };
+    return { id: null, signature: true, title: "Your signature project", text: null, focus: directionFocus(tags), also: null, typicalYear: 12, earliestYear: 11, relatedTags: [] };
   }
   return {
     id: picked?.id || null,
@@ -118,7 +117,8 @@ export function placeGoal(goal, years, pace) {
   return Math.min(last, year);
 }
 
-const BANDS_FOR_YEAR = { 9: ["early"], 10: ["early", "mid"], 11: ["mid", "late"], 12: ["late", "mid"] };
+// Each year's best-suited band comes first.
+const BANDS_FOR_YEAR = { 9: ["early"], 10: ["mid", "early"], 11: ["late", "mid"], 12: ["late", "mid"] };
 
 // ---- Fit with the goal ----
 // A student's chosen field outweighs side signals like where they enjoy spending time.
@@ -164,6 +164,7 @@ function pickEcs(count, year, ctx) {
   const beginnerStart = year === years[0] && tags.experienceLevel === "beginner";
 
   const scored = EXPERIENCE_TYPES.filter((e) => !used.has(e.id) && passesHardConstraints(e, constraints, tags))
+    .filter((e) => !chosen.some((c) => c.item.overlaps?.includes(e.id)))
     .filter((e) => allowSignature || e.stage !== "SIGNATURE")
     .filter((e) => canBeSelective || e.stage !== "SELECTIVE")
     .map((e) => {
@@ -192,15 +193,28 @@ function pickEcs(count, year, ctx) {
   return picked.map((x) => ({ item: x.e, year, lane: x.lane }));
 }
 
+// How directly a path step leads to the goal. Specific tags like "biology" say more
+// than broad ones like "competition", which fit almost anything.
+const BROAD_TAGS = ["competition", "research", "independent_project", "leadership", "mentorship", "communication", "problem_solving"];
+const goalMatch = (step, goalTags) =>
+  step.tags.filter((t) => goalTags.includes(t)).reduce((sum, t) => sum + (BROAD_TAGS.includes(t) ? 1 : 2), 0);
+
 function pickSteps(count, year, ctx) {
   if (count <= 0) return [];
-  const { plan, tags, constraints, used, chosen, fields, years } = ctx;
+  const { plan, tags, constraints, used, chosen, fields, years, goalYear } = ctx;
   const goalTags = plan.goal.relatedTags;
   const bands = year === years[0] ? ["early", ...BANDS_FOR_YEAR[year]] : BANDS_FOR_YEAR[year];
-  const scored = PATH_STEPS.filter((s) => !used.has(s.id) && passesHardConstraints(s, constraints, tags))
+  const onlyOnce = (s) => !s.overlaps.some((id) => used.has(id));
+  const scored = PATH_STEPS.filter((s) => !used.has(s.id) && onlyOnce(s) && passesHardConstraints(s, constraints, tags))
     .map((s) => {
       const laterTags = chosen.filter((c) => c.year > year).flatMap((c) => c.item.tags || []);
-      let score = scorePathStep(s, tags, fields, goalTags) + plan.laneWeights[s.lane];
+      // In the years before the goal, what leads to it comes first, then interests.
+      // A step outside their field counts for less, and steps that suit this year come
+      // first, so a goal's steps land in a sensible order.
+      const inField = s.fields.length === 0 || s.fields.some((f) => fields.includes(f));
+      const towardGoal = year <= goalYear ? (goalMatch(s, goalTags) * 6) / (inField ? 1 : 2) : 0;
+      const suitsThisYear = towardGoal > 0 && s.yearBand === bands[0] ? 12 : 0;
+      let score = towardGoal + suitsThisYear + scorePathStep(s, tags, fields, goalTags) + plan.laneWeights[s.lane];
       if (s.leadsTo.some((t) => laterTags.includes(t) || goalTags.includes(t))) score += 1.5;
       if (chosen.some((c) => c.lane === s.lane && c.year > year)) score += 1;
       if (chosen.some((c) => c.year === year && c.lane === s.lane)) score -= 1;

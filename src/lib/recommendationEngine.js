@@ -466,6 +466,15 @@ const EXPLORER_DOMAINS = [
   { interests: ["communication"], label: "Media & Communication" },
 ];
 
+const explorerDomain = (tags) => EXPLORER_DOMAINS.find((d) => (tags.interests || []).some((i) => d.interests.includes(i)))?.label;
+
+// What a student's direction centers on, in the same words as their direction.
+export function directionFocus(tags) {
+  const field = (tags.directionFields || []).map((f) => DIRECTION_FIELD_LABELS[f]).find(Boolean);
+  if (tags.subfields?.[0]) return subfieldLabel(tags.subfields[0]);
+  return field || (tags.explorer ? explorerDomain(tags) : null) || null;
+}
+
 export function deriveDirection(tags) {
   const fieldLabels = (tags.directionFields || []).map((f) => DIRECTION_FIELD_LABELS[f]).filter(Boolean);
   if (fieldLabels.length) {
@@ -477,8 +486,8 @@ export function deriveDirection(tags) {
     return DIRECTION_FIELD_LABELS[tags.directionField];
   }
   if (tags.explorer) {
-    const domain = EXPLORER_DOMAINS.find((d) => (tags.interests || []).some((i) => d.interests.includes(i)));
-    return domain ? `Exploring ${domain.label}` : "Still Exploring";
+    const domain = explorerDomain(tags);
+    return domain ? `Exploring ${domain}` : "Still Exploring";
   }
   const primary = tags.interests[0];
   const labelMap = {

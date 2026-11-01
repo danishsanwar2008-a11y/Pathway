@@ -300,7 +300,7 @@ export default function Roadmap() {
         className={
           expanded
             ? "fixed inset-0 z-50 overflow-auto bg-background px-4 sm:px-8 py-5"
-            : "min-h-screen px-4 sm:px-8 lg:pr-16 pt-24 pb-10"
+            : "min-h-screen px-4 sm:px-6 lg:pr-12 pt-24 pb-10"
         }
       >
         {!expanded && <ResearchTabs className="mb-5" />}
@@ -438,7 +438,7 @@ export default function Roadmap() {
       {/* "View" pull-out tab on the right edge (desktop) */}
       <button
         onClick={() => setShowView(true)}
-        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 items-center gap-1.5 rounded-l-2xl bg-foreground text-background px-2.5 py-4 shadow-lg hover:pr-4 transition-all"
+        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-1.5 rounded-l-2xl bg-foreground text-background px-1.5 py-3 shadow-lg hover:pr-3 transition-all"
         aria-label="Open guides and starting moves"
       >
         <ChevronLeft size={16} className="text-accent" />

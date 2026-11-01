@@ -79,11 +79,14 @@ export default function YearRoadmap({ roadmap, years, layout = "vertical", posit
     );
   }
 
-  const minColumn = years.length >= 4 ? 230 : 270;
-  const columns = { gridTemplateColumns: `repeat(${years.length}, minmax(0, 1fr))`, columnGap: "3.5rem" };
+  // Columns share the full width, and never get narrower than this: on a smaller
+  // laptop the map scrolls sideways instead of squishing.
+  const minColumn = 264;
+  const columnGap = 80;
+  const columns = { gridTemplateColumns: `repeat(${years.length}, minmax(${minColumn}px, 1fr))`, columnGap };
   return (
-    <div className="overflow-x-auto pb-3">
-      <div ref={boardRef} className="relative pr-6" style={{ minWidth: years.length * minColumn }}>
+    <div className="overflow-x-auto overscroll-x-contain snap-x snap-proximity scroll-smooth pb-4">
+      <div ref={boardRef} className="relative" style={{ minWidth: years.length * minColumn + (years.length - 1) * columnGap }}>
         {arrows}
         <div className="relative h-9 mb-9">
           <div className="absolute inset-x-0 top-[15px] border-t-[1.5px] border-dashed border-gold-deep/60" aria-hidden="true" />
@@ -98,7 +101,7 @@ export default function YearRoadmap({ roadmap, years, layout = "vertical", posit
         </div>
         <div className="relative grid" style={columns}>
           {years.map((y, i) => (
-            <section key={y} aria-label={YEAR_NAMES[y]} className="flex flex-col gap-7 min-w-0">
+            <section key={y} aria-label={YEAR_NAMES[y]} className="flex flex-col gap-8 min-w-0 snap-start">
               {byYear[y].map((n) => (
                 <ItemBlock key={n.id} node={n} year={y} {...shared} />
               ))}
@@ -149,7 +152,7 @@ function metaFor(node) {
 }
 
 function cardStyle(node, open, done) {
-  const base = "group w-full text-left rounded-2xl border p-4 pb-3 transition-colors hover:border-gold-deep hover:shadow-[0_6px_20px_rgba(10,10,10,.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+  const base = "group w-full text-left rounded-2xl border p-5 pb-4 transition-colors hover:border-gold-deep hover:shadow-[0_6px_20px_rgba(10,10,10,.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring";
   const look =
     node.kind === "goal"
       ? "bg-champagne/40 border-gold-deep"
@@ -184,7 +187,7 @@ function ItemBlock(props) {
         <PopoverTrigger asChild>
           <button data-card-id={node.id} className={cardStyle(node, open, status === "done")}>
             <span className="flex items-start justify-between gap-2">
-              <span className="text-[11px] font-semibold tracking-[0.1em] text-gold-deep">{stageLabelFor(node)}</span>
+              <span className="text-xs font-semibold tracking-[0.1em] text-gold-deep">{stageLabelFor(node)}</span>
               <span className="flex items-center gap-1 text-muted-foreground">
                 {status === "done" && (
                   <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
@@ -199,10 +202,10 @@ function ItemBlock(props) {
                 <MoreHorizontal size={16} className="opacity-60 group-hover:opacity-100" />
               </span>
             </span>
-            <span className={`block font-display text-[22px] leading-[1.2] mt-1 break-words ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</span>
-            {metaFor(node) && <span className="block text-xs text-muted-foreground mt-1.5">{metaFor(node)}</span>}
+            <span className={`block font-display text-2xl leading-[1.2] mt-1 break-words ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</span>
+            {metaFor(node) && <span className="block text-[13px] text-muted-foreground mt-2">{metaFor(node)}</span>}
             {steps.length > 0 && (
-              <span className="block text-xs text-muted-foreground mt-1.5">
+              <span className="block text-[13px] text-muted-foreground mt-1">
                 {ticked.length} of {steps.length} first steps done
               </span>
             )}
@@ -233,7 +236,7 @@ function ItemBlock(props) {
       </Popover>
 
       {steps.length > 0 && (
-        <ul className="mt-2.5 ml-2.5 pl-4 border-l-[1.5px] border-dashed border-foreground/20">
+        <ul className="mt-3 ml-2.5 pl-4 border-l-[1.5px] border-dashed border-foreground/25">
           {steps.map((step, i) => {
             const done = ticked.includes(i);
             return (
@@ -243,12 +246,12 @@ function ItemBlock(props) {
                   role="checkbox"
                   aria-checked={done}
                   onClick={() => onTick(node.id, i)}
-                  className="w-full -ml-[26px] flex items-start gap-2.5 py-1 text-left text-[13px] leading-snug text-muted-foreground rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="w-full -ml-[27px] flex items-start gap-3 py-1.5 text-left text-sm leading-snug text-foreground/80 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 >
-                  <span className={`flex-shrink-0 mt-px w-[17px] h-[17px] rounded-full border-[1.5px] border-gold-deep flex items-center justify-center text-white ${done ? "bg-gold-deep" : "bg-card"}`}>
+                  <span className={`flex-shrink-0 mt-px w-[18px] h-[18px] rounded-full border-[1.5px] border-gold-deep flex items-center justify-center text-white ${done ? "bg-gold-deep" : "bg-card"}`}>
                     {done && <Check size={11} strokeWidth={3} />}
                   </span>
-                  <span className={done ? "line-through text-muted-foreground/70" : ""}>{step}</span>
+                  <span className={done ? "line-through text-muted-foreground" : ""}>{step}</span>
                 </button>
               </li>
             );

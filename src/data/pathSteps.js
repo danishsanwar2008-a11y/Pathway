@@ -6,6 +6,7 @@
 //   fields: FIELD_SUBFIELDS keys this step suits. Empty = any field.
 //   tags, leadsTo: quiz vocabulary, used to match goals and chain steps together.
 //   yearBand: "early" | "mid" | "late". lane: "build" | "research" | "lead" | "explore".
+//   overlaps: optional ids of ECs that are the same move, so a map never shows both.
 
 const LANE_DETAILS = {
   build: { purpose: "Make something real that you can point to.", builds: ["technical", "problem_solving"] },
@@ -22,7 +23,7 @@ const STAGE_FOR = (yearBand, lane) => {
 
 const HOURS = { early: { min: 1, max: 2 }, mid: { min: 1, max: 3 }, late: { min: 2, max: 4 } };
 
-function step(id, name, fields, tags, yearBand, lane, prerequisites, leadsTo) {
+function step(id, name, fields, tags, yearBand, lane, prerequisites, leadsTo, overlaps = []) {
   const { purpose, builds } = LANE_DETAILS[lane];
   return {
     id,
@@ -34,6 +35,7 @@ function step(id, name, fields, tags, yearBand, lane, prerequisites, leadsTo) {
     lane,
     prerequisites,
     leadsTo,
+    overlaps,
     stage: STAGE_FOR(yearBand, lane),
     category: "general",
     subCategory: "Path step",
@@ -114,8 +116,8 @@ export const PATH_STEPS = [
 
   // ===== Science / Research =====
   step("backyard_experiment", "Run a simple experiment at home", SCI, ["biology", "chemistry", "physics"], "early", "research", ["Pick one question you can safely test", "Change just one thing at a time", "Write down what happened"], ["research"]),
-  step("start_lab_notebook", "Start a science notebook", SCI, ["research"], "early", "research", ["Get a notebook just for this", "Write down questions you notice", "Add to it every week"], ["research"]),
-  step("ask_science_teacher", "Ask a science teacher about a project idea", SCI, ["research", "mentorship"], "mid", "research", ["Bring one question you care about", "Ask what would make it testable", "Ask if they'd check in on it"], ["research", "competition"]),
+  step("start_lab_notebook", "Start a science notebook", SCI, ["research", "biology", "chemistry", "physics"], "early", "research", ["Get a notebook just for this", "Write down questions you notice", "Add to it every week"], ["research"]),
+  step("ask_science_teacher", "Ask a science teacher about a project idea", SCI, ["research", "mentorship", "biology", "chemistry", "physics"], "mid", "research", ["Bring one question you care about", "Ask what would make it testable", "Ask if they'd check in on it"], ["research", "competition"]),
   step("repeat_experiment", "Repeat an experiment and improve it", SCI, ["research", "eng_research"], "mid", "research", ["Pick an experiment you've already tried", "Change one thing to make it better", "Compare your two results"], ["research", "competition"]),
   step("email_researcher", "Email a local researcher one good question", SCI, ["research", "mentorship"], "late", "research", ["Find someone working on your topic", "Read a little of their work first", "Ask one specific question"], ["research", "mentorship"]),
 
@@ -130,6 +132,42 @@ export const PATH_STEPS = [
   step("interview_someone", "Interview someone and write it up", MEDIA, ["journalism_writing", "podcasting"], "mid", "research", ["Pick someone with a story", "Prepare five questions", "Ask before you record or publish"], ["journalism_writing"]),
   step("make_short_video", "Make a two-minute video on a topic you like", MEDIA, ["film_video", "social_content"], "mid", "build", ["Pick one idea", "Plan it in six shots", "Show it to a friend first"], ["film_video"]),
   step("speak_to_a_group", "Give a short talk to a group", MEDIA, ["public_speaking", "communication"], "late", "lead", ["Pick a topic you know well", "Practice it out loud", "Ask a teacher for a chance to present"], ["public_speaking"]),
+
+  // ===== Steps that lead toward a goal =====
+  // Research and science fairs
+  step("try_science_club", "Join a science club", [...SCI, ...MED, ...ENG], ["research", "biology", "chemistry", "physics", "eng_research", "medical_research"], "early", "explore", ["Check your school's club list", "Ask a science teacher when it meets", "Go to one meeting"], ["research"], ["sci_club"]),
+  step("pick_research_question", "Pick a research question", [...SCI, ...MED, ...ENG], ["research", "biology", "chemistry", "physics", "eng_research", "medical_research", "biotech_genetics", "neuro_psych", "psych_social"], "mid", "research", ["List three things you wonder about", "Pick one you could actually test", "Write it as one clear question"], ["research", "competition"]),
+  step("find_mentor_teacher", "Find a mentor teacher", [...SCI, ...MED, ...ENG], ["research", "mentorship", "biology", "chemistry", "physics", "eng_research", "medical_research", "biotech_genetics"], "late", "research", ["Pick a teacher who knows your topic", "Bring your question to them", "Ask if they'd check in on your work"], ["research", "mentorship"]),
+  step("read_five_papers", "Read five papers on your topic", [...SCI, ...MED], ["research", "medical_research", "neuro_psych", "psych_social"], "late", "research", ["Ask a librarian how to find papers", "Start with review articles", "Write down what's still unknown"], ["research"]),
+
+  // Math contests
+  step("join_math_group", "Join a math club or team", [...SCI, ...ENG], ["math", "competition", "problem_solving"], "early", "explore", ["Ask a math teacher what exists", "Go to one meeting", "Ask what they're working on"], ["math", "competition"]),
+  step("weekly_contest_problems", "Solve a few contest problems every week", [...SCI, ...ENG], ["math", "problem_solving"], "early", "build", ["Ask a math teacher for practice problems", "Set a time each week", "Keep the ones you got wrong"], ["math"]),
+  step("try_practice_contest", "Take a timed practice math contest", [...SCI, ...ENG], ["math", "competition", "problem_solving"], "mid", "build", ["Ask a math teacher for an old contest", "Time yourself honestly", "Review every problem you missed"], ["math", "competition"]),
+  step("study_group_math", "Start a small math study group", [...SCI, ...ENG], ["math", "problem_solving", "leadership"], "late", "lead", ["Find two friends who like math", "Pick a time each week", "Take turns explaining a problem"], ["math", "leadership"]),
+
+  // Robotics and rocketry
+  step("join_robotics_team", "Join a robotics team", ENG, ["robotics", "electronics", "competition", "coding"], "early", "explore", ["Check your school's club list", "Ask a teacher about local teams", "Go to one meeting"], ["robotics", "competition"], ["eng_stem_club"]),
+  step("learn_robot_skill", "Learn one robot skill well", ENG, ["robotics", "electronics", "coding"], "mid", "build", ["Pick wiring, building, or coding", "Ask a teammate to show you the basics", "Do it yourself on the next build"], ["robotics"]),
+  step("build_model_rocket", "Build and fly a model rocket with an adult", ENG, ["space_aerospace", "physical_building", "design_cad"], "mid", "build", ["Ask an adult to help you", "Read the safety rules first", "Find a safe, legal place to launch"], ["space_aerospace", "competition"]),
+  step("find_competition_rules", "Read the rules for your competition", [...ENG, ...LAW, ...SCI], ["competition", "space_aerospace", "robotics", "debate_speech"], "late", "research", ["Find the official page", "Write down the dates and requirements", "Ask a teacher what you've missed"], ["competition"]),
+
+  // Debate and mock trial
+  step("join_debate_team", "Join a debate or mock trial team", [...LAW, ...MEDIA], ["debate_speech", "mock_trial_law", "public_speaking", "competition"], "early", "explore", ["Ask a teacher what your school has", "Go to one practice", "Watch how an experienced student prepares"], ["debate_speech", "competition"], ["com_debate_club"]),
+  step("practice_tournament", "Practice for your first tournament", [...LAW, ...MEDIA], ["debate_speech", "mock_trial_law", "public_speaking", "competition"], "mid", "build", ["Ask your coach what to prepare", "Practice with a teammate", "Ask for honest feedback"], ["competition"]),
+
+  // Business and launching something
+  step("find_first_customers", "Find your first three customers", BIZ, ["starting", "selling", "marketing"], "mid", "build", ["Write down who would want this", "Ask three of them directly", "Offer a fair price with a parent's okay"], ["selling"]),
+  step("get_five_users", "Get five people to try what you made", ANY, ["independent_project", "starting"], "mid", "build", ["Pick five people who might use it", "Watch them try it", "Fix the biggest problem you see"], ["independent_project"]),
+
+  // Writing and showing work
+  step("submit_one_piece", "Send one piece to a school or local publication", [...MEDIA, ...ART, ...LAW], ["journalism_writing", "independent_project", "communication"], "mid", "build", ["Pick your best piece", "Read how they want it sent", "Ask a teacher to read it first"], ["journalism_writing"]),
+  step("enter_local_show", "Enter your work in a school or local show", [...ART, ...MEDIA], ["visual_art", "film_photo", "film_video", "music", "creativity"], "mid", "build", ["Ask a teacher what shows exist", "Check how to enter", "Pick finished work to share"], ["independent_project"]),
+
+  // Leading a club, and summer programs
+  step("ask_club_about_competing", "Ask your club about entering a competition", ANY, ["competition", "leadership", "leading_team"], "mid", "lead", ["Ask your advisor what's possible", "Find out what it would take", "Ask who else would join"], ["competition", "leadership"]),
+  step("list_summer_options", "List a few summer programs you'd want", ANY, ["summer_program"], "mid", "research", ["Ask a teacher or counselor for ideas", "Read each official page", "Note the rules, cost, and dates"], ["summer_program"]),
+  step("ask_for_recommendation", "Ask a teacher who could recommend you", ANY, ["summer_program", "mentorship"], "late", "lead", ["Pick a teacher who knows your work", "Ask early and in person", "Share what you're applying to"], ["summer_program"]),
 ];
 
 const BY_ID = new Map(PATH_STEPS.map((s) => [s.id, s]));
