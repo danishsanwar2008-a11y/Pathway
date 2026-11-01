@@ -191,7 +191,8 @@ function thisWeek(node) {
 export function formatCost(cost) {
   if (!cost) return "Not verified";
   if (cost.type === "free" && cost.verified) return "Free";
-  if (cost.type === "free") return "Free (unverified)";
+  // An unverified cost is never shown as free if it could be more.
+  if (cost.type === "free" && !(cost.max > 0)) return "Free (unverified)";
   if (cost.min === 0 && cost.max > 0) {
     return cost.verified ? `Up to $${cost.max}` : `Up to $${cost.max} (unverified)`;
   }

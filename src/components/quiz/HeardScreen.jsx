@@ -73,7 +73,9 @@ export default function HeardScreen({ initialTags, onConfirm, onSkip }) {
   const add = (choice) => setTags((t) => ({ ...t, [choice.group]: [...t[choice.group], choice.value] }));
   const setGoal = (change) => setTags((t) => ({ ...t, goal: { ...t.goal, ...change } }));
 
-  const unused = (group) => TAG_CHOICES[group].filter((c) => !tags[group].includes(c.value)).map((c) => ({ ...c, group }));
+  // The goal is a single value, not a list like the other groups.
+  const chosen = (group) => (group === "goal" ? [tags.goal.goal_id] : tags[group]);
+  const unused = (group) => TAG_CHOICES[group].filter((c) => !chosen(group).includes(c.value)).map((c) => ({ ...c, group }));
   const focusChips = ["subfields", "experience_types"].flatMap((group) => tags[group].map((value) => ({ group, value })));
   const summary = summarize(tags);
 

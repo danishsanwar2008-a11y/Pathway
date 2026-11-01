@@ -6,7 +6,7 @@ import { Map, Compass, BookMarked } from "lucide-react";
 // Course planner is a placeholder for the second roadmap type (coming later).
 export default function ResearchTabs({ className = "mb-8" }) {
   const tab = ({ isActive }) =>
-    `inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-sm font-medium transition-all ${
+    `inline-flex items-center gap-2 px-4 sm:px-5 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-all ${
       isActive ? "bg-foreground text-background shadow-sm" : "text-muted-foreground hover:text-foreground"
     }`;
   return (

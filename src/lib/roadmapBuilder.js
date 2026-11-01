@@ -38,7 +38,8 @@ export function resolveGoal(answers, tags) {
   const chips = toArray(answers.hs_goal).filter((v) => v !== "not_sure");
   const fromWriting = answers.ai_tags?.goal || {};
   const picked = goalById(chips[0]) || goalById(fromWriting.goal_id);
-  const also = goalById(chips[1]);
+  // A goal confirmed from their writing, beside a chip goal, becomes the side goal.
+  const also = goalById(chips[1]) || (goalById(chips[0]) && fromWriting.goal_id !== chips[0] ? goalById(fromWriting.goal_id) : null);
   const text = textOf(answers.goal_text) || textOf(fromWriting.text) || null;
 
   if (!picked && !text) {
