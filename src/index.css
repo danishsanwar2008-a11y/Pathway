@@ -14,6 +14,21 @@
   .roadmap-flow { animation: none; }
 }
 
+/* Hero EC columns: a slow endless drift. The list is doubled, so moving it by half
+   loops without a jump. Pauses on hover or focus, and stays still when motion is reduced. */
+.ec-drift {
+  animation: ec-drift var(--drift-duration, 60s) linear infinite;
+}
+.ec-drift-down { animation-direction: reverse; }
+.ec-drift-column:hover .ec-drift,
+.ec-drift-column:focus-within .ec-drift { animation-play-state: paused; }
+@keyframes ec-drift {
+  to { transform: translateY(-50%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ec-drift { animation: none; }
+}
+
 @layer base {
   :root {
     --background: 43 30% 95%;

@@ -25,7 +25,7 @@ Top nav (black bar, gold primary CTA "Build My Roadmap"):
 - **My Roadmap**: opens the roadmap only if the quiz is done; otherwise scrolls to the take-the-quiz CTA.
 - **Progress**: feel-good stats page (ECs explored, ECs added, stages filled, days since starting). Every number must be real; empty state points to the quiz before the quiz is taken.
 
-Landing hero (built Oct 31): full-width search at the top with a "Take me to the Research Tool" button under it, then the headline, subhead and Build My Roadmap, then one slim row of trust points as stops along a dashed gold trail (`CredibilityPanel.jsx`). It must stay unique: no "Featured this week" card with stat tiles. The search reads the `opportunities` table: results open `/ecs/<slug>`, and Enter opens Explore with `?q=`. The placeholder examples (`SEARCH_EXAMPLES` in `HeroSearch.jsx`) must return results today.
+Landing hero (built Oct 31): full-width search at the top with a "Take me to the Research Tool" button under it, then the headline, subhead and Build My Roadmap, then one slim row of trust points as stops along a dashed gold trail (`CredibilityPanel.jsx`). On wide screens (xl and up), two columns of real ECs from the database drift slowly in the side margins, left up and right down (`HeroExamples.jsx`); each card opens its EC page, they pause on hover and stay still for reduced motion. It must stay unique: no "Featured this week" card with stat tiles. The search reads the `opportunities` table: results open `/ecs/<slug>`, and Enter opens Explore with `?q=`. The placeholder examples (`SEARCH_EXAMPLES` in `HeroSearch.jsx`) must return results today.
 
 ## 3. Non-negotiable product rules
 

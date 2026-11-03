@@ -4,6 +4,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { storage } from "@/lib/storage";
 import HeroSearch from "@/components/landing/HeroSearch";
 import CredibilityPanel from "@/components/landing/CredibilityPanel";
+import HeroExamples from "@/components/landing/HeroExamples";
 
 export default function Hero() {
   const navigate = useNavigate();
@@ -27,6 +28,8 @@ export default function Hero() {
       />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-28 sm:px-8">
+        <HeroExamples />
+
         {/* Search first: above the button and headline, so it opens over them */}
         <motion.div
           initial={{ opacity: 0, y: 10 }}
@@ -134,7 +137,9 @@ export default function Hero() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.55 }}
-          className="mt-12"
+          // On wide screens the EC columns run down beside the headline, so the trust row
+          // sits below them.
+          className="mt-12 xl:mt-[138px]"
         >
           <CredibilityPanel />
         </motion.div>
