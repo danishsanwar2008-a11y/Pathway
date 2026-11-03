@@ -34,7 +34,7 @@ async function run(query, fallback) {
   return count ?? data ?? fallback;
 }
 
-// Case-insensitive match on name, category or sub_category.
+// Case-insensitive match on name, organization, description, or category.
 export async function searchOpportunities(q, { limit = 50 } = {}) {
   // Drop LIKE wildcards and characters that would break the quoted filter value.
   const term = (q || "").replace(/[\\"%_*]/g, "").trim();
@@ -43,15 +43,15 @@ export async function searchOpportunities(q, { limit = 50 } = {}) {
   return run(
     () =>
       active()
-        .or(`name.ilike.${pattern},category.ilike.${pattern},sub_category.ilike.${pattern}`)
+        .or(`name.ilike.${pattern},organization.ilike.${pattern},description.ilike.${pattern},category.ilike.${pattern},sub_category.ilike.${pattern}`)
         .order("name")
         .limit(limit),
     []
   );
 }
 
-export async function getOpportunity(id) {
-  return run(() => active().eq("id", id).maybeSingle(), null);
+export async function getOpportunityBySlug(slug) {
+  return run(() => active().eq("slug", slug).maybeSingle(), null);
 }
 
 export async function featured(limit = 30) {

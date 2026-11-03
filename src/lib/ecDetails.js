@@ -1,7 +1,6 @@
-// What Explore cards and EC pages show about an EC. Library ECs and database ECs both
-// come through here. Anything unknown stays empty so the page can leave it out: nothing
-// is ever guessed. Cost is the exception, because unknown cost must read "Not verified".
-import { formatCost, formatHours, formatSelectivity, formatTravel } from "./explanationGenerator";
+// What Explore cards and EC pages show about an EC, all from its database row. Anything
+// blank returns null so the page leaves it out, and nothing is ever guessed.
+import { formatHours, formatSelectivity, formatTravel } from "./explanationGenerator";
 import { STAGE_LABELS } from "./experienceLibrary";
 import { friendly } from "./opportunityCard";
 
@@ -13,16 +12,28 @@ export function initialsOf(name = "") {
   return words.slice(0, 2).map((w) => w[0].toUpperCase()).join("") || "EC";
 }
 
-export function formatLabel(ec) {
-  if (ec.formatLabel) return ec.formatLabel;
-  if (ec.onlineAvailable === undefined) return null;
-  if (!ec.onlineAvailable) return "In person";
-  return ec.travelRequired === "none" ? "Online" : "Hybrid";
+export const formatLabel = (ec) => friendly(ec.format);
+
+export function gradesLabel({ minGrade, maxGrade }) {
+  if (minGrade != null && maxGrade != null) return minGrade === maxGrade ? `Grade ${minGrade}` : `Grades ${minGrade}–${maxGrade}`;
+  if (minGrade != null) return `Grade ${minGrade} and up`;
+  if (maxGrade != null) return `Up to grade ${maxGrade}`;
+  return null;
 }
 
-export const eligibilityLabel = (ec) => (ec.gradeFit ? `Grades ${ec.gradeFit.min}–${ec.gradeFit.max}` : null);
+export const eligibilityLabel = (ec) =>
+  [gradesLabel(ec), ec.minimumAge != null ? `Age ${ec.minimumAge}+` : null].filter(Boolean).join(" · ") || null;
 
-export const locationLabel = (ec) => ec.location || (ec.travelRequired ? formatTravel(ec.travelRequired) : null);
+export function locationLabel({ location, state, travelRequired }) {
+  if (location) return state && !location.includes(state) ? `${location}, ${state}` : location;
+  return state || (travelRequired ? formatTravel(travelRequired) : null);
+}
+
+// Only a verified amount is shown. An unknown cost is left out, never assumed free.
+export function costLabel({ cost }) {
+  if (!cost?.verified) return null;
+  return cost.max === 0 ? "Free" : `$${cost.max.toLocaleString()}`;
+}
 
 // The database only holds `deadline` once it's verified for the current cycle, so a
 // date here is safe to count down to. A passed deadline shows nothing.
@@ -48,12 +59,12 @@ export function lastVerifiedLabel(ec, now = new Date()) {
   return stale ? `Last verified ${when}. This may be out of date.` : `Last verified ${when}`;
 }
 
-const rowsFrom = (pairs) => pairs.filter(([, value]) => value).map(([label, value]) => ({ label, value }));
+const rowsFrom = (pairs) => pairs.filter(([, value]) => value != null && value !== "").map(([label, value]) => ({ label, value }));
 
-// The five rows on an Explore card.
+// The rows on an Explore card.
 export function cardRows(ec) {
   return rowsFrom([
-    ["Cost", formatCost(ec.cost)],
+    ["Cost", costLabel(ec)],
     ["Eligibility", eligibilityLabel(ec)],
     ["Format", formatLabel(ec)],
     ["Location", locationLabel(ec)],
@@ -63,25 +74,22 @@ export function cardRows(ec) {
 
 // Everything on the full EC page.
 export function detailRows(ec) {
-  const application = ec.applicationRequired === undefined || ec.applicationRequired === null ? null : ec.applicationRequired ? "Required" : "None";
-  const style = ec.teamLabel || (ec.fromDatabase || ec.individual === undefined ? null : ec.individual ? "Individual" : "Team");
-  const paid = ec.cost?.stipend === undefined || ec.cost?.stipend === null ? null : ec.cost.stipend ? "Pays a stipend" : "Unpaid";
-  return [
-    ...cardRows(ec),
-    ...rowsFrom([
-      ["Usual deadline", ec.deadline ? null : ec.deadlineMonth],
-      ["Time", ec.weeklyHours ? formatHours(ec.weeklyHours) : null],
-      ["When", ec.seasonLabel],
-      ["Selectivity", ec.selectivity ? formatSelectivity(ec.selectivity) : null],
-      ["Application", application],
-      ["Style", style],
-      ["Minimum age", ec.minimumAge],
-      ["Paid", paid],
-      ["Financial aid", ec.cost?.financialAid ? "Available" : null],
-    ]),
-  ];
+  const application = ec.applicationRequired == null ? null : ec.applicationRequired ? "Required" : "None";
+  return rowsFrom([
+    ["Eligibility", eligibilityLabel(ec)],
+    ["Format", formatLabel(ec)],
+    ["Location", locationLabel(ec)],
+    ["Cost", costLabel(ec)],
+    ["Financial aid", ec.cost?.financialAid ? "Available" : null],
+    ["Stipend", ec.cost?.stipend ? "Pays a stipend" : null],
+    ["Deadline", deadlineLabel(ec)],
+    ["Usual deadline", deadlineLabel(ec) ? null : ec.deadlineMonth],
+    ["When", ec.seasonLabel],
+    ["Time", ec.weeklyHours ? formatHours(ec.weeklyHours) : null],
+    ["Selectivity", ec.selectivity ? formatSelectivity(ec.selectivity) : null],
+    ["Application", application],
+    ["Team or solo", ec.teamLabel],
+  ]);
 }
 
-export function cardTags(ec, levelLabel) {
-  return [ec.subCategory, levelLabel, ...(ec.tags || [])].filter(Boolean);
-}
+export const cardTags = (ec) => [...new Set([...(ec.experienceLabels || []), stageName(ec.stage)].filter(Boolean))];

@@ -75,18 +75,17 @@ export const FIELDS = [
   { key: "general_exploration", label: "General exploration", library: ["general"], subfields: [] },
 ];
 
-// Experience types — matched against the library by keywords until the
-// database stores `experience_types` explicitly.
+// Experience types, matched against each EC's stored `experience_types`.
 export const EXPERIENCE_TYPES_FILTER = [
-  { key: "competition", label: "Competition", test: (e) => e.category === "competition" || /compet|fair|olympiad|hackathon|contest/i.test(`${e.name} ${e.subCategory}`) },
-  { key: "research", label: "Research", test: (e) => /research|lab/i.test(`${e.name} ${e.subCategory}`) },
-  { key: "internship", label: "Internship", test: (e) => /intern/i.test(e.name) },
-  { key: "summer_program", label: "Summer program", test: (e) => /summer/i.test(e.name) },
-  { key: "mentorship", label: "Mentorship", test: (e) => /mentor|shadow/i.test(`${e.name} ${e.subCategory}`) },
-  { key: "club", label: "Club", test: (e) => /club/i.test(e.name) },
-  { key: "independent_project", label: "Independent project", test: (e) => /project/i.test(`${e.name} ${e.subCategory}`) },
-  { key: "volunteering", label: "Volunteering", test: (e) => /volunteer|service/i.test(`${e.name} ${e.subCategory}`) },
-  { key: "leadership_role", label: "Leadership role", test: (e) => /lead|start|found/i.test(e.name) },
-  { key: "publication", label: "Publication", test: (e) => /publish|publication|journal|blog|writ/i.test(e.name) },
-  { key: "fellowship_scholarship", label: "Fellowship / scholarship", test: (e) => /fellow|scholar/i.test(e.name) },
+  { key: "competition", label: "Competition" },
+  { key: "research", label: "Research" },
+  { key: "internship", label: "Internship" },
+  { key: "summer_program", label: "Summer program" },
+  { key: "mentorship", label: "Mentorship" },
+  { key: "club", label: "Club" },
+  { key: "independent_project", label: "Independent project" },
+  { key: "volunteering", label: "Volunteering" },
+  { key: "leadership_role", label: "Leadership role" },
+  { key: "publication", label: "Publication" },
+  { key: "fellowship_scholarship", label: "Fellowship / scholarship" },
 ];

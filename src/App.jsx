@@ -13,7 +13,6 @@ import Roadmap from '@/pages/Roadmap';
 import Feedback from '@/pages/Feedback';
 import Explore from '@/pages/Explore';
 import EcDetail from '@/pages/EcDetail';
-import SearchResults from '@/pages/SearchResults';
 import Progress from '@/pages/Progress';
 import Guides from '@/pages/Guides';
 import GuideDetail from '@/pages/GuideDetail';
@@ -28,8 +27,7 @@ const AppRoutes = () => {
       <Route path="/roadmap" element={<Roadmap />} />
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/explore" element={<Explore />} />
-      <Route path="/ecs/:id" element={<EcDetail />} />
-      <Route path="/search" element={<SearchResults />} />
+      <Route path="/ecs/:slug" element={<EcDetail />} />
       <Route path="/progress" element={<Progress />} />
       <Route path="/guides" element={<Guides />} />
       <Route path="/guides/:slug" element={<GuideDetail />} />

@@ -1,7 +1,6 @@
-// Explore ECs — the second tab of the Research Tool. Same experience library
-// and engine as the roadmap. Search by name, narrow down with nested dropdown
-// filters, and add an EC to a year — or, when you arrive from a roadmap card,
-// swap it in for the EC you came from.
+// Explore ECs: the real ECs from the opportunities table. Search by name, narrow down
+// with filters on each row's stored columns, and add an EC to a year, or, when you
+// arrive from a roadmap card, swap it in for the EC you came from.
 import React from "react";
 import { Link, useNavigate, useNavigationType, useSearchParams } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
@@ -9,67 +8,15 @@ import { SearchX, ArrowRight, Search, X, ArrowRightLeft, Check, Heart } from "lu
 import Navbar from "@/components/Navbar";
 import ResearchTabs from "@/components/ResearchTabs";
 import ExploreFilters, { EMPTY_FILTERS, SIMPLE_GROUPS, COST_OPTIONS } from "@/components/explore/ExploreFilters";
-import { FIELDS, EXPERIENCE_TYPES_FILTER } from "@/lib/taxonomy";
 import ExploreCard from "@/components/explore/ExploreCard";
 import AddToRoadmapModal from "@/components/explore/AddToRoadmapModal";
-import { EXPERIENCE_TYPES, FIELD_LABELS, LEVEL_LABELS } from "@/lib/experienceLibrary";
-import { parseConstraints, scoreExperiences } from "@/lib/recommendationEngine";
-import { STAGE_RANK, YEAR_LABELS } from "@/lib/roadmapYears";
-import { useAddToRoadmap } from "@/hooks/useAddToRoadmap";
+import { FIELDS, EXPERIENCE_TYPES_FILTER } from "@/lib/taxonomy";
+import { matchesFilters } from "@/lib/ecFilters";
+import { YEAR_LABELS } from "@/lib/roadmapYears";
 import { storage } from "@/lib/storage";
 import { listOpportunities } from "@/api/db";
 import { opportunityToExperience } from "@/lib/opportunityCard";
-
-// Placeholder card that the real Regeneron ISEF entry (from Supabase) replaces.
-const ISEF_REPLACES = "sci_fair";
-
-const formatOf = (e) => (e.onlineAvailable ? (e.travelRequired === "none" ? "online" : "hybrid") : "in_person");
-const LOCATION_OF = { none: "local", local: "local", nearby: "nearby", regional: "regional", travel: "national" };
-const COST_CAP = { free: 0, under100: 100, under500: 500, under2000: 2000 };
-
-// Does one experience match the active filters + search? Any option inside a
-// filter can match (OR); different filters must all match (AND).
-function matches(e, f, q) {
-  if (q) {
-    const hay = `${e.name} ${e.description} ${e.subCategory} ${FIELD_LABELS[e.category] || ""}`.toLowerCase();
-    if (!q.split(/\s+/).every((w) => hay.includes(w))) return false;
-  }
-  if (f.fields.length || f.subfields.length) {
-    const cats = FIELDS.filter((fd) => f.fields.includes(fd.key)).flatMap((fd) => fd.library);
-    const inField = cats.includes(e.category);
-    // Subfields live on database ECs (e.subfields); the generic library has none yet.
-    const inSub = (e.subfields || []).some((s) => f.subfields.includes(s));
-    if (!inField && !inSub) return false;
-  }
-  if (f.types.length && !EXPERIENCE_TYPES_FILTER.some((t) => f.types.includes(t.key) && t.test(e))) return false;
-  if (f.cost && (e.cost?.max ?? 0) > COST_CAP[f.cost]) return false;
-  if (f.aid && !e.cost?.financialAid) return false;
-  if (f.stipend && !e.cost?.stipend) return false;
-  if (f.time) {
-    const max = e.weeklyHours?.max ?? 0;
-    if (f.time === "lt2" && max > 2) return false;
-    if (f.time === "2-5" && max > 5) return false;
-    if (f.time === "5-10" && max > 10) return false;
-    if (f.time === "10+" && max < 10) return false;
-  }
-  if (f.grade.length) {
-    const fit = e.gradeFit || { min: 6, max: 12 };
-    if (!f.grade.some((g) => Number(g) >= fit.min && Number(g) <= fit.max)) return false;
-  }
-  // Season is stored on database ECs only (e.season).
-  if (f.season.length && !f.season.includes(e.season)) return false;
-  if (f.format.length && !f.format.includes(formatOf(e))) return false;
-  if (f.location.length && !f.location.includes(LOCATION_OF[e.travelRequired] || "local")) return false;
-  if (f.application.length) {
-    const ok = f.application.some((a) =>
-      a === "none" ? !e.applicationRequired : a === "required" ? !!e.applicationRequired : ["selective", "very_selective"].includes(e.selectivity)
-    );
-    if (!ok) return false;
-  }
-  if (f.team.length && !f.team.includes(e.individual ? "individual" : "team")) return false;
-  if (f.level.length && !f.level.includes(e.difficulty)) return false;
-  return true;
-}
+import { useAddToRoadmap } from "@/hooks/useAddToRoadmap";
 
 export default function Explore() {
   const navigate = useNavigate();
@@ -81,46 +28,36 @@ export default function Explore() {
   const [query, setQuery] = React.useState(returning?.query ?? (params.get("q") || ""));
   const [savedOnly, setSavedOnly] = React.useState(!!returning?.savedOnly);
   const [savedIds, setSavedIds] = React.useState(() => storage.getSavedEcs());
-  const [isef, setIsef] = React.useState(null);
+  const [ecs, setEcs] = React.useState(null); // null while loading
 
   // Swap mode: arrived from a roadmap card's "Find something else".
   const replaceId = params.get("replace");
   const { roadmap, years, onRoadmapIds, replacing, replacingYear, pending, setPending, justAdded, suggestedYearFor, confirm } = useAddToRoadmap(replaceId);
 
   React.useEffect(() => {
-    if (!returning) return undefined;
-    const frame = requestAnimationFrame(() => window.scrollTo({ top: returning.scrollY, behavior: "instant" }));
-    return () => cancelAnimationFrame(frame);
-  }, [returning]);
-
-  React.useEffect(() => {
     let cancelled = false;
-    listOpportunities({ opportunity_type: "named_opportunity" }).then((rows) => {
-      const row = rows.find((o) => o.name?.includes("ISEF"));
-      if (!cancelled && row) setIsef(opportunityToExperience(row));
+    listOpportunities({}, { limit: 2000 }).then((rows) => {
+      if (!cancelled) setEcs(rows.map(opportunityToExperience));
     });
     return () => {
       cancelled = true;
     };
   }, []);
 
-  const profile = storage.getProfile();
-  const answers = storage.getAnswers() || {};
-  const tags = profile?.tags || null;
-  const constraints = React.useMemo(() => parseConstraints(answers, storage.getConstraints()), []); // eslint-disable-line react-hooks/exhaustive-deps
+  // The cards have to exist before the page can scroll back down to them.
+  const loaded = ecs !== null;
+  React.useEffect(() => {
+    if (!returning || !loaded) return undefined;
+    const frame = requestAnimationFrame(() => window.scrollTo({ top: returning.scrollY, behavior: "instant" }));
+    return () => cancelAnimationFrame(frame);
+  }, [returning, loaded]);
 
   // How many ECs match one filter option on its own (drives counts and "Soon").
-  const countOf = React.useCallback((partial) => EXPERIENCE_TYPES.filter((e) => matches(e, { ...EMPTY_FILTERS, ...partial }, "")).length, []);
+  const countOf = React.useCallback((partial) => (ecs || []).filter((e) => matchesFilters(e, { ...EMPTY_FILTERS, ...partial })).length, [ecs]);
 
   const q = query.trim().toLowerCase();
-  const ranked = React.useMemo(() => {
-    const list = tags
-      ? scoreExperiences(tags, constraints)
-      : EXPERIENCE_TYPES.slice().sort((a, b) => (STAGE_RANK[a.stage] ?? 0) - (STAGE_RANK[b.stage] ?? 0));
-    return isef ? list.map((e) => (e.id === ISEF_REPLACES ? isef : e)) : list;
-  }, [tags, constraints, isef]);
   const isSaved = (e) => savedIds.includes(e.id);
-  const results = ranked.filter((e) => matches(e, filters, q) && (!savedOnly || isSaved(e)));
+  const results = (ecs || []).filter((e) => matchesFilters(e, filters, q) && (!savedOnly || isSaved(e)));
 
   const optLabel = (key, v) => SIMPLE_GROUPS.find((g) => g.key === key)?.options.find((o) => o[0] === v)?.[1] || v;
   const allSubfields = FIELDS.flatMap((f) => f.subfields);
@@ -138,8 +75,6 @@ export default function Explore() {
   ];
 
   const narrowing = !!q || activeChips.length > 0 || savedOnly;
-  const recommended = !narrowing && tags ? results.filter((e) => !onRoadmapIds.has(e.id)).slice(0, 4) : [];
-  const rest = results.filter((e) => !recommended.includes(e));
 
   const removeChip = (c) =>
     setFilters((f) => {
@@ -154,30 +89,16 @@ export default function Explore() {
     storage.setSavedEcs(next);
   };
 
-  const ecPath = (id) => `/ecs/${encodeURIComponent(id)}${replaceId ? `?replace=${encodeURIComponent(replaceId)}` : ""}`;
+  const ecPath = (slug) => `/ecs/${encodeURIComponent(slug)}${replaceId ? `?replace=${encodeURIComponent(replaceId)}` : ""}`;
 
-  const openEc = (id) => {
+  const openEc = (slug) => {
     storage.setExploreView({ filters, query, savedOnly, scrollY: window.scrollY });
-    navigate(ecPath(id), { state: { fromExplore: true } });
+    navigate(ecPath(slug), { state: { fromExplore: true } });
   };
 
-  const card = (e, i) => (
-    <ExploreCard
-      key={e.id}
-      exp={e}
-      index={i}
-      fieldLabel={e.fieldLabel || FIELD_LABELS[e.category] || e.category}
-      levelLabel={LEVEL_LABELS[e.difficulty] || e.difficulty}
-      added={onRoadmapIds.has(e.id)}
-      saved={isSaved(e)}
-      swapMode={!!replacing}
-      to={ecPath(e.id)}
-      onOpen={() => openEc(e.id)}
-      onToggleSaved={toggleSaved}
-      onAdd={() => setPending(e)}
-    />
-  );
-
+  let emptyMessage = "Nothing matches yet. Try a different word or remove a filter.";
+  if (savedOnly && savedIds.length === 0) emptyMessage = "Nothing saved yet. Tap the heart on any EC to keep it here.";
+  else if (ecs?.length === 0) emptyMessage = "We couldn't load ECs right now. Please try again in a moment.";
 
   return (
     <div className="min-h-screen bg-background">
@@ -213,7 +134,7 @@ export default function Explore() {
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search ECs by name — try “robotics” or “research”"
+              placeholder="Search ECs — try “robotics” or “research”"
               className="w-full h-14 rounded-full border border-border bg-card pl-12 pr-11 text-base placeholder:text-muted-foreground/80 focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20"
               aria-label="Search ECs"
             />
@@ -228,66 +149,67 @@ export default function Explore() {
         {/* Filters: one horizontal row of dropdowns above the ECs */}
         <ExploreFilters filters={filters} setFilters={setFilters} countOf={countOf} />
 
-        <div>
-          <div className="min-w-0">
-            {/* Saved, then active filters */}
-            <div className="flex flex-wrap items-center gap-2 mb-4">
-              <button
-                type="button"
-                onClick={() => setSavedOnly((on) => !on)}
-                aria-pressed={savedOnly}
-                className={`inline-flex items-center gap-1.5 rounded-full border text-xs font-medium px-3 py-1.5 transition-colors ${
-                  savedOnly ? "bg-foreground text-background border-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"
-                }`}
-              >
-                <Heart size={12} className={savedOnly ? "fill-gold text-gold" : ""} /> Saved ({savedIds.length})
-              </button>
-              {activeChips.length > 0 && (
-                <>
-                {activeChips.map((c) => (
-                  <button
-                    key={`${c.key}-${c.v}`}
-                    onClick={() => removeChip(c)}
-                    className="inline-flex items-center gap-1.5 rounded-full bg-foreground text-background text-xs font-medium pl-3 pr-2 py-1.5"
-                  >
-                    {c.label} <X size={12} />
-                  </button>
-                ))}
-                <button onClick={() => setFilters(EMPTY_FILTERS)} className="text-xs text-muted-foreground hover:text-foreground ml-1">
-                  Clear all
-                </button>
-                </>
-              )}
-            </div>
-
-            {results.length === 0 ? (
-              <div className="text-center py-20 text-muted-foreground">
-                <SearchX size={28} className="mx-auto mb-3 opacity-50" />
-                <p className="text-sm">
-                  {savedOnly && savedIds.length === 0 ? "Nothing saved yet. Tap the heart on any EC to keep it here." : "Nothing matches yet. Try a different word or remove a filter."}
-                </p>
-              </div>
-            ) : (
-              <>
-                {recommended.length > 0 && (
-                  <section className="mb-10">
-                    <h2 className="font-display text-2xl mb-4">Recommended for you</h2>
-                    <div className="grid md:grid-cols-2 gap-5">{recommended.map(card)}</div>
-                  </section>
-                )}
-                <section>
-                  <div className="flex items-baseline justify-between mb-4">
-                    <h2 className="font-display text-2xl">{narrowing ? "Results" : "All ECs"}</h2>
-                    <span className="text-sm text-muted-foreground tabular-nums">
-                      {narrowing ? results.length : rest.length} EC{(narrowing ? results.length : rest.length) === 1 ? "" : "s"}
-                    </span>
-                  </div>
-                  <div className="grid md:grid-cols-2 gap-5">{rest.map(card)}</div>
-                </section>
-              </>
-            )}
-          </div>
+        {/* Saved, then active filters */}
+        <div className="flex flex-wrap items-center gap-2 mb-4">
+          <button
+            type="button"
+            onClick={() => setSavedOnly((on) => !on)}
+            aria-pressed={savedOnly}
+            className={`inline-flex items-center gap-1.5 rounded-full border text-xs font-medium px-3 py-1.5 transition-colors ${
+              savedOnly ? "bg-foreground text-background border-foreground" : "border-border bg-card text-muted-foreground hover:text-foreground"
+            }`}
+          >
+            <Heart size={12} className={savedOnly ? "fill-gold text-gold" : ""} /> Saved ({savedIds.length})
+          </button>
+          {activeChips.map((c) => (
+            <button
+              key={`${c.key}-${c.v}`}
+              onClick={() => removeChip(c)}
+              className="inline-flex items-center gap-1.5 rounded-full bg-foreground text-background text-xs font-medium pl-3 pr-2 py-1.5"
+            >
+              {c.label} <X size={12} />
+            </button>
+          ))}
+          {activeChips.length > 0 && (
+            <button onClick={() => setFilters(EMPTY_FILTERS)} className="text-xs text-muted-foreground hover:text-foreground ml-1">
+              Clear all
+            </button>
+          )}
         </div>
+
+        {!loaded ? (
+          <p className="text-center py-20 text-sm text-muted-foreground">Loading ECs…</p>
+        ) : results.length === 0 ? (
+          <div className="text-center py-20 text-muted-foreground">
+            <SearchX size={28} className="mx-auto mb-3 opacity-50" />
+            <p className="text-sm">{emptyMessage}</p>
+          </div>
+        ) : (
+          <section>
+            <div className="flex items-baseline justify-between mb-4">
+              <h2 className="font-display text-2xl">{narrowing ? "Results" : "All ECs"}</h2>
+              <span className="text-sm text-muted-foreground tabular-nums">
+                {results.length} EC{results.length === 1 ? "" : "s"}
+              </span>
+            </div>
+            <div className="grid md:grid-cols-2 gap-5">
+              {results.map((e, i) => (
+                <ExploreCard
+                  key={e.id}
+                  exp={e}
+                  index={i}
+                  added={onRoadmapIds.has(e.id)}
+                  saved={isSaved(e)}
+                  swapMode={!!replacing}
+                  to={ecPath(e.slug)}
+                  onOpen={() => openEc(e.slug)}
+                  onToggleSaved={toggleSaved}
+                  onAdd={() => setPending(e)}
+                />
+              ))}
+            </div>
+          </section>
+        )}
       </div>
 
       {/* Added confirmation */}

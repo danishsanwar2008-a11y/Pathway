@@ -25,7 +25,7 @@ Top nav (black bar, gold primary CTA "Build My Roadmap"):
 - **My Roadmap**: opens the roadmap only if the quiz is done; otherwise scrolls to the take-the-quiz CTA.
 - **Progress**: feel-good stats page (ECs explored, ECs added, stages filled, days since starting). Every number must be real; empty state points to the quiz before the quiz is taken.
 
-Landing hero (built Oct 31): full-width search at the top with a "Take me to the Research Tool" button under it, then the headline, subhead and Build My Roadmap, then one slim row of trust points as stops along a dashed gold trail (`CredibilityPanel.jsx`). It must stay unique: no "Featured this week" card with stat tiles. The search also covers the EC library (those results open in Explore ECs with `?q=`) until the full database is loaded. The placeholder examples (`SEARCH_EXAMPLES` in `HeroSearch.jsx`) must return results today: when named programs are in the database, switch back to examples like "MIT Beaver Works".
+Landing hero (built Oct 31): full-width search at the top with a "Take me to the Research Tool" button under it, then the headline, subhead and Build My Roadmap, then one slim row of trust points as stops along a dashed gold trail (`CredibilityPanel.jsx`). It must stay unique: no "Featured this week" card with stat tiles. The search reads the `opportunities` table: results open `/ecs/<slug>`, and Enter opens Explore with `?q=`. The placeholder examples (`SEARCH_EXAMPLES` in `HeroSearch.jsx`) must return results today.
 
 ## 3. Non-negotiable product rules
 
@@ -138,9 +138,11 @@ Decisions from the founder (Oct 24): layout toggle labelled "Horizontal roadmap"
 - Explore ECs filters (Oct 24, founder feedback): a **horizontal row of dropdown buttons above the EC list** (no sidebar), so students see more ECs: Field and interest (wide panel, each field expands into its subfields), Experience type, Budget (+ financial aid, stipend), Time per week, Grade, When, Format, Location, Application, Team or solo, Level. Taxonomy in `src/lib/taxonomy.js`. Options with no ECs yet show "Soon" and fill in automatically from the database. Results grid: 2 per row (changed Oct 31, was up to 3 columns).
 - Founder tweaks (Oct 24): "What do you most want to develop?" allows up to 4. Toggle naming: **Horizontal roadmap = years as stacked horizontal rows; Vertical roadmap = years as side-by-side vertical columns** (default). Nav "Research Tool" goes straight to `/explore`.
 
-**Built Oct 31, 2026 (Explore cards + EC pages):** 2 cards per row (`ExploreCard.jsx`) with organization, logo or initials (`EcLogo.jsx`), save heart, description, detail grid, and tags. Clicking a card opens `/ecs/:id` (`src/pages/EcDetail.jsx`); the quick-view sidebar is gone. Both read `src/lib/ecDetails.js`, which leaves unknown fields out and never guesses. Database ECs map through `opportunityToExperience`, so `logo_url` (add it with `supabase/002_logo_url.sql`), `application_url`, `deadline` and `last_verified` fill in automatically. A countdown shows only when `deadline` is set, which the schema reserves for dates verified this cycle. Saved ECs are in `pathway.savedEcs`, with a Saved chip in Explore and a count on Progress. Add and swap are shared through `useAddToRoadmap`, and database ECs can now go on the roadmap. Back to Explore restores filters and scroll from `sessionStorage`.
+**Decided Nov 2, 2026:** Explore ECs shows only real ECs from the `opportunities` table, never the generic library. The library stays for the roadmap builder, which doesn't read the database yet. Filters use stored columns only (`src/lib/ecFilters.js`), and an unknown value never matches a filter. Blank fields are left out of cards and EC pages. No advice section, panel, or arrow in Explore or on EC pages: advice lives only in Guides.
 
-**Still to build:** the Oct 31 decisions (sections 2, 3, 5, 6); filter dropdown redesign (after mockup approval); Guides content (founder-written). Later, with the database: load ~1,000 real ECs; point Explore/roadmap at the database.
+**Built Oct 31, 2026 (Explore cards + EC pages):** 2 cards per row (`ExploreCard.jsx`) with organization, logo or initials (`EcLogo.jsx`), save heart, description, detail grid, and tags. Clicking a card opens `/ecs/:slug` (`src/pages/EcDetail.jsx`); the quick-view sidebar is gone. Both read `src/lib/ecDetails.js`, which leaves unknown fields out and never guesses. Database ECs map through `opportunityToExperience`, so `logo_url` (add it with `supabase/002_logo_url.sql`), `application_url`, `deadline` and `last_verified` fill in automatically. A countdown shows only when `deadline` is set, which the schema reserves for dates verified this cycle. Saved ECs are in `pathway.savedEcs`, with a Saved chip in Explore and a count on Progress. Add and swap are shared through `useAddToRoadmap`, and database ECs can now go on the roadmap. Back to Explore restores filters and scroll from `sessionStorage`.
+
+**Still to build:** the Oct 31 decisions (sections 2, 3, 5, 6); filter dropdown redesign (after mockup approval); Guides content (founder-written). Later, with the database: load ~1,000 real ECs (33 loaded so far); point the roadmap builder at the database.
 
 Original agreed spec:
 
@@ -179,7 +181,7 @@ Explore ECs (tab next to Roadmap):
 
 ## 9. Code map
 
-- Pages: `src/pages/` — Landing, Quiz, Profile, Roadmap, Explore, Feedback, SearchResults.
+- Pages: `src/pages/` — Landing, Quiz, Profile, Roadmap, Explore, EcDetail, Feedback.
 - Engine: `src/lib/recommendationEngine.js` (`answersToTags`, constraints, scoring, `findAlternatives`, edits). Roadmap builder: `src/lib/roadmapBuilder.js` (`buildPlan`, `buildRoadmap`, `generateRoadmap`, `remixRoadmap`).
 - Experience library (generic Type A experiences, temporary): `src/lib/experienceLibrary.js`.
 - Goal chips: `src/data/goals.js`. Keep-my-edits rebuild: `src/lib/roadmapMerge.js`.

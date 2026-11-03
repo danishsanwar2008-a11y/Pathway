@@ -3,29 +3,10 @@ import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { Link, useNavigate } from "react-router-dom";
 import { Search } from "lucide-react";
 import { searchOpportunities } from "@/api/db";
-import { EXPERIENCE_TYPES, FIELD_LABELS, STAGE_LABELS } from "@/lib/experienceLibrary";
-import { stageLabel } from "@/lib/searchUtils";
+import { stageName } from "@/lib/ecDetails";
 
-// Every example must return results today. Once named programs are in the database,
-// switch back to examples like "MIT Beaver Works" (see CLAUDE.md).
+// Every example must return results today.
 const SEARCH_EXAMPLES = ["robotics", "research", "debate", "summer program"];
-
-// Our EC library holds the generic ECs until the full database is loaded, so a search
-// finds those too. Each word has to appear somewhere in the EC.
-function searchLibrary(term) {
-  const words = term.toLowerCase().split(/\s+/).filter(Boolean);
-  return EXPERIENCE_TYPES.filter((e) => {
-    const text = `${e.name} ${e.subCategory} ${FIELD_LABELS[e.category] || ""}`.toLowerCase();
-    return words.every((w) => text.includes(w));
-  }).map((e) => ({
-    id: e.id,
-    name: e.name,
-    category: FIELD_LABELS[e.category],
-    sub_category: e.subCategory,
-    stageText: STAGE_LABELS[e.stage],
-    fromLibrary: true,
-  }));
-}
 
 export default function HeroSearch() {
   const navigate = useNavigate();
@@ -60,8 +41,7 @@ export default function HeroSearch() {
       setResults(null);
       return;
     }
-    const fromDatabase = await searchOpportunities(q, { limit: 6 });
-    setResults([...fromDatabase, ...searchLibrary(q)].slice(0, 6));
+    setResults(await searchOpportunities(q, { limit: 6 }));
   };
 
   const onChange = (e) => {
@@ -71,22 +51,17 @@ export default function HeroSearch() {
     timerRef.current = setTimeout(() => runSearch(v), 250);
   };
 
-  const inExplore = (term) => `/explore?q=${encodeURIComponent(term)}`;
-  const inSearch = (term) => `/search?q=${encodeURIComponent(term)}`;
-
-  // Search results only cover the database, so anything else opens in Explore ECs.
-  const submit = async () => {
+  const submit = () => {
     const q = query.trim();
     if (!q) return;
     clearTimeout(timerRef.current);
     setResults(null);
-    const found = await searchOpportunities(q, { limit: 1 });
-    navigate(found.length > 0 ? inSearch(q) : inExplore(q));
+    navigate(`/explore?q=${encodeURIComponent(q)}`);
   };
 
   const openResult = (result) => {
     setResults(null);
-    navigate(result.fromLibrary ? inExplore(result.name) : inSearch(result.name));
+    navigate(`/ecs/${encodeURIComponent(result.slug)}`);
   };
 
   const example = SEARCH_EXAMPLES[exampleIdx];
@@ -173,12 +148,12 @@ export default function HeroSearch() {
                       <div className="min-w-0">
                         <div className="truncate text-sm font-medium text-foreground">{r.name}</div>
                         <div className="mt-0.5 text-xs text-muted-foreground">
-                          {[r.category, r.sub_category].filter(Boolean).join(" · ") || "Activity"}
+                          {r.organization}
                         </div>
                       </div>
-                      {(r.stageText || r.stage) && (
+                      {r.stage && (
                         <span className="mt-0.5 flex-shrink-0 rounded-full border border-gold/60 px-2 py-0.5 text-[9px] font-bold uppercase tracking-wider text-gold-deep">
-                          {r.stageText || stageLabel(r.stage)}
+                          {stageName(r.stage)}
                         </span>
                       )}
                     </button>

@@ -7,8 +7,7 @@ import { cardRows, cardTags } from "@/lib/ecDetails";
 
 // Clicking anywhere except a button or link opens the EC's page. The title is a real
 // link, so keyboards and "open in new tab" work too.
-export default function ExploreCard({ exp, fieldLabel, levelLabel, added, saved, swapMode = false, to, onOpen, onToggleSaved, onAdd, index = 0 }) {
-  const heading = exp.organization || fieldLabel;
+export default function ExploreCard({ exp, added, saved, swapMode = false, to, onOpen, onToggleSaved, onAdd, index = 0 }) {
   const openUnlessControl = (e) => {
     if (!e.target.closest("a, button")) onOpen();
   };
@@ -22,9 +21,9 @@ export default function ExploreCard({ exp, fieldLabel, levelLabel, added, saved,
       className="group cursor-pointer rounded-3xl border border-line bg-card p-6 sm:p-7 flex flex-col transition-colors hover:border-gold-deep"
     >
       <div className="flex items-start justify-between gap-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground pt-1 min-w-0">{heading}</span>
+        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-muted-foreground pt-1 min-w-0">{exp.organization}</span>
         <div className="flex items-center gap-1.5 flex-shrink-0">
-          <EcLogo logoUrl={exp.logoUrl} name={heading} />
+          <EcLogo logoUrl={exp.logoUrl} name={exp.organization || exp.name} />
           <button
             type="button"
             onClick={() => onToggleSaved(exp.id)}
@@ -61,9 +60,9 @@ export default function ExploreCard({ exp, fieldLabel, levelLabel, added, saved,
         ))}
       </dl>
 
-      {cardTags(exp, levelLabel).length > 0 && (
+      {cardTags(exp).length > 0 && (
         <ul className="mt-4 flex flex-wrap gap-1.5">
-          {cardTags(exp, levelLabel).map((tag) => (
+          {cardTags(exp).map((tag) => (
             <li key={tag} className="rounded-full border border-line px-2.5 py-0.5 text-[11px] text-muted-foreground">
               {tag}
             </li>

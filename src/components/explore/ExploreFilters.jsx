@@ -33,10 +33,10 @@ export const SIMPLE_GROUPS = [
   { key: "grade", label: "Grade", options: [["8", "8th or younger"], ["9", "9th"], ["10", "10th"], ["11", "11th"], ["12", "12th"]] },
   { key: "season", label: "When", options: [["summer", "Summer"], ["school_year", "School year"], ["year_round", "Year-round"]] },
   { key: "format", label: "Format", options: [["in_person", "In person"], ["online", "Online"], ["hybrid", "Hybrid"]] },
-  { key: "location", label: "Location", options: [["local", "Local"], ["nearby", "Nearby"], ["regional", "Regional"], ["national", "National / travel"]] },
+  { key: "location", label: "Location", options: [["none", "No travel needed"], ["local", "Local"], ["nearby", "Nearby"], ["regional", "Regional"], ["travel", "Travel required"]] },
   { key: "application", label: "Application", options: [["none", "No application"], ["required", "Application required"], ["selective", "Selective"]] },
   { key: "team", label: "Team or solo", options: [["team", "Team"], ["individual", "Individual"]] },
-  { key: "level", label: "Level", options: [["accessible", "Beginner"], ["development", "Intermediate"], ["real_world", "Advanced"], ["selective", "Selective"], ["signature", "Signature"]] },
+  { key: "level", label: "Stage", options: [["EXPLORE", "Explore"], ["FOUNDATION", "Foundation"], ["DEVELOPMENT", "Development"], ["REAL_WORLD", "Real-World"], ["SELECTIVE", "Selective"], ["SIGNATURE", "Signature"]] },
 ];
 
 export const COST_OPTIONS = [["free", "Free"], ["under100", "Under $100"], ["under500", "Under $500"], ["under2000", "Under $2,000"]];
