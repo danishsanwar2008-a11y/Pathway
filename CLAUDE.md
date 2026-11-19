@@ -201,9 +201,9 @@ Stack: plain React 18 + Vite + Tailwind + shadcn/ui. No Base44 (removed Oct 26, 
 1. Read this file, then orient with the file/search tools before changing anything.
 2. Show the founder the plan for any non-trivial change before editing.
 3. Use git instead of checkpoints: work on `main` (founder, Nov 1, 2026; `roadmap-rebuild` is merged), with no new branches unless the founder asks. Commit after each step with a clear message. Commits are the restore points. `main` is what gets deployed.
-4. Preview locally with `npm run dev` (http://localhost:5173).
+4. Preview locally with `npm run dev` (http://localhost:5173; Vite moves to 5174 if that port is taken). Run it in the founder's Terminal panel so he can watch it, and open the local URL in the browser pane.
 5. UI feedback comes through Agentation: the toolbar shows in dev only (`src/App.jsx`, server at http://localhost:4747). When the founder says **"watch mode"**, check pending annotations, then watch for new ones (`agentation_watch_annotations`), fix each, reply, and resolve only after the founder accepts the change. Stop when the founder says to cancel watch mode.
-6. Do not push or deploy without the founder's go-ahead. Hosting is Vercel (`vercel.json` rewrites every route to `index.html`).
+6. Do not push or deploy without the founder's go-ahead. Hosting is Vercel: project `pathway` (team `dbc14`), live at https://pathway-danish.vercel.app, built from GitHub `main` on every push (`vercel.json` rewrites every route to `index.html`). `VITE_*` variables are baked in at build time, so after changing one in Vercel, redeploy (`vercel redeploy <latest production URL>`). Supabase's free tier pauses a project after about a week with no activity; when that happens its address stops resolving and every page shows "We couldn't load ECs". Restore it from the Supabase dashboard.
 7. Verify with `npm run build` (and a preview check) before reporting done.
 8. Keep changes focused; when changing an answer's shape (single → multi), update every consumer: `recommendationEngine.js`, `profileBuilder.js`, `explanationGenerator.js`, remix logic.
 9. Explain changes to the founder in plain language.
