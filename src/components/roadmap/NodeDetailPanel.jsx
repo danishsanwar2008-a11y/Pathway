@@ -2,6 +2,7 @@ import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, GitMerge, Building2, CalendarDays, ExternalLink } from "lucide-react";
 import { STAGE_ACTIONS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
+import ApplicationRequirements from "@/components/ApplicationRequirements";
 import {
   generateExplanations,
   formatCost,
@@ -155,13 +156,15 @@ export default function NodeDetailPanel({
               )}
             </div>
 
-            {/* Prerequisites */}
-            {node.prerequisitesText ? (
+            {/* What the application asks for (database ECs) */}
+            {node.requirements?.length > 0 && (
               <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What to do before this</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed">{node.prerequisitesText}</p>
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What you need to apply</h3>
+                <ApplicationRequirements items={node.requirements} compact />
               </div>
-            ) : node.prerequisites && node.prerequisites.length > 0 && (
+            )}
+
+            {node.prerequisites && node.prerequisites.length > 0 && (
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">First steps</h3>
                 <ul className="space-y-1 text-sm text-muted-foreground leading-relaxed list-disc pl-4">

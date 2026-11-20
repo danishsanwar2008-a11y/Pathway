@@ -1,15 +1,7 @@
 [
  {
-  "slug": "mit-primes",
-  "reason": "The PRIMES pages disagree: one says students 'residing in the United States', another says 'Greater Boston'. I set location to Cambridge, MA (remote for non-local students)."
- },
- {
   "slug": "cmu-summer-academy-for-math-and-science",
   "reason": "The SAMS page gives two grade rules (in 11th grade when applying vs. between 11th and 12th in summer 2027). I set 11th grade."
- },
- {
-  "slug": "hcssim",
-  "reason": "Hampshire College closes in December 2026. HCSSiM says it continues but hasn't named its 2027 campus, so location is blank and tuition is the 2026 figure."
  },
  {
   "slug": "john-locke-institute-essay-competition",

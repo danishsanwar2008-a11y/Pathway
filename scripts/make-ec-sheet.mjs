@@ -26,10 +26,18 @@ const files = readdirSync(folder).filter((f) => /^rows-.*\.json$/.test(f)).sort(
 const skip = existsSync(join(folder, "skip.json")) ? new Set(JSON.parse(readFileSync(join(folder, "skip.json"), "utf8"))) : new Set();
 const lastVerified = existsSync(join(folder, "last-verified.txt")) ? readFileSync(join(folder, "last-verified.txt"), "utf8").trim() : null;
 
+// overrides.json: { slug: { column: value } }, applied last (fixes after review).
+const overrides = existsSync(join(folder, "overrides.json")) ? JSON.parse(readFileSync(join(folder, "overrides.json"), "utf8")) : {};
+
 const rows = files
   .flatMap((f) => JSON.parse(readFileSync(join(folder, f), "utf8")))
   .filter((row) => !skip.has(row.slug))
-  .map((row) => ({ ...DEFAULTS, ...(lastVerified ? { last_verified: lastVerified } : {}), ...row }));
+  .map((row) => ({ ...DEFAULTS, ...(lastVerified ? { last_verified: lastVerified } : {}), ...row, ...(overrides[row.slug] || {}) }));
+
+const missingOverrides = Object.keys(overrides).filter((slug) => !rows.some((r) => r.slug === slug));
+if (missingOverrides.length) console.log(`Overrides for rows not in this batch: ${missingOverrides.join(", ")}`);
+const noRequirements = rows.filter((r) => !r.prerequisites).map((r) => r.slug);
+if (noRequirements.length) console.log(`Rows with no application requirements: ${noRequirements.join(", ")}`);
 
 const unknown = [...new Set(rows.flatMap((r) => Object.keys(r)))].filter((k) => !COLUMNS.includes(k));
 if (unknown.length) throw new Error(`Unknown columns in the research files: ${unknown.join(", ")}`);

@@ -55,8 +55,8 @@ export function opportunityToExperience(o) {
     teamLabel: TEAM_LABELS[o.team_or_individual] || null,
     individual: o.team_or_individual === "individual",
     howToStart: o.how_to_start,
-    // Real text from the database, shown as-is in the detail panel.
-    prerequisitesText: o.prerequisites,
+    // What the application asks for (essay, letters, fees), one item per ";" in the database.
+    requirements: o.prerequisites ? o.prerequisites.split(";").map((item) => item.trim()).filter(Boolean) : [],
     // The tickable checklist on roadmap cards, and the list on EC pages.
     prerequisites: o.first_steps || [],
     leadsToText: o.leads_to,

@@ -14,6 +14,7 @@ import { track, EVENTS } from "@/lib/analytics";
 import { detailRows, lastVerifiedLabel, stageName } from "@/lib/ecDetails";
 import { opportunityToExperience } from "@/lib/opportunityCard";
 import { storage } from "@/lib/storage";
+import ApplicationRequirements from "@/components/ApplicationRequirements";
 
 function useEc(slug) {
   const [ec, setEc] = React.useState(null);
@@ -159,26 +160,28 @@ export default function EcDetail() {
             </section>
           )}
 
+          {ec.requirements?.length > 0 && (
+            <Section title="What you need to apply">
+              <ApplicationRequirements items={ec.requirements} />
+            </Section>
+          )}
+
           {ec.howToStart && (
             <Section title="How to start">
               <p className="text-[15px] leading-relaxed">{ec.howToStart}</p>
             </Section>
           )}
 
-          {(ec.prerequisites.length > 0 || ec.prerequisitesText) && (
+          {ec.prerequisites.length > 0 && (
             <Section title="First steps">
-              {ec.prerequisites.length > 0 ? (
-                <ul className="ml-2.5 pl-4 border-l-[1.5px] border-dashed border-foreground/25 space-y-2.5">
-                  {ec.prerequisites.map((step) => (
-                    <li key={step} className="relative text-[15px] leading-snug">
-                      <span aria-hidden className="absolute -left-[22px] top-1 w-3 h-3 rounded-full border-[1.5px] border-gold-deep bg-background" />
-                      {step}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-[15px] leading-relaxed">{ec.prerequisitesText}</p>
-              )}
+              <ul className="ml-2.5 pl-4 border-l-[1.5px] border-dashed border-foreground/25 space-y-2.5">
+                {ec.prerequisites.map((step) => (
+                  <li key={step} className="relative text-[15px] leading-snug">
+                    <span aria-hidden className="absolute -left-[22px] top-1 w-3 h-3 rounded-full border-[1.5px] border-gold-deep bg-background" />
+                    {step}
+                  </li>
+                ))}
+              </ul>
             </Section>
           )}
 

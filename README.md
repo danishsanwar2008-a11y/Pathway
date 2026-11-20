@@ -78,5 +78,8 @@ CSV rules:
 - `logo_url` isn't a CSV column, because `import:logos` sets it.
 - Named opportunities need `official_url`, `last_verified`, and `source` or
   `source_urls`.
+- `prerequisites` is what the application needs, items separated by semicolons, starting
+  with the essay line: `Essay: Required (a 300-word personal statement); Transcript; Two
+  recommendation letters`. EC pages show it as "What you need to apply".
 - Write dates as `YYYY-MM-DD`. Only set `deadline` when it's verified for the current
   cycle, because the site shows a countdown to it.
