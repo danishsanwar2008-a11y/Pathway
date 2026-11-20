@@ -71,5 +71,8 @@ export function opportunityToExperience(o) {
     deadlineMonth: o.usual_deadline_month,
     minimumAge: o.minimum_age,
     officialUrl: o.official_url,
+    // Who can apply, from the official page (supabase/005_eligibility.sql).
+    eligibility: o.eligibility || [],
+    whoCanApply: o.who_can_apply || null,
   };
 }

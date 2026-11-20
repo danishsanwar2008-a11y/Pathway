@@ -64,6 +64,8 @@ const rowsFrom = (pairs) => pairs.filter(([, value]) => value != null && value !
 // The rows on an Explore card.
 export function cardRows(ec) {
   return rowsFrom([
+    // Who can apply, when the official page limits it (girls only, US citizens, ...).
+    ["Who can apply", ec.whoCanApply],
     ["Cost", costLabel(ec)],
     ["Eligibility", eligibilityLabel(ec)],
     ["Format", formatLabel(ec)],
@@ -76,6 +78,7 @@ export function cardRows(ec) {
 export function detailRows(ec) {
   const application = ec.applicationRequired == null ? null : ec.applicationRequired ? "Required" : "None";
   return rowsFrom([
+    ["Who can apply", ec.whoCanApply],
     ["Eligibility", eligibilityLabel(ec)],
     ["Format", formatLabel(ec)],
     ["Location", locationLabel(ec)],

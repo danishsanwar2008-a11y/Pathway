@@ -75,6 +75,7 @@ const ROADMAP_COLUMNS = [
   "cost", "cost_type", "cost_verified", "financial_aid", "stipend", "weekly_hours_min",
   "weekly_hours_max", "season", "usual_deadline_month", "deadline", "team_or_individual",
   "first_steps", "leads_to", "logo_url", "last_verified", "official_url", "application_url",
+  "eligibility", "who_can_apply",
 ].join(",");
 const PAGE = 1000; // Supabase returns at most 1,000 rows per request.
 

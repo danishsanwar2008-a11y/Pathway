@@ -134,6 +134,7 @@ export default function NodeDetailPanel({
               <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">The details</h3>
               <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
                 {/* Database ECs (ec.fromDatabase) hide any fact that's still empty. */}
+                {ec.whoCanApply && <Fact icon={<User size={13} />} label="Who can apply" value={ec.whoCanApply} wide />}
                 {ec.organization && <Fact icon={<Building2 size={13} />} label="Organization" value={ec.organization} />}
                 {ec.weeklyHours && <Fact icon={<Clock size={13} />} label="Time" value={formatHours(ec.weeklyHours)} />}
                 <Fact icon={<DollarSign size={13} />} label="Cost" value={formatCost(ec.cost)} />

@@ -228,7 +228,9 @@ export function parseConstraints(answers, overrides = {}) {
   const travel = overrides.travel || answers.travel || "nearby";
   const online = overrides.online !== undefined ? overrides.online : answers.travel === "online";
   // Only used on the device, to match local-only programs.
-  return { budget, budgetKey, weeklyHours, travel, online, homeState: studentState(answers) };
+  // Whether to include programs only for girls or only for boys (optional quiz question).
+  const programsFor = ["girls", "boys"].includes(answers.programs_for) ? answers.programs_for : "open";
+  return { budget, budgetKey, weeklyHours, travel, online, homeState: studentState(answers), programsFor };
 }
 
 // A student can keep an item past their limits. The engine never suggests one,
@@ -237,7 +239,9 @@ const CONSTRAINT_NOTES = {
   budget: "Over your budget",
   hours: "More hours than you set",
   travel: "Farther than you set",
+  eligibility: "Check who can apply",
 };
+export const CITIZENS_NOTE = "US citizens and permanent residents only";
 
 export function constraintNotes(node, constraints) {
   if (node.kind === "goal") return [];
@@ -247,6 +251,7 @@ export function constraintNotes(node, constraints) {
   const limits = checkLimits({ ...node, signals }, constraints);
   const notes = limits.misses.map((miss) => CONSTRAINT_NOTES[miss]);
   if (limits.overWithAid) notes.unshift(AID_NOTE);
+  if (limits.citizensOnly) notes.push(CITIZENS_NOTE);
   return notes;
 }
 
@@ -317,6 +322,7 @@ function databaseFields(exp) {
     experienceLabels: exp.experienceLabels,
     minGrade: exp.minGrade,
     maxGrade: exp.maxGrade,
+    whoCanApply: exp.whoCanApply || null,
     signals: exp.signals || null,
   };
 }

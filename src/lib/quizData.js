@@ -301,6 +301,20 @@ export const CORE_QUESTIONS = [
     ],
   },
   {
+    // Which programs to show, not the student's gender. Stays on the device. Skipping
+    // means only programs open to everyone (founder, Nov 20, 2026).
+    id: "programs_for",
+    text: "Some programs are only for girls or only for boys. Should your roadmap include them?",
+    hint: "Optional. This only changes which programs we show, and stays on your device.",
+    type: "single",
+    optional: true,
+    options: [
+      { value: "girls", label: "Programs for girls" },
+      { value: "boys", label: "Programs for boys" },
+      { value: "open", label: "Only programs open to everyone" },
+    ],
+  },
+  {
     id: "hs_goal",
     text: "What's a goal you're working toward in high school?",
     hint: "Pick something you can actually achieve, like a competition, a paper, or a project. Not a dream job.",
@@ -429,7 +443,7 @@ export function activeCoreQuestions(ctx) {
 
 // Can the student continue past this question?
 export function isAnswered(q, answers, ctx = {}) {
-  if (q.type === "text") return true;
+  if (q.type === "text" || q.optional) return true;
   const v = answers[q.id];
   if (v !== undefined && v !== "" && !(Array.isArray(v) && v.length === 0)) return true;
   return !!q.textAnswers && !ctx.under13 && !!answers[q.followupText?.id]?.trim();

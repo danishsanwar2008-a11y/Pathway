@@ -51,16 +51,29 @@ export const yearFits = (item, year) => {
   return (s.minGrade == null || year >= s.minGrade) && (s.maxGrade == null || year <= s.maxGrade);
 };
 
+// Who can apply (founder, Nov 20, 2026): programs limited by income or nationality are
+// never suggested, since we never ask about either. Girls-only and boys-only programs are
+// suggested only when the student chose to include them (quiz question programs_for).
+// Citizenship limits don't block; they add a note.
+function eligibilityMiss(s, constraints) {
+  const limits = s.eligibility || [];
+  if (limits.includes("lower_income") || limits.includes("nationality")) return true;
+  if (limits.includes("girls") && constraints.programsFor !== "girls") return true;
+  if (limits.includes("boys") && constraints.programsFor !== "boys") return true;
+  return false;
+}
+
 // Which of the student's limits an EC goes past, and whether it only fits thanks to aid.
 export function checkLimits(item, constraints) {
   const s = item.signals;
   if (!s) return { ok: true, misses: [] };
   const misses = [];
+  if (eligibilityMiss(s, constraints)) misses.push("eligibility");
   const price = priceCheck(s, constraints.budgetKey);
   if (!price.ok) misses.push("budget");
   if (s.hoursMin != null && s.hoursMin > (HOURS_MAX[constraints.weeklyHours] ?? 5)) misses.push("hours");
   if (travelNeeded(s, constraints.homeState) > (STUDENT_TRAVEL[constraints.travel] ?? 1)) misses.push("travel");
-  return { ok: misses.length === 0, misses, overWithAid: !!price.overWithAid };
+  return { ok: misses.length === 0, misses, overWithAid: !!price.overWithAid, citizensOnly: (s.eligibility || []).includes("us_citizen_or_pr") };
 }
 
 // ---- Scoring ----

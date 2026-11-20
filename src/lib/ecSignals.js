@@ -127,6 +127,7 @@ export function opportunityToEngineItem(o) {
       minGrade: o.minimum_grade ?? null,
       maxGrade: o.maximum_grade ?? null,
       hoursMin: o.weekly_hours_min ?? null,
+      eligibility: o.eligibility || [],
     },
   };
 }
