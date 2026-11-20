@@ -290,7 +290,7 @@ export function buildRoadmap(plan, { answers, tags, constraints, reserved = {} }
     tags,
     constraints,
     direction: deriveDirection(tags),
-    whyThisOrder: generateWhyOrder(tags, { nodes, goal: plan.goal }),
+    whyThisOrder: generateWhyOrder(tags, { nodes, goal: plan.goal, unsure: plan.unsure }),
     getAhead: plan.pace === "ahead",
     generatedAt: new Date().toISOString(),
   };

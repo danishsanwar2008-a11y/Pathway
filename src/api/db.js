@@ -74,7 +74,7 @@ const ROADMAP_COLUMNS = [
   "minimum_age", "format", "online_available", "location", "state", "travel_required",
   "cost", "cost_type", "cost_verified", "financial_aid", "stipend", "weekly_hours_min",
   "weekly_hours_max", "season", "usual_deadline_month", "deadline", "team_or_individual",
-  "first_steps", "leads_to", "logo_url", "last_verified",
+  "first_steps", "leads_to", "logo_url", "last_verified", "official_url", "application_url",
 ].join(",");
 const PAGE = 1000; // Supabase returns at most 1,000 rows per request.
 

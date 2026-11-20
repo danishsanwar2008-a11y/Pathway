@@ -120,7 +120,7 @@ export function rebuildKeepingEdits({
     nodes,
     edges: edgesFor(nodes, placements),
     pairings: fresh.pairings.filter((p) => p.ids.every((id) => onMap.has(id))),
-    whyThisOrder: generateWhyOrder(fresh.tags, { nodes, goal: fresh.goal }),
+    whyThisOrder: generateWhyOrder(fresh.tags, { nodes, goal: fresh.goal, unsure: fresh.plan?.unsure }),
     placements,
     status: keepGoalProgress(roadmap.status),
     ratings: keepGoalProgress(roadmap.ratings),

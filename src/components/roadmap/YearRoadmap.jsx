@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
 import RoadmapArrows from "@/components/roadmap/RoadmapArrows";
+import EcLogo from "@/components/explore/EcLogo";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { GOALS, goalsForFields, studentFields } from "@/data/goals";
 import { formatCost, formatHours } from "@/lib/explanationGenerator";
@@ -147,26 +148,19 @@ function metaFor(node) {
     return node.alsoGoal ? `Also working toward: ${node.alsoGoal}` : "Where it all comes together";
   }
   const hours = node.weeklyHours ? formatHours(node.weeklyHours) : null;
-  // A path step's cost isn't something we can verify, so it shows time only.
-  return [hours, node.kind === "ec" && node.cost ? formatCost(node.cost) : null].filter(Boolean).join(" · ");
+  return [node.organization, hours, node.cost ? formatCost(node.cost) : null].filter(Boolean).join(" · ");
 }
 
 function cardStyle(node, open, done) {
   const base = "group w-full text-left rounded-2xl border p-4 pb-3 min-[1440px]:p-5 min-[1440px]:pb-4 transition-colors hover:border-gold-deep hover:shadow-[0_6px_20px_rgba(10,10,10,.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring";
-  const look =
-    node.kind === "goal"
-      ? "bg-champagne/40 border-gold-deep"
-      : node.kind === "path_step"
-        ? "bg-background border-border"
-        : "bg-card border-foreground/15";
-  const selective = node.stage === "SELECTIVE" && node.kind === "ec" ? "border-l-[3px] border-l-gold-deep" : "";
+  const look = node.kind === "goal" ? "bg-champagne/40 border-gold-deep" : "bg-card border-foreground/15";
+  const selective = node.stage === "SELECTIVE" && node.kind !== "goal" ? "border-l-[3px] border-l-gold-deep" : "";
   return `${base} ${look} ${selective} ${open ? "border-gold-deep shadow-md" : ""} ${done ? "opacity-70" : ""}`;
 }
 
 function stageLabelFor(node) {
   if (node.kind === "goal") return "GOAL";
-  const stage = (STAGE_LABELS[node.stage] || node.stage || "EC").toUpperCase();
-  return node.kind === "path_step" ? `${stage} · PATH STEP` : stage;
+  return (STAGE_LABELS[node.stage] || node.stage || "EC").toUpperCase();
 }
 
 // One item: its card, any note about the student's limits, and its first steps.
@@ -187,7 +181,10 @@ function ItemBlock(props) {
         <PopoverTrigger asChild>
           <button data-card-id={node.id} className={cardStyle(node, open, status === "done")}>
             <span className="flex items-start justify-between gap-2">
-              <span className="text-xs font-semibold tracking-[0.1em] text-gold-deep">{stageLabelFor(node)}</span>
+              <span className="flex items-center gap-2.5 min-w-0">
+                {!isGoal && <EcLogo logoUrl={node.logoUrl} name={node.organization || node.name} small />}
+                <span className="text-xs font-semibold tracking-[0.1em] text-gold-deep">{stageLabelFor(node)}</span>
+              </span>
               <span className="flex items-center gap-1 text-muted-foreground">
                 {status === "done" && (
                   <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
@@ -293,12 +290,11 @@ function ItemMenu({ node, year, roadmap, years, open, close, getSimilar, onOpenD
   const status = roadmap.status?.[node.id];
   const rating = roadmap.ratings?.[node.id];
   const similar = open ? getSimilar(node.id) : [];
-  const isEc = node.kind !== "path_step";
 
   return (
     <>
       <div className="p-3 border-b border-border">
-        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">{isEc ? "Similar ECs" : "Similar path steps"}</div>
+        <div className="text-[10px] font-semibold uppercase tracking-wider text-muted-foreground mb-1.5">Similar ECs</div>
         {similar.length === 0 ? (
           <p className="text-xs text-muted-foreground px-1 py-1">Nothing similar fits your filters right now.</p>
         ) : (
@@ -312,7 +308,10 @@ function ItemMenu({ node, year, roadmap, years, open, close, getSimilar, onOpenD
                   }}
                   className="w-full flex items-center justify-between gap-2 text-left text-sm px-2 py-1.5 rounded-lg hover:bg-secondary/60"
                 >
-                  <span className="truncate">{s.name}</span>
+                  <span className="min-w-0">
+                    <span className="block truncate">{s.name}</span>
+                    {s.note && <span className="block text-xs text-muted-foreground">{s.note}</span>}
+                  </span>
                   <span className="flex-shrink-0 inline-flex items-center gap-1 text-[11px] text-muted-foreground">
                     <ArrowRightLeft size={12} /> Swap
                   </span>
@@ -321,11 +320,9 @@ function ItemMenu({ node, year, roadmap, years, open, close, getSimilar, onOpenD
             ))}
           </ul>
         )}
-        {isEc && (
-          <Link to={`/explore?replace=${encodeURIComponent(node.id)}`} className="mt-1 flex items-center gap-1.5 text-xs font-medium px-2 py-1.5 rounded-lg hover:bg-secondary/60">
-            <Search size={13} /> Find something else in Explore ECs
-          </Link>
-        )}
+        <Link to={`/explore?replace=${encodeURIComponent(node.id)}`} className="mt-1 flex items-center gap-1.5 text-xs font-medium px-2 py-1.5 rounded-lg hover:bg-secondary/60">
+          <Search size={13} /> Find something else in Explore ECs
+        </Link>
       </div>
 
       <MoveTo node={node} year={year} years={years} onMove={onMove} close={close} />
@@ -456,6 +453,11 @@ function GoalMenu({ node, year, roadmap, years, answers, under13, close, onGoalC
         )}
         <p className="mt-2 text-[11px] leading-snug text-muted-foreground">Your edits stay. Only items you haven't touched will change.</p>
       </div>
+      {node.ecSlug && (
+        <Link to={`/ecs/${encodeURIComponent(node.ecSlug)}`} className="flex items-center gap-1.5 text-sm font-medium px-4 py-2.5 border-b border-border hover:bg-secondary/60">
+          <Info size={14} /> See official details
+        </Link>
+      )}
       <MoveTo node={node} year={year} years={years} onMove={onMove} close={close} />
       <div className="p-1.5">
         <StatusItems node={node} status={roadmap.status?.goal} onStatus={onStatus} close={close} />
@@ -496,7 +498,7 @@ function SuggestionGroup({ title, suggestions, year, onAdd, close }) {
               className="w-full text-left px-2 py-1.5 rounded-lg hover:bg-secondary/60"
             >
               <div className="text-sm">{s.name}</div>
-              <div className="text-[10px] uppercase tracking-wider text-muted-foreground">{STAGE_LABELS[s.stage]}</div>
+              <div className="text-xs text-muted-foreground">{[STAGE_LABELS[s.stage], s.note].filter(Boolean).join(" · ")}</div>
             </button>
           </li>
         ))}
@@ -508,8 +510,6 @@ function SuggestionGroup({ title, suggestions, year, onAdd, close }) {
 function AddButton({ year, yearIndex, years, getSuggestions, onAdd }) {
   const [open, setOpen] = React.useState(false);
   const suggestions = open ? getSuggestions(yearIndex, years.length) : [];
-  const steps = suggestions.filter((s) => s.kind === "path_step");
-  const ecs = suggestions.filter((s) => s.kind !== "path_step");
   const close = () => setOpen(false);
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -520,8 +520,7 @@ function AddButton({ year, yearIndex, years, getSuggestions, onAdd }) {
       </PopoverTrigger>
       <PopoverContent align="start" className="w-80 p-0 rounded-2xl overflow-hidden max-h-[70vh] overflow-y-auto">
         {suggestions.length === 0 && <p className="text-xs text-muted-foreground p-4">No more suggestions fit your filters. Try Explore ECs.</p>}
-        <SuggestionGroup title={`Path steps for ${YEAR_LABELS[year]} grade`} suggestions={steps} year={year} onAdd={onAdd} close={close} />
-        <SuggestionGroup title={`ECs for ${YEAR_LABELS[year]} grade`} suggestions={ecs} year={year} onAdd={onAdd} close={close} />
+        <SuggestionGroup title={`ECs for ${YEAR_LABELS[year]} grade`} suggestions={suggestions} year={year} onAdd={onAdd} close={close} />
         <Link to="/explore" className="flex items-center gap-1.5 text-xs font-medium px-4 py-2.5 hover:bg-secondary/60">
           <Search size={13} /> Browse all ECs
         </Link>

@@ -1,15 +1,18 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, GitMerge, Building2, CalendarDays, ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { X, Clock, DollarSign, MapPin, GraduationCap, Lock, Globe, Users, User, CheckCircle2, ArrowRight, ThumbsDown, Sparkles, FileText, Building2, CalendarDays, ExternalLink } from "lucide-react";
 import { STAGE_ACTIONS, DIFFICULTY_LABELS } from "@/lib/experienceLibrary";
 import ApplicationRequirements from "@/components/ApplicationRequirements";
+import EcLogo from "@/components/explore/EcLogo";
+import { getOpportunityBySlug } from "@/api/db";
+import { friendly, opportunityToExperience } from "@/lib/opportunityCard";
 import {
   generateExplanations,
   formatCost,
   formatHours,
   formatSelectivity,
   formatTravel,
-  BUILD_LABELS,
 } from "@/lib/explanationGenerator";
 
 export default function NodeDetailPanel({
@@ -27,6 +30,10 @@ export default function NodeDetailPanel({
   const [nfReason, setNfReason] = React.useState(null);
   const [alternatives, setAlternatives] = React.useState([]);
 
+  // The full EC (description, what the application needs, links), loaded fresh when
+  // the panel opens. The roadmap keeps a short copy, shown until this loads.
+  const [full, setFull] = React.useState(null);
+
   // Reset the not-for-me flow whenever a different node opens
   React.useEffect(() => {
     setNfStage(null);
@@ -34,12 +41,22 @@ export default function NodeDetailPanel({
     setAlternatives([]);
   }, [node?.id]);
 
+  React.useEffect(() => {
+    setFull(null);
+    if (!node?.fromDatabase || !node.slug) return undefined;
+    let cancelled = false;
+    getOpportunityBySlug(node.slug).then((row) => {
+      if (!cancelled && row) setFull(opportunityToExperience(row));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [node?.id, node?.slug, node?.fromDatabase]);
+
   if (!node) return null;
-  const explanations = generateExplanations(node, roadmap, profile);
-  const prevNode = node.order > 0 ? roadmap.nodes[node.order - 1] : null;
-  const nextNode = node.order < roadmap.nodes.length - 1 ? roadmap.nodes[node.order + 1] : null;
-  const nodeBranch = roadmap.branches?.find((b) => b.nodeIds.includes(node.id));
-  const isBranchEnd = nodeBranch ? nodeBranch.nodeIds[nodeBranch.nodeIds.length - 1] === node.id : false;
+  // Keep the roadmap's own fields (id, order, checklist) so ticks still line up.
+  const ec = full ? { ...node, ...full, id: node.id, order: node.order, kind: node.kind, signals: node.signals, prerequisites: node.prerequisites } : node;
+  const explanations = generateExplanations(ec, roadmap, profile);
 
   const reasons = [
     "Not interested",
@@ -78,10 +95,13 @@ export default function NodeDetailPanel({
           {/* Header */}
           <div className="sticky top-0 z-10 bg-background/90 backdrop-blur-xl border-b border-border px-6 py-4 flex items-start justify-between gap-4">
             <div>
-              <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
-                {[STAGE_ACTIONS[node.stage] || node.stage, `Step ${node.order + 1}`].filter(Boolean).join(" · ")}
-              </span>
-              <h2 className="font-display text-xl font-semibold leading-tight mt-1 text-balance">{node.name}</h2>
+              <div className="flex items-center gap-3">
+                {ec.fromDatabase && <EcLogo logoUrl={ec.logoUrl} name={ec.organization || ec.name} small />}
+                <span className="text-[10px] font-bold uppercase tracking-wider text-accent">
+                  {[STAGE_ACTIONS[node.stage] || node.stage, `Step ${node.order + 1}`].filter(Boolean).join(" · ")}
+                </span>
+              </div>
+              <h2 className="font-display text-xl font-semibold leading-tight mt-1 text-balance">{ec.name}</h2>
             </div>
             <button onClick={onClose} className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors">
               <X size={20} />
@@ -90,7 +110,7 @@ export default function NodeDetailPanel({
 
           <div className="px-6 py-6 space-y-6">
             {/* Description */}
-            <p className="text-muted-foreground leading-relaxed">{node.description}</p>
+            <p className="text-muted-foreground leading-relaxed">{ec.description}</p>
 
             {/* Why You */}
             <ExplanationBlock label="Why you" icon={<Sparkles size={14} />} accent>
@@ -111,45 +131,58 @@ export default function NodeDetailPanel({
             <div className="rounded-2xl border border-border bg-card/50 p-4">
               <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-3">The details</h3>
               <div className="grid grid-cols-2 gap-x-4 gap-y-3 text-sm">
-                {/* Database ECs (node.fromDatabase) hide any fact that's still empty. */}
-                {node.organization && <Fact icon={<Building2 size={13} />} label="Organization" value={node.organization} />}
-                {node.weeklyHours && <Fact icon={<Clock size={13} />} label="Time" value={formatHours(node.weeklyHours)} />}
-                <Fact icon={<DollarSign size={13} />} label="Cost" value={formatCost(node.cost)} />
-                {node.travelRequired && <Fact icon={<MapPin size={13} />} label="Travel" value={formatTravel(node.travelRequired)} />}
-                {node.gradeFit && <Fact icon={<GraduationCap size={13} />} label="Grade fit" value={`${node.gradeFit.min}–${node.gradeFit.max}`} />}
-                {node.minimumAge != null && <Fact icon={<User size={13} />} label="Minimum age" value={node.minimumAge} />}
-                {node.selectivity && <Fact icon={<Lock size={13} />} label="Selectivity" value={formatSelectivity(node.selectivity)} />}
-                {(!node.fromDatabase || node.applicationRequired != null) && (
-                  <Fact icon={<FileText size={13} />} label="Application" value={node.applicationRequired ? "Required" : "None"} />
+                {/* Database ECs (ec.fromDatabase) hide any fact that's still empty. */}
+                {ec.organization && <Fact icon={<Building2 size={13} />} label="Organization" value={ec.organization} />}
+                {ec.weeklyHours && <Fact icon={<Clock size={13} />} label="Time" value={formatHours(ec.weeklyHours)} />}
+                <Fact icon={<DollarSign size={13} />} label="Cost" value={formatCost(ec.cost)} />
+                {ec.travelRequired && <Fact icon={<MapPin size={13} />} label="Travel" value={formatTravel(ec.travelRequired)} />}
+                {ec.gradeFit && <Fact icon={<GraduationCap size={13} />} label="Grade fit" value={`${ec.gradeFit.min}–${ec.gradeFit.max}`} />}
+                {ec.minimumAge != null && <Fact icon={<User size={13} />} label="Minimum age" value={ec.minimumAge} />}
+                {ec.selectivity && <Fact icon={<Lock size={13} />} label="Selectivity" value={formatSelectivity(ec.selectivity)} />}
+                {(!ec.fromDatabase || ec.applicationRequired != null) && (
+                  <Fact icon={<FileText size={13} />} label="Application" value={ec.applicationRequired ? "Required" : "None"} />
                 )}
-                <Fact icon={node.onlineAvailable ? <Globe size={13} /> : <MapPin size={13} />} label="Format" value={node.onlineAvailable ? "Online / In-person" : "In-person"} />
-                {(!node.fromDatabase || node.teamLabel) && (
-                  <Fact icon={node.individual ? <User size={13} /> : <Users size={13} />} label="Style" value={node.teamLabel || (node.individual ? "Individual" : "Team")} />
+                {ec.fromDatabase ? (
+                  ec.format && <Fact icon={ec.onlineAvailable ? <Globe size={13} /> : <MapPin size={13} />} label="Format" value={friendly(ec.format)} />
+                ) : (
+                  <Fact icon={ec.onlineAvailable ? <Globe size={13} /> : <MapPin size={13} />} label="Format" value={ec.onlineAvailable ? "Online / In-person" : "In-person"} />
                 )}
-                {node.seasonLabel && <Fact icon={<CalendarDays size={13} />} label="When" value={node.seasonLabel} />}
-                {node.deadlineMonth && <Fact icon={<CalendarDays size={13} />} label="Usual deadline" value={node.deadlineMonth} />}
-                {(!node.fromDatabase || node.cost.stipend != null) && (
-                  <Fact icon={<DollarSign size={13} />} label="Paid" value={node.cost.stipend ? "Pays stipend" : "Unpaid"} />
+                {(!ec.fromDatabase || ec.teamLabel) && (
+                  <Fact icon={ec.individual ? <User size={13} /> : <Users size={13} />} label="Style" value={ec.teamLabel || (ec.individual ? "Individual" : "Team")} />
                 )}
-                {node.difficulty && <Fact icon={<CheckCircle2 size={13} />} label="Level" value={DIFFICULTY_LABELS[node.difficulty]} />}
-                {node.location && <Fact icon={<MapPin size={13} />} label="Location" value={node.location} wide />}
+                {ec.seasonLabel && <Fact icon={<CalendarDays size={13} />} label="When" value={ec.seasonLabel} />}
+                {ec.deadlineMonth && <Fact icon={<CalendarDays size={13} />} label="Usual deadline" value={ec.deadlineMonth} />}
+                {(!ec.fromDatabase || ec.cost.stipend != null) && (
+                  <Fact icon={<DollarSign size={13} />} label="Paid" value={ec.cost.stipend ? "Pays stipend" : "Unpaid"} />
+                )}
+                {ec.difficulty && <Fact icon={<CheckCircle2 size={13} />} label="Level" value={DIFFICULTY_LABELS[ec.difficulty]} />}
+                {ec.location && <Fact icon={<MapPin size={13} />} label="Location" value={ec.location} wide />}
               </div>
-              {node.officialUrl && (
-                <a
-                  href={node.officialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 pt-3 border-t border-border flex items-center gap-1.5 text-xs font-medium text-foreground hover:text-accent"
-                >
-                  Official site <ExternalLink size={12} />
-                </a>
+              {(ec.applicationUrl || ec.officialUrl || ec.slug) && (
+                <div className="mt-3 pt-3 border-t border-border flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs font-medium">
+                  {ec.applicationUrl && (
+                    <a href={ec.applicationUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-foreground hover:text-accent">
+                      Apply <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {ec.officialUrl && (
+                    <a href={ec.officialUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-foreground hover:text-accent">
+                      Official site <ExternalLink size={12} />
+                    </a>
+                  )}
+                  {ec.slug && (
+                    <Link to={`/ecs/${encodeURIComponent(ec.slug)}`} className="flex items-center gap-1.5 text-foreground hover:text-accent">
+                      Full EC page <ArrowRight size={12} />
+                    </Link>
+                  )}
+                </div>
               )}
-              {node.cost.financialAid && (
+              {ec.cost.financialAid && (
                 <div className="mt-3 pt-3 border-t border-border text-xs text-emerald-700 font-medium">
                   ✓ Financial aid available
                 </div>
               )}
-              {!node.cost.verified && node.cost.type !== "free" && (
+              {!ec.cost.verified && ec.cost.type !== "free" && (
                 <div className="mt-2 text-xs text-muted-foreground">
                   Cost not verified — confirm directly with the organization.
                 </div>
@@ -157,10 +190,10 @@ export default function NodeDetailPanel({
             </div>
 
             {/* What the application asks for (database ECs) */}
-            {node.requirements?.length > 0 && (
+            {ec.requirements?.length > 0 && (
               <div>
                 <h3 className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">What you need to apply</h3>
-                <ApplicationRequirements items={node.requirements} compact />
+                <ApplicationRequirements items={ec.requirements} compact />
               </div>
             )}
 
@@ -188,16 +221,9 @@ export default function NodeDetailPanel({
             </div>
 
             {/* What comes next */}
-            {(!node.fromDatabase || node.leadsToText) && (
-              <ExplanationBlock label="What comes next" icon={<ArrowRight size={14} />} accent>
-                {node.leadsToText || explanations.whatNext}
-                {isBranchEnd && roadmap.nodes.some((n) => n.stage === "SELECTIVE" || n.stage === "SIGNATURE") && (
-                  <div className="mt-2 inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-accent">
-                    <GitMerge size={12} /> Feeds your convergence step
-                  </div>
-                )}
-              </ExplanationBlock>
-            )}
+            <ExplanationBlock label="What comes next" icon={<ArrowRight size={14} />} accent>
+              {explanations.whatNext}
+            </ExplanationBlock>
 
             {/* Not for me → same-purpose alternatives */}
             {showNotForMe && nfStage === null && (
@@ -228,17 +254,14 @@ export default function NodeDetailPanel({
 
             {showNotForMe && nfStage === "alternatives" && (
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="rounded-2xl border border-accent/30 bg-accent/5 p-4">
-                <p className="text-sm font-medium mb-1">Instead of this, these serve the same purpose:</p>
-                <p className="text-xs text-muted-foreground mb-3">
-                  Pick the one that fits you better — both develop {labelBuilds(alternatives[0]?.sharedBuilds)}.
-                </p>
+                <p className="text-sm font-medium mb-3">Similar ECs that fit your limits:</p>
                 <div className="space-y-2">
                   {alternatives.map((alt) => (
                     <div key={alt.id} className="rounded-xl border border-border bg-card p-3">
                       <div className="font-medium text-sm mb-0.5">{alt.name}</div>
-                      <div className="text-xs text-muted-foreground mb-2">
-                        Both develop: {labelBuilds(alt.sharedBuilds)}
-                      </div>
+                      {(alt.organization || alt.note) && (
+                        <div className="text-xs text-muted-foreground mb-2">{[alt.organization, alt.note].filter(Boolean).join(" · ")}</div>
+                      )}
                       <button
                         onClick={() => onNotForMe(node.id, nfReason, alt.id)}
                         className="text-xs font-semibold px-3 py-1.5 rounded-full bg-foreground text-background hover:bg-foreground/90 transition-all"
@@ -275,13 +298,6 @@ export default function NodeDetailPanel({
       </motion.div>
     </AnimatePresence>
   );
-}
-
-function labelBuilds(builds) {
-  const list = (builds || []).map((b) => BUILD_LABELS[b] || b);
-  if (list.length === 0) return "the same skills";
-  if (list.length === 1) return list[0];
-  return `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}`;
 }
 
 function ExplanationBlock({ label, icon, children, accent }) {
