@@ -2,7 +2,8 @@
 // after new quiz answers, a goal change, a constraint change, or a remix. Touched items
 // stay as they are; only untouched items are rebuilt. Items the student removed stay
 // removed. The goal always follows the student's current goal.
-import { answersToTags, getItemById, nodeFields, parseConstraints, remixInputs } from "./recommendationEngine";
+import { answersToTags, parseConstraints, remixInputs } from "./recommendationEngine";
+import { ecById } from "./ecCatalog";
 import { buildPlan, generateRoadmap } from "./roadmapBuilder";
 import { generateWhyOrder } from "./explanationGenerator";
 import { edgesFor } from "./roadmapEdges";
@@ -63,6 +64,7 @@ export function rebuildKeepingEdits({
   getAhead = !!roadmap.getAhead,
   preferCurrentItems = true,
   force = false,
+  fillAll = false,
 }) {
   // Nothing the engine reads has changed (for example, only a text box did).
   if (!force && getAhead === !!roadmap.getAhead && sameEngineInputs(oldAnswers, newAnswers, oldOverrides, newOverrides)) return roadmap;
@@ -73,7 +75,7 @@ export function rebuildKeepingEdits({
   const removed = (roadmap.edits?.removed || []).filter((id) => id !== "goal");
   const oldGoal = roadmap.nodes.find((n) => n.kind === "goal");
   const items = roadmap.nodes.filter((n) => n.kind !== "goal");
-  // Older saved items pick up their first steps and kind from the library.
+  // Kept database ECs pick up the latest logo and scoring signals from the catalog.
   const kept = items.filter((n) => touched.has(n.id)).map((n) => refreshed(n));
   const untouched = items.filter((n) => !touched.has(n.id));
   const wasUntouched = new Set(untouched.map((n) => n.id));
@@ -93,8 +95,8 @@ export function rebuildKeepingEdits({
   // Rebuild to the size a fresh roadmap would be, less what the student removed, but
   // never fewer than the untouched items being replaced. Nothing is rebuilt if they
   // touched everything. Items that still fit go first, unless this is a remix, where
-  // change is the point.
-  const slots = untouched.length && Math.max(untouched.length, freshItems.length - removed.length);
+  // change is the point. fillAll fills every open spot (an old roadmap getting real ECs).
+  const slots = fillAll ? freshItems.length : untouched.length && Math.max(untouched.length, freshItems.length - removed.length);
   const currentFirst = (a, b) => (preferCurrentItems ? wasUntouched.has(b.id) - wasUntouched.has(a.id) : 0);
   const rebuilt = [...freshItems].sort((a, b) => currentFirst(a, b) || (b.fitScore || 0) - (a.fitScore || 0)).slice(0, slots);
   rebuilt.forEach((n) => (placements[n.id] = fresh.placements[n.id]));
@@ -131,11 +133,10 @@ export function rebuildKeepingEdits({
   };
 }
 
-// A saved item, with the latest first steps and kind from the library.
+// A saved database EC with the catalog's latest logo, stage and scoring signals.
 function refreshed(node) {
-  const item = getItemById(node.id);
-  if (!item) return node;
-  return { ...nodeFields(item), fitScore: node.fitScore, order: node.order };
+  const item = node.fromDatabase ? ecById(node.id) : null;
+  return item ? { ...node, signals: item.signals, logoUrl: item.logoUrl || node.logoUrl, stage: item.stage || node.stage } : node;
 }
 
 export function remixKeepingEdits({ roadmap, answers, preference, overrides = {} }) {
@@ -152,8 +153,38 @@ export function remixKeepingEdits({ roadmap, answers, preference, overrides = {}
   });
 }
 
-// Roadmaps saved before path steps and goals existed get both, keeping the student's work.
-export function upgradeRoadmap(roadmap, answers, overrides = {}) {
-  if (!roadmap || roadmap.version === 2) return roadmap;
-  return rebuildKeepingEdits({ roadmap, oldAnswers: answers, newAnswers: answers, oldOverrides: overrides, newOverrides: overrides, force: true });
+// Generic placeholder ECs and path steps never appear on a roadmap (founder, Nov 20,
+// 2026). Roadmaps saved before then lose them, with their ticks, status and ratings, right
+// away; fillWithEcs() fills their spots with real ECs once the catalog has loaded.
+const isGeneric = (n) => n.kind !== "goal" && !n.fromDatabase;
+
+export function stripGeneric(roadmap) {
+  if (!roadmap?.nodes?.some(isGeneric)) return roadmap;
+  const gone = new Set(roadmap.nodes.filter(isGeneric).map((n) => n.id));
+  const keep = (map = {}) => Object.fromEntries(Object.entries(map).filter(([id]) => !gone.has(id)));
+  const nodes = roadmap.nodes.filter((n) => !gone.has(n.id)).map((n, order) => ({ ...n, order }));
+  const placements = keep(roadmap.placements);
+  // The old builder never placed database ECs, so any left were added by the student.
+  const added = nodes.filter((n) => n.kind !== "goal").map((n) => n.id);
+  return {
+    ...roadmap,
+    nodes,
+    placements,
+    edges: edgesFor(nodes, placements),
+    status: keep(roadmap.status),
+    ratings: keep(roadmap.ratings),
+    prereqDone: keep(roadmap.prereqDone),
+    edits: {
+      touched: [...new Set([...(roadmap.edits?.touched || []).filter((id) => !gone.has(id)), ...added])],
+      removed: (roadmap.edits?.removed || []).filter((id) => !gone.has(id)),
+    },
+    needsEcs: true,
+  };
+}
+
+// Call only once the EC catalog has loaded (catalogReady()).
+export function fillWithEcs(roadmap, answers, overrides = {}) {
+  if (!roadmap?.needsEcs) return roadmap;
+  const { needsEcs: _needsEcs, ...rest } = roadmap;
+  return rebuildKeepingEdits({ roadmap: rest, oldAnswers: answers, newAnswers: answers, oldOverrides: overrides, newOverrides: overrides, force: true, fillAll: true });
 }

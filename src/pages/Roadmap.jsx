@@ -15,7 +15,8 @@ import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { visibleYears, timelinePosition, upcomingItems, yearOf, freezePlacements, YEAR_LABELS } from "@/lib/roadmapYears";
-import { rebuildKeepingEdits, remixKeepingEdits, upgradeRoadmap } from "@/lib/roadmapMerge";
+import { fillWithEcs, rebuildKeepingEdits, remixKeepingEdits, stripGeneric } from "@/lib/roadmapMerge";
+import { catalogReady, loadEcCatalog } from "@/lib/ecCatalog";
 import { remixRoadmap } from "@/lib/roadmapBuilder";
 import { buildProfile } from "@/lib/profileBuilder";
 import {
@@ -48,8 +49,11 @@ export default function Roadmap() {
   const location = useLocation();
   const [answers, setAnswers] = React.useState(storage.getAnswers() || {});
   const [constraints, setConstraints] = React.useState(storage.getConstraints() || {});
-  // Roadmaps saved before path steps and goals existed get them, keeping the student's work.
-  const [roadmap, setRoadmapState] = React.useState(() => upgradeRoadmap(storage.getRoadmap(), storage.getAnswers() || {}, storage.getConstraints() || {}));
+  // Only real ECs and the goal: generic items in an old saved roadmap go right away, and
+  // their spots fill with real ECs once the catalog loads.
+  const [roadmap, setRoadmapState] = React.useState(() => stripGeneric(storage.getRoadmap()));
+  const [catalog, setCatalog] = React.useState(() => (catalogReady() ? "ready" : "loading"));
+  const [notice, setNotice] = React.useState(null);
   const [expanded, setExpanded] = React.useState(false);
   const [activeNode, setActiveNode] = React.useState(null);
   const [rebuilding, setRebuilding] = React.useState(false);
@@ -87,6 +91,23 @@ export default function Roadmap() {
   }, [expanded]);
 
   React.useEffect(() => () => window.clearTimeout(undoTimer.current), []);
+
+  // The real ECs every rebuild, swap and suggestion picks from.
+  const loadCatalog = React.useCallback(() => {
+    setCatalog("loading");
+    loadEcCatalog().then((list) => setCatalog(list.length ? "ready" : "failed"));
+  }, []);
+  React.useEffect(() => {
+    if (!catalogReady()) loadCatalog();
+  }, [loadCatalog]);
+
+  React.useEffect(() => {
+    if (catalog !== "ready" || !roadmap?.needsEcs) return;
+    const filled = fillWithEcs(roadmap, answers, constraints);
+    setRoadmapState(filled);
+    storage.setRoadmap(filled);
+    setNotice("Your roadmap now uses real programs from our database.");
+  }, [catalog, roadmap?.needsEcs]);
 
   // Arriving from Explore ECs after a swap → offer Undo here.
   React.useEffect(() => {
@@ -138,6 +159,13 @@ export default function Roadmap() {
     saveRoadmap(next);
   };
 
+  // Rebuilds need the real ECs. Without them, retry loading and change nothing.
+  const needsCatalog = () => {
+    if (catalogReady()) return false;
+    loadCatalog();
+    return true;
+  };
+
   const saveAnswers = (next) => {
     setAnswers(next);
     storage.setAnswers(next);
@@ -162,6 +190,7 @@ export default function Roadmap() {
   };
 
   const rebuild = (newConstraints) => {
+    if (needsCatalog()) return;
     setRebuilding(true);
     const merged = { ...effectiveConstraints, ...newConstraints };
     setConstraints(merged);
@@ -183,6 +212,7 @@ export default function Roadmap() {
 
   // A new goal only rebuilds items the student hasn't touched.
   const handleGoalChange = ({ goalId, text }) => {
+    if (needsCatalog()) return;
     const next = { ...answers, hs_goal: goalId ? [goalId] : text ? [] : ["not_sure"] };
     if (text) next.goal_text = text;
     else delete next.goal_text;
@@ -205,6 +235,7 @@ export default function Roadmap() {
   };
 
   const handleRemix = (keepEdits) => {
+    if (needsCatalog()) return closeRemix();
     const preference = remixPref;
     setRebuilding(true);
     track(EVENTS.REMIX_USED, { preference });
@@ -265,6 +296,7 @@ export default function Roadmap() {
   // Detail-panel "Not for me" keeps working, and keeps the EC's year.
   const getAlternatives = (nodeId) => findAlternatives(answers, roadmap, nodeId, effectiveConstraints);
   const handleNotForMe = (nodeId, reason, replacementId) => {
+    if (needsCatalog()) return;
     track(EVENTS.NOT_FOR_ME_USED, { stage: roadmap.nodes.find((n) => n.id === nodeId)?.stage });
     track(EVENTS.NOT_FOR_ME_REASON, { reason });
     const node = roadmap.nodes.find((n) => n.id === nodeId);
@@ -330,6 +362,28 @@ export default function Roadmap() {
             )}
           </div>
         </div>
+
+        {(catalog === "failed" || notice || (catalog === "loading" && roadmap.needsEcs)) && (
+          <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-line bg-card px-4 py-3 text-sm">
+            {catalog === "failed" ? (
+              <>
+                <span>We couldn't load ECs right now, so your roadmap can't change yet.</span>
+                <button onClick={loadCatalog} className="font-medium underline underline-offset-4 hover:text-foreground/80">
+                  Try again
+                </button>
+              </>
+            ) : catalog === "loading" ? (
+              <span>Loading real programs for your roadmap…</span>
+            ) : (
+              <>
+                <span>{notice}</span>
+                <button onClick={() => setNotice(null)} aria-label="Dismiss" className="p-1 rounded-full text-muted-foreground hover:text-foreground">
+                  <X size={14} />
+                </button>
+              </>
+            )}
+          </div>
+        )}
 
         <div className="mb-6">
           <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />

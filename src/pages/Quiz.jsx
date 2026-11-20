@@ -13,7 +13,8 @@ import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { generateRoadmap } from "@/lib/roadmapBuilder";
 import { buildProfile } from "@/lib/profileBuilder";
-import { rebuildKeepingEdits, carryConstraints } from "@/lib/roadmapMerge";
+import { rebuildKeepingEdits, carryConstraints, stripGeneric } from "@/lib/roadmapMerge";
+import { loadEcCatalog } from "@/lib/ecCatalog";
 import { confirmedTags, hasTags, interpret, preloadInterpreter, releaseInterpreter, startingTags } from "@/lib/interpret";
 
 const LOADING_STEPS = [
@@ -53,6 +54,7 @@ export default function Quiz() {
   const [loading, setLoading] = React.useState(false);
   const [loadingStep, setLoadingStep] = React.useState(0);
   const [ready, setReady] = React.useState(false);
+  const [retryBuild, setRetryBuild] = React.useState(null); // set when the ECs couldn't load
   const [finishedEdit, setFinishedEdit] = React.useState(null); // edit session waiting for the dialog
   const [confirmStartOver, setConfirmStartOver] = React.useState(false);
   const [reading, setReading] = React.useState(false); // reading the student's written answers
@@ -69,6 +71,11 @@ export default function Quiz() {
     // Until a replacement quiz is submitted, the saved answers must keep matching
     // the saved roadmap.
     if (!s.editing && !s.restarting) storage.setAnswers(s.answers);
+  }, []);
+
+  // Start loading the real ECs the roadmap is built from, so they're ready at the end.
+  React.useEffect(() => {
+    loadEcCatalog();
   }, []);
 
   // Start tracking
@@ -288,17 +295,20 @@ export default function Quiz() {
       });
     }, 700);
 
-    setTimeout(() => {
-      clearInterval(iv);
+    const build = () => {
       const profile = buildProfile(finalSession.answers);
       const constraints = keepEdits ? carryConstraints(previous.constraints, previous.answers, answers) : {};
+      // An old roadmap loses its generic items; their spots fill with real ECs.
+      const base = keepEdits ? stripGeneric(previous.roadmap) : null;
       const roadmap = keepEdits
         ? rebuildKeepingEdits({
-            roadmap: previous.roadmap,
+            roadmap: base,
             oldAnswers: previous.answers,
             newAnswers: answers,
             oldOverrides: previous.constraints,
             newOverrides: constraints,
+            force: !!base.needsEcs,
+            fillAll: !!base.needsEcs,
           })
         : generateRoadmap(answers);
       storage.setProfile(profile);
@@ -306,11 +316,25 @@ export default function Quiz() {
       storage.setConstraints(constraints);
       setReady(true);
       setTimeout(() => navigate(cameFrom || "/profile"), 1500);
+    };
+    // The roadmap is built from real ECs only, so wait for them (and the animation).
+    const attempt = () =>
+      loadEcCatalog().then((list) => {
+        if (!list.length) return setRetryBuild(() => () => {
+          setRetryBuild(null);
+          attempt();
+        });
+        build();
+      });
+    setTimeout(() => {
+      clearInterval(iv);
+      setLoadingStep(LOADING_STEPS.length - 1);
+      attempt();
     }, 3200);
   };
 
   if (loading) {
-    return <LoadingTransition step={loadingStep} ready={ready} />;
+    return <LoadingTransition step={loadingStep} ready={ready} onRetry={retryBuild} />;
   }
 
   if (reading) {
@@ -424,7 +448,20 @@ export default function Quiz() {
   );
 }
 
-function LoadingTransition({ step, ready }) {
+function LoadingTransition({ step, ready, onRetry }) {
+  if (onRetry) {
+    return (
+      <div className="min-h-screen flex items-center justify-center px-5 bg-background">
+        <div role="status" className="max-w-md text-center">
+          <div className="font-display text-3xl sm:text-4xl font-semibold mb-3">We couldn't load ECs right now.</div>
+          <p className="text-muted-foreground mb-6">Your answers are saved. Your roadmap is built from real programs, so it needs them to load first.</p>
+          <button onClick={onRetry} className="px-5 py-2.5 rounded-full bg-foreground text-background text-sm font-medium">
+            Try again
+          </button>
+        </div>
+      </div>
+    );
+  }
   if (ready) {
     return (
       <div className="min-h-screen flex items-center justify-center px-5 bg-background">
