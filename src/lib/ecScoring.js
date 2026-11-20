@@ -1,0 +1,177 @@
+// Limits and scoring for real database ECs. The roadmap builder, swap options and
+// per-year suggestions all use these, so a student's limits mean the same everywhere.
+// Unknown facts never count against an EC, except an unknown price on a "Free only"
+// budget: we never assume a price is free.
+import { BUDGET_TIERS } from "./experienceLibrary";
+import { expandSubfields } from "./ecSignals";
+import { zipToState } from "../data/zipStates";
+
+export const STAGE_RANK = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2, REAL_WORLD: 3, SELECTIVE: 4, SIGNATURE: 5 };
+export const HOURS_MAX = { "1-2": 2, "3-5": 5, "6-10": 10, "10+": 40 };
+// A priced program over budget that offers aid can still be suggested, but a
+// better-fitting EC within budget wins (founder, Nov 20, 2026).
+export const AID_PENALTY = 6;
+
+const STUDENT_TRAVEL = { local: 1, nearby: 2, regional: 3, anywhere: 4, online: 1 };
+const EC_TRAVEL = { none: 0, nearby: 2, regional: 3, travel: 4 };
+const BUDGET_BAND_MAX = { free: 0, low: 1, moderate: 2, high: 3, unlimited: 3 };
+
+export const studentState = (answers = {}) => answers.state || zipToState(answers.zip) || null;
+
+// ---- Limits ----
+// How far a student would have to go: 0 (nothing or online) to 4 (travel), or
+// Infinity for a local-only program in another state.
+function travelNeeded(s, homeState) {
+  if (s.online) return 0;
+  if (s.travel === "local") {
+    if (!s.state) return 1;
+    return homeState && s.state === homeState ? 2 : Infinity;
+  }
+  if (s.travel in EC_TRAVEL) return EC_TRAVEL[s.travel];
+  // In person somewhere, with no travel answer stored: another state means travel.
+  if (s.inPerson && s.state) return homeState && s.state === homeState ? 3 : 4;
+  return 0;
+}
+
+function priceCheck(s, budgetKey) {
+  const ceiling = BUDGET_TIERS[budgetKey] ?? BUDGET_TIERS.moderate;
+  if (s.price != null) {
+    if (s.price <= ceiling) return { ok: true };
+    return s.aid ? { ok: true, overWithAid: true } : { ok: false };
+  }
+  if (budgetKey === "free") return { ok: false };
+  if (s.priceBand != null && s.priceBand > (BUDGET_BAND_MAX[budgetKey] ?? 2)) {
+    return s.aid ? { ok: true, overWithAid: true } : { ok: false };
+  }
+  return { ok: true, unknownPrice: true };
+}
+
+export const yearFits = (item, year) => {
+  const s = item.signals || {};
+  return (s.minGrade == null || year >= s.minGrade) && (s.maxGrade == null || year <= s.maxGrade);
+};
+
+// Which of the student's limits an EC goes past, and whether it only fits thanks to aid.
+export function checkLimits(item, constraints) {
+  const s = item.signals;
+  if (!s) return { ok: true, misses: [] };
+  const misses = [];
+  const price = priceCheck(s, constraints.budgetKey);
+  if (!price.ok) misses.push("budget");
+  if (s.hoursMin != null && s.hoursMin > (HOURS_MAX[constraints.weeklyHours] ?? 5)) misses.push("hours");
+  if (travelNeeded(s, constraints.homeState) > (STUDENT_TRAVEL[constraints.travel] ?? 1)) misses.push("travel");
+  return { ok: misses.length === 0, misses, overWithAid: !!price.overWithAid };
+}
+
+// ---- Scoring ----
+// Quiz "experience type" answers and the database experience types they mean.
+const TYPES_FOR = {
+  local_hands_on: ["club", "volunteering", "independent_project"],
+  internship: ["internship"],
+  research: ["research", "mentorship"],
+  competition: ["competition"],
+  summer_program: ["summer_program"],
+  independent_project: ["independent_project", "publication"],
+  mentorship: ["mentorship"],
+};
+const SATISFYING = {
+  building: { types: ["independent_project", "competition"], fields: ["engineering_tech", "cs_data"] },
+  solving: { types: ["competition", "research"] },
+  helping: { types: ["volunteering"], fields: ["community_impact", "medicine_health"] },
+  leading: { types: ["leadership_role", "club"] },
+  creating: { types: ["publication", "independent_project"], fields: ["arts_design", "music_performing", "writing_humanities", "media_communications"] },
+  understanding: { types: ["research"], fields: ["science_research"] },
+  winning: { types: ["competition", "fellowship_scholarship"] },
+};
+const ENVIRONMENTS = {
+  lab: { types: ["research"], fields: ["science_research", "medicine_health"] },
+  workshop: { fields: ["engineering_tech"], subfields: ["physical_building", "robotics", "electronics", "design_cad"] },
+  business: { fields: ["business_entrepreneurship"] },
+  community: { types: ["volunteering"], fields: ["community_impact"] },
+  studio: { fields: ["arts_design", "music_performing"] },
+  outdoors: { subfields: ["earth_environment", "environment_sustainability", "athletics"] },
+  computer: { fields: ["cs_data"], subfields: ["coding"] },
+};
+const PRIORITY = {
+  research: (s) => (s.types.includes("research") ? 3 : 0),
+  leadership: (s) => (s.types.some((t) => ["leadership_role", "club"].includes(t)) ? 3 : 0),
+  competition: (s, rank) => (s.types.includes("competition") ? 2 : 0) + (rank >= 4 ? 1 : 0),
+  exploration: (s, rank) => (rank <= 1 ? 2 : 0),
+  hands_on: (s) => (s.types.some((t) => ["independent_project", "club", "competition"].includes(t)) ? 1.5 : 0),
+  cost: (s) => (s.price === 0 ? 2 : 0),
+};
+const COMPETITION_APPETITE = { love: 2, like: 1, collab: -1.5 };
+
+const matches = (spec, s) =>
+  !!spec &&
+  ((spec.types || []).some((t) => s.types.includes(t)) ||
+    (spec.fields || []).some((f) => s.fields.includes(f)) ||
+    (spec.subfields || []).some((x) => s.subfields.includes(x)));
+const count = (list, test, cap) => Math.min(list.filter(test).length, cap);
+
+// What the scorer needs to know about the student, worked out once per build.
+export function scoringContext(tags, fields, constraints) {
+  return {
+    tags,
+    fields,
+    constraints,
+    subfields: expandSubfields(tags.subfields),
+    aiSubfields: expandSubfields(tags.aiSubfields),
+    wantedTypes: new Set([...tags.experienceTypes, ...tags.aiExperienceTypes].flatMap((t) => TYPES_FOR[t] || [])),
+  };
+}
+
+// Does this EC sit in one of the student's fields (or their confirmed topics)?
+export const inStudentField = (item, ctx) => item.signals.quizFields.some((f) => ctx.fields.includes(f));
+
+export function scoreEc(item, ctx) {
+  const { tags, constraints } = ctx;
+  const s = item.signals;
+  const rank = STAGE_RANK[item.stage] ?? 1;
+  let score = 0;
+
+  // The field they chose is the strongest signal, then their subfields.
+  if (inStudentField(item, ctx)) score += 6;
+  else if (s.general) score += 1;
+  else if (ctx.fields.length) score -= 4;
+  score += count(s.subfields, (x) => ctx.subfields.includes(x), 2) * 3;
+  // Topics confirmed from their writing: a smaller boost than button answers.
+  score += count(s.subfields, (x) => ctx.aiSubfields.includes(x), 2) * 1.5;
+  if (s.interests.some((i) => tags.aiInterests.includes(i))) score += 1;
+  // Side signals: interests from where they like to spend time and their one-month tries.
+  score += count(s.interests, (i) => tags.interests.includes(i), 2);
+
+  // The kinds of experience they're excited about, and what they enjoy and want to build.
+  score += count(s.types, (t) => ctx.wantedTypes.has(t), 2) * 2.5;
+  score += count(tags.motivations, (m) => matches(SATISFYING[m], s), 2) * 1.5;
+  score += count(tags.environments, (e) => matches(ENVIRONMENTS[e], s), 2);
+  score += count(tags.develops, (d) => s.builds.includes(d), 2);
+
+  if (s.types.includes("competition")) score += COMPETITION_APPETITE[tags.competitionAppetite] || 0;
+  if (tags.competitionAppetite === "collab" && item.teamOrIndividual === "team") score += 1;
+  if (tags.joinCreate === "join" && (s.types.includes("club") || item.teamOrIndividual === "team")) score += 1;
+  if (tags.joinCreate === "create" && (s.types.includes("independent_project") || item.teamOrIndividual === "individual")) score += 1.5;
+
+  // Where they are now.
+  if (tags.experienceLevel === "beginner") score += rank <= 1 ? 2 : rank >= 3 ? -2 : 0;
+  if ((tags.experienceLevel === "established" || tags.experienceLevel === "substantial") && rank >= 2) score += 1;
+  if ((tags.barrier === "no_idea" || tags.barrier === "havent_tried") && rank <= 1) score += 1.5;
+  if (tags.barrier === "nothing_at_school" && s.online) score += 1.5;
+  if (tags.barrier === "cost" && s.price === 0) score += 2;
+  if (tags.deepen === "same_area" && rank >= 2) score += 1;
+  if (tags.goal === "expertise" && rank >= 4) score += 1;
+  score += PRIORITY[tags.priority]?.(s, rank) || 0;
+  if (tags.explorer) score += (rank <= 1 ? 1.5 : 0) + (s.open ? 1 : 0);
+
+  // Practical fit.
+  if (constraints.budgetKey === "free" && s.price === 0) score += 1.5;
+  if (constraints.online && s.online) score += 0.5;
+  return score;
+}
+
+// Score plus the aid penalty, for ECs that pass the student's limits. Null if it doesn't.
+export function rankEc(item, ctx) {
+  const limits = checkLimits(item, ctx.constraints);
+  if (!limits.ok) return null;
+  return { score: scoreEc(item, ctx) - (limits.overWithAid ? AID_PENALTY : 0), overWithAid: limits.overWithAid };
+}

@@ -8,6 +8,9 @@ import { PATH_STEPS, getPathStepById } from "../data/pathSteps";
 import { studentFields } from "../data/goals";
 import { edgesFor } from "./roadmapEdges";
 import { FIELD_SUBFIELDS, subfieldLabel } from "./quizData";
+import { ecById, ecCatalog } from "./ecCatalog";
+import { checkLimits, rankEc, scoringContext, studentState, yearFits } from "./ecScoring";
+import { visibleYears, yearOf } from "./roadmapYears";
 
 // ---- Tag conversion ----
 // Answers may be strings (older saved quizzes) or arrays (current multi-select
@@ -226,7 +229,8 @@ export function parseConstraints(answers, overrides = {}) {
   const weeklyHours = overrides.weekly_hours || answers.weekly_hours || "3-5";
   const travel = overrides.travel || answers.travel || "nearby";
   const online = overrides.online !== undefined ? overrides.online : answers.travel === "online";
-  return { budget, budgetKey, weeklyHours, travel, online };
+  // Only used on the device, to match local-only programs.
+  return { budget, budgetKey, weeklyHours, travel, online, homeState: studentState(answers) };
 }
 
 const HOURS_MAX = { "1-2": 2, "3-5": 5, "6-10": 10, "10+": 40 };
@@ -284,8 +288,17 @@ const CONSTRAINT_NOTES = {
 
 export function constraintNotes(node, constraints) {
   if (node.kind === "goal") return [];
-  return constraintMisses(node, constraints).map((miss) => CONSTRAINT_NOTES[miss]);
+  if (!node.fromDatabase) return constraintMisses(node, constraints).map((miss) => CONSTRAINT_NOTES[miss]);
+  // ECs added from Explore carry no scoring signals; the catalog has them.
+  const signals = node.signals || ecById(node.id)?.signals;
+  if (!signals) return [];
+  const limits = checkLimits({ ...node, signals }, constraints);
+  const notes = limits.misses.map((miss) => CONSTRAINT_NOTES[miss]);
+  if (limits.overWithAid) notes.unshift(AID_NOTE);
+  return notes;
 }
+
+export const AID_NOTE = "Over your budget · financial aid available";
 
 // ---- Scoring ----
 export function scoreFit(exp, tags) {
@@ -407,7 +420,7 @@ export function laneOf(item) {
   return "build";
 }
 
-export const getItemById = (id) => getExperienceById(id) || getPathStepById(id);
+export const getItemById = (id) => ecById(id) || getExperienceById(id) || getPathStepById(id);
 
 export function scoreProgression(exp, tags) {
   let score = 0;
@@ -448,6 +461,36 @@ export function nodeFields(exp, branch) {
     pairings: exp.pairings,
     branch: branch || null,
     fitScore: Math.round((exp._fit || 0) * 10) / 10,
+    ...(exp.fromDatabase ? databaseFields(exp) : {}),
+  };
+}
+
+// What a database EC keeps on the roadmap: enough for its card, notes, PDF and links.
+// The detail panel loads the full EC (requirements, description) by slug when opened.
+function databaseFields(exp) {
+  return {
+    fromDatabase: true,
+    slug: exp.slug,
+    organization: exp.organization,
+    logoUrl: exp.logoUrl,
+    applicationUrl: exp.applicationUrl,
+    officialUrl: exp.officialUrl,
+    requirements: exp.requirements,
+    deadline: exp.deadline,
+    lastVerified: exp.lastVerified,
+    location: exp.location,
+    format: exp.format,
+    season: exp.season,
+    seasonLabel: exp.seasonLabel,
+    deadlineMonth: exp.deadlineMonth,
+    teamLabel: exp.teamLabel,
+    teamOrIndividual: exp.teamOrIndividual,
+    leadsToText: exp.leadsToText,
+    fieldLabel: exp.fieldLabel,
+    experienceLabels: exp.experienceLabels,
+    minGrade: exp.minGrade,
+    maxGrade: exp.maxGrade,
+    signals: exp.signals || null,
   };
 }
 
@@ -564,60 +607,52 @@ export function remixInputs(answers, remixPreference, overrides = {}) {
   return { answers: adjustedAnswers, overrides: adjustedOverrides };
 }
 
-// ---- Not for me: alternatives that serve the SAME developmental purpose ----
+// ---- Swap options: real ECs that do a similar job in the same year ----
+// The best fits within the student's limits. When a program over their budget with
+// financial aid just missed the cut, it takes the last of 3 spots, with a note
+// (founder, Nov 20, 2026). "Not for me" (count 1) only takes ECs within budget.
 export function findAlternatives(answers, roadmap, nodeId, overrides = {}, count = 3) {
-  const tags = answersToTags(answers);
-  const constraints = parseConstraints(answers, overrides);
   const oldNode = roadmap.nodes.find((n) => n.id === nodeId);
   if (!oldNode || oldNode.kind === "goal") return [];
-  const usedIds = new Set(roadmap.nodes.map((n) => n.id));
+  const ctx = scoringContext(answersToTags(answers), fieldsOf(answers), parseConstraints(answers, overrides));
+  const year = yearOf(oldNode, roadmap, visibleYears(answers.grade));
+  const used = new Set(roadmap.nodes.map((n) => n.id));
+  const old = oldNode.signals || ecById(oldNode.id)?.signals;
+  const oldRank = STAGE_RANK[oldNode.stage] ?? 1;
+  const overlap = (a = [], b = []) => a.filter((x) => b.includes(x)).length;
+  const similarity = (s) =>
+    old ? Math.min(overlap(s.types, old.types), 2) + Math.min(overlap(s.subfields, old.subfields), 2) + (overlap(s.quizFields, old.quizFields) ? 1 : 0) : 0;
 
-  // Path steps swap with path steps, ECs with ECs.
-  if (oldNode.kind === "path_step") {
-    const fields = fieldsOf(answers);
-    return PATH_STEPS.filter((s) => !usedIds.has(s.id) && passesHardConstraints(s, constraints, tags))
-      .map((s) => ({
-        s,
-        rank: (s.lane === oldNode.lane ? 3 : 0) + (s.stage === oldNode.stage ? 2 : 0) + scorePathStep(s, tags, fields),
-      }))
-      .sort((a, b) => b.rank - a.rank)
-      .slice(0, count)
-      .map(({ s }) => ({ id: s.id, name: s.name, description: s.description, sharedBuilds: s.builds.filter((b) => (oldNode.builds || []).includes(b)), cost: s.cost, weeklyHours: s.weeklyHours, selectivity: s.selectivity }));
-  }
-  const stageOrder = STAGES;
-  const idx = stageOrder.indexOf(oldNode.stage);
+  const ranked = ecCatalog()
+    .filter((e) => !used.has(e.id) && yearFits(e, year) && Math.abs((STAGE_RANK[e.stage] ?? 1) - oldRank) <= 1)
+    .map((e) => {
+      const r = rankEc(e, ctx);
+      return r && { e, overWithAid: r.overWithAid, rank: r.score + similarity(e.signals) * 2 + (e.stage === oldNode.stage ? 1 : 0) };
+    })
+    .filter(Boolean)
+    .sort((a, b) => b.rank - a.rank || a.e.name.localeCompare(b.e.name));
 
-  const sameStage = EXPERIENCE_TYPES.filter(
-    (e) => e.stage === oldNode.stage && !usedIds.has(e.id) && passesHardConstraints(e, constraints, tags)
-  );
-  const pool =
-    sameStage.length > 0
-      ? sameStage
-      : EXPERIENCE_TYPES.filter(
-          (e) =>
-            (e.stage === stageOrder[Math.max(0, idx - 1)] || e.stage === stageOrder[Math.min(5, idx + 1)]) &&
-            !usedIds.has(e.id) &&
-            passesHardConstraints(e, constraints, tags)
-        );
-
-  return pool
-    .map((e) => ({
-      ...e,
-      _shared: (e.builds || []).filter((b) => (oldNode.builds || []).includes(b)).length,
-      _total: scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) + scoreProgression(e, tags),
-    }))
-    .sort((a, b) => b._shared - a._shared || b._total - a._total)
-    .slice(0, count)
-    .map((e) => ({
-      id: e.id,
-      name: e.name,
-      description: e.description,
-      sharedBuilds: (e.builds || []).filter((b) => (oldNode.builds || []).includes(b)),
-      cost: e.cost,
-      weeklyHours: e.weeklyHours,
-      selectivity: e.selectivity,
-    }));
+  const picks = ranked.filter((x) => !x.overWithAid).slice(0, count);
+  const nearMiss = count >= 3 && ranked.find((x) => x.overWithAid);
+  if (nearMiss) picks.splice(Math.min(picks.length, count - 1), 1, nearMiss);
+  return picks.map(({ e, overWithAid }) => optionFields(e, overWithAid));
 }
+
+// What a swap or Add option shows: stored facts only.
+const optionFields = (e, overWithAid) => ({
+  id: e.id,
+  name: e.name,
+  kind: "ec",
+  stage: e.stage,
+  organization: e.organization,
+  logoUrl: e.logoUrl,
+  description: e.description,
+  sharedBuilds: [],
+  cost: e.cost,
+  weeklyHours: e.weeklyHours,
+  selectivity: e.selectivity,
+  note: overWithAid ? AID_NOTE : null,
+});
 
 // The arrows follow the items, so every edit redraws them.
 const withEdges = (roadmap) => ({ ...roadmap, edges: edgesFor(roadmap.nodes, roadmap.placements || {}) });
@@ -757,28 +792,21 @@ export function scoreExperiences(tags, constraints = null) {
 // Suggestions for a specific year column: fits the student's constraints,
 // isn't already on the map, and suits the point in high school.
 export function suggestForYear(answers, roadmap, overrides = {}, yearIndex = 0, yearCount = 4, count = 5) {
-  const tags = answersToTags(answers);
-  const constraints = parseConstraints(answers, overrides);
+  const ctx = scoringContext(answersToTags(answers), fieldsOf(answers), parseConstraints(answers, overrides));
+  const years = visibleYears(answers.grade);
+  const year = years[yearIndex] ?? years[0];
   const used = new Set((roadmap?.nodes || []).map((n) => n.id));
   const target = yearCount <= 1 ? 4 : (yearIndex / (yearCount - 1)) * 5; // ideal stage rank for this year
-  const ecs = EXPERIENCE_TYPES.filter((e) => !used.has(e.id) && passesHardConstraints(e, constraints, tags))
+  return ecCatalog()
+    .filter((e) => !used.has(e.id) && yearFits(e, year))
     .map((e) => {
-      const total = scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) + scoreProgression(e, tags);
-      const stageGap = Math.abs((STAGE_RANK[e.stage] ?? 1) - target);
-      return { e, score: total - stageGap * 1.5 };
+      const r = rankEc(e, ctx);
+      return r && { e, overWithAid: r.overWithAid, score: r.score - Math.abs((STAGE_RANK[e.stage] ?? 1) - target) * 1.5 };
     })
-    .sort((a, b) => b.score - a.score)
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.e.name.localeCompare(b.e.name))
     .slice(0, count)
-    .map(({ e }) => ({ id: e.id, name: e.name, stage: e.stage, kind: "ec", description: e.description }));
-
-  const fields = fieldsOf(answers);
-  const steps = PATH_STEPS.filter((s) => !used.has(s.id) && passesHardConstraints(s, constraints, tags))
-    .map((s) => ({ s, score: scorePathStep(s, tags, fields) - Math.abs((STAGE_RANK[s.stage] ?? 1) - target) }))
-    .sort((a, b) => b.score - a.score)
-    .slice(0, count)
-    .map(({ s }) => ({ id: s.id, name: s.name, stage: s.stage, kind: "path_step", description: s.description }));
-
-  return [...steps, ...ecs];
+    .map(({ e, overWithAid }) => optionFields(e, overWithAid));
 }
 
 // `item` carries a database EC, which isn't in the library.
