@@ -56,6 +56,14 @@ To import:
 4. `npm run import:logos` fetches a logo for rows with `logo_source_url` and no
    `logo_url`. Add `-- --dry-run` to list them first.
 
+Excel batches:
+
+- `npm run import:ecs -- --file data/ecs-batch-2.xlsx --dry-run` reads an `.xlsx` file
+  (sheet `ECs`) with the same columns and rules as the CSV. Drop `--dry-run` to import.
+- `npm run ec:sheet -- data/batch-2 data/ecs-batch-2.xlsx` builds a formatted sheet from
+  research files (`rows-*.json`, optional `skip.json`, `review.json`, `last-verified.txt`),
+  with dropdowns for allowed values, an Allowed values sheet, and a Spot-check sheet.
+
 CSV rules:
 
 - Leave a cell blank when you don't know the value. It's saved as NULL, never 0 or false.

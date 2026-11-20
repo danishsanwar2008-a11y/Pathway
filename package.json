@@ -12,6 +12,7 @@
     "preview": "vite preview",
     "import:ecs": "node scripts/import-ecs.mjs",
     "import:logos": "node scripts/import-logos.mjs",
+    "ec:sheet": "node scripts/make-ec-sheet.mjs",
     "check:secrets": "node scripts/check-secrets.mjs"
   },
   "dependencies": {
@@ -94,6 +95,7 @@
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.18",
     "eslint-plugin-unused-imports": "^4.3.0",
+    "exceljs": "^4.4.0",
     "globals": "^15.14.0",
     "nitro": "^3.0.260610-beta",
     "postcss": "^8.5.3",

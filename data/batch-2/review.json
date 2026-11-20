@@ -1,0 +1,106 @@
+[
+ {
+  "slug": "mit-primes",
+  "reason": "The PRIMES pages disagree: one says students 'residing in the United States', another says 'Greater Boston'. I set location to Cambridge, MA (remote for non-local students)."
+ },
+ {
+  "slug": "cmu-summer-academy-for-math-and-science",
+  "reason": "The SAMS page gives two grade rules (in 11th grade when applying vs. between 11th and 12th in summer 2027). I set 11th grade."
+ },
+ {
+  "slug": "hcssim",
+  "reason": "Hampshire College closes in December 2026. HCSSiM says it continues but hasn't named its 2027 campus, so location is blank and tuition is the 2026 figure."
+ },
+ {
+  "slug": "john-locke-institute-essay-competition",
+  "reason": "The page only shows the finished 2026 cycle. Usual deadline month (May) comes from that cycle."
+ },
+ {
+  "slug": "adroit-journal-summer-mentorship",
+  "reason": "The page still shows the 2026 program; no 2027 dates yet."
+ },
+ {
+  "slug": "patricia-grodd-poetry-prize",
+  "reason": "The page's dates are from the 2025 cycle; it says the window is November 1–30 every year."
+ },
+ {
+  "slug": "yale-young-global-scholars",
+  "reason": "The page says 'Yale's campus' but not the state; I filled New Haven, CT."
+ },
+ {
+  "slug": "launchx",
+  "reason": "Cost shows the online program ($7,495). The in-person program is $13,495; the note says so."
+ },
+ {
+  "slug": "interlochen-arts-camp",
+  "reason": "Cost shows the 3-week session ($7,550); 1-week and 6-week prices are in the note."
+ },
+ {
+  "slug": "boston-university-tanglewood-institute",
+  "reason": "2027 tuition isn't posted, so cost is blank; the note quotes the 2026 two-week total."
+ },
+ {
+  "slug": "the-stock-market-game",
+  "reason": "The site says grades 4–12 but also that under-18s need an adult to register them. I kept grades 4–12 with that note."
+ },
+ {
+  "slug": "national-honor-society",
+  "reason": "The NHS Scholarship deadline is November 20, 2026 (tomorrow). Deadline field left blank because membership has no single deadline."
+ },
+ {
+  "slug": "navy-seap",
+  "reason": "Deadline is November 30, 2026, which is very soon; check it still shows correctly after import."
+ },
+ {
+  "slug": "samsung-solve-for-tomorrow",
+  "reason": "Deadline is November 23, 2026; the page doesn't show a year next to it, I took it from the 2026–27 competition."
+ },
+ {
+  "slug": "thermo-fisher-junior-innovators-challenge",
+  "reason": "This is the renamed Broadcom MASTERS. Middle school only (grades 6–8)."
+ },
+ {
+  "slug": "cylab-security-academy-picoctf",
+  "reason": "picoCTF is now CyLab Security Academy; I named it with both."
+ },
+ {
+  "slug": "army-stem-high-school-internships",
+  "reason": "Thin facts: the site is a search of many internships with different deadlines and stipends."
+ },
+ {
+  "slug": "bow-seat-blue-planet-awareness-contest",
+  "reason": "The rules and awards pages weren't read, so format and per-place prizes are blank."
+ },
+ {
+  "slug": "msk-summer-student-program",
+  "reason": "(sample) Highly selective internship; check grade and residency rules."
+ },
+ {
+  "slug": "wharton-leadership-in-the-business-world",
+  "reason": "(sample) Check cost ($12,299) and deadlines."
+ },
+ {
+  "slug": "united-states-senate-youth-program",
+  "reason": "(sample) Check eligibility wording."
+ },
+ {
+  "slug": "youngarts-national-arts-competition",
+  "reason": "(sample) Check fee and award amounts."
+ },
+ {
+  "slug": "c-span-studentcam",
+  "reason": "(sample) Check deadline (January 20, 2027) and prizes."
+ },
+ {
+  "slug": "cosmos-california",
+  "reason": "(sample) California students only; check cost and deadline."
+ },
+ {
+  "slug": "gloria-barron-prize-for-young-heroes",
+  "reason": "(sample) Check ages and award."
+ },
+ {
+  "slug": "essentially-ellington",
+  "reason": "(sample) Check the January 8, 2027 deadline."
+ }
+]

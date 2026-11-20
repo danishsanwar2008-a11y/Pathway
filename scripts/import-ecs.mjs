@@ -1,12 +1,20 @@
-// Imports data/ecs.csv into the opportunities table, matching rows by slug.
-//   npm run import:ecs              checks the file, then writes to the database
-//   npm run import:ecs -- --dry-run checks the file and writes nothing
+// Imports ECs into the opportunities table, matching rows by slug.
+//   npm run import:ecs                                  reads data/ecs.csv, then writes to the database
+//   npm run import:ecs -- --dry-run                     checks the file and writes nothing
+//   npm run import:ecs -- --file data/ecs-batch-2.xlsx  reads a CSV or .xlsx file instead
 import { existsSync, readFileSync } from "node:fs";
 import { adminClient } from "./lib/env.mjs";
-import { readEcs } from "./lib/ec-rows.mjs";
+import { readEcs, readRecords } from "./lib/ec-rows.mjs";
+import { readXlsxRecords } from "./lib/ec-xlsx.mjs";
 
-const CSV_FILE = "data/ecs.csv";
+const fileFlag = process.argv.indexOf("--file");
+const CSV_FILE = fileFlag !== -1 && process.argv[fileFlag + 1] ? process.argv[fileFlag + 1] : "data/ecs.csv";
 const dryRun = process.argv.includes("--dry-run");
+
+async function readFile(path) {
+  if (path.toLowerCase().endsWith(".xlsx")) return readRecords(await readXlsxRecords(path));
+  return readEcs(readFileSync(path, "utf8"));
+}
 
 async function existingSlugs(db) {
   const slugs = new Set();
@@ -35,7 +43,8 @@ function printSummary({ added, updated, rejected }) {
 
 async function main() {
   if (!existsSync(CSV_FILE)) throw new Error(`${CSV_FILE} not found. Copy data/ecs-template.csv to start.`);
-  const { valid, rejected } = readEcs(readFileSync(CSV_FILE, "utf8"));
+  console.log(`Reading ${CSV_FILE}`);
+  const { valid, rejected } = await readFile(CSV_FILE);
   const db = adminClient();
   const existing = await existingSlugs(db);
 

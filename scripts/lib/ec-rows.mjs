@@ -173,10 +173,18 @@ export function validateRow(raw) {
   return { row, errors };
 }
 
-// The whole file. Bad columns stop everything; bad rows are rejected one by one.
+// The whole CSV file. Bad columns stop everything; bad rows are rejected one by one.
 export function readEcs(csvText) {
-  const records = parseCsv(csvText);
-  if (records.length === 0) throw new Error("The CSV is empty.");
+  return readRecords(parseCsv(csvText));
+}
+
+// Allowed values for the spreadsheet's dropdowns and its "Allowed values" sheet.
+export const CHOICES = { ...ALLOWED, ...Object.fromEntries(BOOLEANS.map((c) => [c, ["true", "false"]])) };
+export const TAG_CHOICES = TAGS;
+
+// Records are { line, cells } with the header first, from a CSV or a spreadsheet.
+export function readRecords(records) {
+  if (records.length === 0) throw new Error("The file is empty.");
   const header = records[0].cells.map((c) => c.trim());
 
   const unknown = header.filter((c) => !COLUMNS.includes(c));
