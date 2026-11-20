@@ -11,7 +11,9 @@ const EXTENSIONS = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "web
 const dryRun = process.argv.includes("--dry-run");
 
 async function download(url) {
-  const response = await fetch(url, { redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS) });
+  // Some sites refuse requests that don't look like a browser.
+  const headers = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36" };
+  const response = await fetch(url, { headers, redirect: "follow", signal: AbortSignal.timeout(TIMEOUT_MS) });
   if (!response.ok) throw new Error(`the download returned ${response.status}`);
   const contentType = (response.headers.get("content-type") || "").split(";")[0].trim().toLowerCase();
   const extension = EXTENSIONS[contentType];
