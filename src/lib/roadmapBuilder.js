@@ -2,30 +2,16 @@
 // plan object using rules; buildRoadmap() turns a plan into items. A bigger AI can
 // later produce the same plan from all the answers without changing the builder:
 //   { pace: "steady" | "ahead", laneWeights: { build, research, lead, explore },
-//     goal, preferTypes[], avoid[] }
-// The engine still picks every item from our own data.
-import { EXPERIENCE_TYPES } from "./experienceLibrary";
-import { PATH_STEPS } from "../data/pathSteps";
+//     goal, preferTypes[], avoid[], unsure }
+// Every item is a real EC from the database (ecCatalog), plus the student's goal.
+// Generic starter moves live in Guides, never on the roadmap (founder, Nov 20, 2026).
 import { goalById, studentFields } from "../data/goals";
-import { FIELD_INTERESTS } from "../data/interpretVocabulary";
+import { ecCatalog } from "./ecCatalog";
+import { rankEc, relevant, scoringContext, STAGE_RANK, yearFits } from "./ecScoring";
 import { generateWhyOrder } from "./explanationGenerator";
 import { edgesFor } from "./roadmapEdges";
-import { STAGE_RANK, visibleYears } from "./roadmapYears";
-import {
-  answersToTags,
-  deriveDirection,
-  directionFocus,
-  laneOf,
-  nodeFields,
-  parseConstraints,
-  passesHardConstraints,
-  remixInputs,
-  scoreFeasibility,
-  scoreFit,
-  scorePathStep,
-  scoreProgression,
-  SUBFIELD_INTERESTS,
-} from "./recommendationEngine";
+import { visibleYears } from "./roadmapYears";
+import { answersToTags, deriveDirection, directionFocus, nodeFields, parseConstraints, remixInputs } from "./recommendationEngine";
 
 const toArray = (v) => (Array.isArray(v) ? v : v ? [v] : []);
 const textOf = (v) => (typeof v === "string" ? v.trim() : "");
@@ -43,7 +29,7 @@ export function resolveGoal(answers, tags) {
   const text = textOf(answers.goal_text) || textOf(fromWriting.text) || null;
 
   if (!picked && !text) {
-    return { id: null, signature: true, title: "Your signature project", text: null, focus: directionFocus(tags), also: null, typicalYear: 12, earliestYear: 11, relatedTags: [] };
+    return { id: null, signature: true, title: "Your signature project", text: null, focus: directionFocus(tags), also: null, typicalYear: 12, earliestYear: 11, relatedTags: [], ecSlug: null };
   }
   return {
     id: picked?.id || null,
@@ -55,6 +41,7 @@ export function resolveGoal(answers, tags) {
     typicalYear: picked?.typicalYear ?? 11,
     earliestYear: picked?.earliestYear ?? 10,
     relatedTags: [...(picked?.relatedTags || []), ...(also?.relatedTags || [])],
+    ecSlug: picked?.ecSlug || null,
   };
 }
 
@@ -69,6 +56,18 @@ function laneWeightsFor(answers, tags) {
   return weights;
 }
 
+// A student who said they have no idea everywhere the quiz lets them: "I honestly have
+// no idea", no goal, and "Not sure" on every other question that offers it. They get
+// entry-level ECs that are open to everyone, ideally with no application (founder, Nov 20).
+const notSure = (v) => v == null || v === "unsure" || (Array.isArray(v) && v.every((x) => x === "not_sure"));
+export const isUnsure = (answers = {}) =>
+  answers.certainty === "none" &&
+  !textOf(answers.goal_text) &&
+  notSure(answers.hs_goal) &&
+  notSure(answers.competition) &&
+  notSure(answers.join_create) &&
+  notSure(answers.adp_deepen);
+
 export function buildPlan(answers, { pace = "steady", avoid = [] } = {}) {
   const tags = answersToTags(answers);
   return {
@@ -77,6 +76,7 @@ export function buildPlan(answers, { pace = "steady", avoid = [] } = {}) {
     goal: resolveGoal(answers, tags),
     preferTypes: [...new Set([...tags.experienceTypes, ...tags.aiExperienceTypes])],
     avoid,
+    unsure: isUnsure(answers),
   };
 }
 
@@ -84,24 +84,21 @@ export function buildPlan(answers, { pace = "steady", avoid = [] } = {}) {
 // Suggested items per year, including the goal in its own year. Never more than 3, and
 // 12th is lighter. Nothing here limits what a student adds or moves themselves.
 const QUOTAS = {
-  focused: { 9: { steps: 1, ecs: 1 }, 10: { steps: 1, ecs: 2 }, 11: { steps: 1, ecs: 2 }, 12: { steps: 0, ecs: 2 } },
-  exploring: { 9: { steps: 2, ecs: 1 }, 10: { steps: 2, ecs: 1 }, 11: { steps: 1, ecs: 2 }, 12: { steps: 0, ecs: 2 } },
+  focused: { 9: 2, 10: 3, 11: 3, 12: 2 },
+  exploring: { 9: 3, 10: 3, 11: 2, 12: 2 },
 };
 const MAX_PER_YEAR = { 9: 3, 10: 3, 11: 3, 12: 2 };
 
-function quotaFor(year, { explorer, goalYear, reserved }) {
-  const base = (explorer ? QUOTAS.exploring : QUOTAS.focused)[year];
-  const kept = reserved[year] || { steps: 0, ecs: 0 };
+function quotaFor(year, { explorer, goalYear, firstYear, reserved }) {
+  const r = reserved[year] || {};
+  const kept = (r.ecs || 0) + (r.steps || 0);
+  const goalHere = year === goalYear ? 1 : 0;
   // After the goal: a lighter year that builds on it.
-  const after = year > goalYear;
-  let steps = after ? 0 : base.steps;
-  let ecs = after ? (year === 12 ? 1 : 2) : base.ecs - (year === goalYear ? 1 : 0);
-  steps = Math.max(0, steps - kept.steps);
-  ecs = Math.max(0, ecs - kept.ecs);
-  const room = MAX_PER_YEAR[year] - kept.steps - kept.ecs - (year === goalYear ? 1 : 0);
-  if (steps + ecs > room) ecs = Math.max(0, room - steps);
-  if (steps + ecs > room) steps = Math.max(0, room);
-  return { steps, ecs };
+  let n = year > goalYear ? (year === 12 ? 1 : 2) : (explorer ? QUOTAS.exploring : QUOTAS.focused)[year] - goalHere;
+  n = Math.min(n - kept, MAX_PER_YEAR[year] - kept - goalHere);
+  // The first year always has at least one EC.
+  if (year === firstYear && kept === 0) n = Math.max(n, 1);
+  return Math.max(0, n);
 }
 
 // typicalYear by default, or the last visible year if it's already past. "Get me
@@ -117,33 +114,7 @@ export function placeGoal(goal, years, pace) {
   return Math.min(last, year);
 }
 
-// Each year's best-suited band comes first.
-const BANDS_FOR_YEAR = { 9: ["early"], 10: ["mid", "early"], 11: ["late", "mid"], 12: ["late", "mid"] };
-
-// ---- Fit with the goal ----
-// A student's chosen field outweighs side signals like where they enjoy spending time.
-function goalInterests(plan, tags) {
-  const fromFields = tags.directionFields.flatMap((f) => FIELD_INTERESTS[f] || []);
-  const fromGoal = plan.goal.relatedTags.flatMap((t) => SUBFIELD_INTERESTS[t] || []);
-  const fromAnswers = plan.goal.signature ? tags.interests.slice(0, 3) : [];
-  return [...new Set([...fromFields, ...fromGoal, ...fromAnswers])];
-}
-
-function goalFit(item, plan, interests) {
-  const related = plan.goal.relatedTags;
-  const has = (t) => related.includes(t);
-  let fit = 0;
-  if (interests.includes(item.category) || item.matchTags?.interests?.some((i) => interests.includes(i))) fit += 2;
-  if ((item.builds || []).some((b) => related.includes(b))) fit += 1;
-  if (has("research") && (item.subCategory === "Research" || item.builds?.includes("research"))) fit += 2;
-  if (has("competition") && item.subCategory === "Competition") fit += 2;
-  if (has("independent_project") && (item.subCategory === "Project" || item.individual)) fit += 1;
-  if (has("mentorship") && item.subCategory === "Mentorship") fit += 1;
-  if (has("summer_program") && item.stage === "SELECTIVE") fit += 1;
-  return fit;
-}
-
-// ---- Choosing items ----
+// ---- Choosing ECs ----
 // Which stages suit a year, by how far it is from the goal. Earlier means simpler.
 function stageWindow(distance, canBeSelective) {
   const top = canBeSelective ? 4 : 3;
@@ -153,83 +124,86 @@ function stageWindow(distance, canBeSelective) {
   return [0, 2];
 }
 
+// How directly an EC leads to the goal: its stored subfields count more than its
+// experience type, which fits almost anything.
+function goalFit(e, goal) {
+  const related = goal.relatedTags;
+  if (!related.length) return 0;
+  const s = e.signals;
+  return Math.min(s.subfields.filter((x) => related.includes(x)).length, 2) * 2 + (s.types.some((t) => related.includes(t)) ? 1.5 : 0);
+}
+
+// Two ECs that would feel like the same thing in one year: the same organization, the
+// same kind of experience in the same field, or (for unsure students) the same field.
+function clashes(e, others, unsure) {
+  const s = e.signals;
+  return others.some((o) => {
+    const t = o.signals;
+    if (!t) return false;
+    if (e.organization && o.organization === e.organization) return true;
+    const sameField = s.fields.some((f) => t.fields.includes(f));
+    if (unsure) return sameField;
+    return sameField && s.types[0] === t.types[0];
+  });
+}
+
 function pickEcs(count, year, ctx) {
   if (count <= 0) return [];
-  const { plan, tags, constraints, used, chosen, interests, years, goalYear } = ctx;
+  const { plan, tags, used, chosen, years, goalYear, scoring } = ctx;
   const experienced = tags.experienceLevel === "established" || tags.experienceLevel === "substantial";
   // Selective work never comes before preparation.
   const canBeSelective = year > years[0] || experienced;
   const allowSignature = year > goalYear;
-  const [low, high] = stageWindow(goalYear - year, canBeSelective);
+  const unsureTop = year >= 11 ? 2 : 1;
+  const [low, high] = plan.unsure ? [0, unsureTop] : stageWindow(goalYear - year, canBeSelective);
   const beginnerStart = year === years[0] && tags.experienceLevel === "beginner";
+  const later = chosen.filter((c) => c.year > year);
+  const organizations = new Set(chosen.map((c) => c.item.organization).filter(Boolean));
+  const fieldsOnMap = new Set(chosen.flatMap((c) => c.item.signals.fields));
+  // Focused students get at most one general program (like a university summer course)
+  // on the whole map: their field comes first.
+  const isGeneral = (e) => tags.focused && e.signals.general && !e.signals.quizFields.some((f) => scoring.fields.includes(f));
+  let generalTaken = chosen.some((c) => isGeneral(c.item));
 
-  const scored = EXPERIENCE_TYPES.filter((e) => !used.has(e.id) && passesHardConstraints(e, constraints, tags))
-    .filter((e) => !chosen.some((c) => c.item.overlaps?.includes(e.id)))
+  const scored = ecCatalog()
+    .filter((e) => !used.has(e.id) && yearFits(e, year) && relevant(e, scoring))
     .filter((e) => allowSignature || e.stage !== "SIGNATURE")
     .filter((e) => canBeSelective || e.stage !== "SELECTIVE")
+    .filter((e) => !plan.unsure || (e.signals.open && (STAGE_RANK[e.stage] ?? 9) <= unsureTop))
     .map((e) => {
-      const lane = laneOf(e);
-      const later = chosen.filter((c) => c.year > year);
-      let score = scoreFit(e, tags) + scoreFeasibility(e, tags, constraints) + scoreProgression(e, tags);
-      score += goalFit(e, plan, interests) * 4 + plan.laneWeights[lane];
-      // Confirmed tags from the student's writing. Still less than their chosen field.
-      if (tags.aiInterests.includes(e.category)) score += 2;
-      if (later.some((c) => (e.leadsTo || []).includes(c.item.id))) score += 4;
-      if (later.some((c) => c.lane === lane)) score += 2;
-      if (chosen.some((c) => c.item.subCategory === e.subCategory)) score -= 1.5;
-      return { e, lane, score, rank: STAGE_RANK[e.stage] };
+      const r = rankEc(e, scoring);
+      if (!r) return null;
+      let score = r.score + goalFit(e, plan.goal) * 3 + plan.laneWeights[e.lane];
+      if (plan.unsure) score += (e.signals.noApplication ? 4 : 0) + (e.signals.general ? 1 : 0);
+      // Explorers see a spread of fields.
+      if (tags.explorer && !plan.unsure && !e.signals.fields.some((f) => fieldsOnMap.has(f))) score += 1.5;
+      if (later.some((c) => c.item.lane === e.lane)) score += 1;
+      if (organizations.has(e.organization)) score -= 3;
+      return { e, score, rank: STAGE_RANK[e.stage] ?? 1 };
     })
-    .sort((a, b) => b.score - a.score);
+    .filter(Boolean)
+    .sort((a, b) => b.score - a.score || a.e.name.localeCompare(b.e.name));
 
   const inWindow = scored.filter((x) => x.rank >= low && x.rank <= high && (!beginnerStart || x.rank <= 1));
-  const pool = [...inWindow, ...scored.filter((x) => !inWindow.includes(x))];
+  const ordered = [...inWindow, ...scored.filter((x) => !inWindow.includes(x))];
+  // A general program only fills a spot nothing in their field can.
+  const pool = [...ordered.filter((x) => !isGeneral(x.e)), ...ordered.filter((x) => isGeneral(x.e))];
+  const sameYear = chosen.filter((c) => c.year === year).map((c) => c.item);
 
+  // First keep each year varied; then, except for unsure students, fill what's left.
   const picked = [];
-  for (const candidate of pool) {
-    if (picked.length === count) break;
-    picked.push(candidate);
-    used.add(candidate.e.id);
+  for (const varied of plan.unsure ? [true] : [true, false]) {
+    for (const x of pool) {
+      if (picked.length === count) break;
+      if (picked.includes(x)) continue;
+      if (isGeneral(x.e) && (generalTaken || varied)) continue;
+      if (varied && clashes(x.e, [...sameYear, ...picked.map((p) => p.e)], plan.unsure)) continue;
+      picked.push(x);
+      if (isGeneral(x.e)) generalTaken = true;
+    }
   }
-  return picked.map((x) => ({ item: x.e, year, lane: x.lane }));
-}
-
-// How directly a path step leads to the goal. Specific tags like "biology" say more
-// than broad ones like "competition", which fit almost anything.
-const BROAD_TAGS = ["competition", "research", "independent_project", "leadership", "mentorship", "communication", "problem_solving"];
-const goalMatch = (step, goalTags) =>
-  step.tags.filter((t) => goalTags.includes(t)).reduce((sum, t) => sum + (BROAD_TAGS.includes(t) ? 1 : 2), 0);
-
-function pickSteps(count, year, ctx) {
-  if (count <= 0) return [];
-  const { plan, tags, constraints, used, chosen, fields, years, goalYear } = ctx;
-  const goalTags = plan.goal.relatedTags;
-  const bands = year === years[0] ? ["early", ...BANDS_FOR_YEAR[year]] : BANDS_FOR_YEAR[year];
-  const onlyOnce = (s) => !s.overlaps.some((id) => used.has(id));
-  // Later years are chosen first, so a goal's beginner steps are held for the first year.
-  const heldForFirstYear = (s) => s.yearBand === "early" && year > years[0] && year <= goalYear && goalMatch(s, goalTags) > 0;
-  const scored = PATH_STEPS.filter((s) => !used.has(s.id) && onlyOnce(s) && !heldForFirstYear(s) && passesHardConstraints(s, constraints, tags))
-    .map((s) => {
-      const laterTags = chosen.filter((c) => c.year > year).flatMap((c) => c.item.tags || []);
-      // In the years before the goal, what leads to it comes first, then interests.
-      // A step outside their field counts for less, and steps that suit this year come
-      // first, so a goal's steps land in a sensible order.
-      const inField = s.fields.length === 0 || s.fields.some((f) => fields.includes(f));
-      const towardGoal = year <= goalYear ? (goalMatch(s, goalTags) * 6) / (inField ? 1 : 2) : 0;
-      const suitsThisYear = towardGoal > 0 && s.yearBand === bands[0] ? 12 : 0;
-      let score = towardGoal + suitsThisYear + scorePathStep(s, tags, fields, goalTags) + plan.laneWeights[s.lane];
-      if (s.leadsTo.some((t) => laterTags.includes(t) || goalTags.includes(t))) score += 1.5;
-      if (chosen.some((c) => c.lane === s.lane && c.year > year)) score += 1;
-      if (chosen.some((c) => c.year === year && c.lane === s.lane)) score -= 1;
-      return { s, score, band: bands.indexOf(s.yearBand) };
-    })
-    .sort((a, b) => b.score - a.score);
-
-  const inBand = scored.filter((x) => x.band >= 0);
-  const pool = [...inBand, ...scored.filter((x) => x.band < 0)];
-  return pool.slice(0, count).map((x) => {
-    used.add(x.s.id);
-    return { item: x.s, year, lane: x.s.lane };
-  });
+  picked.forEach((x) => used.add(x.e.id));
+  return picked.map((x) => ({ item: x.e, year, score: x.score }));
 }
 
 // ---- The goal node ----
@@ -248,6 +222,8 @@ function goalNode(goal) {
     goalText: goal.text,
     alsoGoal: goal.also,
     focus: goal.focus,
+    // A goal that is a real program links to that EC's page.
+    ecSlug: goal.ecSlug || null,
     name: goal.title,
     lane: "build",
     stage: "SIGNATURE",
@@ -276,50 +252,33 @@ function goalNode(goal) {
 }
 
 // ---- Building ----
+// The pages load the EC catalog before building (loadEcCatalog in ecCatalog.js).
 export function buildRoadmap(plan, { answers, tags, constraints, reserved = {} }) {
   const years = visibleYears(answers.grade);
   const goalYear = placeGoal(plan.goal, years, plan.pace);
-  const used = new Set(plan.avoid);
+  // A goal that is a real program is never also a separate item.
+  const goalEc = plan.goal.ecSlug ? ecCatalog().find((e) => e.slug === plan.goal.ecSlug) : null;
+  const used = new Set([...plan.avoid, ...(goalEc ? [goalEc.id] : [])]);
   const chosen = [];
-  const ctx = {
-    plan,
-    tags,
-    constraints,
-    used,
-    chosen,
-    years,
-    goalYear,
-    interests: goalInterests(plan, tags),
-    fields: studentFields(answers),
-  };
+  const ctx = { plan, tags, used, chosen, years, goalYear, scoring: scoringContext(tags, studentFields(answers), constraints) };
 
   // Backward from the goal, then the years after it.
   const before = years.filter((y) => y <= goalYear).reverse();
   const after = years.filter((y) => y > goalYear);
   for (const year of [...before, ...after]) {
-    const quota = quotaFor(year, { explorer: tags.explorer, goalYear, reserved });
-    const ecs = pickEcs(quota.ecs, year, ctx);
-    chosen.push(...ecs);
-    // If too few ECs fit the student's limits, path steps fill the gap, and vice versa.
-    const steps = pickSteps(quota.steps + (quota.ecs - ecs.length), year, ctx);
-    chosen.push(...steps);
-    if (steps.length < quota.steps + (quota.ecs - ecs.length)) {
-      chosen.push(...pickEcs(quota.steps + (quota.ecs - ecs.length) - steps.length, year, ctx));
-    }
+    const count = quotaFor(year, { explorer: tags.explorer || plan.unsure, goalYear, firstYear: years[0], reserved });
+    chosen.push(...pickEcs(count, year, ctx));
   }
 
   const sorted = [...chosen].sort((a, b) => a.year - b.year || STAGE_RANK[a.item.stage] - STAGE_RANK[b.item.stage]);
-  const items = sorted.map(({ item }) => {
-    const fit = item.kind === "path_step" ? scorePathStep(item, tags, ctx.fields, plan.goal.relatedTags) : scoreFit(item, tags);
-    return nodeFields({ ...item, _fit: fit });
-  });
+  const items = sorted.map(({ item, score }) => nodeFields({ ...item, _fit: score }));
   const goal = goalNode(plan.goal);
   const nodes = [...items, goal].map((n, order) => ({ ...n, order }));
   const placements = { goal: goalYear };
   sorted.forEach(({ item, year }) => (placements[item.id] = year));
 
   return {
-    version: 2,
+    version: 3,
     nodes,
     edges: edgesFor(nodes, placements),
     placements,
@@ -327,7 +286,7 @@ export function buildRoadmap(plan, { answers, tags, constraints, reserved = {} }
     goal: { id: plan.goal.id, title: plan.goal.title, signature: plan.goal.signature },
     branches: [],
     connections: [],
-    pairings: pairingsIn(nodes),
+    pairings: [],
     tags,
     constraints,
     direction: deriveDirection(tags),
@@ -335,22 +294,6 @@ export function buildRoadmap(plan, { answers, tags, constraints, reserved = {} }
     getAhead: plan.pace === "ahead",
     generatedAt: new Date().toISOString(),
   };
-}
-
-function pairingsIn(nodes) {
-  const pairings = [];
-  for (const node of nodes) {
-    for (const pairId of node.pairings || []) {
-      const partner = nodes.find((n) => n.experienceId === pairId);
-      if (partner && !pairings.some((p) => p.ids.includes(pairId) && p.ids.includes(node.id))) {
-        pairings.push({
-          ids: [node.id, partner.id],
-          reason: `These experiences complement each other — ${node.name.toLowerCase()} builds skills that ${partner.name.toLowerCase()} can use, and vice versa.`,
-        });
-      }
-    }
-  }
-  return pairings;
 }
 
 // `exclude` keeps items out of the running and `reserved` holds their spots in a year:

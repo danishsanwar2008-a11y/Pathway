@@ -1,13 +1,15 @@
 // Goal chips for the "What's a goal you're working toward?" quiz question.
 // A goal is something a student can achieve in high school, not a career.
 //
-// Shape: { id, label, fields[], relatedTags[], typicalYear, earliestYear }
+// Shape: { id, label, fields[], relatedTags[], typicalYear, earliestYear, ecSlug? }
 //   fields: FIELD_SUBFIELDS keys this goal is offered under. Empty = every field.
 //   relatedTags: quiz vocabulary (subfields, experience types, skills) the engine
 //     can use to plan backward from the goal.
 //   typicalYear: the grade most students reach this goal. Sets default placement.
 //   earliestYear: the earliest a strong, ambitious student could realistically
 //     reach it. "Get me ahead" moves toward this.
+//   ecSlug: the database EC this goal is, when it's a real program. That EC is never
+//     also placed as a separate item, and the goal card links to its page.
 //
 // Both years are soft planning hints: never a limit on earlier or later placement,
 // and not verified facts about any program, so never shown to students as facts.
@@ -15,6 +17,7 @@
 export const GOALS = [
   {
     id: "regeneron_isef",
+    ecSlug: "regeneron-isef",
     label: "Qualify for Regeneron ISEF",
     fields: ["science_research", "engineering_tech", "medicine_health"],
     relatedTags: ["research", "competition", "eng_research", "medical_research", "biotech_genetics", "biology", "chemistry", "physics"],
@@ -39,6 +42,7 @@ export const GOALS = [
   },
   {
     id: "american_rocketry_challenge",
+    ecSlug: "american-rocketry-challenge",
     label: "Compete in the American Rocketry Challenge",
     fields: ["engineering_tech"],
     relatedTags: ["competition", "space_aerospace", "physical_building", "design_cad"],

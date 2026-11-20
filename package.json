@@ -13,7 +13,8 @@
     "import:ecs": "node scripts/import-ecs.mjs",
     "import:logos": "node scripts/import-logos.mjs",
     "ec:sheet": "node scripts/make-ec-sheet.mjs",
-    "check:secrets": "node scripts/check-secrets.mjs"
+    "check:secrets": "node scripts/check-secrets.mjs",
+    "check:roadmaps": "node scripts/check-roadmaps.mjs"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",

@@ -9,7 +9,7 @@ import { studentFields } from "../data/goals";
 import { edgesFor } from "./roadmapEdges";
 import { FIELD_SUBFIELDS, subfieldLabel } from "./quizData";
 import { ecById, ecCatalog } from "./ecCatalog";
-import { checkLimits, rankEc, scoringContext, studentState, yearFits } from "./ecScoring";
+import { AID_PENALTY, checkLimits, rankEc, relevant, scoringContext, studentState, yearFits } from "./ecScoring";
 import { visibleYears, yearOf } from "./roadmapYears";
 
 // ---- Tag conversion ----
@@ -624,16 +624,19 @@ export function findAlternatives(answers, roadmap, nodeId, overrides = {}, count
     old ? Math.min(overlap(s.types, old.types), 2) + Math.min(overlap(s.subfields, old.subfields), 2) + (overlap(s.quizFields, old.quizFields) ? 1 : 0) : 0;
 
   const ranked = ecCatalog()
-    .filter((e) => !used.has(e.id) && yearFits(e, year) && Math.abs((STAGE_RANK[e.stage] ?? 1) - oldRank) <= 1)
+    .filter((e) => !used.has(e.id) && yearFits(e, year) && relevant(e, ctx) && Math.abs((STAGE_RANK[e.stage] ?? 1) - oldRank) <= 1)
     .map((e) => {
       const r = rankEc(e, ctx);
-      return r && { e, overWithAid: r.overWithAid, rank: r.score + similarity(e.signals) * 2 + (e.stage === oldNode.stage ? 1 : 0) };
+      const similar = similarity(e.signals);
+      return r && { e, similar, overWithAid: r.overWithAid, rank: r.score + similar * 2 + (e.stage === oldNode.stage ? 1 : 0) };
     })
     .filter(Boolean)
     .sort((a, b) => b.rank - a.rank || a.e.name.localeCompare(b.e.name));
 
   const picks = ranked.filter((x) => !x.overWithAid).slice(0, count);
-  const nearMiss = count >= 3 && ranked.find((x) => x.overWithAid);
+  // The aid program that would have made the cut if not for its price.
+  const cut = picks.length >= count ? picks[count - 1].rank : -Infinity;
+  const nearMiss = count >= 3 && ranked.find((x) => x.overWithAid && x.similar > 0 && x.rank + AID_PENALTY >= cut);
   if (nearMiss) picks.splice(Math.min(picks.length, count - 1), 1, nearMiss);
   return picks.map(({ e, overWithAid }) => optionFields(e, overWithAid));
 }
@@ -798,7 +801,7 @@ export function suggestForYear(answers, roadmap, overrides = {}, yearIndex = 0, 
   const used = new Set((roadmap?.nodes || []).map((n) => n.id));
   const target = yearCount <= 1 ? 4 : (yearIndex / (yearCount - 1)) * 5; // ideal stage rank for this year
   return ecCatalog()
-    .filter((e) => !used.has(e.id) && yearFits(e, year))
+    .filter((e) => !used.has(e.id) && yearFits(e, year) && relevant(e, ctx))
     .map((e) => {
       const r = rankEc(e, ctx);
       return r && { e, overWithAid: r.overWithAid, score: r.score - Math.abs((STAGE_RANK[e.stage] ?? 1) - target) * 1.5 };

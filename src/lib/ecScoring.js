@@ -121,8 +121,14 @@ export function scoringContext(tags, fields, constraints) {
   };
 }
 
-// Does this EC sit in one of the student's fields (or their confirmed topics)?
+// Does this EC sit in one of the student's fields, or share a topic they picked?
 export const inStudentField = (item, ctx) => item.signals.quizFields.some((f) => ctx.fields.includes(f));
+const sharesTopic = (item, ctx) => item.signals.subfields.some((x) => ctx.subfields.includes(x) || ctx.aiSubfields.includes(x));
+
+// A student who chose their field ("I know exactly" / "general direction") only gets ECs
+// in it, or general programs open to any field. Explorers can get anything.
+export const relevant = (item, ctx) =>
+  !ctx.tags.focused || !ctx.fields.length || inStudentField(item, ctx) || sharesTopic(item, ctx) || item.signals.general;
 
 export function scoreEc(item, ctx) {
   const { tags, constraints } = ctx;
