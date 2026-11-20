@@ -40,10 +40,25 @@ function heardLine(node, profile) {
   return "";
 }
 
+// Each stored experience type as it reads in a sentence ("It's a research program").
+const KIND_PHRASES = {
+  competition: "a competition",
+  research: "a research program",
+  internship: "an internship",
+  summer_program: "a summer program",
+  mentorship: "a mentorship",
+  club: "a club",
+  independent_project: "an independent project",
+  volunteering: "volunteering",
+  leadership_role: "a leadership role",
+  publication: "a place to publish your work",
+  fellowship_scholarship: "a fellowship or scholarship",
+};
+
 function whyYou(node, profile) {
   const tags = profile?.tags || {};
   const s = signalsOf(node);
-  const reasons = [];
+  const sentences = [];
   if (s) {
     const ctx = scoringContext(
       { subfields: [], aiSubfields: [], experienceTypes: [], aiExperienceTypes: [], ...tags },
@@ -51,22 +66,25 @@ function whyYou(node, profile) {
       {}
     );
     const fields = s.quizFields.filter((f) => ctx.fields.includes(f)).map(fieldLabel).filter(Boolean);
-    const topics = s.subfields.filter((x) => ctx.subfields.includes(x)).map(subfieldLabel).filter(Boolean);
-    if (fields.length) reasons.push(`you chose ${listOf(fields)}`);
-    if (topics.length) reasons.push(`it covers ${listOf(topics.slice(0, 2)).toLowerCase()}, which you picked`);
-    const kinds = s.types.map((t, i) => (ctx.wantedTypes.has(t) ? (node.experienceLabels || [])[i] : null)).filter(Boolean);
-    if (kinds.length) reasons.push(`it's a ${kinds[0].toLowerCase()}, the kind of experience you said sounds exciting`);
-    if (!reasons.length && tags.explorer && s.open) reasons.push("you're exploring, and it's open to everyone");
+    const topics = s.subfields.filter((x) => ctx.subfields.includes(x)).map(subfieldLabel).filter(Boolean).slice(0, 2);
+    const topicText = topics.length ? `${listOf(topics).toLowerCase()}, ${topics.length > 1 ? "topics" : "a topic"} you picked` : "";
+    if (fields.length && topics.length) sentences.push(`You chose ${listOf(fields)}, and it covers ${topicText}.`);
+    else if (fields.length) sentences.push(`It's in ${listOf(fields)}, the field you chose.`);
+    else if (topics.length) sentences.push(`It covers ${topicText}.`);
+    const kind = s.types.find((t) => ctx.wantedTypes.has(t) && KIND_PHRASES[t]);
+    if (kind) sentences.push(`It's ${KIND_PHRASES[kind]}, the kind of experience you said sounds exciting.`);
+    if (!sentences.length && tags.explorer && s.open) sentences.push("You're exploring, and it's open to everyone.");
   }
-  const because = reasons.length ? listOf(reasons) : "your overall direction";
+  if (!sentences.length) sentences.push("It fits your overall direction.");
 
-  let level;
-  if (["REAL_WORLD", "SELECTIVE", "SIGNATURE"].includes(node.stage)) level = "It sits later on your map, after the steps that prepare you for it.";
-  else if (tags.experienceLevel === "beginner") level = `You're just starting out, so this is a realistic first step${s?.open ? ", and it's open to everyone" : ""}.`;
-  else if (tags.experienceLevel === "some") level = "You already have some experience, so this builds on what you've started.";
-  else level = "You already have solid experience, so this is a natural next step.";
+  const rank = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2 }[node.stage] ?? 3;
+  if (rank >= 3) sentences.push("It sits later on your map, after the steps that prepare you for it.");
+  else if (rank === 2) sentences.push("It goes a step beyond the basics, so it comes after your first ECs.");
+  else if (tags.experienceLevel === "beginner") sentences.push(`You're just starting out, so this is a realistic first step${s?.open ? ", and it's open to everyone" : ""}.`);
+  else if (tags.experienceLevel === "some") sentences.push("You already have some experience, so this builds on what you've started.");
+  else if (tags.experienceLevel) sentences.push("You already have solid experience, so this is a natural next step.");
 
-  return `${heardLine(node, profile)}You're seeing this because ${because}. ${level}`;
+  return `${heardLine(node, profile)}${sentences.join(" ")}`;
 }
 
 function whyNow(node, profile) {
@@ -96,11 +114,10 @@ function whyNowForStage(node) {
   }
 }
 
-// The EC's stored skills, then its description once the detail panel has loaded it.
+// The EC's stored skills. The panel shows the description separately.
 function whatYoullLearn(node) {
   const builds = (node.builds || []).map((b) => BUILD_LABELS[b] || b);
-  const lead = builds.length ? `This develops ${listOf(builds.slice(0, 3))}.` : "";
-  return [lead, node.description].filter(Boolean).join(" ");
+  return builds.length ? `This develops ${listOf(builds.slice(0, 3))}.` : "";
 }
 
 function whatNext(node, roadmap, profile) {
@@ -184,9 +201,10 @@ export function generateWhyOrder(tags, roadmap) {
   else if (t.experienceLevel === "some") opener = "You already have some experience, so your map skips the most introductory ECs";
   else opener = "You already have solid experience, so your map starts at the level you're actually at";
   const middle = roadmap?.unsure ? "" : t.explorer ? ", spread across different areas so you can find out what you enjoy" : ", and each year builds on the one before";
+  const goal = roadmap?.goal;
+  const finish = goal && !goal.signature ? `at your goal: ${goal.title}` : "with a project that's entirely yours";
+  if (roadmap?.unsure) return `${opener}. Swap any of them as you find what you enjoy. Your map finishes ${finish}.`;
   let tail = "Later years step up to harder work";
   if (stages.has("SELECTIVE")) tail += ", including selective programs";
-  const goal = roadmap?.goal;
-  tail += goal && !goal.signature ? `, finishing at your goal: ${goal.title}` : ", finishing with a project that's entirely yours";
-  return `${opener}${middle}. ${tail}.`;
+  return `${opener}${middle}. ${tail}, finishing ${finish}.`;
 }

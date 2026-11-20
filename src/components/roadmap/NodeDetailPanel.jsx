@@ -123,9 +123,11 @@ export default function NodeDetailPanel({
             </ExplanationBlock>
 
             {/* What you'll gain */}
-            <ExplanationBlock label="What you'll gain" icon={<CheckCircle2 size={14} />}>
-              {explanations.whatYoullLearn}
-            </ExplanationBlock>
+            {explanations.whatYoullLearn && (
+              <ExplanationBlock label="What you'll gain" icon={<CheckCircle2 size={14} />}>
+                {explanations.whatYoullLearn}
+              </ExplanationBlock>
+            )}
 
             {/* Facts grid */}
             <div className="rounded-2xl border border-border bg-card/50 p-4">
