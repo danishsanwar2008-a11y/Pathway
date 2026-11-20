@@ -10,7 +10,7 @@ export const COLUMNS = [
   "format", "online_available", "location", "state", "travel_required", "cost", "cost_type", "cost_verified",
   "financial_aid", "stipend", "weekly_hours_min", "weekly_hours_max", "season", "usual_deadline_month", "deadline",
   "team_or_individual", "first_steps", "prerequisites", "leads_to", "how_to_start", "last_verified", "active",
-  "featured",
+  "featured", "eligibility", "who_can_apply",
 ];
 
 const REQUIRED_COLUMNS = ["name", "opportunity_type"];
@@ -30,19 +30,22 @@ const ALLOWED = {
 const TAGS = {
   fields: FIELDS.map((f) => f.key),
   subfields: FIELDS.flatMap((f) => f.subfields.map((s) => s.key)),
+  // Whole-program limits on who can apply (supabase/005_eligibility.sql).
+  eligibility: ["girls", "boys", "us_citizen_or_pr", "lower_income", "nationality"],
   experience_types: EXPERIENCE_TYPES_FILTER.map((t) => t.key),
 };
 
-const LISTS = ["fields", "subfields", "experience_types", "skills", "first_steps", "source_urls"];
+const LISTS = ["fields", "subfields", "experience_types", "skills", "first_steps", "source_urls", "eligibility"];
 const BOOLEANS = ["application_required", "online_available", "cost_verified", "financial_aid", "stipend", "active", "featured"];
 const INTEGERS = ["minimum_grade", "maximum_grade", "minimum_age", "weekly_hours_min", "weekly_hours_max"];
 const DATES = ["deadline", "last_verified"];
 const URLS = ["official_url", "application_url", "logo_source_url"];
 const GRADES = ["minimum_grade", "maximum_grade"];
 
-// These can't be NULL in the database. A blank cell leaves them out, so a new row gets
-// the table's default and an existing row keeps what it has.
-const NEVER_NULL = ["fields", "subfields", "experience_types", "skills", "first_steps", "cost_verified", "active", "featured"];
+// A blank cell leaves these out, so a new row gets the table's default and an existing
+// row keeps what it has. Most can't be NULL; who_can_apply is set by set-eligibility.mjs
+// and shouldn't be wiped by re-importing an older sheet.
+const NEVER_NULL = ["fields", "subfields", "experience_types", "skills", "first_steps", "cost_verified", "active", "featured", "eligibility", "who_can_apply"];
 
 const STATES = new Set("AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" "));
 
