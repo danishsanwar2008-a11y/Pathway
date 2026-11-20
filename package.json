@@ -14,7 +14,8 @@
     "import:logos": "node scripts/import-logos.mjs",
     "ec:sheet": "node scripts/make-ec-sheet.mjs",
     "check:secrets": "node scripts/check-secrets.mjs",
-    "check:roadmaps": "node scripts/check-roadmaps.mjs"
+    "check:roadmaps": "node scripts/check-roadmaps.mjs",
+    "set:eligibility": "node scripts/set-eligibility.mjs"
   },
   "dependencies": {
     "@hello-pangea/dnd": "^17.0.0",
