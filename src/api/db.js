@@ -65,6 +65,35 @@ export async function count() {
   return run(() => active("id", { count: "exact", head: true }), 0);
 }
 
+// Every active EC, with only the columns the roadmap engine and roadmap cards use.
+// Longer text (description, requirements, how to start) is loaded per EC when a
+// student opens it. Nothing about the student is sent: matching happens on the device.
+const ROADMAP_COLUMNS = [
+  "id", "slug", "name", "organization", "fields", "subfields", "experience_types", "skills",
+  "stage", "selectivity", "application_required", "minimum_grade", "maximum_grade",
+  "minimum_age", "format", "online_available", "location", "state", "travel_required",
+  "cost", "cost_type", "cost_verified", "financial_aid", "stipend", "weekly_hours_min",
+  "weekly_hours_max", "season", "usual_deadline_month", "deadline", "team_or_individual",
+  "first_steps", "leads_to", "logo_url", "last_verified",
+].join(",");
+const PAGE = 1000; // Supabase returns at most 1,000 rows per request.
+
+export async function listForRoadmap() {
+  if (!supabase) return [];
+  const rows = [];
+  try {
+    for (let from = 0; ; from += PAGE) {
+      const { data, error } = await active(ROADMAP_COLUMNS).order("slug").range(from, from + PAGE - 1);
+      if (error) throw error;
+      rows.push(...data);
+      if (data.length < PAGE) return rows;
+    }
+  } catch (error) {
+    console.error("[db]", error.message);
+    return [];
+  }
+}
+
 // Exact-match filters; an array field matches when it contains the value.
 export async function listOpportunities(filters = {}, { limit = 50 } = {}) {
   return run(() => {
