@@ -3,8 +3,6 @@
 // filter by hard constraints, score fit/feasibility/progression, and select
 // a small number of best-fit experiences organized into a logical progression.
 
-import { EXPERIENCE_TYPES, STAGES, BUDGET_TIERS, getExperienceById } from "./experienceLibrary";
-import { PATH_STEPS, getPathStepById } from "../data/pathSteps";
 import { studentFields } from "../data/goals";
 import { edgesFor } from "./roadmapEdges";
 import { FIELD_SUBFIELDS, subfieldLabel } from "./quizData";
@@ -233,51 +231,6 @@ export function parseConstraints(answers, overrides = {}) {
   return { budget, budgetKey, weeklyHours, travel, online, homeState: studentState(answers) };
 }
 
-const HOURS_MAX = { "1-2": 2, "3-5": 5, "6-10": 10, "10+": 40 };
-const TRAVEL_RANK = { local: 1, nearby: 2, regional: 3, anywhere: 4, online: 4 };
-const EXP_TRAVEL = { none: 0, local: 1, nearby: 2, regional: 3, travel: 4 };
-
-// ---- Hard constraint filter ----
-// Which of the student's limits this experience goes past. Database ECs can have
-// unknown hours or cost, and something unknown can't be over a limit.
-function constraintMisses(exp, constraints) {
-  const misses = [];
-  const cost = exp.cost || {};
-
-  // Budget ceiling. Exception: financial aid.
-  const budgetCeiling = BUDGET_TIERS[constraints.budgetKey] ?? BUDGET_TIERS.moderate;
-  const overCeiling = cost.max > budgetCeiling && !cost.financialAid;
-  // Free only: nothing paid, except experience types offering financial aid
-  // (flagged as unverified cost in the UI — students confirm directly).
-  const notFree = constraints.budgetKey === "free" && !cost.financialAid && cost.max > 0;
-  if (overCeiling || notFree) misses.push("budget");
-
-  // Weekly hours: the experience's min should not exceed the student's max
-  const hoursMax = HOURS_MAX[constraints.weeklyHours] ?? 5;
-  if (exp.weeklyHours?.min > hoursMax) misses.push("hours");
-
-  // Travel: experience travel requirement must fit willingness
-  const travelRank = TRAVEL_RANK[constraints.travel] ?? 1;
-  const expTravel = EXP_TRAVEL[exp.travelRequired] ?? 0;
-  if (expTravel > travelRank && !(exp.onlineAvailable && constraints.online)) misses.push("travel");
-
-  return misses;
-}
-
-export function passesHardConstraints(exp, constraints, tags) {
-  if (constraintMisses(exp, constraints).length > 0) return false;
-
-  // An unverified cost is never assumed free, so it isn't suggested on a free-only
-  // budget. It isn't flagged as over budget either, because we don't know that.
-  const { type, verified, financialAid } = exp.cost;
-  if (constraints.budgetKey === "free" && type !== "free" && !verified && !financialAid) return false;
-
-  // Grade fit
-  if (tags.grade < exp.gradeFit.min || tags.grade > exp.gradeFit.max) return false;
-
-  return true;
-}
-
 // A student can keep an item past their limits. The engine never suggests one,
 // so these notes tell them it no longer fits. Never a block.
 const CONSTRAINT_NOTES = {
@@ -288,7 +241,6 @@ const CONSTRAINT_NOTES = {
 
 export function constraintNotes(node, constraints) {
   if (node.kind === "goal") return [];
-  if (!node.fromDatabase) return constraintMisses(node, constraints).map((miss) => CONSTRAINT_NOTES[miss]);
   // ECs added from Explore carry no scoring signals; the catalog has them.
   const signals = node.signals || ecById(node.id)?.signals;
   if (!signals) return [];
@@ -300,135 +252,10 @@ export function constraintNotes(node, constraints) {
 
 export const AID_NOTE = "Over your budget · financial aid available";
 
-// ---- Scoring ----
-export function scoreFit(exp, tags) {
-  let score = 0;
-  // Interest overlap
-  const expCats = new Set([exp.category, ...(exp.matchTags.interests || [])]);
-  for (const interest of tags.interests) {
-    if (expCats.has(interest) || exp.matchTags.interests?.includes(interest)) score += 3;
-  }
-  // Confirmed tags from the student's writing: a smaller boost than their button answers.
-  for (const interest of tags.aiInterests || []) {
-    if (expCats.has(interest)) score += 1.5;
-  }
-  // Environment match (student may pick up to 2)
-  const envs = tags.environments || (tags.environment ? [tags.environment] : []);
-  if (envs.some((e) => exp.matchTags.environments?.includes(e))) score += 2;
-  // Motivation match (up to 3)
-  const mots = tags.motivations || (tags.motivation ? [tags.motivation] : []);
-  const motHits = mots.filter((m) => exp.matchTags.motivations?.includes(m)).length;
-  score += Math.min(motHits, 2) * 1.5;
-  // Learning style match (derived signal)
-  if (tags.learningStyle && tags.learningStyle !== "mix" && exp.matchTags.learningStyles?.includes(tags.learningStyle)) score += 1.5;
-  // Develop match (up to 2)
-  const devs = tags.develops || (tags.develop ? [tags.develop] : []);
-  if (devs.some((d) => exp.builds?.includes(d))) score += 2;
-  // Kind of experience the student is excited about (up to 2)
-  const xt = [...(tags.experienceTypes || []), ...(tags.aiExperienceTypes || [])];
-  if (xt.includes("competition") && (exp.category === "competition" || exp.selectivity === "moderate" || exp.selectivity === "selective")) score += 1;
-  if (xt.includes("independent_project") && exp.individual) score += 1;
-  if (xt.includes("local_hands_on") && exp.matchTags.learningStyles?.includes("doing") && exp.travelRequired !== "travel") score += 1;
-  if ((xt.includes("internship") || xt.includes("summer_program")) && (exp.stage === "REAL_WORLD" || exp.stage === "SELECTIVE")) score += 1;
-  if (xt.includes("mentorship") && exp.matchTags.learningStyles?.includes("mentor")) score += 1;
-  // What held them back / what they want to do next
-  if (tags.barrier === "no_idea" || tags.barrier === "havent_tried") {
-    if (exp.difficulty === "accessible") score += 1;
-  }
-  if (tags.barrier === "nothing_at_school" && (exp.onlineAvailable || exp.individual)) score += 1;
-  if (tags.deepen === "same_area" && ["DEVELOPMENT", "REAL_WORLD", "SELECTIVE", "SIGNATURE"].includes(exp.stage)) score += 1;
-  if (tags.deepen === "different" && exp.category === "general") score += 1;
-  // Competition appetite
-  if (tags.competitionAppetite === "love" || tags.competitionAppetite === "like") {
-    if (exp.category === "competition" || exp.selectivity === "moderate" || exp.selectivity === "selective") score += 1;
-  }
-  if (tags.competitionAppetite === "collab" && exp.individual === false) score += 1;
-  // Leadership
-  if (tags.leadershipInterest && exp.builds?.includes("leadership")) score += 1.5;
-  // Communication
-  if (tags.communicationInterest && exp.builds?.includes("communication")) score += 1.5;
-  // Research
-  if (tags.researchInterest && exp.builds?.includes("research")) score += 1.5;
-  // Creativity
-  if (tags.creativity && exp.builds?.includes("creativity")) score += 1.5;
-  // Join vs create
-  if (tags.joinCreate === "join" && !exp.individual && exp.selectivity === "open") score += 1;
-  if (tags.joinCreate === "create" && (exp.individual || exp.stage === "SIGNATURE")) score += 1.5;
-  // Priority alignment
-  if (tags.priority === "hands_on" && exp.matchTags.learningStyles?.includes("doing")) score += 1;
-  if (tags.priority === "research" && exp.builds?.includes("research")) score += 1.5;
-  if (tags.priority === "leadership" && exp.builds?.includes("leadership")) score += 1.5;
-  if (tags.priority === "exploration" && exp.category === "general") score += 2;
-  if (tags.priority === "competition" && (exp.selectivity === "moderate" || exp.selectivity === "selective")) score += 1.5;
-  if (tags.priority === "cost" && exp.cost.type === "free") score += 1.5;
-  if (tags.priority === "time" && exp.weeklyHours.max <= 5) score += 1;
-  // Explorer preference
-  if (tags.explorer && exp.category === "general") score += 2;
-  if (tags.explorer && exp.difficulty === "accessible") score += 1;
-  // Goal alignment
-  if (tags.goal === "direction" && exp.category === "general") score += 1.5;
-  if (tags.goal === "real_world" && (exp.stage === "REAL_WORLD" || exp.stage === "SIGNATURE")) score += 1.5;
-  if (tags.goal === "leadership" && exp.builds?.includes("leadership")) score += 1.5;
-  if (tags.goal === "expertise" && (exp.stage === "SELECTIVE" || exp.stage === "SIGNATURE")) score += 1;
-  return score;
-}
+// Which lane an item sits in on the map. Database ECs carry theirs.
+export const laneOf = (item) => item.lane || "build";
 
-export function scoreFeasibility(exp, tags, constraints) {
-  let score = 0;
-  // Experience level appropriateness
-  const levelRank = { beginner: 0, some: 1, established: 2, substantial: 3 };
-  const stageRank = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2, REAL_WORLD: 3, SELECTIVE: 4, SIGNATURE: 5 };
-  const studentLevel = levelRank[tags.experienceLevel] ?? 0;
-  const expStage = stageRank[exp.stage] ?? 1;
-  // Substantial experience students can skip to higher stages
-  if (studentLevel >= 2 && expStage >= 2) score += 1;
-  if (studentLevel === 0 && expStage <= 1) score += 2;
-  if (studentLevel === 0 && expStage >= 3) score -= 2;
-  // Free / low cost gets feasibility boost for budget-constrained
-  if (constraints.budgetKey === "free" && exp.cost.type === "free") score += 1.5;
-  // Online available boosts if online preferred
-  if (constraints.online && exp.onlineAvailable) score += 0.5;
-  // Lower time commitment is more feasible for low-hours students
-  const hoursMax = HOURS_MAX[constraints.weeklyHours] ?? 5;
-  if (exp.weeklyHours.max <= hoursMax) score += 1;
-  return score;
-}
-
-// How well a path step suits this student. Path steps carry quiz vocabulary directly.
-export function scorePathStep(step, tags, fields, goalTags = []) {
-  // A topic the student confirmed from their writing counts as a softer field.
-  const confirmedFields = Object.entries(FIELD_SUBFIELDS)
-    .filter(([, f]) => f.options.some((o) => (tags.aiSubfields || []).includes(o.value)))
-    .map(([field]) => field);
-  const inField = step.fields.some((f) => fields.includes(f));
-  const inConfirmedField = step.fields.some((f) => confirmedFields.includes(f));
-  let score = step.fields.length === 0 ? 1 : inField ? 4 : inConfirmedField ? 2 : -2;
-  const wanted = new Set([...tags.subfields, ...tags.experienceTypes, ...tags.develops, ...goalTags]);
-  score += step.tags.filter((t) => wanted.has(t)).length * 2;
-  // Confirmed tags from the student's writing: a smaller boost than button answers.
-  const fromWriting = new Set([...(tags.aiSubfields || []), ...(tags.aiExperienceTypes || [])]);
-  score += step.tags.filter((t) => fromWriting.has(t)).length * 3;
-  return score;
-}
-
-// Which lane an item belongs to. Path steps carry theirs.
-export function laneOf(item) {
-  if (item.lane) return item.lane;
-  if (item.stage === "EXPLORE" || item.category === "general") return "explore";
-  if (item.subCategory === "Research" || item.category === "science") return "research";
-  if (["community", "communication"].includes(item.category) || item.subCategory === "Leadership") return "lead";
-  return "build";
-}
-
-export const getItemById = (id) => ecById(id) || getExperienceById(id) || getPathStepById(id);
-
-export function scoreProgression(exp, tags) {
-  let score = 0;
-  // Selective opportunities should come after preparation — handled in selection
-  if (exp.stage === "SIGNATURE") score += 0.5; // aspirational anchor
-  if (exp.leadsTo && exp.leadsTo.length > 0) score += 0.5;
-  return score;
-}
+export const getItemById = (id) => ecById(id);
 
 // Shared node builder — one source of truth for roadmap node fields (used by
 // generation, replacement, and Explore add-to-roadmap placements).
@@ -700,97 +527,8 @@ export function replaceNode(answers, roadmap, nodeId, overrides = {}, replacemen
   return withEdges({ ...roadmap, nodes: newNodes, branches, placements, edits });
 }
 
-// ---- Explore ECs: where would this experience fit on the roadmap? ----
 const STAGE_RANK = { EXPLORE: 0, FOUNDATION: 1, DEVELOPMENT: 2, REAL_WORLD: 3, SELECTIVE: 4, SIGNATURE: 5 };
 
-export function findPlacement(exp, roadmap, tags) {
-  if (!roadmap || !roadmap.nodes || roadmap.nodes.length === 0) {
-    return { kind: "insert", branchId: null, afterNodeId: null, reason: "This becomes a first step on your path.", develops: exp.builds || [] };
-  }
-  if (roadmap.nodes.some((n) => n.id === exp.id)) {
-    return { kind: "already", reason: "This is already on your roadmap.", develops: exp.builds || [] };
-  }
-
-  const nodes = roadmap.nodes;
-  // Overlap: the same KIND of step is already on the map — replacing keeps the
-  // path focused instead of collecting extras. (Pairings are complementary,
-  // not overlapping — they anchor the insertion below, not a replacement.)
-  const overlap = nodes.find((n) => n.category === exp.category && n.subCategory === exp.subCategory);
-  if (overlap) {
-    return {
-      kind: "replace",
-      replacesNodeId: overlap.id,
-      replacesName: overlap.name,
-      reason: `This overlaps with your current "${overlap.name}" step. Consider replacing rather than adding, so your path stays focused on the right few.`,
-      develops: exp.builds || [],
-    };
-  }
-
-  // Insert into the most related branch (shared category or skills), else the shortest one
-  const related = (b) =>
-    (b.nodeIds || [])
-      .map((id) => nodes.find((n) => n.id === id))
-      .filter(Boolean)
-      .some((n) => n.category === exp.category || (exp.builds || []).some((s) => (n.builds || []).includes(s)));
-  // A library-listed pairing partner already on the map anchors the insertion
-  const pairingWith = nodes.find((n) => (exp.pairings || []).includes(n.id) || (n.pairings || []).includes(exp.id));
-  const branch =
-    (pairingWith && (roadmap.branches || []).find((b) => (b.nodeIds || []).includes(pairingWith.id))) ||
-    (roadmap.branches || []).find(related) ||
-    (roadmap.branches || []).slice().sort((a, b) => (a.nodeIds || []).length - (b.nodeIds || []).length)[0];
-  const branchNodes = ((branch && branch.nodeIds) || []).map((id) => nodes.find((n) => n.id === id)).filter(Boolean);
-  const after =
-    [...branchNodes].reverse().find((n) => STAGE_RANK[n.stage] < STAGE_RANK[exp.stage]) ||
-    branchNodes[branchNodes.length - 1] ||
-    null;
-  const afterId = pairingWith && STAGE_RANK[pairingWith.stage] < STAGE_RANK[exp.stage] ? pairingWith.id : after ? after.id : null;
-  return {
-    kind: "insert",
-    branchId: branch ? branch.id : null,
-    afterNodeId: afterId,
-    reason: pairingWith
-      ? `This pairs well with your current "${pairingWith.name}" step — doing them alongside each other strengthens both.`
-      : after
-        ? `This fits best after your current "${after.name}" step — the earlier steps prepare you for it.`
-        : "This fits as an early step on your path.",
-    develops: exp.builds || [],
-  };
-}
-
-export function applyPlacement(roadmap, placement, exp) {
-  if (!placement || placement.kind === "already") return roadmap;
-  let nodes = [...roadmap.nodes];
-  const branches = (roadmap.branches || []).map((b) => ({ ...b, nodeIds: [...b.nodeIds] }));
-
-  if (placement.kind === "replace") {
-    nodes = nodes.map((n) => (n.id === placement.replacesNodeId ? { ...nodeFields(exp, n.branch), order: n.order } : n));
-    for (const b of branches) b.nodeIds = b.nodeIds.map((id) => (id === placement.replacesNodeId ? exp.id : id));
-  } else {
-    const branch = branches.find((b) => b.id === placement.branchId) || branches[0] || null;
-    const node = { ...nodeFields(exp, branch ? branch.id : null), order: -1 };
-    if (branch) {
-      const afterIdx = placement.afterNodeId ? branch.nodeIds.indexOf(placement.afterNodeId) : -1;
-      branch.nodeIds.splice(afterIdx >= 0 ? afterIdx + 1 : branch.nodeIds.length, 0, exp.id);
-    }
-    nodes.push(node);
-  }
-
-  // Re-sequence: order follows stage progression, then fit
-  nodes.sort((a, b) => STAGE_RANK[a.stage] - STAGE_RANK[b.stage] || (b.fitScore || 0) - (a.fitScore || 0));
-  nodes.forEach((n, i) => (n.order = i));
-  return { ...roadmap, nodes, branches };
-}
-
-// ---- Score every experience for a profile — Explore ECs uses the same engine ----
-export function scoreExperiences(tags, constraints = null) {
-  const c =
-    constraints ||
-    { budgetKey: "unlimited", weeklyHours: "10+", travel: "anywhere", online: true, budget: "unlimited" };
-  return EXPERIENCE_TYPES.map((e) => ({
-    ...e,
-    _total: scoreFit(e, tags) + scoreFeasibility(e, tags, c) + scoreProgression(e, tags),
-  })).sort((a, b) => b._total - a._total);
-}
 // ---- Year-based roadmap editing ----
 // Suggestions for a specific year column: fits the student's constraints,
 // isn't already on the map, and suits the point in high school.

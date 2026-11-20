@@ -5,8 +5,9 @@ import { ArrowRight, BookOpen, GraduationCap, ChevronDown, UserRound, Mail, Ligh
 import Navbar from "@/components/Navbar";
 import SiteFooter from "@/components/landing/SiteFooter";
 import { GUIDE_GROUPS, guideHref } from "@/lib/guides";
-import { EXPERIENCE_TYPES } from "@/lib/experienceLibrary";
-import { scoreExperiences } from "@/lib/recommendationEngine";
+import { STARTING_MOVES, movesFor } from "@/data/startingMoves";
+import { studentFields } from "@/data/goals";
+import { FIELD_SUBFIELDS } from "@/lib/quizData";
 import { storage } from "@/lib/storage";
 
 // Guides — the founder-written side of Pathway. Every guide card links to its
@@ -22,13 +23,19 @@ export default function Guides() {
     return () => window.clearTimeout(t);
   }, [location.hash]);
 
-  // Starting moves: general advice (join a club, start something small…),
-  // personalized when the student has taken the quiz.
-  const moves = React.useMemo(() => {
-    const tags = storage.getProfile()?.tags;
-    const list = tags ? scoreExperiences(tags) : EXPERIENCE_TYPES;
-    return list.filter((e) => e.stage === "EXPLORE" || e.stage === "FOUNDATION").slice(0, 8);
+  // Starting moves: simple first steps (join a club, start something small), grouped by
+  // field, with the student's own fields first once they've taken the quiz.
+  const groups = React.useMemo(() => {
+    const mine = studentFields(storage.getAnswers() || {});
+    const list = mine.length ? [{ key: "you", label: "For you", moves: movesFor(mine) }] : [];
+    for (const [field, def] of Object.entries(FIELD_SUBFIELDS)) {
+      list.push({ key: field, label: def.label, moves: STARTING_MOVES.filter((m) => m.fields.includes(field)) });
+    }
+    list.push({ key: "any", label: "Any field", moves: STARTING_MOVES.filter((m) => m.fields.length === 0) });
+    return list.filter((g) => g.moves.length > 0);
   }, []);
+  const [group, setGroup] = React.useState(() => groups[0]?.key);
+  const moves = groups.find((g) => g.key === group)?.moves || [];
 
   const yearGuides = GUIDE_GROUPS.find((g) => g.label === "By year").items;
   const collegeGuides = GUIDE_GROUPS.find((g) => g.label === "By college").items;
@@ -50,8 +57,26 @@ export default function Guides() {
 
         {/* Starting moves (general advice) */}
         <section id="advice" className="mb-16 scroll-mt-28">
-          <SectionTitle icon={<Lightbulb size={16} />} title="Starting moves" sub="Simple first steps anyone can take — no application needed." />
-          <ul className="grid gap-3 md:grid-cols-2">
+          <SectionTitle icon={<Lightbulb size={16} />} title="Starting moves" sub="Simple first steps anyone can take, with no application." />
+          <div role="tablist" aria-label="Starting moves by field" className="mb-5 flex flex-wrap gap-2">
+            {groups.map((g) => (
+              <button
+                key={g.key}
+                role="tab"
+                aria-selected={group === g.key}
+                onClick={() => {
+                  setGroup(g.key);
+                  setOpenMove(null);
+                }}
+                className={`min-h-[44px] px-4 rounded-full border text-sm transition-colors ${
+                  group === g.key ? "bg-foreground text-background border-foreground" : "border-border hover:border-foreground/40"
+                }`}
+              >
+                {g.label} <span className={group === g.key ? "text-background/70" : "text-muted-foreground"}>{g.moves.length}</span>
+              </button>
+            ))}
+          </div>
+          <ul role="tabpanel" className="grid gap-3 md:grid-cols-2">
             {moves.map((m) => {
               const open = openMove === m.id;
               return (
@@ -62,13 +87,12 @@ export default function Guides() {
                   </button>
                   {open && (
                     <div className="px-5 pb-5 -mt-1 space-y-2 text-sm">
-                      <p className="text-muted-foreground leading-relaxed">{m.description}</p>
-                      {m.howToStart && (
-                        <p className="leading-relaxed">
-                          <span className="font-medium">How to start: </span>
-                          {m.howToStart}
-                        </p>
-                      )}
+                      {m.about && <p className="text-muted-foreground leading-relaxed">{m.about}</p>}
+                      <ol className="list-decimal pl-5 space-y-1 leading-relaxed">
+                        {m.firstSteps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
                     </div>
                   )}
                 </li>

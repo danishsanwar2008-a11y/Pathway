@@ -2,28 +2,18 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { BookOpen, ArrowRight, ChevronDown } from "lucide-react";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from "@/components/ui/sheet";
-import { PATH_STEPS } from "@/data/pathSteps";
+import { movesFor } from "@/data/startingMoves";
 import { studentFields } from "@/data/goals";
-import { scorePathStep } from "@/lib/recommendationEngine";
 
 /**
- * The "View" side drawer: general starting moves (join a club, start a small
- * project, …) that help any student get going, leaving out any already on their
- * map. Top of the drawer links to the founder-written Guides.
+ * The "View" side drawer: a few starting moves (join a club, start a small project)
+ * for the student's fields. Top of the drawer links to the founder-written Guides.
  */
-export default function ViewDrawer({ open, onOpenChange, roadmap, answers }) {
+export default function ViewDrawer({ open, onOpenChange, answers }) {
   const [expanded, setExpanded] = React.useState(null);
 
-  const moves = React.useMemo(() => {
-    if (!open || !roadmap?.tags) return [];
-    const onMap = new Set((roadmap.nodes || []).map((n) => n.id));
-    const fields = studentFields(answers);
-    return PATH_STEPS.filter((s) => s.yearBand === "early" && !onMap.has(s.id))
-      .map((s) => ({ s, score: scorePathStep(s, roadmap.tags, fields) }))
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 8)
-      .map(({ s }) => s);
-  }, [open, roadmap, answers]);
+  // Six starting moves for the student's fields (then any field). The full list is in Guides.
+  const moves = React.useMemo(() => (open ? movesFor(studentFields(answers)).slice(0, 6) : []), [open, answers]);
 
   return (
     <Sheet open={open} onOpenChange={onOpenChange}>
@@ -62,14 +52,13 @@ export default function ViewDrawer({ open, onOpenChange, roadmap, answers }) {
                     <ChevronDown size={16} className={`flex-shrink-0 text-muted-foreground transition-transform ${isOpen ? "rotate-180" : ""}`} />
                   </button>
                   {isOpen && (
-                    <div className="px-4 pb-4 -mt-1 space-y-2">
-                      <p className="text-sm text-muted-foreground leading-relaxed">{m.description}</p>
-                      {m.howToStart && (
-                        <p className="text-sm leading-relaxed">
-                          <span className="font-medium">How to start: </span>
-                          {m.howToStart}
-                        </p>
-                      )}
+                    <div className="px-4 pb-4 -mt-1 space-y-2 text-sm">
+                      {m.about && <p className="text-muted-foreground leading-relaxed">{m.about}</p>}
+                      <ol className="list-decimal pl-5 space-y-1 leading-relaxed">
+                        {m.firstSteps.map((step) => (
+                          <li key={step}>{step}</li>
+                        ))}
+                      </ol>
                     </div>
                   )}
                 </li>
