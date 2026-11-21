@@ -30,5 +30,12 @@
   "congress-bundestag-youth-exchange": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens aged 15 to 18½"},
   "presidents-environmental-youth-award": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents living in a US state, territory or tribal land"},
   "bezos-scholars-program": {"eligibility": ["lower_income"], "who_can_apply": "Juniors at under-resourced public high schools (Title I or 30%+ free or reduced lunch)"},
-  "leda-scholars": {"eligibility": ["us_citizen_or_pr", "lower_income"], "who_can_apply": "Public school juniors who are US citizens or permanent residents, with household income of $90,000 or less"}
+  "leda-scholars": {"eligibility": ["us_citizen_or_pr", "lower_income"], "who_can_apply": "Public school juniors who are US citizens or permanent residents, with household income of $90,000 or less"},
+  "johns-hopkins-summer-academic-research-experience": {"eligibility": ["lower_income"], "who_can_apply": "Students from lower-income households (at or below 200% of the federal poverty level)"},
+  "mcw-apprenticeship-in-medicine": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
+  "ohsu-ted-r-lilley-cure-program": {"eligibility": ["lower_income"], "who_can_apply": "Students from disadvantaged backgrounds (for example free or reduced lunch, SNAP, foster care or first-generation)"},
+  "childrens-national-meteor-summer-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
+  "invest-in-girls-financial-foundations": {"eligibility": ["girls"], "who_can_apply": "High school girls"},
+  "luna-composition-lab-fellowship": {"eligibility": ["girls"], "who_can_apply": "Female, nonbinary and gender-nonconforming composers aged 13–18 living in the US"},
+  "youth-conservation-corps": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "Permanent residents of the United States, aged 15–18"}
 }
