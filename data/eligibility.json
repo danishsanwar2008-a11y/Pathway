@@ -37,5 +37,12 @@
   "childrens-national-meteor-summer-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
   "invest-in-girls-financial-foundations": {"eligibility": ["girls"], "who_can_apply": "High school girls"},
   "luna-composition-lab-fellowship": {"eligibility": ["girls"], "who_can_apply": "Female, nonbinary and gender-nonconforming composers aged 13–18 living in the US"},
-  "youth-conservation-corps": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "Permanent residents of the United States, aged 15–18"}
+  "youth-conservation-corps": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "Permanent residents of the United States, aged 15–18"},
+  "girls-on-the-run-heart-and-sole": {"eligibility": ["girls"], "who_can_apply": "Girls in middle school"},
+  "us-naval-sea-cadet-corps": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
+  "al-neuharth-free-spirit-and-journalism-conference": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
+  "doodle-for-google": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
+  "princeton-summer-journalism-program": {"eligibility": ["lower_income"], "who_can_apply": "Students from lower-income families (income of $65,000 or less, free or reduced lunch, or a test fee waiver)"},
+  "afrl-scholars-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens"},
+  "writegirl-teen-membership": {"eligibility": ["girls"], "who_can_apply": "Girls and gender-expansive teens"}
 }
