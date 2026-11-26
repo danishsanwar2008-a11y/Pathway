@@ -20,13 +20,15 @@ export const studentState = (answers = {}) => answers.state || zipToState(answer
 
 // ---- Limits ----
 // How far a student would have to go: 0 (nothing or online) to 4 (travel), or
-// Infinity for a local-only program in another state.
+// Infinity for a local-only program in another state. "local" means only residents
+// of one area can join, so that rule applies even when the program runs online.
 function travelNeeded(s, homeState) {
-  if (s.online) return 0;
   if (s.travel === "local") {
-    if (!s.state) return 1;
-    return homeState && s.state === homeState ? 2 : Infinity;
+    if (!s.state) return s.online ? 0 : 1;
+    if (!homeState || s.state !== homeState) return Infinity;
+    return s.online ? 0 : 2;
   }
+  if (s.online) return 0;
   if (s.travel in EC_TRAVEL) return EC_TRAVEL[s.travel];
   // In person somewhere, with no travel answer stored: another state means travel.
   if (s.inPerson && s.state) return homeState && s.state === homeState ? 3 : 4;
