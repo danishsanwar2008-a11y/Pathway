@@ -16,7 +16,6 @@ import {
   ThumbsDown,
 } from "lucide-react";
 import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover";
-import RoadmapArrows from "@/components/roadmap/RoadmapArrows";
 import EcLogo from "@/components/explore/EcLogo";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { GOALS, goalsForFields, studentFields } from "@/data/goals";
@@ -28,25 +27,21 @@ import { YEAR_LABELS, YEAR_NAMES, nodesByYear, isEarly } from "@/lib/roadmapYear
  * The year-based roadmap. One data model, two layouts:
  *  - Vertical (default): years as side-by-side columns, under a dashed gold trail
  *  - Horizontal: years as stacked rows, with the trail running down the left
- * On phones, Vertical stacks the years with arrows running down, and Horizontal keeps
- * its rows and scrolls sideways. Arrows are measured from the real cards in every case.
+ * On phones, Vertical stacks the years, and Horizontal keeps
+ * its rows and scrolls sideways.
  */
 export default function YearRoadmap({ roadmap, years, layout = "vertical", position, ...actions }) {
   const isMobile = useIsMobile();
-  const boardRef = React.useRef(null);
   const byYear = React.useMemo(() => nodesByYear(roadmap, years), [roadmap, years]);
   const shared = { roadmap, years, ...actions };
   const rows = layout === "horizontal" || isMobile;
   const scrollsSideways = isMobile && layout === "horizontal";
 
-  const arrows = <RoadmapArrows boardRef={boardRef} edges={roadmap.edges || []} mode={rows ? "rows" : "columns"} redrawKey={`${layout}-${isMobile}-${JSON.stringify(roadmap.prereqDone)}`} />;
-
   if (rows) {
     const cardsLayout = scrollsSideways ? "flex items-start gap-10" : isMobile ? "grid gap-6 pr-8" : "grid gap-x-14 gap-y-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
     return (
       <div className={scrollsSideways ? "overflow-x-auto pb-3 -mx-4 px-4" : ""}>
-        <div ref={boardRef} className={`relative pl-8 ${scrollsSideways ? "w-max min-w-full pr-6" : ""}`}>
-          {arrows}
+        <div className={`relative pl-8 ${scrollsSideways ? "w-max min-w-full pr-6" : ""}`}>
           <div className="absolute left-3 top-2 bottom-2 border-l-[1.5px] border-dashed border-gold-deep/60" aria-hidden="true" />
           <div className="relative space-y-9">
             {position?.beforeStart && <RowMarker label={position.label} />}
@@ -87,8 +82,7 @@ export default function YearRoadmap({ roadmap, years, layout = "vertical", posit
   const columns = { gridTemplateColumns: `repeat(${count}, minmax(${minColumn}px, 1fr))`, columnGap: "var(--column-gap)" };
   return (
     <div className="[--column-gap:56px] min-[1440px]:[--column-gap:80px] overflow-x-auto overscroll-x-contain snap-x snap-proximity scroll-smooth pb-4">
-      <div ref={boardRef} className="relative" style={{ minWidth: `calc(${count} * ${minColumn}px + ${count - 1} * var(--column-gap))` }}>
-        {arrows}
+      <div className="relative" style={{ minWidth: `calc(${count} * ${minColumn}px + ${count - 1} * var(--column-gap))` }}>
         <div className="relative h-9 mb-9">
           <div className="absolute inset-x-0 top-[15px] border-t-[1.5px] border-dashed border-gold-deep/60" aria-hidden="true" />
           <div className="absolute inset-0 grid" style={columns}>
