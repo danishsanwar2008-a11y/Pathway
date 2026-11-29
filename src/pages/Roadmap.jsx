@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Columns3, Rows3, Download, Pencil, Maximize2, Minimize2 } from "lucide-react";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Download, Pencil, Maximize2, Minimize2 } from "lucide-react";
 import { downloadRoadmapPdf } from "@/lib/roadmapPdf";
 import { optionLabel } from "@/lib/quizData";
 import Navbar from "@/components/Navbar";
@@ -62,7 +62,6 @@ export default function Roadmap() {
   const [showUpcoming, setShowUpcoming] = React.useState(false);
   const [showView, setShowView] = React.useState(false);
   const [showClearConfirm, setShowClearConfirm] = React.useState(false);
-  const [layout, setLayoutState] = React.useState(() => storage.getRoadmapLayout() || "vertical");
   const [undo, setUndo] = React.useState(null); // { roadmap, label, answers? }
   const undoTimer = React.useRef(null);
   const under13 = storage.getAgeGate()?.is13 === false;
@@ -177,11 +176,6 @@ export default function Roadmap() {
     saveRoadmap(undo.roadmap);
     if (undo.answers) saveAnswers(undo.answers);
     setUndo(null);
-  };
-
-  const setLayout = (l) => {
-    setLayoutState(l);
-    storage.setRoadmapLayout(l);
   };
 
   const setActivities = (a) => {
@@ -358,10 +352,6 @@ export default function Roadmap() {
             <h1 className="font-display text-2xl sm:text-[32px] leading-tight">{roadmap.direction}</h1>
           </div>
           <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 xl:flex-shrink-0">
-            <div role="radiogroup" aria-label="Roadmap layout" className="inline-flex rounded-full border border-border bg-card p-0.5">
-              <LayoutButton active={layout === "horizontal"} onClick={() => setLayout("horizontal")} icon={<Rows3 size={14} />} label="Horizontal" />
-              <LayoutButton active={layout === "vertical"} onClick={() => setLayout("vertical")} icon={<Columns3 size={14} />} label="Vertical" />
-            </div>
             <ToolbarButton onClick={() => setShowUpcoming(true)} icon={<Telescope size={15} />} label="See what's upcoming" short="Upcoming" />
             <ToolbarButton onClick={() => setShowRemix(true)} icon={<Shuffle size={15} />} label="Remix" />
             <ToolbarButton onClick={() => navigate("/quiz?from=roadmap")} icon={<Pencil size={15} />} label="Edit my answers" short="Edit" />
@@ -401,11 +391,10 @@ export default function Roadmap() {
           <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />
         </div>
 
-        <motion.div key={layout} initial={{ opacity: 0 }} animate={{ opacity: rebuilding ? 0.4 : 1 }} transition={{ duration: 0.3 }}>
+        <motion.div initial={{ opacity: 0 }} animate={{ opacity: rebuilding ? 0.4 : 1 }} transition={{ duration: 0.3 }}>
           <YearRoadmap
             roadmap={roadmap}
             years={years}
-            layout={layout}
             position={position}
             answers={answers}
             under13={under13}
@@ -416,6 +405,7 @@ export default function Roadmap() {
               track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage, ec_id: n.id });
               setActiveNode(n);
             }}
+            onOpenPage={(n) => track(EVENTS.ROADMAP_NODE_OPENED, { stage: n.stage, ec_id: n.id })}
             onSwap={handleSwap}
             onMove={handleMove}
             onStatus={handleStatus}
@@ -659,22 +649,6 @@ export default function Roadmap() {
         )}
       </AnimatePresence>
     </div>
-  );
-}
-
-function LayoutButton({ active, onClick, icon, label }) {
-  return (
-    <button
-      role="radio"
-      aria-checked={active}
-      onClick={onClick}
-      className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[13px] transition-all ${
-        active ? "bg-foreground text-background" : "text-muted-foreground hover:text-foreground"
-      }`}
-    >
-      {icon}
-      {label}
-    </button>
   );
 }
 

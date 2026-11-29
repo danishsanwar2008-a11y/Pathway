@@ -13,6 +13,8 @@ const KEYS = {
   quizSession: "pathway.quizSession",
   activities: "pathway.activities",
   savedEcs: "pathway.savedEcs",
+  // The old layout choice. There's only one layout now (Nov 29, 2026); kept so
+  // "Clear my data" still erases it from devices that saved one.
   roadmapLayout: "pathway.roadmapView",
 };
 
@@ -97,10 +99,6 @@ export const storage = {
       /* storage full or unavailable */
     }
   },
-
-  // Roadmap layout preference: "horizontal" (year rows) | "vertical" (year columns)
-  getRoadmapLayout: () => safeGet(KEYS.roadmapLayout, null),
-  setRoadmapLayout: (l) => safeSet(KEYS.roadmapLayout, l),
 
   // Survey state
   getSurvey: () => safeGet(KEYS.survey, null),

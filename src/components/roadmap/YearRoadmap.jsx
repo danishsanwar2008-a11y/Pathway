@@ -24,24 +24,19 @@ import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { YEAR_LABELS, YEAR_NAMES, nodesByYear, isEarly } from "@/lib/roadmapYears";
 
 /**
- * The year-based roadmap. One data model, two layouts:
- *  - Vertical (default): years as side-by-side columns, under a dashed gold trail
- *  - Horizontal: years as stacked rows, with the trail running down the left
- * On phones, Vertical stacks the years, and Horizontal keeps
- * its rows and scrolls sideways.
+ * The year-based roadmap: years as side-by-side columns under a dashed gold trail.
+ * On phones the years stack, with the trail running down the left. The founder removed
+ * the second layout (years as long rows) on Nov 29, 2026.
  */
-export default function YearRoadmap({ roadmap, years, layout = "vertical", position, ...actions }) {
+export default function YearRoadmap({ roadmap, years, position, ...actions }) {
   const isMobile = useIsMobile();
   const byYear = React.useMemo(() => nodesByYear(roadmap, years), [roadmap, years]);
   const shared = { roadmap, years, ...actions };
-  const rows = layout === "horizontal" || isMobile;
-  const scrollsSideways = isMobile && layout === "horizontal";
 
-  if (rows) {
-    const cardsLayout = scrollsSideways ? "flex items-start gap-10" : isMobile ? "grid gap-6 pr-8" : "grid gap-x-14 gap-y-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+  if (isMobile) {
     return (
-      <div className={scrollsSideways ? "overflow-x-auto pb-3 -mx-4 px-4" : ""}>
-        <div className={`relative pl-8 ${scrollsSideways ? "w-max min-w-full pr-6" : ""}`}>
+      <div>
+        <div className="relative pl-8">
           <div className="absolute left-3 top-2 bottom-2 border-l-[1.5px] border-dashed border-gold-deep/60" aria-hidden="true" />
           <div className="relative space-y-9">
             {position?.beforeStart && <RowMarker label={position.label} />}
@@ -55,13 +50,13 @@ export default function YearRoadmap({ roadmap, years, layout = "vertical", posit
                     <span className="px-3.5 py-1 rounded-full bg-foreground text-background text-[13px]">{YEAR_LABELS[y]} grade</span>
                     <span className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">{YEAR_NAMES[y]}</span>
                   </div>
-                  <div className={cardsLayout}>
+                  <div className="grid gap-6 pr-8">
                     {byYear[y].map((n) => (
-                      <div key={n.id} className={scrollsSideways ? "w-64 flex-none" : "min-w-0"}>
+                      <div key={n.id} className="min-w-0">
                         <ItemBlock node={n} year={y} {...shared} />
                       </div>
                     ))}
-                    <div className={scrollsSideways ? "w-52 flex-none" : "min-w-0 self-start"}>
+                    <div className="min-w-0 self-start">
                       <AddButton year={y} yearIndex={i} {...shared} />
                     </div>
                   </div>
@@ -157,9 +152,14 @@ function stageLabelFor(node) {
   return (STAGE_LABELS[node.stage] || node.stage || "EC").toUpperCase();
 }
 
+// An EC's own page: its details, what it takes to apply, Apply and Official site.
+export const ecPagePath = (node) => (node.kind !== "goal" && node.slug ? `/ecs/${encodeURIComponent(node.slug)}` : null);
+
 // One item: its card, any note about the student's limits, and its first steps.
+// An EC's card opens its page (founder, Nov 29, 2026) and its menu sits on its own ⋯
+// button. The goal's card, which has no page, opens its menu.
 function ItemBlock(props) {
-  const { node, year, roadmap, getFitNotes, onTick } = props;
+  const { node, year, roadmap, getFitNotes, onTick, onOpenPage } = props;
   const [open, setOpen] = React.useState(false);
   const status = roadmap.status?.[node.id];
   const steps = node.prerequisites || [];
@@ -168,45 +168,69 @@ function ItemBlock(props) {
   // A finished item can't go over a limit any more.
   const fitNotes = status === "done" ? [] : getFitNotes?.(node) || [];
   const isGoal = node.kind === "goal";
+  const page = ecPagePath(node);
+
+  const body = (
+    <>
+      <span className={`flex items-start justify-between gap-2 ${page ? "pr-8" : ""}`}>
+        <span className="flex items-center gap-2.5 min-w-0">
+          {!isGoal && <EcLogo logoUrl={node.logoUrl} name={node.organization || node.name} small />}
+          <span className="text-xs font-semibold tracking-[0.1em] text-gold-deep">{stageLabelFor(node)}</span>
+        </span>
+        <span className="flex items-center gap-1 text-muted-foreground">
+          {status === "done" && (
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
+              <Check size={12} /> Done
+            </span>
+          )}
+          {status === "started" && (
+            <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-gold-deep">
+              <CircleDot size={12} /> Started
+            </span>
+          )}
+          {!page && <MoreHorizontal size={16} className="opacity-60 group-hover:opacity-100" />}
+        </span>
+      </span>
+      <span className={`block font-display text-[22px] min-[1280px]:text-2xl leading-[1.2] mt-1 break-words ${status === "done" ? "line-through decoration-1" : ""} ${page ? "group-hover:underline decoration-1 underline-offset-4" : ""}`}>{node.name}</span>
+      {metaFor(node) && <span className="block text-[13px] text-muted-foreground mt-2">{metaFor(node)}</span>}
+      {steps.length > 0 && (
+        <span className="block text-[13px] text-muted-foreground mt-1">
+          {ticked.length} of {steps.length} first steps done
+        </span>
+      )}
+      {early && (
+        <span className="block mt-1.5 text-[11px] leading-snug text-muted-foreground">
+          Most students do this in 11th–12th. Great if you want to get ahead.
+        </span>
+      )}
+    </>
+  );
 
   return (
     <div data-block-id={node.id} className="relative z-[1] min-w-0">
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger asChild>
-          <button data-card-id={node.id} className={cardStyle(node, open, status === "done")}>
-            <span className="flex items-start justify-between gap-2">
-              <span className="flex items-center gap-2.5 min-w-0">
-                {!isGoal && <EcLogo logoUrl={node.logoUrl} name={node.organization || node.name} small />}
-                <span className="text-xs font-semibold tracking-[0.1em] text-gold-deep">{stageLabelFor(node)}</span>
-              </span>
-              <span className="flex items-center gap-1 text-muted-foreground">
-                {status === "done" && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700">
-                    <Check size={12} /> Done
-                  </span>
-                )}
-                {status === "started" && (
-                  <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-gold-deep">
-                    <CircleDot size={12} /> Started
-                  </span>
-                )}
-                <MoreHorizontal size={16} className="opacity-60 group-hover:opacity-100" />
-              </span>
-            </span>
-            <span className={`block font-display text-[22px] min-[1280px]:text-2xl leading-[1.2] mt-1 break-words ${status === "done" ? "line-through decoration-1" : ""}`}>{node.name}</span>
-            {metaFor(node) && <span className="block text-[13px] text-muted-foreground mt-2">{metaFor(node)}</span>}
-            {steps.length > 0 && (
-              <span className="block text-[13px] text-muted-foreground mt-1">
-                {ticked.length} of {steps.length} first steps done
-              </span>
-            )}
-            {early && (
-              <span className="block mt-1.5 text-[11px] leading-snug text-muted-foreground">
-                Most students do this in 11th–12th. Great if you want to get ahead.
-              </span>
-            )}
-          </button>
-        </PopoverTrigger>
+        {page ? (
+          <div className="relative">
+            <Link to={page} data-card-id={node.id} onClick={() => onOpenPage?.(node)} className={`block ${cardStyle(node, open, status === "done")}`}>
+              {body}
+            </Link>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                aria-label={`Actions for ${node.name}`}
+                className="absolute top-2 right-2 min-[1440px]:top-3 min-[1440px]:right-3 w-10 h-10 grid place-items-center rounded-xl text-muted-foreground transition-colors hover:bg-secondary/70 hover:text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <MoreHorizontal size={18} />
+              </button>
+            </PopoverTrigger>
+          </div>
+        ) : (
+          <PopoverTrigger asChild>
+            <button data-card-id={node.id} className={cardStyle(node, open, status === "done")}>
+              {body}
+            </button>
+          </PopoverTrigger>
+        )}
 
         {/* Beside the card, not inside it: the card is itself a button. */}
         {fitNotes.length > 0 && (
@@ -221,7 +245,7 @@ function ItemBlock(props) {
           </div>
         )}
 
-        <PopoverContent align="start" className="w-80 p-0 rounded-2xl overflow-hidden max-h-[70vh] overflow-y-auto">
+        <PopoverContent align={page ? "end" : "start"} className="w-80 p-0 rounded-2xl overflow-hidden max-h-[70vh] overflow-y-auto">
           {isGoal ? <GoalMenu {...props} close={() => setOpen(false)} /> : <ItemMenu {...props} open={open} close={() => setOpen(false)} />}
         </PopoverContent>
       </Popover>
@@ -280,7 +304,8 @@ function MoveTo({ node, year, years, onMove, close }) {
   );
 }
 
-function ItemMenu({ node, year, roadmap, years, open, close, getSimilar, onOpenDetails, onSwap, onMove, onStatus, onRemove, onRate }) {
+function ItemMenu({ node, year, roadmap, years, open, close, getSimilar, onOpenDetails, onOpenPage, onSwap, onMove, onStatus, onRemove, onRate }) {
+  const page = ecPagePath(node);
   const status = roadmap.status?.[node.id];
   const rating = roadmap.ratings?.[node.id];
   const similar = open ? getSimilar(node.id) : [];
@@ -344,14 +369,25 @@ function ItemMenu({ node, year, roadmap, years, open, close, getSimilar, onOpenD
       </div>
 
       <div className="p-1.5">
-        <MenuItem
-          icon={<Info size={14} />}
-          label="View details"
-          onClick={() => {
-            close();
-            onOpenDetails(node);
-          }}
-        />
+        {page ? (
+          <Link
+            to={page}
+            onClick={() => onOpenPage?.(node)}
+            className="w-full flex items-center gap-2.5 text-sm px-2.5 py-2 rounded-lg text-left transition-colors hover:bg-secondary/60"
+          >
+            <Info size={14} />
+            View details
+          </Link>
+        ) : (
+          <MenuItem
+            icon={<Info size={14} />}
+            label="View details"
+            onClick={() => {
+              close();
+              onOpenDetails(node);
+            }}
+          />
+        )}
         <StatusItems node={node} status={status} onStatus={onStatus} close={close} />
         <MenuItem
           icon={<Trash2 size={14} />}
