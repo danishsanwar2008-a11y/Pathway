@@ -1,0 +1,119 @@
+{
+  "rows": [
+    {
+      "slug": "harvard-model-united-nations",
+      "name": "Harvard Model United Nations (HMUN)",
+      "organization": "Harvard International Relations Council",
+      "description": "A four-day Model UN conference in downtown Boston run by Harvard undergraduates. Students represent countries in committees such as the General Assembly, ECOSOC and regional bodies, debating and negotiating solutions to world issues. Schools bring a delegation with an adult faculty advisor.",
+      "official_url": "https://www.harvardmun.org/",
+      "application_url": "https://harvardirc.knack.com/hmun-2027-delegation-portal#delegation-home-page/",
+      "source_urls": "https://www.harvardmun.org/; https://www.harvardmun.org/application-process; https://www.harvardmun.org/financial-aid",
+      "logo_source_url": "https://images.squarespace-cdn.com/content/v1/5c74d134da50d3186dc8d782/1588092066438-3KYWSXQ9COWTKYPW0HX3/logo.png?format=1500w",
+      "fields": "law_politics",
+      "subfields": "model_un; debate_speech",
+      "experience_types": "competition; club",
+      "skills": "Public speaking; Negotiation; Research; Diplomacy",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "minimum_age": "13",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Boston, Massachusetts (Sheraton and Marriott Copley Place hotels)",
+      "travel_required": "travel",
+      "cost_type": "moderate",
+      "cost_verified": "false",
+      "financial_aid": "true",
+      "season": "school_year",
+      "usual_deadline_month": "September",
+      "team_or_individual": "team",
+      "first_steps": "Ask your school Model UN advisor to register a delegation; Read the Guide to Delegate Preparation; Start researching the country and committee you are assigned",
+      "prerequisites": "Essay: Not listed on the official site; Delegation registered through the online portal; Faculty advisor aged 18 or older travels with the delegation; Registration fee per delegate and per delegation",
+      "how_to_start": "HMUN 2027 runs January 28-31, 2027 in Boston. Delegations of up to 20 register through the delegation portal; for the 2027 conference registration opened June 1, 2026 and the late deadline was November 1, 2026. Delegate fees ranged from $115 to $210 depending on the registration date, and a need-based financial aid application was due November 1, 2026.",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "north-american-invitational-model-united-nations",
+      "name": "North American Invitational Model United Nations (NAIMUN)",
+      "organization": "Georgetown International Relations Association (Georgetown University)",
+      "description": "A four-day Model UN conference in Washington, D.C. staffed by Georgetown students, with over 3,300 participants. Delegates take on roles in committees ranging from General Assemblies to fast-moving crisis simulations. Schools or independent delegations register together with an advisor.",
+      "official_url": "https://naimun.modelun.org/overview",
+      "application_url": "https://naimunregistration.org",
+      "source_urls": "https://naimun.modelun.org/overview; https://naimun.modelun.org/registration-assignments; https://naimun.modelun.org/naimunaid",
+      "logo_source_url": "https://images.squarespace-cdn.com/content/v1/5ada446c70e80229f1aec2d9/283bd4e8-d5a0-4d5f-9853-5c7136223bab/WhiteLogoLXIV.PNG?format=1500w",
+      "fields": "law_politics",
+      "subfields": "model_un; debate_speech",
+      "experience_types": "competition; club",
+      "skills": "Public speaking; Negotiation; Research; Diplomacy",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "minimum_age": "13",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Washington Hilton, Washington, D.C.",
+      "travel_required": "travel",
+      "cost": "115",
+      "cost_type": "moderate",
+      "cost_verified": "true",
+      "financial_aid": "true",
+      "season": "school_year",
+      "deadline": "2027-01-04",
+      "team_or_individual": "team",
+      "first_steps": "Ask your school Model UN advisor to register a delegation; Create or join a delegation on the NAIMUN registration system; Submit committee preferences once all delegates have joined",
+      "prerequisites": "Essay: Not listed on the official site; Delegation registered through the NAIMUN registration system; Advisor required (one per up to 25 delegates); Fees paid before committee assignments; Must be a high school student aged 13 to 19",
+      "how_to_start": "NAIMUN LXIV runs February 11-14, 2027. Spots are first-come, first-served and may be waitlisted. The delegate fee is $115 in the late period (which closes January 4, 2027), plus advisor and delegation fees; a $185 delegation fee applies in the late period. NAIMUNAid financial aid applications for this year were due in September and October 2026.",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "model-united-nations-of-the-university-of-chicago",
+      "name": "Model United Nations of the University of Chicago (MUNUC)",
+      "organization": "University of Chicago (student-run)",
+      "description": "A four-day Model UN conference for high school students from around the world, run by University of Chicago undergraduates in Chicago. Delegates represent countries or characters in committees and work through contemporary world issues. Schools register a delegation.",
+      "official_url": "https://munuc.org/",
+      "application_url": "https://munuc.org/conference/",
+      "source_urls": "https://munuc.org/; https://munuc.org/conference/; https://munuc.org/join-munuc/",
+      "fields": "law_politics",
+      "subfields": "model_un; debate_speech",
+      "experience_types": "competition; club",
+      "skills": "Public speaking; Negotiation; Research; Diplomacy",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Hilton Chicago, Chicago, Illinois",
+      "travel_required": "travel",
+      "cost_type": "moderate",
+      "cost_verified": "false",
+      "financial_aid": "true",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "first_steps": "Ask your school Model UN advisor about registering a delegation; Review the preparation resources on the MUNUC site; Look at the committee list for the conference",
+      "prerequisites": "Essay: Not verified (official pages could not be loaded fully); School registration; Delegate fees paid by the posted dates",
+      "how_to_start": "MUNUC 39 is listed for February 18-21, 2027 in Chicago. Schools register first-come, first-served, with fees of $150-200 per school and $85-110 per delegate depending on the payment date. Financial aid can take the form of fee waivers, hotel vouchers or travel help.",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "skip": [
+    {
+      "name": "Youth Assembly at the United Nations (Friendship Ambassadors Foundation)",
+      "reason": "Official site (youthassembly.org, now run by AFS Intercultural Programs) says delegates are ages 18 to 35, so it is not open to high school students."
+    },
+    {
+      "name": "UNA-USA Global Engagement Summit",
+      "reason": "No official page shows a current or announced next edition (only 2018-2024 pages found), and the 2024 edition required UNA-USA membership and targeted college students and adults; unausa.org blocked fetching."
+    }
+  ],
+  "review": [
+    {
+      "slug": "harvard-model-united-nations",
+      "reason": "Registration for the 2027 conference had closed (late deadline Nov 1, 2026), so no deadline set; deadlines and fees are for the 2027 cycle and should be roughly repeated yearly (usual_deadline_month September is the priority deadline). Delegate price varies by date ($115-$210), so cost left blank. Delegations apply via a school; individuals apparently cannot register alone."
+    },
+    {
+      "slug": "north-american-invitational-model-united-nations",
+      "reason": "Cost 115 is the per-delegate fee in all current periods; advisor and delegation fees are extra, and online payments add a 3.5% charge. Deadline 2027-01-04 is the end of late registration, though capacity may fill earlier (waitlist). Sources say Georgetown student-run; organizer is GIRA."
+    },
+    {
+      "slug": "model-united-nations-of-the-university-of-chicago",
+      "reason": "munuc.org returned HTTP 500 on every fetch, so details (dates Feb 18-21, 2027, Hilton Chicago, fees, aid types) come from search-result excerpts of the official site, not a full read. No logo URL, no minimum grade or age, and the essay line is unverified. Please check munuc.org/conference before importing, and add a logo by hand."
+    }
+  ]
+}

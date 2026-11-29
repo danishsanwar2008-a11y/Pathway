@@ -1,0 +1,490 @@
+[
+ {
+  "slug": "drive-chip-and-putt",
+  "reason": "Ages 7-15; only the 14-15 division overlaps high school (freshmen/some sophomores), so it is mostly younger kids. Residency/citizenship rules not stated; none flagged. Season set to year_round since qualifying spans May-Oct and finals are in April."
+ },
+ {
+  "slug": "usta-junior-team-tennis",
+  "reason": "Thin row: cost, season, hours and registration were not on the pages that loaded, so they are left out. The sub-page and FAQ URLs returned 404. Founder may want to confirm via section pages or drop."
+ },
+ {
+  "slug": "us-squash-junior-championships",
+  "reason": "Official pages list dates (Mar 12-14, 2027) and registration link only. Age divisions, grade range, location, entry fee and qualification were not stated, so left out; confirm it is open to high schoolers (junior divisions up to U19 mentioned only for Gold draw sizes). Page says a citizenship requirement is being added for End-of-Season Nationals but gives no details, so the us_citizen_or_pr flag may be wrong or too broad; consider removing. No logo URL found (header uses a white US Squash logo, image URL not exposed). The Club Locker link listed for both Championships and Divisionals; verify it is the right one. Possible duplicate with other US Squash/US Junior Open entries in Pathway."
+ },
+ {
+  "slug": "us-soccer-referee-certification",
+  "reason": "Official U.S. Soccer pages did not state a minimum age or fee (state associations say 13, not verified). Green Badge for under 18 is stated. The brief's 'Grassroots' license name did not appear on the current pathway page, which lists 'Referee' as entry level; the pathway page also read thinly. Eligibility and cost left out."
+ },
+ {
+  "slug": "national-ski-patrol-young-adult-patroller",
+  "reason": "The $102.90 fee and ages 15-17 came from a search snippet of nsp.org's member types page, which later fetched as 404; Eastern Division page says 'above the age of 15' with no cost. Financial aid set true only from the Eastern Division mention of scholarships for college and young adult events, which may not cover membership fees; consider removing it. Fee and ages may vary by division."
+ },
+ {
+  "slug": "students-run-la",
+  "reason": "Open to middle and high school students at participating LA-area school sites only; marathon date not on the page. No stated hours so none given."
+ },
+ {
+  "slug": "nyu-career-edge-inside-the-world-cup",
+  "reason": "Course is a one-week session; 2026 applications closed and 2027 dates and deadline not yet announced. Please decide whether to keep it. Eligibility is completed grades 9-11, so I set minimum_grade 10 and maximum_grade 12 as rising grades; double-check. No logo URL verified."
+ },
+ {
+  "slug": "nfl-big-data-bowl",
+  "reason": "Official NFL page lets anyone not affiliated with a college enter the Open Track but does not mention high school students or an age minimum; Kaggle rules (not read) may set an age limit. No logo URL verified, and no exact deadline (page says check Kaggle)."
+ },
+ {
+  "slug": "harvard-model-united-nations",
+  "reason": "Registration for the 2027 conference had closed (late deadline Nov 1, 2026), so no deadline set; deadlines and fees are for the 2027 cycle and should be roughly repeated yearly (usual_deadline_month September is the priority deadline). Delegate price varies by date ($115-$210), so cost left blank. Delegations apply via a school; individuals apparently cannot register alone."
+ },
+ {
+  "slug": "north-american-invitational-model-united-nations",
+  "reason": "Cost 115 is the per-delegate fee in all current periods; advisor and delegation fees are extra, and online payments add a 3.5% charge. Deadline 2027-01-04 is the end of late registration, though capacity may fill earlier (waitlist). Sources say Georgetown student-run; organizer is GIRA."
+ },
+ {
+  "slug": "model-united-nations-of-the-university-of-chicago",
+  "reason": "munuc.org returned HTTP 500 on every fetch, so details (dates Feb 18-21, 2027, Hilton Chicago, fees, aid types) come from search-result excerpts of the official site, not a full read. No logo URL, no minimum grade or age, and the essay line is unverified. Please check munuc.org/conference before importing, and add a logo by hand."
+ },
+ {
+  "slug": "model-arab-league-high-school",
+  "reason": "The $25 per-delegate high school fee comes from the how-to-join page, which mentions fees starting January 2015, so it may be out of date; cost_verified is left out. No grade range is stated. Dates are from the conference list; deadlines and exact fees are on pages not read."
+ },
+ {
+  "slug": "ymca-youth-and-government",
+  "reason": "Program is run state by state; grades, costs and dates differ and none are stated on the national pages (it says middle and high school). Retry later with a specific state if the founder wants state-level rows."
+ },
+ {
+  "slug": "ignite-national-high-school-chapters",
+  "reason": "Page says IGNITE is for women and nonbinary people but does not state a membership limit, so no eligibility flag set. Cost not stated. Chapter is school-started, not an individual application."
+ },
+ {
+  "slug": "civics-unplugged-civic-innovators-fellowship",
+  "reason": "Official URL redirected from civicsunplugged.org to cusociety.com. Cost, hours and essay not stated on the page (a third-party listing says free, not used). Deadline Sept 4 was this year's and has passed, so no deadline set."
+ },
+ {
+  "slug": "urban-debate-league-network-naudl",
+  "reason": "Mostly a league network serving schools in 21 cities; a student cannot sign up directly and costs are not stated. No whole-program eligibility stated. Consider whether it fits Pathway as an EC."
+ },
+ {
+  "slug": "nslc-law-and-advocacy",
+  "reason": "Cost is the lowest listed price ($3,845 Georgetown commuter); the range is up to $4,595. No application deadline stated. Logo is the site's apple-touch-icon (no dedicated logo found). The page mentions 'multiple locations' but dates only for Georgetown and UCLA. Check whether NSLC Law & Advocacy is already in Pathway."
+ },
+ {
+  "slug": "national-association-of-youth-courts-teen-court-volunteer",
+  "reason": "NAYC is an association, not a program; participation depends on a local court, so ages, costs and requirements vary and are left out. Founder should decide whether this fits as an EC. Logo is NAYC's association logo."
+ },
+ {
+  "slug": "international-public-policy-forum",
+  "reason": "The 2026-27 qualifying essay deadline (Oct 13) has passed, so students cannot enter this cycle; no 2027-28 dates announced. Cost is not stated on the pages read (omitted). Grades are not stated beyond 'high school'. Rules page not read."
+ },
+ {
+  "slug": "toastmasters-youth-leadership-program",
+  "reason": "Run only by local clubs, so it may not be available near a student; cost is not stated on the page. No logo was visible, and the logo path comes from the page's own header reference."
+ },
+ {
+  "slug": "ted-ed-student-talks",
+  "reason": "An adult facilitator applies, not the student; ages 6-18. No logo found on the fetched page, so logo_source_url is left out. Group-based with no fixed program dates."
+ },
+ {
+  "slug": "jea-nspa-national-high-school-journalism-convention",
+  "reason": "Twice-yearly event in different cities. Spring 2027 (Los Angeles, April 15-17) is confirmed by date but cost and registration were not posted, so no cost or deadline is recorded. Fall 2026 already ended. journalismconvention.org was named on a JEA page but not itself fetched (spring.journalismconvention.org returned 403). Students usually attend through a school adviser."
+ },
+ {
+  "slug": "new-york-film-academy-teen-filmmaking-camps",
+  "reason": "Many programs with prices from $325 to $7,325 (2027 early-bird and list prices); no single cost recorded. The page mentions no financial aid for youth programs, so it is left blank. Level II is only for returning students. Ages 14-17 come from one page; the application link is the same teen film page's form link, not separately fetched."
+ },
+ {
+  "slug": "medill-northwestern-journalism-institute",
+  "reason": "The official URL is the 2026 site path but the page showed the 2027 session. Rising seniors set as grade 11. Confirm the URL stays current."
+ },
+ {
+  "slug": "wnyc-radio-rookies",
+  "reason": "Application link on the page is for a roundtable conversation, so no application_url set. Stipend amount, schedule and deadline not listed. Limited to NYC public/charter students (state NY). Search results mentioned a Fall 2026 internship but the fetched page did not."
+ },
+ {
+  "slug": "cspa-summer-journalism-workshop",
+  "reason": "replacement for Dow Jones News Fund high school journalism workshops. Cost shown is the cheapest 2026 option (virtual week); residential is $3,000; 2027 fees may change. Apply link is Columbia's general Pre-College application and the page doesn't say it covers this workshop. Deadline not listed."
+ },
+ {
+  "slug": "mizzou-high-school-journalism-workshop",
+  "reason": "replacement for NATAS Student Production Awards. Official pages do not state grades, cost or deadline, so those are left out; applications open Dec 15, 2026. No logo found on pages read."
+ },
+ {
+  "slug": "modeling-the-future-challenge",
+  "reason": "Registration for 2026-27 closed Nov 8, 2026, so no deadline is set and students can only join the next season. Grades are not stated on the page (only 'junior or senior level math classes'), so no grade range. Stage SELECTIVE is my judgment because teams must qualify."
+ },
+ {
+  "slug": "girls-with-impact-innovation-academy",
+  "reason": "Open to young women and gender-expansive youth ages 14-24; I did not set eligibility 'girls' since it is not strictly girls-only. Cost is a sliding scale up to $995 (page says valued at $2,000). Logo file is white on transparent: needs a dark background. Name taken from the register page; the site also mentions a separate Career Accelerator (18+), not included. No dates for the next cohort were listed."
+ },
+ {
+  "slug": "spj-jea-high-school-essay-contest",
+  "reason": "2027 topic is not out until December 2026; deadline Feb 21, 2027 and $10 fee are from the official 2027 page. Logo is the JEA logo (co-organizer); SPJ's own logo was not checked."
+ },
+ {
+  "slug": "stevens-high-school-entrepreneurship-and-ai-video-pitch-competition",
+  "reason": "replacement for Bank of America Student Leaders. Page has no logo, so logo_source_url is Stevens' apple-touch-icon; founder may want a better one. Stage EXPLORE is my judgment."
+ },
+ {
+  "slug": "wharton-essentials-of-entrepreneurship",
+  "reason": "replacement for NFTE Startup Summer. Tuition not stated on the program page (Cost & Aid page 404'd), so cost is left out and not assumed. Essay line unverified. Wharton Global Youth also runs other programs; check this one is not a duplicate of an existing Wharton row (live list has LBW, Moneyball, Data Science, Sports Business, Investment Competition, but not this one)."
+ },
+ {
+  "slug": "educators-rising",
+  "reason": "Membership price not stated on the pages read, so cost left unverified; minimum age 13 stated, grade levels not stated. Hybrid because chapters are in person but resources and community are online. Stage and fields are judgment calls."
+ },
+ {
+  "slug": "berkeley-business-academy-for-youth-summer-entrepreneurship-residency",
+  "reason": "Cost is the in-state tuition ($7,750); out-of-state is $8,250. Eligibility by grade or age and financial aid not stated on the pages read. The summer 2027 application window closed November 29, 2026, so it is nearly closed; deadline left blank. Other B-BAY programs exist (AI for Entrepreneurs, Founder Bootcamp, Startup Launchpad) and were not researched in depth. Selective stage is from essay, video and recommendation review, not a stated acceptance rate."
+ },
+ {
+  "slug": "sage-usa-competition-and-world-cup",
+  "reason": "Official pages did not state age limits, team size or fees, and the 2026 cycle is over with no 2027 dates posted. Registration is through the contact form. Founder should confirm this should be listed. Cost left out."
+ },
+ {
+  "slug": "university-of-arizona-summer-entrepreneurship-academy",
+  "reason": "Replacement for FEE summer seminars. Page says current 9th-12th grade Arizona high school students, so state set to AZ (local-only); confirm that is a hard limit. Application deadline not listed; no acceptance rate stated."
+ },
+ {
+  "slug": "uw-foster-entrepreneurship-essentials",
+  "reason": "Replacement for Michigan Ross Summer Business Academy. Page is titled Entrepreneurship Essentials at a URL named business-startup-bootcamp. Application goes through partner site Summer Springboard, whose page was not fetched. Cost shown is the commuter price; residential is $4,498. No financial aid mentioned."
+ },
+ {
+  "slug": "naqt-high-school-national-championship-tournament",
+  "reason": "Original assignment. Cost $990 is per TEAM, not per student. Player grade limits are in NAQT's separate High School Eligibility Rules page, which was not read, so no grades are set. Pages were readable only with a browser user agent."
+ },
+ {
+  "slug": "genius-olympiad",
+  "reason": "Original assignment. Grades 8-12 and fees ($75 application, $695 per finalist participant) come from the home page; the About page lists no ages. The cost field holds only the application fee. The site also lists an older $20 fee in an archived section, ignored as outdated."
+ },
+ {
+  "slug": "yfu-usa-high-school-study-abroad",
+  "reason": "Replacement for AFS Intercultural Programs (AFS-USA). Price varies by country so no single cost is set. The citizenship limit has one stated exception (Mazda Canada Scholarship); treated as whole-program. Separate from the CBYX program already live, though YFU also runs that."
+ },
+ {
+  "slug": "naacp-act-so",
+  "reason": "Replacement for Genesys Works. Official FAQ says 'U.S. citizens'; mapped to us_citizen_or_pr, so permanent residents may not actually qualify. Founder to confirm or drop the flag. No fee stated. Not every state has an active local unit."
+ },
+ {
+  "slug": "hispanic-heritage-foundation-youth-awards",
+  "reason": "Replacement for NFIB Young Entrepreneur Awards. Seniors only (cycle-specific), and the 2026-27 application closed Nov 1, 2026 with the next cycle not announced; founder may prefer to hold it. Free status is based on the site's statement that its programs and events are always free to attend; no application fee was listed. No apply link was visible, so none is set."
+ },
+ {
+  "slug": "naqt-high-school-national-championship-tournament",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "yfu-usa-high-school-study-abroad",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "naacp-act-so",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "hispanic-heritage-foundation-youth-awards",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "outward-bound-high-school-courses",
+  "reason": "Name changed from 'Outward Bound teen courses' to match their High School courses. $6,060 is the lowest listed price for one Colorado course (others up to $7,230); price varies by school and course. application_url is built from the course page I read, check it. Ages 14-18 were stated on the Colorado page only."
+ },
+ {
+  "slug": "nols-teen-expeditions",
+  "reason": "Official pages disagree on course length (14-28 vs 14-30 days); no single price given, only the $3,000-$6,000 range from NOLS's own guide page, so cost left blank."
+ },
+ {
+  "slug": "national-youth-leadership-forum-nylf",
+  "reason": "Envision runs several tracks (national security, medicine, engineering, business); I read only National Security and Medicine pages. $3,795 is the lowest listed commuter price. Grades 9-12 are from the Medicine page. Official pages mention mailed invitations, but it is not stated whether an invitation is required; enrollment link is on the Medicine page. 2025 dates were listed there, so no current deadline given."
+ },
+ {
+  "slug": "yfu-usa-high-school-study-abroad",
+  "reason": "Replacement for Rotary Youth Exchange. Tuition varies by country (not stated), so no cost. Citizenship/permanent residency requirement treated as whole-program eligibility. Essay requirement not mentioned on the page."
+ },
+ {
+  "slug": "amc-teen-wilderness-adventures",
+  "reason": "Replacement for Student Conservation Association high school crews. Main teen page is thin: no price, financial aid or registration steps, and ages 13-16 so partly middle school. Longer trips for ages 15-18 exist on other AMC listings I did not read as official pages. Consider dropping if too thin."
+ },
+ {
+  "slug": "national-geography-bee-high-school",
+  "reason": "This is the renamed International Geography Bee: IAC's site says it was called that in the US before 2023-24, and the old name is still used in Europe. The old iacompetitions page is stale. The $20 qualifying exam also counts toward the US Geography Championships row."
+ },
+ {
+  "slug": "us-geography-championships-varsity",
+  "reason": "Requested as US Geography Olympiad; it is now the US Geography Championships. Shares the qualifying exam and Nationals weekend with the National Geography Bee row, but they are separate events (founder may want to merge or keep both). Varsity includes most 10th graders; Junior Varsity is younger."
+ },
+ {
+  "slug": "global-seal-of-biliteracy",
+  "reason": "A credential rather than a program; cost depends on the testing partner so cost is left unset. Site gives both 125+ and 170+ language counts, so no count used."
+ },
+ {
+  "slug": "academic-worldquest",
+  "reason": "Page does not list fees, team size or grade range beyond high school; only the first 100,000 characters of a 208,000-character page were read. Participation depends on the local council in the student's area."
+ },
+ {
+  "slug": "ladder-internships",
+  "reason": "Pricing and rules come from the FAQ page ($3,190, two payments; grade 8 and above; 5-10 hrs/week; 25% acceptance). Older Ladder pages still show $2,490, so confirm the current price. FAQ says 'Grade 8 and above', so minimum_grade is 8. Tuition-based, not paid. Application link is the bit.ly link used on the site."
+ },
+ {
+  "slug": "field-museum-digital-learning-internship",
+  "reason": "replacement for Hutton Junior Fisheries Biology Program. Applications for 2026 closed, no 2027 dates yet; eligibility is only 'high school students from Chicagoland' (no grades given). Pay $17.25/hr; cost not stated so left blank. Local-only (IL)."
+ },
+ {
+  "slug": "exploratorium-high-school-explainer-program",
+  "reason": "replacement for Google Code Next. Pay rate and weekly hours are not on the program page, so left out. Ages 15-18 first-time / up to 20 returning come from the program page; the explainers overview page says ages 15-21 and a separate PACE track exists for 17-21. Logo is the white-on-black og:image from the site (no plain logo file found), so it may need a dark background. Local-only (CA)."
+ },
+ {
+  "slug": "chicago-green-ambassadors-program",
+  "reason": "replacement for Metropolitan Museum of Art high school internships. Page calls it a paid internship but gives no pay, hours, dates, or application link; ages 15-22 (so also open to college-age). Residents of the listed South Side neighborhoods only; I treated that as local (IL), not as an eligibility flag. Founder may prefer to drop it for thin facts."
+ },
+ {
+  "slug": "ornl-next-generation-stem-internship-program",
+  "reason": "replacement for AEOP High School Apprenticeship Program (duplicate). Facts come from the ORAU Zintellect posting for Summer 2026 (the closest official page readable; ornl.gov blocked the fetch), which is now closed (deadline Feb 26, 2026); the 2027 cycle is not announced, so no deadline is set. Open only to residents of 8 East Tennessee counties, so it is local-only (TN); citizenship limit is whole-program. No logo included because ornl.gov blocked reading. minimum_grade 10 is derived from 'rising junior'."
+ },
+ {
+  "slug": "field-museum-digital-learning-internship",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "ladder-internships",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "exploratorium-high-school-explainer-program",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "chicago-green-ambassadors-program",
+  "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+ },
+ {
+  "slug": "jhu-apl-aspire-high-school-internship",
+  "reason": "Citizenship: the FAQ says US citizenship is required and green card holders are NOT eligible, which is stricter than the us_citizen_or_pr value, so I left eligibility blank; the founder may want a US-citizens-only limit. Age/grade not on the FAQ; grades 11-12 come from the program page. Pages marked the application closed with no next opening date. No logo URL verified. Local-only to MD."
+ },
+ {
+  "slug": "microsoft-discovery-program",
+  "reason": "Only for graduating seniors (rising college freshmen), at Redmond WA or Atlanta GA, so not a general high school internship; official pages show no pay, dates or application window (pay appeared only in search snippets, left out). Not set as state-limited since it has two locations. No logo verified. Founder may prefer to drop it."
+ },
+ {
+  "slug": "los-alamos-national-laboratory-high-school-internship",
+  "reason": "replacement for Jackson Laboratory SSP. New Mexico high schools only (state NM). Pay not stated on the page. Citizenship not stated. Hours: school-year 10-20, summer up to 40. Deadline month is for summer hiring. No logo URL verified."
+ },
+ {
+  "slug": "pnnl-high-school-internships",
+  "reason": "replacement for Princeton Laboratory Learning Program. Page does not state grade, location, pay or citizenship; the age-18 limit applies to working in lab spaces and some field work only, so younger students may be restricted to non-lab roles. Site location not named. Weekly max 20 is 4 hours x 5 days in the school year. No logo URL verified."
+ },
+ {
+  "slug": "hearst-high-school-media-internship-at-paley",
+  "reason": "replacement for Smithsonian YES!. Dates and the March 30 deadline on the page are 2026 (past), so no deadline field; next cycle not announced. Students from other states may apply but need NY working papers and be in NYC for 5 weeks, so I set state NY; the founder may prefer to leave it out. No selectivity stated on the page. No logo URL verified."
+ },
+ {
+  "slug": "monterey-bay-aquarium-teen-conservation-leaders",
+  "reason": "Page shows the 2026 cycle (closed); no 2027 dates, so no deadline. No residency rule, cost or stipend stated; state left out."
+ },
+ {
+  "slug": "nist-summer-high-school-intern-program",
+  "reason": "Main page says seven weeks, application page says eight weeks. US citizens only (not green card holders), tagged us_citizen_or_pr as the nearest value. The 50-miles-of-campus residence rule makes it local to Gaithersburg or Boulder only, so travel is 'nearby'. Page says unpaid, so stipend false."
+ },
+ {
+  "slug": "apprentice-writer",
+  "reason": "Site says 'high school writing'; no grade, age, fee or deadline stated on pages read. Logo is a header banner image (no logo found). Run by Susquehanna University per site link to its Writers Institute."
+ },
+ {
+  "slug": "sandia-national-laboratories-high-school-internships",
+  "reason": "replacement for Rattle Young Poets Anthology. Page is general for all students; high school specifics are age 16+, full-time HS, GPA 3.0. Year-round internships are for local school students; no deadline listed; pay rates are in a separate document. Logo is the white-on-dark header logo."
+ },
+ {
+  "slug": "one-teen-story",
+  "reason": "replacement for Canvas Literary Journal. Deadline December 1, 2026 is only 4 days away. Ages 13-19, so some entrants are not high schoolers."
+ },
+ {
+  "slug": "blue-marble-review",
+  "reason": "replacement for Journal of Student Research, High School Edition. Accepts ages 13-22, so it is not high-school-only. Masthead not read. No logo URL found on fetched pages (only the Volume Two book cover). No price stated for submitting, so cost left blank (the page only lists payments to writers). Submissions reopen December 1 (no year stated), so no deadline set; the December usual month is left out of the row."
+ },
+ {
+  "slug": "ember-a-journal-of-luminous-things",
+  "reason": "Logo is the site header image since no logo file was labeled. deadline 2027-03-31 is the close of the next window (opens 2027-03-01). selectivity very_selective is based on the site saying about 3% are accepted. Site says ages 10 to adult; minimum_age 10 set. No submission fee is mentioned on the official pages, so cost is left blank (not assumed free)."
+ },
+ {
+  "slug": "young-scientist-journal-vanderbilt",
+  "reason": "This is the Vanderbilt journal, not the UK Young Scientists Journal, which was not researched; confirm which was meant. Window conflict: the start page says Nov 1 to Dec 9, 2026 while Step 1 says Nov 1 to Dec 1. Used Dec 9. Needs research done in a university lab; stage SELECTIVE is my reading. No logo URL found. No cost mentioned."
+ },
+ {
+  "slug": "columbia-junior-science-journal",
+  "reason": "Official domain is cjsj.org (cjsjournal.org is an older domain). The 2026-27 deadline (Sept 30, 2026) has passed, so no deadline is set; usual_deadline_month September is based on this one cycle. No cost stated on pages read. No logo URL found. Organization wording is mine."
+ },
+ {
+  "slug": "young-writers-project",
+  "reason": "Ages 13-19 stated on site. A search result mentioned a 'sunset' VTDigger piece, but it was a poem; the org appears active (2026-27 pages, issues through November 2026). No logo URL found; only a bird-and-asterisk image appeared. cost 0 comes from the site calling itself free."
+ },
+ {
+  "slug": "blue-marble-review",
+  "reason": "Ages 13-22 (includes college-age). Submissions page said closed until December 1 (rolling otherwise). No fee stated, so cost left out (not assumed free). No logo found in fetched content; needs a manual logo."
+ },
+ {
+  "slug": "hanging-loose-high-school-writers",
+  "reason": "Grades 9-12 inferred from 'high school age'. No submission fee listed but free not stated, so cost left out. Payment terms are the magazine's general ones."
+ },
+ {
+  "slug": "one-teen-story",
+  "reason": "replacement for The Daphne Review. Ages 13-19 as of Dec 1, 2026; deadline 2026-12-01 is days away. Logo is the parent One Story logo, not teen-specific."
+ },
+ {
+  "slug": "narrative-high-school-writing-contest",
+  "reason": "replacement for Sine Theta Magazine. Fetched the 10th and 11th edition pages; next (2026-27) opens January 2027 so no deadline set. Entry fee not stated on the 11th page (10th said free), cost left out. Prize amounts are from the last edition. No logo found; needs manual logo. The main contest page returned 403."
+ },
+ {
+  "slug": "climate-cardinals",
+  "reason": "Official pages did not give an age range, cost or time commitment for volunteers (only Fellowship ages 16-22), so cost is left out. Founded by high school students but confirm minimum age."
+ },
+ {
+  "slug": "zooniverse",
+  "reason": "No age rule, cost or account requirement found on fetched pages, so none recorded. Logo is the site favicon (no direct logo image found); founder may want a better one. Overlaps with SciStarter (citizen science)."
+ },
+ {
+  "slug": "scistarter",
+  "reason": "replacement for IJHSR. Age and cost not stated on fetched pages. It is a project directory, not a single volunteering program."
+ },
+ {
+  "slug": "lead4change-small-grants-program",
+  "reason": "The official site now calls the grant contest the Small Grants Program; I did not find the word Challenge. Teams need a registered adult adviser to submit. Window is Oct 1 to July 1 with no single deadline, so no deadline field. No logo found on the pages, so no logo URL."
+ },
+ {
+  "slug": "engin-virtual-conversation-partner",
+  "reason": "replacement for Smithsonian Digital Volunteers Transcription Center. Logo URL is the ENGin seal image the page showed, not verified as the main logo. Free to volunteer is not stated (only optional $29 hours-verification fees), so cost left out. Min age 13 stated, so grade 8 students may qualify."
+ },
+ {
+  "slug": "lions-heart-teen-volunteers",
+  "reason": "replacement for Prudential Emerging Visionaries. Dues conflict on the site ($189 first year / $120 renewal vs $179 / $110), so no cost number and cost_verified false. Logo URL not obtained. Groups are local (20-30 minute drive); individual membership is also available."
+ },
+ {
+  "slug": "operation-gratitude-virtual-fob",
+  "reason": "replacement for Ronald McDonald House teen volunteers. No age limit stated on the official pages (welcomes individuals, families, school groups), so no minimum age. No logo URL found."
+ },
+ {
+  "slug": "soldiers-angels-virtual-youth-volunteers",
+  "reason": "replacement for YSA Global Youth Service Day. Minors need a parent or guardian to sign up as a Team Angel; no ages or cost stated. This is one page of youth activities rather than a formal program, so the founder may prefer to drop it. No logo URL found."
+ },
+ {
+  "slug": "globe-program",
+  "reason": "Pages do not state ages or grades; says open to anyone in a GLOBE country. Cost 0 comes from the 'free account' wording on the join page."
+ },
+ {
+  "slug": "city-nature-challenge",
+  "reason": "Participation depends on whether the student's city enrolls (list due early 2027); age and cost not stated on the pages read. No deadline field set."
+ },
+ {
+  "slug": "nestwatch",
+  "reason": "replacement for Paper Airplanes. Cost not stated (donation link only), so cost left out. Season left out; no season on the page. Children should be with an adult per the site."
+ },
+ {
+  "slug": "audubon-christmas-bird-count",
+  "reason": "replacement for Big Brothers Big Sisters High School Bigs. Cost not stated. No logo URL appeared in the fetched text, so logo_source_url is a guess-free blank: needs a manual logo. Count day varies by circle."
+ },
+ {
+  "slug": "natures-notebook",
+  "reason": "replacement for Paper Airplanes/BBBS (volunteering, national). Age and cost not stated on the pages read. Logo path was reported relative to usanpn.org."
+ },
+ {
+  "slug": "barkley-forum-for-high-schools",
+  "reason": "Tournament is school-registered; fees, deadline and who may enter are not stated on the page (membership schools get max entries). Logo is the Emory Campus Life logo because no Barkley-specific logo was found. Stage and selectivity: site says hundreds more applicants than space but no number, so selectivity left out. Founder may prefer to skip as it is a school-entered tournament."
+ },
+ {
+  "slug": "young-investors-society",
+  "reason": "Grade levels not stated beyond high school; cost free per About page; cost_type free. Money Skillz Bootcamp is for grades 7-9 but is not the main program. Global Youth Investment Summit is in NYC May 25-26 per calendar text. Application_url is the student registration page."
+ },
+ {
+  "slug": "emory-national-debate-institute",
+  "reason": "replacement for Stanford Invitational. Page does not state grades or financial aid; listed June 1-12, 2027."
+ },
+ {
+  "slug": "utnif-debate-camps",
+  "reason": "replacement for Glenbrooks Speech and Debate Tournament. Page does not state the year (dates June 28 to July 4/11 match 2027 weekdays); grades not stated; eligibility is for students who already compete. Public Forum was not shown on the fetched page though the URL says public-forum; I described only Congressional, Policy and World Schools. Logo URL was built from the relative path on the page."
+ },
+ {
+  "slug": "institute-for-speech-and-debate",
+  "reason": "replacement for Cal Invitational. Cost listed is the lowest option (one-week commuter); range up to $3,999. Page lists tuition for middle and high school; minimum grade not stated. Financial aid exists but is limited and first-come."
+ },
+ {
+  "slug": "build-org-entrepreneurship-program",
+  "reason": "Students can only join through a school or program that licenses BUILD (schools pay launch and annual fees, not students); no student cost stated, so cost left out. Course unit counts are inconsistent on the page. Mostly useful if the student's school adopts it."
+ },
+ {
+  "slug": "notre-dame-leadership-seminars",
+  "reason": "Only open to rising seniors (current juniors). Deadline 2027-01-20 for Summer 2027. Notre Dame pays tuition, housing and meals for admitted students; only the $75 application fee is stated on a fetched official page. Financial aid not verified. Essays not mentioned on the application page."
+ },
+ {
+  "slug": "erikas-lighthouse-empowerment-clubs",
+  "reason": "Requires a school staff advisor to register; student-led after that. Program covers elementary through high school; the high school plan is the relevant one."
+ },
+ {
+  "slug": "usa-triathlon-high-school-program",
+  "reason": "Replacement for KUOW RadioActive Youth Media. Race entry fees are not stated, so cost is left out. The High School Series page lists ages 14-18; the 2026 schedule shown is Washington only, so availability varies by state."
+ },
+ {
+  "slug": "usyvl-high-school-volunteer-coaches",
+  "reason": "Replacement for Miracle League buddy volunteers. Page does not state locations (office in Torrance, CA, 'nationwide'), age minimum, cost or season; the linked sign-up pages returned 404, so no application_url. Check which states have active leagues."
+ },
+ {
+  "slug": "achilles-kids",
+  "reason": "Program is for youth with disabilities (ages 3-21) but this is not one of the listed eligibility flags, so none was set. The school program Run To Learn is discontinued per the founder-visible site. Cost, schedule and any high school volunteer role are not stated on the page I could read; the team-achilles-kids subpage returned only navigation text."
+ },
+ {
+  "slug": "la-county-fire-junior-lifeguards",
+  "reason": "Ages 9-17 so high school is included. The two official pages disagree on the fee ($635 vs $685); I used $685 from the newer 2027 FAQ and the fee schedule is said to be under review. A separate LA County Parks Junior Lake Lifeguard program (ages 9-17, $415) exists and was not added. Weekly hours computed from 3 hours x 5 days."
+ },
+ {
+  "slug": "northwestern-ctd-summer-programs",
+  "reason": "Cost left out because per-course tuition is only in a tool I could not read. Qualifying tiers differ by course: some are open enrollment, others need a portfolio or test percentile. Pages describe summer 2026; 2027 dates not seen. Grade 6-12 span includes middle school."
+ },
+ {
+  "slug": "duke-university-pre-college-programs",
+  "reason": "replacement for PADI Junior Open Water Diver. A pre-college general-exploration program rather than sports. Logo is a campus photo because the page has only embedded base64 logos. Duke gives no direct scholarships but partners with outside groups for low-income and first-generation students, so financial_aid is set true. Residential price only; commuter is middle school only."
+ },
+ {
+  "slug": "summer-discovery-pre-college-programs",
+  "reason": "replacement for Johns Hopkins CTY. Price varies by campus, length and residential/commuter, so no single cost was set. Financial aid not mentioned on the page. Dartmouth is grades 9-11 only. Application is behind a login so the essay line is unverified."
+ },
+ {
+  "slug": "uchicago-summer-session-pre-college",
+  "reason": "Cost 3000 is the cheapest option (1-week Enrichment); other programs go up to 15200. Grade eligibility not stated on pages read. Logo URL was inferred from a relative path on the site. Deadline 2027-03-03 is the regular deadline (priority is Jan 13)."
+ },
+ {
+  "slug": "cornell-precollege-studies-summer",
+  "reason": "Cost 9274 is the 3-credit residential total for 2026-27 (tuition $2,013/credit, pages slightly inconsistent); online/commuter are cheaper. No financial aid statement found on the pages read, so left out. Application requirements page not readable so essay is Not verified. No logo found. 2027 deadlines not yet posted. minimum_grade 11 derived from 'finished 10th grade'."
+ },
+ {
+  "slug": "washu-high-school-summer-scholars-program",
+  "reason": "Cost 4075 is the cheapest option (online, one course); residential is 8560-12310. Logo URL inferred from a relative path. Limited to rising seniors (current juniors)."
+ },
+ {
+  "slug": "pace-national-scholastic-championship",
+  "reason": "Team competition: players enroll through their school, grade range not stated on pages read (eligibility PDF unreadable). Fee is per team; the 2027 qualification guideline page was not fetched directly. Stage SIGNATURE chosen since it is the national championship."
+ },
+ {
+  "slug": "ciee-high-school-summer-abroad",
+  "reason": "No price on the pages read (varies by program). No logo found on pages read. Essay requirement not confirmed. Scholarship deadline Jan 20, 2027 is not a program deadline so deadline left out."
+ },
+ {
+  "slug": "usa-hockey-youth-officiating-program",
+  "reason": "Own pick, not from the plan. No dollar amounts on the fetched page (membership and seminar fees not stated), so cost left out. USA Hockey sets no minimum age; state child labor rules may apply."
+ },
+ {
+  "slug": "usa-swimming-junior-official",
+  "reason": "Own pick. Cost equals a full annual USA Swimming membership (amount not stated on fetched pages), so cost left out; the how-to page also lists a $45 non-member course fee that can be avoided. Ages 16-17 only; local committees differ. Two source pages dated 2024 (launch) and undated how-to."
+ },
+ {
+  "slug": "missouri-state-sports-medicine-and-health-sciences-camp",
+  "reason": "Own pick. Cost is $400 commuter or $500 resident; row uses 400. Marked application_required false because it is online registration and payment only. Covers health careers broadly with athletic training emphasis. Camp is June 7-10, 2027 per the page."
+ },
+ {
+  "slug": "umps-care-official-leadership-program",
+  "reason": "Own pick. Ages 13-18 come from the registration page; the program page lists session dates without years (some, like Phoenix Jan 11-12 and Philadelphia Jan 8 - Feb 12, may be for 2027), so no deadline was set. Session cities and openings change; some are full or TBD. Program page does not mention certification."
+ },
+ {
+  "slug": "unc-chuck-stone-program",
+  "reason": "Hussman page says fully funded and a March 15 deadline (year not shown); program site did not state cost or requirements. Residency (NC only?) not stated. Logo is a program image, check it."
+ },
+ {
+  "slug": "teenpact-state-classes",
+  "reason": "Thin facts: no grades, price or dates on the main page; ages 8-19 so not high-school-specific; Christian perspective. Stage and season are guesses from format. Founder may want to drop."
+ }
+]

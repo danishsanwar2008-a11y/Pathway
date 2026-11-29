@@ -1,0 +1,64 @@
+{
+  "rows": [
+    {
+      "slug": "drive-chip-and-putt",
+      "name": "Drive, Chip and Putt Championship",
+      "organization": "Masters Tournament, USGA and PGA of America",
+      "description": "A free junior golf skills contest where players hit three drives, three chips and three putts, scored by points. Winners move up through local, subregional and regional rounds toward a national final at Augusta National.",
+      "official_url": "https://www.drivechipandputt.com/about",
+      "source_urls": "https://www.drivechipandputt.com/about; https://www.drivechipandputt.com/rules-and-regulations",
+      "logo_source_url": "https://dcp-brightspot.s3.us-east-1.amazonaws.com/17/df/6e8002f240dc970d431e47caf159/dcp-horizontal-logo-web-3x.png",
+      "fields": "sports_wellness",
+      "subfields": "athletics",
+      "experience_types": "competition",
+      "skills": "Golf technique; Short game; Performing under pressure",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "minimum_age": "7",
+      "format": "in_person",
+      "location": "Local qualifiers in all 50 states; national finals at Augusta National Golf Club, Georgia",
+      "travel_required": "regional",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "year_round",
+      "team_or_individual": "individual",
+      "first_steps": "Create an account on the official site; Pick one local qualifier near you and sign up before entries close; Practice drives, chips and putts at a local course",
+      "prerequisites": "Essay: None; Online registration for one local qualifier; Proof of age, such as a birth certificate, for regional qualifying",
+      "how_to_start": "Ages 7-15 compete in separate boys and girls divisions (the oldest is 14-15). Local qualifying runs May through July, then subregional in July-August and regional in September-October. Entry is free and closes five days before the local event.",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "usta-junior-team-tennis",
+      "name": "USTA Junior Team Tennis",
+      "organization": "USTA (United States Tennis Association)",
+      "description": "Coed team tennis where players join a team and face other teams in singles, doubles and mixed doubles matches. The focus is on having fun and playing with teammates rather than solo results.",
+      "official_url": "https://www.usta.com/en/home/play/youth-tennis/junior-team-tennis.html",
+      "source_urls": "https://www.usta.com/en/home/play/youth-tennis/programs.html; https://www.usta.com/en/home/play/youth-tennis/junior-team-tennis.html",
+      "fields": "sports_wellness",
+      "subfields": "athletics",
+      "experience_types": "club",
+      "skills": "Tennis; Teamwork; Match play",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "minimum_age": "6",
+      "format": "in_person",
+      "location": "Local USTA leagues, organized by USTA section",
+      "travel_required": "local",
+      "team_or_individual": "team",
+      "first_steps": "Find your USTA section coordinator through the official site; Ask about Junior Team Tennis teams and sign-up near you; Gather friends or join an open team",
+      "prerequisites": "Essay: Not listed on the official site",
+      "how_to_start": "The program is open to boys and girls ages 6-18 on coed teams. Cost, season and sign-up steps vary by USTA section and were not shown on the pages read, so contact your section coordinator.",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "skip": [
+    { "name": "AAU Junior Olympic Games", "reason": "aausports.org returned 403 to every fetch, so no official page could be read for facts (a search snippet only showed Houston, July 2027)." },
+    { "name": "USA Wrestling 16U and Junior National Championships (Fargo)", "reason": "The 2026 edition (July 10-18) already happened and no official page announces a 2027 edition; entry is also by state qualification only." },
+    { "name": "Move United Junior Nationals", "reason": "moveunited.org pages could not be fetched (404/no results), so no official facts could be verified." }
+  ],
+  "review": [
+    { "slug": "drive-chip-and-putt", "reason": "Ages 7-15; only the 14-15 division overlaps high school (freshmen/some sophomores), so it is mostly younger kids. Residency/citizenship rules not stated; none flagged. Season set to year_round since qualifying spans May-Oct and finals are in April." },
+    { "slug": "usta-junior-team-tennis", "reason": "Thin row: cost, season, hours and registration were not on the pages that loaded, so they are left out. The sub-page and FAQ URLs returned 404. Founder may want to confirm via section pages or drop." }
+  ]
+}

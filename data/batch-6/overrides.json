@@ -1,0 +1,13 @@
+{
+ "nols-teen-expeditions": {
+  "cost_verified": "false"
+ },
+ "jhu-apl-aspire-high-school-internship": {
+  "eligibility": "us_citizen_or_pr",
+  "who_can_apply": "US citizens only"
+ },
+ "us-squash-junior-championships": {
+  "eligibility": "",
+  "who_can_apply": ""
+ }
+}

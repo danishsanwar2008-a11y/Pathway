@@ -1,0 +1,65 @@
+{
+  "rows": [
+    {
+      "slug": "international-public-policy-forum",
+      "name": "International Public Policy Forum (IPPF)",
+      "organization": "Brewer Foundation, with New York University",
+      "description": "Teams of high school students debate a public policy resolution in writing. They start with a qualifying essay, trade written arguments in knockout rounds, and the best teams debate live online and then in person in New York City. The 2026-27 topic is whether the UN should put women's and girls' rights ahead of state sovereignty.",
+      "official_url": "https://ippfdebate.com/",
+      "application_url": "https://www.ippfdebate.com/register",
+      "source_urls": "https://ippfdebate.com/; https://www.ippfdebate.com/2026-27-contest",
+      "logo_source_url": "https://static.wixstatic.com/media/91713c_4e90c35f3beb4cb1ae251eb117900959~mv2.jpg",
+      "fields": "law_politics; writing_humanities",
+      "subfields": "debate_speech; advocacy",
+      "experience_types": "competition",
+      "skills": "Policy research; Persuasive writing; Debate",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "format": "hybrid",
+      "online_available": "true",
+      "location": "Written and online rounds worldwide; finals in person at NYU School of Law, New York City",
+      "travel_required": "none",
+      "season": "school_year",
+      "usual_deadline_month": "October",
+      "team_or_individual": "team",
+      "first_steps": "Gather at least three classmates or after-school program members; Read the year's resolution and plan both sides; Write and submit the qualifying essay of up to 3,000 words",
+      "prerequisites": "Essay: Required (qualifying essay of up to 3,000 words arguing for or against the resolution); Team of at least three students from the same high school or after-school program",
+      "leads_to": "Top 64 teams move into written knockout rounds; eight finalist teams get an all-expenses-paid trip to the NYC finals; the champion wins a $10,000 grand prize",
+      "how_to_start": "The contest starts each October with a qualifying essay. For 2026-27 that essay was due October 13, so register early next fall. Finalists are announced in March and the finals are held in April.",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "youth-radio-oakland",
+      "name": "YR Media (Youth Radio)",
+      "organization": "Youth Radio (YR Media)",
+      "description": "Oakland-based youth media organization where young people make their own stories, with editors and mentors supporting the process. It reopened in 2026 after pausing in 2024 and takes applications from ages 14 to 24 with no experience needed.",
+      "official_url": "https://youthradio.org/",
+      "application_url": "https://forms.gle/ds5VFroqFf8H2KtGA",
+      "source_urls": "https://youthradio.org/",
+      "logo_source_url": "https://cdn.prod.website-files.com/6990fe2ef895269ccc6528c7/699651d3b066ef71dd078e94_YR-logo.svg",
+      "fields": "media_communications",
+      "subfields": "journalism_writing",
+      "experience_types": "mentorship",
+      "skills": "Storytelling; Media production",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "minimum_age": "14",
+      "location": "Oakland, California",
+      "state": "CA",
+      "first_steps": "Open the application on the Youth Radio site; Think of a story you want to tell",
+      "prerequisites": "Essay: Not listed on the official site; Application form",
+      "how_to_start": "Apply through the form linked on the Youth Radio homepage. The page says no experience is needed and applicants are ages 14-24.",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "skip": [
+    {"name": "Tournament of Champions (University of Kentucky)", "reason": "Official ci.uky.edu page blocked automated fetching (bot check), so no facts could be verified from an official page."},
+    {"name": "NPR Student Podcast Challenge", "reason": "The 2026 edition closed May 31, 2026, and the official NPR page fetched announces no 2027 edition yet. Likely worth re-adding if NPR announces next year's contest (grades 4-12, free-to-enter per rules not verified)."},
+    {"name": "New York Times Learning Network student contests", "reason": "nytimes.com blocks fetching (tool refused and curl got a bot wall), so the official calendar could not be read."}
+  ],
+  "review": [
+    {"slug": "international-public-policy-forum", "reason": "The 2026-27 qualifying essay deadline (Oct 13) has passed, so students cannot enter this cycle; no 2027-28 dates announced. Cost is not stated on the pages read (omitted). Grades are not stated beyond 'high school'. Rules page not read."},
+    {"slug": "youth-radio-oakland", "reason": "Homepage is the only page read: no program names, cost, schedule or format stated, and ages span 14-24 so it is not high-school-specific. Org shows as YR Media in older listings, now Youth Radio (yr.media redirects to youthradio.org). Founder may want to cut it as too thin."},
+    {"slug": "npr-student-podcast-challenge", "reason": "Skipped, but strong fit if the 2027 edition is announced; 2026 rules: grades 4-12 (high school = grades 9-12), 3-8 minute podcasts, submitted by a teacher or adult 18+."}
+  ]
+}

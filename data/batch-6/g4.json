@@ -1,0 +1,71 @@
+{
+  "rows": [
+    {
+      "slug": "nyu-career-edge-inside-the-world-cup",
+      "name": "NYU Career Edge: Inside the World Cup",
+      "organization": "NYU School of Professional Studies (High School Academy)",
+      "description": "A one-week in-person course in New York City on the business side of the FIFA World Cup. Students study event logistics, sponsorship, broadcasting, security and fan experience, and visit fan zones, brand activations and media hubs while meeting industry professionals.",
+      "official_url": "https://www.sps.nyu.edu/high-school-academy/programs/career-edge/courses/HIGH1-CE9166.html",
+      "source_urls": "https://www.sps.nyu.edu/high-school-academy/programs/career-edge/courses/HIGH1-CE9166.html",
+      "fields": "business_entrepreneurship; sports_wellness",
+      "subfields": "marketing; athletics",
+      "experience_types": "summer_program",
+      "skills": "Event planning; Sports marketing; Business analysis",
+      "stage": "FOUNDATION",
+      "application_required": "true",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "New York City",
+      "travel_required": "travel",
+      "cost": "2579",
+      "cost_type": "high",
+      "cost_verified": "true",
+      "financial_aid": "false",
+      "stipend": "false",
+      "weekly_hours_min": "",
+      "season": "summer",
+      "team_or_individual": "individual",
+      "first_steps": "Join the interest list for the next summer; Draft a 250-500 word essay on why you want the course; Request an official high school transcript",
+      "prerequisites": "Essay: Required (250-500 words on why you want the course and any related experience); Official high school transcript; Application fee of $50 (nonrefundable)",
+      "how_to_start": "Open to students who have completed grades 9, 10 or 11. The 2026 edition ran in one-week sessions from late June to early August and applications closed; the 2027 dates and deadline have not been announced. Tuition was $2,579 plus a $50 application fee; optional housing and dining was $684.",
+      "minimum_grade": "10",
+      "maximum_grade": "12",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "nfl-big-data-bowl",
+      "name": "NFL Big Data Bowl",
+      "organization": "National Football League",
+      "description": "An annual football analytics competition on Kaggle where entrants analyze NFL player-tracking data and present findings. Finalists present to NFL teams at the Scouting Combine, and there is a mentorship program for aspiring analysts.",
+      "official_url": "https://operations.nfl.com/the-game/big-data-bowl",
+      "source_urls": "https://operations.nfl.com/gameday/analytics/big-data-bowl; https://operations.nfl.com/the-game/big-data-bowl",
+      "fields": "cs_data; sports_wellness",
+      "subfields": "data_science; sports_science",
+      "experience_types": "competition",
+      "skills": "Data analysis; Python or R; Sports analytics; Presenting findings",
+      "stage": "SIGNATURE",
+      "application_required": "true",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online (hosted on Kaggle)",
+      "travel_required": "none",
+      "season": "school_year",
+      "team_or_individual": "either",
+      "first_steps": "Create a Kaggle account and open the competition page; Read the rules and explore the tracking data; Start with a small question about one type of play",
+      "prerequisites": "Essay: Not listed on the official site; Kaggle account; Entry under the Open Track (not affiliated with a college)",
+      "leads_to": "Finalists present to NFL teams at the Scouting Combine; $100,000 total prize money across winners",
+      "how_to_start": "The ninth edition (2027) is open now with about three months to submit and finalists announced in early 2027. Entrants not affiliated with a college or university enter the Open Track, alone or in a group.",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "skip": [
+    {"name": "NAMI on Campus High School", "reason": "All nami.org pages returned HTTP 403 to fetching, so no official facts could be read."},
+    {"name": "Carnegie Mellon Sports Analytics Camp (CMSACamp)", "reason": "Official page says high school students are not eligible; undergraduates only (a separate free Pittsburgh-area high school statistics camp exists but is not the sports analytics camp)."},
+    {"name": "Relay For Life youth / high school events", "reason": "The official Relay page had no youth or high school details (age, cost, how to join); events are local and details could not be verified."}
+  ],
+  "review": [
+    {"slug": "nyu-career-edge-inside-the-world-cup", "reason": "Course is a one-week session; 2026 applications closed and 2027 dates and deadline not yet announced. Please decide whether to keep it. Eligibility is completed grades 9-11, so I set minimum_grade 10 and maximum_grade 12 as rising grades; double-check. No logo URL verified."},
+    {"slug": "nfl-big-data-bowl", "reason": "Official NFL page lets anyone not affiliated with a college enter the Open Track but does not mention high school students or an age minimum; Kaggle rules (not read) may set an age limit. No logo URL verified, and no exact deadline (page says check Kaggle)."},
+    {"slug": "nami-on-campus-high-school", "reason": "Skipped only because nami.org blocks fetching; it may be worth researching by hand (student-led mental health clubs paired with a local NAMI affiliate)."}
+  ]
+}

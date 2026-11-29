@@ -1,0 +1,40 @@
+{
+  "rows": [
+    {
+      "slug": "us-squash-junior-championships",
+      "name": "US Squash Junior Championships",
+      "organization": "US Squash",
+      "description": "National end-of-season squash tournament run by the sport's governing body for junior players. Players enter through the official tournament page and compete in draws against juniors from around the country. It sits at the top of the US Squash junior circuit calendar.",
+      "official_url": "https://ussquash.org/junior/",
+      "application_url": "https://clublocker.com/tournaments/19468",
+      "source_urls": "https://ussquash.org/junior/; https://ussquash.org/junior/tournaments/; https://ussquash.org/2026/05/us-squash-announces-2026-2027-junior-calendar/; https://ussquash.org/2026/05/us-squash-announces-junior-policy-updates-for-2026-2027-season/",
+      "logo_source_url": "",
+      "fields": "sports_wellness",
+      "subfields": "athletics",
+      "experience_types": "competition",
+      "skills": "Squash; Match play; Competing under pressure",
+      "stage": "SELECTIVE",
+      "application_required": "true",
+      "format": "in_person",
+      "online_available": "false",
+      "travel_required": "travel",
+      "season": "school_year",
+      "team_or_individual": "individual",
+      "first_steps": "Create a Club Locker player profile; Play junior ranking-points or Junior Circuit tournaments to build a rating; Read the junior policies page for age divisions and entry rules",
+      "prerequisites": "Essay: None; Online tournament registration through Club Locker; Entry fee not verified",
+      "how_to_start": "The 2026-27 championships are scheduled for March 12-14, 2027, with a separate Divisionals weekend March 19-21, 2027. The official calendar does not list the location, age divisions or entry fee yet, and the Club Locker page is where registration happens.",
+      "eligibility": "us_citizen_or_pr",
+      "who_can_apply": "US Squash is adding a citizenship requirement for the end-of-season Nationals",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "skip": [
+    {"name": "High School Esports League (HSEL)", "reason": "highschoolesportsleague.com now redirects to generationesports.com (PlayVS), whose pages never mention HSEL and give no eligibility, price or season; no official page confirms the program still runs under that name."},
+    {"name": "Cramer Student Athletic Trainer Workshops", "reason": "Cramer ended the workshops in 2000; the only survivor is a William & Mary sports medicine workshop, whose official pages returned 404/redirects and gave no current dates, cost or grades."},
+    {"name": "NFHS Network School Broadcast Program", "reason": "Official page is for member schools (book a demo through PlayOn); it states no student eligibility, price or application a student can use directly. It is a school program, not one a student joins."},
+    {"name": "Wendy's High School Heisman", "reason": "Heisman.com states the Heisman High School Scholarship was discontinued by the Heisman Trophy Trust in October 2024."}
+  ],
+  "review": [
+    {"slug": "us-squash-junior-championships", "reason": "Official pages list dates (Mar 12-14, 2027) and registration link only. Age divisions, grade range, location, entry fee and qualification were not stated, so left out; confirm it is open to high schoolers (junior divisions up to U19 mentioned only for Gold draw sizes). Page says a citizenship requirement is being added for End-of-Season Nationals but gives no details, so the us_citizen_or_pr flag may be wrong or too broad; consider removing. No logo URL found (header uses a white US Squash logo, image URL not exposed). The Club Locker link listed for both Championships and Divisionals; verify it is the right one. Possible duplicate with other US Squash/US Junior Open entries in Pathway."}
+  ]
+}

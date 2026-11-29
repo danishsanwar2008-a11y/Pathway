@@ -1,0 +1,29 @@
+[
+ {
+  "slug": "us-squash-junior-championships",
+  "name": "US Squash Junior Championships",
+  "organization": "US Squash",
+  "description": "National end-of-season squash tournament run by the sport's governing body for junior players. Players enter through the official tournament page and compete in draws against juniors from around the country. It sits at the top of the US Squash junior circuit calendar.",
+  "official_url": "https://ussquash.org/junior/",
+  "application_url": "https://clublocker.com/tournaments/19468",
+  "source_urls": "https://ussquash.org/junior/; https://ussquash.org/junior/tournaments/; https://ussquash.org/2026/05/us-squash-announces-2026-2027-junior-calendar/; https://ussquash.org/2026/05/us-squash-announces-junior-policy-updates-for-2026-2027-season/",
+  "fields": "sports_wellness",
+  "subfields": "athletics",
+  "experience_types": "competition",
+  "skills": "Squash; Match play; Competing under pressure",
+  "stage": "SELECTIVE",
+  "application_required": "true",
+  "format": "in_person",
+  "online_available": "false",
+  "travel_required": "travel",
+  "season": "school_year",
+  "team_or_individual": "individual",
+  "first_steps": "Create a Club Locker player profile; Play junior ranking-points or Junior Circuit tournaments to build a rating; Read the junior policies page for age divisions and entry rules",
+  "prerequisites": "Essay: None; Online tournament registration through Club Locker; Entry fee not verified",
+  "how_to_start": "The 2026-27 championships are scheduled for March 12-14, 2027, with a separate Divisionals weekend March 19-21, 2027. The official calendar does not list the location, age divisions or entry fee yet, and the Club Locker page is where registration happens.",
+  "eligibility": "us_citizen_or_pr",
+  "who_can_apply": "US Squash is adding a citizenship requirement for the end-of-season Nationals",
+  "last_verified": "2026-11-27",
+  "opportunity_type": "named_opportunity"
+ }
+]

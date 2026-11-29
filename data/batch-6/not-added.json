@@ -1,0 +1,522 @@
+[
+ {
+  "group": "g1.json",
+  "name": "AAU Junior Olympic Games",
+  "reason": "aausports.org returned 403 to every fetch, so no official page could be read for facts (a search snippet only showed Houston, July 2027)."
+ },
+ {
+  "group": "g1.json",
+  "name": "USA Wrestling 16U and Junior National Championships (Fargo)",
+  "reason": "The 2026 edition (July 10-18) already happened and no official page announces a 2027 edition; entry is also by state qualification only."
+ },
+ {
+  "group": "g1.json",
+  "name": "Move United Junior Nationals",
+  "reason": "moveunited.org pages could not be fetched (404/no results), so no official facts could be verified."
+ },
+ {
+  "group": "g2.json",
+  "name": "High School Esports League (HSEL)",
+  "reason": "highschoolesportsleague.com now redirects to generationesports.com (PlayVS), whose pages never mention HSEL and give no eligibility, price or season; no official page confirms the program still runs under that name."
+ },
+ {
+  "group": "g2.json",
+  "name": "Cramer Student Athletic Trainer Workshops",
+  "reason": "Cramer ended the workshops in 2000; the only survivor is a William & Mary sports medicine workshop, whose official pages returned 404/redirects and gave no current dates, cost or grades."
+ },
+ {
+  "group": "g2.json",
+  "name": "NFHS Network School Broadcast Program",
+  "reason": "Official page is for member schools (book a demo through PlayOn); it states no student eligibility, price or application a student can use directly. It is a school program, not one a student joins."
+ },
+ {
+  "group": "g2.json",
+  "name": "Wendy's High School Heisman",
+  "reason": "Heisman.com states the Heisman High School Scholarship was discontinued by the Heisman Trophy Trust in October 2024."
+ },
+ {
+  "group": "g3.json",
+  "name": "American Red Cross First Aid/CPR/AED certification for teens",
+  "reason": "Red Cross class pages returned 403 so age rules and prices could not be read from official pages; it is also a general certification class, not a teen program."
+ },
+ {
+  "group": "g3.json",
+  "name": "California State Parks Junior Lifeguards",
+  "reason": "Official page read shows ages 8 to 15 (a kids program with only 14-15 year olds in high school range), and details vary by beach so it is not mainly for grades 9-12."
+ },
+ {
+  "group": "g4.json",
+  "name": "NAMI on Campus High School",
+  "reason": "All nami.org pages returned HTTP 403 to fetching, so no official facts could be read."
+ },
+ {
+  "group": "g4.json",
+  "name": "Carnegie Mellon Sports Analytics Camp (CMSACamp)",
+  "reason": "Official page says high school students are not eligible; undergraduates only (a separate free Pittsburgh-area high school statistics camp exists but is not the sports analytics camp)."
+ },
+ {
+  "group": "g4.json",
+  "name": "Relay For Life youth / high school events",
+  "reason": "The official Relay page had no youth or high school details (age, cost, how to join); events are local and details could not be verified."
+ },
+ {
+  "group": "g5.json",
+  "name": "Youth Assembly at the United Nations (Friendship Ambassadors Foundation)",
+  "reason": "Official site (youthassembly.org, now run by AFS Intercultural Programs) says delegates are ages 18 to 35, so it is not open to high school students."
+ },
+ {
+  "group": "g5.json",
+  "name": "UNA-USA Global Engagement Summit",
+  "reason": "No official page shows a current or announced next edition (only 2018-2024 pages found), and the 2024 edition required UNA-USA membership and targeted college students and adults; unausa.org blocked fetching."
+ },
+ {
+  "group": "g6.json",
+  "name": "Stanford Model United Nations Conference (SMUNC)",
+  "reason": "SMUNC XXX (Nov 6-8, 2026) has already happened and the official site only says details for next year are coming; no next edition announced."
+ },
+ {
+  "group": "g6.json",
+  "name": "Washington Model OAS (Model OAS General Assembly for High Schools)",
+  "reason": "Official oas.org pages block automated fetching (403 / bot challenge), so no facts could be read from official pages."
+ },
+ {
+  "group": "g6.json",
+  "name": "Junior State of America (JSA)",
+  "reason": "Official site jsa.org could not be reached from this environment (DNS failure), so no facts could be verified."
+ },
+ {
+  "group": "g7.json",
+  "name": "Junior Statesmen Summer School (Junior State of America)",
+  "reason": "JSA's official site announces the organization closed and dissolved effective Aug 31, 2024, so no summer school is running."
+ },
+ {
+  "group": "g7.json",
+  "name": "Running Start Young Women's Political Leadership Program",
+  "reason": "Running Start's official programs and high-school pages no longer list a program by this name (DC summer week); the only high school offerings are Elect Her (one-day workshop) and 1st Amendment 1st Vote (New York only), with no verifiable cost, dates or apply link."
+ },
+ {
+  "group": "g8.json",
+  "name": "Community Impact Contest (formerly MyImpact Challenge)",
+  "reason": "already live (same slug)"
+ },
+ {
+  "group": "g8.json",
+  "name": "Bill of Rights Institute Being an American Essay Contest",
+  "reason": "The official BRI site no longer lists it; the current student contest is the Community Impact Contest (included as its own row)."
+ },
+ {
+  "group": "g8.json",
+  "name": "JFK Profile in Courage Essay Contest",
+  "reason": "jfklibrary.org blocks automated access (Cloudflare 403) on every official page tried, so no facts could be read from an official page."
+ },
+ {
+  "group": "g8.json",
+  "name": "Harvard National Forensic Tournament",
+  "reason": "harvarddebate.org returned only a bot-check page and the page title; no dates, fees or rules could be read from an official page."
+ },
+ {
+  "group": "g9.json",
+  "name": "YR Media (Youth Radio)",
+  "reason": "already live (same slug)"
+ },
+ {
+  "group": "g9.json",
+  "name": "Tournament of Champions (University of Kentucky)",
+  "reason": "Official ci.uky.edu page blocked automated fetching (bot check), so no facts could be verified from an official page."
+ },
+ {
+  "group": "g9.json",
+  "name": "NPR Student Podcast Challenge",
+  "reason": "The 2026 edition closed May 31, 2026, and the official NPR page fetched announces no 2027 edition yet. Likely worth re-adding if NPR announces next year's contest (grades 4-12, free-to-enter per rules not verified)."
+ },
+ {
+  "group": "g9.json",
+  "name": "New York Times Learning Network student contests",
+  "reason": "nytimes.com blocks fetching (tool refused and curl got a bot wall), so the official calendar could not be read."
+ },
+ {
+  "group": "g10.json",
+  "name": "LA Times High School Insider",
+  "reason": "Official sites (highschool.latimes.com and latimes.com) blocked fetching, so no facts could be verified from a fetched page."
+ },
+ {
+  "group": "g11.json",
+  "name": "Dow Jones News Fund high school journalism workshops",
+  "reason": "Official pages describe a directory of separate university-run workshops but give no grades, cost, deadline or application steps; no single program to verify"
+ },
+ {
+  "group": "g11.json",
+  "name": "NATAS Student Production Awards (high school Emmys)",
+  "reason": "Entry goes through regional chapters; the national page gives no eligibility, fees, deadlines or next call for entries (2026 awards already held Nov 20, 2026)"
+ },
+ {
+  "group": "g11.json",
+  "name": "Brave New Voices (Youth Speaks)",
+  "reason": "Official festival page (2026 edition, July, already held) shows no ages, registration steps or next edition"
+ },
+ {
+  "group": "g11.json",
+  "name": "Ohio University High School Journalism Workshop (tried as replacement)",
+  "reason": "2026 session already ended and the page announces no 2027 edition"
+ },
+ {
+  "group": "g11.json",
+  "name": "Youth Journalism International (tried as replacement)",
+  "reason": "Official site returned 403 so it could not be read"
+ },
+ {
+  "group": "g12.json",
+  "name": "Bank of America Student Leaders",
+  "reason": "Official page now limits it to students entering their second year of college (full-time, 3.0 GPA, 18+); not open to current high school students."
+ },
+ {
+  "group": "g12.json",
+  "name": "NFTE Startup Summer",
+  "reason": "Not listed on NFTE's current programs pages; the only official source is a 2023 PDF overview that could not be read as text, so no facts could be verified."
+ },
+ {
+  "group": "g13.json",
+  "name": "FEE (Foundation for Economic Education) summer seminars for high school students",
+  "reason": "Official FEE pages now list only a Summer Campus for college students and graduates (July 2026, closed), plus in-school Economics Programs; no current high school summer seminar found on the official site."
+ },
+ {
+  "group": "g13.json",
+  "name": "Michigan Ross Summer Business Academy",
+  "reason": "michiganross.umich.edu blocks fetching (HTTP 403) on every page tried; no official page could be read."
+ },
+ {
+  "group": "g13.json",
+  "name": "Lassonde Startup Academy (University of Utah), tried as replacement",
+  "reason": "Official page says the program is not currently offered."
+ },
+ {
+  "group": "g13.json",
+  "name": "Howard University Pre-Business Program, considered as replacement",
+  "reason": "Only the 2026 cycle was shown (deadlines passed), so not used."
+ },
+ {
+  "group": "g14.json",
+  "name": "Genesys Works",
+  "reason": "Official site (genesysworks.org, including /for-students/application-process/) returned HTTP 403 to every fetch, so no facts could be verified."
+ },
+ {
+  "group": "g14.json",
+  "name": "NFIB Young Entrepreneur Awards",
+  "reason": "Official site (nfib.com, including /foundation/) returned HTTP 403 to every fetch, so no facts could be verified."
+ },
+ {
+  "group": "g14.json",
+  "name": "AFS Intercultural Programs (AFS-USA)",
+  "reason": "Official sites afsusa.org and afs.org returned HTTP 403 to every fetch, so no facts could be verified."
+ },
+ {
+  "group": "g15.json",
+  "name": "YFU USA High School Study Abroad",
+  "reason": "repeat of g14.json"
+ },
+ {
+  "group": "g15.json",
+  "name": "Rotary Youth Exchange",
+  "reason": "rotary.org returned HTTP 429 on every official page attempted, so no official page could be read."
+ },
+ {
+  "group": "g15.json",
+  "name": "Student Conservation Association high school crews",
+  "reason": "Official National Conservation Crews page says the program is currently on hiatus, with no application or deadlines."
+ },
+ {
+  "group": "g16.json",
+  "name": "World Scholar's Cup",
+  "reason": "already live (same slug)"
+ },
+ {
+  "group": "g16.json",
+  "name": "President's Volunteer Service Award",
+  "reason": "Official site presidentialserviceawards.gov could not be fetched and the americorps.gov page returned 403; search results suggest the program is paused, so no verified facts. Replaced by World Scholar's Cup."
+ },
+ {
+  "group": "g17.json",
+  "name": "Metropolitan Museum of Art high school internships",
+  "reason": "Official metmuseum.org pages blocked reading every time (HTTP 429 / Vercel security checkpoint), so no facts could be verified."
+ },
+ {
+  "group": "g17.json",
+  "name": "Google Code Next",
+  "reason": "Official site codenext.withgoogle.com returns 404; the only official document readable was a 2025-26 Labs FAQ PDF (4 city labs, free, 9th-12th), with no current 2026-27 cycle information, so the program's current status could not be verified."
+ },
+ {
+  "group": "g17.json",
+  "name": "Hutton Junior Fisheries Biology Program",
+  "reason": "Official hutton.fisheries.org, fisheries.org and units.fisheries.org pages all returned HTTP 403, so no facts could be verified."
+ },
+ {
+  "group": "g17.json",
+  "name": "AEOP High School Apprenticeship Program",
+  "reason": "Already live in Pathway as Army STEM High School Internships (renamed from AEOP Apprenticeships and Fellowships)."
+ },
+ {
+  "group": "g18.json",
+  "name": "Jackson Laboratory Summer Student Program (JAX SSP)",
+  "reason": "Official admission page says it selects undergraduate students; high school students are not listed as eligible."
+ },
+ {
+  "group": "g18.json",
+  "name": "Princeton Laboratory Learning Program",
+  "reason": "Not researched: princeton.edu is known to block reading, and it was replaced per the brief."
+ },
+ {
+  "group": "g18.json",
+  "name": "Smithsonian NMNH YES! (Youth Engagement through Science)",
+  "reason": "Official naturalhistory.si.edu page returned 403 and no readable official page was found; also a DC-area-only program."
+ },
+ {
+  "group": "g19.json",
+  "name": "Rattle Young Poets Anthology",
+  "reason": "Rattle's page says the annual young poets anthology series ended in 2024."
+ },
+ {
+  "group": "g19.json",
+  "name": "Canvas Literary Journal",
+  "reason": "Official site (canvasliteraryjournal.com) failed to load (certificate error); no official page could be read."
+ },
+ {
+  "group": "g20.json",
+  "name": "Journal of Student Research, High School Edition",
+  "reason": "Official site jsr.org returned HTTP 522 on every page tried (authors, about, index, hs); no official page could be read, so nothing could be verified."
+ },
+ {
+  "group": "g21.json",
+  "name": "Blue Marble Review",
+  "reason": "repeat of g20.json"
+ },
+ {
+  "group": "g21.json",
+  "name": "One Teen Story",
+  "reason": "repeat of g19.json"
+ },
+ {
+  "group": "g21.json",
+  "name": "The Daphne Review",
+  "reason": "Official submissions page says it welcomes all writers and gives no age limit; the About page only says young artists/students with no ages, so teen eligibility cannot be verified."
+ },
+ {
+  "group": "g21.json",
+  "name": "Sine Theta Magazine",
+  "reason": "Not a student program; per search snippets it is for the Sino diaspora of any age. The www.sinetheta.com host did not resolve and sinetheta.net was not fetched."
+ },
+ {
+  "group": "g21.json",
+  "name": "Young Poets Network (Poetry Society)",
+  "reason": "Official Poetry Society and YPN sites return 403 to fetching; the only readable page (Submittable) was for The Poetry Review and gave no ages."
+ },
+ {
+  "group": "g21.json",
+  "name": "The Hedgehog Literary Journal for Youth (replacement attempt)",
+  "reason": "Official site unreachable; only a stale Medium page seen in search."
+ },
+ {
+  "group": "g21.json",
+  "name": "The Lumiere Review (replacement attempt)",
+  "reason": "Official site did not resolve; status unclear."
+ },
+ {
+  "group": "g22.json",
+  "name": "One Teen Story Contest",
+  "reason": "repeat of g19.json"
+ },
+ {
+  "group": "g22.json",
+  "name": "Hypernova Lit",
+  "reason": "Submissions closed 'into the foreseeable future' per the official site (June 2021 editor reply); no current opening."
+ },
+ {
+  "group": "g22.json",
+  "name": "International Journal of High School Research (IJHSR)",
+  "reason": "ijhsr.com redirects to a domain-for-sale page; ijhsr.org is a different journal (health sciences); no official page readable."
+ },
+ {
+  "group": "g22.json",
+  "name": "UNICEF USA High School Clubs",
+  "reason": "Official page returned 403 Forbidden; treated as unreadable, no workaround tried."
+ },
+ {
+  "group": "g23.json",
+  "name": "Smithsonian Digital Volunteers Transcription Center",
+  "reason": "transcription.si.edu returned 403 to fetch; no readable official page."
+ },
+ {
+  "group": "g23.json",
+  "name": "Prudential Emerging Visionaries",
+  "reason": "prudential.com/emergingvisionaries returned 403 to fetch; no readable official page."
+ },
+ {
+  "group": "g23.json",
+  "name": "Ronald McDonald House teen volunteer programs",
+  "reason": "No national program; teen programs are run by individual local houses and no national official page was found."
+ },
+ {
+  "group": "g23.json",
+  "name": "YSA (Youth Service America) Global Youth Service Day / youth grants",
+  "reason": "Official domains (gysd.org, ysa.org, servenet.org) failed with certificate errors and could not be read."
+ },
+ {
+  "group": "g24.json",
+  "name": "Paper Airplanes",
+  "reason": "Official volunteers page states tutors must be 18 or older."
+ },
+ {
+  "group": "g24.json",
+  "name": "Big Brothers Big Sisters High School Bigs",
+  "reason": "Official bbbs.org pages fetched do not describe High School Bigs, its age rules or terms; only local agencies do."
+ },
+ {
+  "group": "g24.json",
+  "name": "Library of Congress By the People (tried as replacement)",
+  "reason": "crowd.loc.gov returned 403; treated as unreadable."
+ },
+ {
+  "group": "g24.json",
+  "name": "Great Backyard Bird Count (tried as replacement)",
+  "reason": "birdcount.org returned 403; treated as unreadable."
+ },
+ {
+  "group": "g25.json",
+  "name": "Glenbrooks Speech and Debate Tournament",
+  "reason": "No official Glenbrooks page could be found or read (guessed domains did not resolve, glenbrook225.org has no tournament page); only school news and aggregators describe it."
+ },
+ {
+  "group": "g25.json",
+  "name": "Cal Invitational (UC Berkeley)",
+  "reason": "No official organizer page found; only an online-division entry form (organizer unnamed) and the separate Cal Parli fall tournament page, which is a different event."
+ },
+ {
+  "group": "g25.json",
+  "name": "Stanford Invitational",
+  "reason": "Official page (snfi.stanford.edu/invitational) shows only a 2022 cancellation notice and no current-year facts; details sit on Tabroom, which was not readable."
+ },
+ {
+  "group": "g25.json",
+  "name": "Wake Forest Debate and Public Advocacy Institute (tried as replacement)",
+  "reason": "Official page returned 403; treated as unreadable."
+ },
+ {
+  "group": "g25.json",
+  "name": "Portland Speech and Debate Institute (tried as replacement)",
+  "reason": "Only the past July 2026 session is listed, no next edition announced, and the page was on a college-dev subdomain."
+ },
+ {
+  "group": "g26.json",
+  "name": "KUOW RadioActive Youth Media",
+  "reason": "The fetched KUOW archive page still describes the old program with no current dates; a search result says it ended April 30, 2024, but the official page confirming that could not be fetched, and no current program could be verified."
+ },
+ {
+  "group": "g26.json",
+  "name": "Miracle League buddy volunteers",
+  "reason": "The national Miracle League pages only say buddies are wanted and give a contact person; no age limits, sign-up process or high school eligibility on a readable official page (each local league sets its own)."
+ },
+ {
+  "group": "g27.json",
+  "name": "PADI Junior Open Water Diver certification",
+  "reason": "padi.com returned 403 Forbidden, so no official page could be read."
+ },
+ {
+  "group": "g27.json",
+  "name": "Johns Hopkins Center for Talented Youth (CTY) summer programs",
+  "reason": "cty.jhu.edu returned 403 Forbidden, so no official page could be read."
+ },
+ {
+  "group": "g29.json",
+  "name": "Sources of Strength",
+  "reason": "Schools buy and run it (pricing page lists school costs); no page lets a student join individually."
+ },
+ {
+  "group": "g29.json",
+  "name": "NICA Interscholastic Mountain Bike Leagues",
+  "reason": "Already live in Pathway."
+ },
+ {
+  "group": "g29.json",
+  "name": "USA Ultimate Youth Club and High School Ultimate",
+  "reason": "Already live in Pathway."
+ },
+ {
+  "group": "g29.json",
+  "name": "Special Olympics Unified Champion Schools",
+  "reason": "Already live in Pathway (and in g25)."
+ },
+ {
+  "group": "g29.json",
+  "name": "University of Memphis Sport Science Camp",
+  "reason": "Official page only shows 2024 dates TBA and no current registration info."
+ },
+ {
+  "group": "g29.json",
+  "name": "University of South Carolina Adventures in Sports Medicine: Athletic Training",
+  "reason": "Page is the June 2026 session, already past, with no 2027 edition announced."
+ },
+ {
+  "group": "g29.json",
+  "name": "Nationwide Children's Hospital Athletic Training Workshop",
+  "reason": "Page is the June 2026 session, already past, with no 2027 dates announced."
+ },
+ {
+  "group": "g29.json",
+  "name": "UC San Diego Sports Medicine Summer Academy",
+  "reason": "Official page returned 404."
+ },
+ {
+  "group": "g29.json",
+  "name": "Wake Forest Summer Immersion Sports Medicine Institute",
+  "reason": "Official site returned 403; treated as unreadable."
+ },
+ {
+  "group": "g29.json",
+  "name": "William & Mary Colonial Sports Medicine Workshop",
+  "reason": "Official page returned 404."
+ },
+ {
+  "group": "g29.json",
+  "name": "Texas State Athletic Training Summer Camp",
+  "reason": "Official fees page returned 404."
+ },
+ {
+  "group": "g29.json",
+  "name": "Positive Coaching Alliance Triple-Impact Competitor Scholarship",
+  "reason": "Fetched page gives no current eligibility, deadline or award facts; regional (Tampa Bay) chapter program."
+ },
+ {
+  "group": "g30.json",
+  "name": "C-SPAN StudentCam Documentary Competition",
+  "reason": "already live (same slug)"
+ },
+ {
+  "group": "g30.json",
+  "name": "American Legion Boys State",
+  "reason": "already live (same slug)"
+ },
+ {
+  "group": "g30.json",
+  "name": "American Legion Auxiliary Girls State",
+  "reason": "already live as American Legion Auxiliary Girls State"
+ },
+ {
+  "group": "g30.json",
+  "name": "Johns Hopkins Model UN (JHUMUNC)",
+  "reason": "Official domain redirects to an unrelated site; no readable official page"
+ },
+ {
+  "group": "g30.json",
+  "name": "Stanford Daily High School Winter Workshops",
+  "reason": "Application closed Nov 25, 2026; no summer details on a readable page"
+ },
+ {
+  "group": "g30.json",
+  "name": "Close Up Washington High School Program",
+  "reason": "Official page gives no grades, cost or dates and is school-group based"
+ },
+ {
+  "group": "g30.json",
+  "name": "Marshall-Brennan Constitutional Literacy Project",
+  "reason": "Official page failed (certificate rejected); chapter/classroom based"
+ }
+]

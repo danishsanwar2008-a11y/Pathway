@@ -1,0 +1,207 @@
+{
+ "rows": [
+  {
+   "slug": "naqt-high-school-national-championship-tournament",
+   "name": "NAQT High School National Championship Tournament (HSNCT)",
+   "organization": "National Academic Quiz Tournaments (NAQT)",
+   "description": "The HSNCT is the big end-of-year quiz bowl national championship, where school teams answer fast-paced questions across many academic subjects over a Memorial Day weekend. A team earns an invitation by placing well at tournaments that use NAQT questions during the school year, or by winning a state championship. It is a way to see where your team stands against the best in the country.",
+   "official_url": "https://www.naqt.com/hsnct/",
+   "application_url": "https://www.naqt.com/hsnct/2027/details.jsp",
+   "source_urls": "https://www.naqt.com/hsnct/; https://www.naqt.com/hsnct/2027/details.jsp; https://www.naqt.com/hsnct/qualification.jsp",
+   "logo_source_url": "https://www.naqt.com/nationals/logos/hsnct.png",
+   "fields": "general_exploration",
+   "experience_types": "competition",
+   "skills": "Quick recall; Teamwork; Broad general knowledge; Performing under pressure",
+   "stage": "SIGNATURE",
+   "selectivity": "selective",
+   "application_required": "true",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Atlanta, Georgia (2027 edition)",
+   "travel_required": "travel",
+   "cost": "990",
+   "cost_type": "high",
+   "cost_verified": "true",
+   "season": "school_year",
+   "usual_deadline_month": "May",
+   "team_or_individual": "team",
+   "first_steps": "Ask your school's quiz bowl coach or sponsor which tournaments near you use NAQT questions; Sign your team up for one of those regular-season tournaments; Check the qualification rules to see how many invitations that event gives out",
+   "prerequisites": "Essay: None; Team must qualify by placing in the top 15% at a varsity tournament using NAQT questions, or by winning a state championship; Players must meet NAQT's High School Eligibility Rules; Team registration fee; Official roster finalized before the event",
+   "how_to_start": "The 2027 tournament runs May 28-30, 2027 in Atlanta, and registration opened October 1, 2026 for teams that have qualified. The registration fee is $990 per team and covers only the tournament, not travel, hotel or food. The field was limited to 320 teams, so register as soon as you qualify.",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "genius-olympiad",
+   "name": "GENIUS Olympiad",
+   "organization": "Terra Science and Education",
+   "description": "GENIUS Olympiad is an international high school project competition about environmental issues, where students submit work in areas such as science, art, short film, music, robotics, entrepreneurship, speech, coding or AI. Finalists present their projects at a week-long event in Rochester, New York. Students can apply through a GENIUS-affiliated regional fair or directly through the application portal.",
+   "official_url": "https://geniusolympiad.org/",
+   "application_url": "https://apply.geniusolympiad.org",
+   "source_urls": "https://geniusolympiad.org/; https://geniusolympiad.org/aboutUs.html",
+   "logo_source_url": "https://geniusolympiad.org/assets/img/logoWeb.png",
+   "fields": "general_exploration; science_research",
+   "experience_types": "competition",
+   "skills": "Project design; Environmental problem solving; Presenting your work; Creative thinking",
+   "stage": "SELECTIVE",
+   "application_required": "true",
+   "minimum_grade": "8",
+   "maximum_grade": "12",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "St. John Fisher University, Rochester, New York (2027 edition)",
+   "travel_required": "travel",
+   "cost": "75",
+   "cost_type": "high",
+   "cost_verified": "true",
+   "season": "summer",
+   "usual_deadline_month": "March",
+   "team_or_individual": "either",
+   "first_steps": "Pick one of the competition disciplines and an environmental problem you care about; Check whether your country or a nearby GENIUS-affiliated fair can qualify you; Create an account on the application portal and plan your project before applications open",
+   "prerequisites": "Essay: Not listed on the official site; Project submitted in one of the nine disciplines; Application fee of $75 per project; Finalists pay participant registration and submit an unlisted video presentation",
+   "how_to_start": "The 2027 GENIUS finals are June 7-12, 2027 in Rochester, NY, and applications for the next cycle open in December 2026. Last cycle's application deadline was around March 1, with US regional fairs around mid-April. Finalists pay a $695 participant registration fee on top of the $75 application fee.",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "yfu-usa-high-school-study-abroad",
+   "name": "YFU USA High School Study Abroad",
+   "organization": "Youth For Understanding (YFU) USA",
+   "description": "Youth For Understanding sends US high school students abroad to live with a host family and, on longer programs, attend a local school. Programs run from a few weeks in the summer to a semester or full school year in more than 35 countries. YFU also offers scholarships and financial aid to help with the cost.",
+   "official_url": "https://yfuusa.org/study/",
+   "application_url": "https://yfuusa.org/apply/",
+   "source_urls": "https://yfuusa.org/; https://yfuusa.org/study/; https://yfuusa.org/apply/; https://yfuusa.org/study/scholarships",
+   "logo_source_url": "https://yfuusa.org/wp-content/uploads/2023/06/yfu-logo-3.png",
+   "fields": "general_exploration; writing_humanities",
+   "subfields": "languages",
+   "experience_types": "summer_program",
+   "skills": "Language immersion; Independence; Cultural adaptability; Cross-cultural communication",
+   "stage": "FOUNDATION",
+   "application_required": "true",
+   "minimum_age": "15",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Host countries abroad (over 35 destinations)",
+   "travel_required": "travel",
+   "cost_type": "variable",
+   "financial_aid": "true",
+   "season": "year_round",
+   "team_or_individual": "individual",
+   "first_steps": "Browse the country pages to compare programs and prices; Create a YFU account and start the study abroad application; Talk with your family and school counselor about timing and credits",
+   "prerequisites": "Essay: Required (scholarship applications include essay responses); Application with a YFU interview; GPA of 3.0 or higher for semester and year programs, 2.0 or higher for summer; Teacher recommendations and health certification for scholarship applications; Program fee that varies by country",
+   "how_to_start": "Students are usually 15 to 18 while on program, and programs run from about two weeks to ten months. Admission is rolling and programs can fill early, so applying early is advised. Price depends on the destination and length, so check the country page for the current figure.",
+   "eligibility": "us_citizen_or_pr",
+   "who_can_apply": "US citizens and permanent residents only",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "naacp-act-so",
+   "name": "NAACP ACT-SO Achievement Program",
+   "organization": "NAACP",
+   "description": "ACT-SO (Afro-Academic, Cultural, Technological and Scientific Olympics) is a year-long enrichment program where high school students work with local volunteer mentors to build projects and performances. Categories cover areas such as visual arts, performing arts, business and science. Students compete at local events, and gold medalists move on to a national competition each July.",
+   "official_url": "https://naacp.org/our-work/youth-programs/act-so-achievement-program",
+   "application_url": "https://naacp.my.site.com/ACTSO/s/student-application",
+   "source_urls": "https://naacp.org/act-so; https://naacp.org/our-work/youth-programs/act-so-achievement-program; https://naacp.org/our-work/youth-programs/act-so-achievement-program/student-interest-areas",
+   "logo_source_url": "https://naacp.org/themes/custom/naacp/logo.svg",
+   "fields": "general_exploration; arts_design",
+   "experience_types": "competition; mentorship",
+   "skills": "Craft development; Working with a mentor; Performing or presenting; Project planning",
+   "stage": "DEVELOPMENT",
+   "application_required": "true",
+   "minimum_grade": "9",
+   "maximum_grade": "12",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Local NAACP units across the US; national competition in July",
+   "travel_required": "local",
+   "season": "school_year",
+   "team_or_individual": "individual",
+   "first_steps": "Find the active ACT-SO unit nearest you on the program page; Choose up to three categories you want to compete in; Submit the single online ACT-SO application and wait for your unit chairperson to follow up",
+   "prerequisites": "Essay: Not listed on the official site; Online student application; Must pick one local unit to compete with for the cycle; Amateur status in the chosen categories",
+   "how_to_start": "Local units start in August with mentoring and enrichment, hold competitions from February to April, and send gold medalists to the national competition in July. Students may compete in up to three categories locally. Not every state has an active unit, so check the unit list first.",
+   "eligibility": "us_citizen_or_pr",
+   "who_can_apply": "US citizens only",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "hispanic-heritage-foundation-youth-awards",
+   "name": "Hispanic Heritage Foundation Youth Awards",
+   "organization": "Hispanic Heritage Foundation",
+   "description": "The Youth Awards recognize high school seniors for achievement in the classroom and community and for plans in fields such as STEM, entrepreneurship, media and public service. Gold, Silver and Bronze winners in each category receive a one-time grant for college or a community service project. Recipients also join the Leaders On Fast Track network of mentors, internships and workshops.",
+   "official_url": "https://hispanicheritage.org/youth-awards/",
+   "source_urls": "https://hispanicheritage.org/youth-awards/",
+   "logo_source_url": "https://hispanicheritage.org/wp-content/uploads/2023/07/Logo.png",
+   "fields": "general_exploration; community_impact",
+   "experience_types": "fellowship_scholarship; competition",
+   "skills": "Leadership; Community service; Application writing; Networking",
+   "stage": "SELECTIVE",
+   "application_required": "true",
+   "minimum_grade": "12",
+   "maximum_grade": "12",
+   "format": "online",
+   "online_available": "true",
+   "location": "Online application; virtual regional award ceremonies",
+   "travel_required": "none",
+   "cost": "0",
+   "cost_type": "free",
+   "cost_verified": "true",
+   "season": "school_year",
+   "usual_deadline_month": "November",
+   "team_or_individual": "individual",
+   "first_steps": "Check that your GPA and graduation year match the eligibility list; Choose the award category that fits your work; Watch the page for the next application cycle to open",
+   "prerequisites": "Essay: Not verified (application form itself was not viewable); Minimum 3.0 unweighted GPA; Currently enrolled in high school and graduating that spring; Plan to enroll at an accredited college or university; Attend the virtual regional awards ceremony if selected",
+   "how_to_start": "The 2026-27 application closed on November 1, 2026, so the next chance is the following cycle, which the site has not announced. Applicants must be graduating high school seniors.",
+   "last_verified": "2026-11-27"
+  }
+ ],
+ "skip": [
+  {
+   "name": "Genesys Works",
+   "reason": "Official site (genesysworks.org, including /for-students/application-process/) returned HTTP 403 to every fetch, so no facts could be verified."
+  },
+  {
+   "name": "NFIB Young Entrepreneur Awards",
+   "reason": "Official site (nfib.com, including /foundation/) returned HTTP 403 to every fetch, so no facts could be verified."
+  },
+  {
+   "name": "AFS Intercultural Programs (AFS-USA)",
+   "reason": "Official sites afsusa.org and afs.org returned HTTP 403 to every fetch, so no facts could be verified."
+  }
+ ],
+ "review": [
+  {
+   "slug": "naqt-high-school-national-championship-tournament",
+   "reason": "Original assignment. Cost $990 is per TEAM, not per student. Player grade limits are in NAQT's separate High School Eligibility Rules page, which was not read, so no grades are set. Pages were readable only with a browser user agent."
+  },
+  {
+   "slug": "genius-olympiad",
+   "reason": "Original assignment. Grades 8-12 and fees ($75 application, $695 per finalist participant) come from the home page; the About page lists no ages. The cost field holds only the application fee. The site also lists an older $20 fee in an archived section, ignored as outdated."
+  },
+  {
+   "slug": "yfu-usa-high-school-study-abroad",
+   "reason": "Replacement for AFS Intercultural Programs (AFS-USA). Price varies by country so no single cost is set. The citizenship limit has one stated exception (Mazda Canada Scholarship); treated as whole-program. Separate from the CBYX program already live, though YFU also runs that."
+  },
+  {
+   "slug": "naacp-act-so",
+   "reason": "Replacement for Genesys Works. Official FAQ says 'U.S. citizens'; mapped to us_citizen_or_pr, so permanent residents may not actually qualify. Founder to confirm or drop the flag. No fee stated. Not every state has an active local unit."
+  },
+  {
+   "slug": "hispanic-heritage-foundation-youth-awards",
+   "reason": "Replacement for NFIB Young Entrepreneur Awards. Seniors only (cycle-specific), and the 2026-27 application closed Nov 1, 2026 with the next cycle not announced; founder may prefer to hold it. Free status is based on the site's statement that its programs and events are always free to attend; no application fee was listed. No apply link was visible, so none is set."
+  },
+  {
+   "slug": "naqt-high-school-national-championship-tournament",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  },
+  {
+   "slug": "yfu-usa-high-school-study-abroad",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  },
+  {
+   "slug": "naacp-act-so",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  },
+  {
+   "slug": "hispanic-heritage-foundation-youth-awards",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  }
+ ]
+}

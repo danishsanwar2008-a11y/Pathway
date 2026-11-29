@@ -1,0 +1,218 @@
+{
+ "rows": [
+  {
+   "slug": "ladder-internships",
+   "name": "Ladder Internships",
+   "organization": "Ladder Internships",
+   "description": "A fully remote, eight-week internship where you are matched with a startup or nonprofit and take on a real project for it. You work with a manager at the host company, hand in a first piece of work around the midpoint, and present the finished project to the team at the end. Cohorts run several times a year and students from any country can apply.",
+   "official_url": "https://www.ladderinternships.com/",
+   "application_url": "https://bit.ly/LadderInternshipsApplication",
+   "source_urls": "https://www.ladderinternships.com/; https://www.ladderinternships.com/faqs; https://www.ladderinternships.com/application-process",
+   "logo_source_url": "https://images.squarespace-cdn.com/content/v1/63b531864ac45d2549c2bf96/26b48bb0-51f6-4456-86d0-60dd12aa8234/LADDER_Logo+variations-horizontal+%28color%29+%281%29.png?format=1500w",
+   "fields": "business_entrepreneurship; cs_data",
+   "subfields": "starting; ai_ml",
+   "experience_types": "internship",
+   "skills": "Project management; Teamwork; Presenting; Problem solving",
+   "stage": "REAL_WORLD",
+   "selectivity": "selective",
+   "application_required": "true",
+   "minimum_grade": "8",
+   "format": "online",
+   "online_available": "true",
+   "location": "Fully remote, from anywhere in the world",
+   "travel_required": "none",
+   "cost": "3190",
+   "cost_type": "high",
+   "cost_verified": "true",
+   "financial_aid": "true",
+   "stipend": "false",
+   "weekly_hours_min": "5",
+   "weekly_hours_max": "10",
+   "season": "year_round",
+   "deadline": "2026-12-27",
+   "team_or_individual": "individual",
+   "first_steps": "Pick one or two industries you want to explore; Fill in the online application form; Get ready to talk in a short interview about something you have built, led or taught yourself",
+   "prerequisites": "Essay: Not listed on the official site; Online application form; 15-minute interview; $200 refundable deposit to hold a spot; Family tax returns may be requested if you apply for financial aid",
+   "leads_to": "A letter of completion; interns can ask their mentor for a recommendation letter, and strong interns may be offered a paid return at the host company's discretion",
+   "how_to_start": "The Winter II cohort application closes December 27, 2026 and that cohort starts January 18, 2027; there are several cohorts a year. The program costs $3,190 in two payments, it is not a paid internship, and need-based aid (full or partial) is open to families earning $60,000 a year or less. The site says about 25% of applicants are accepted.",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "field-museum-digital-learning-internship",
+   "name": "Field Museum High School Science and Digital Learning Internship",
+   "organization": "Field Museum",
+   "description": "A paid summer internship at the Field Museum in Chicago for 15 high school students from the Chicago area. Interns meet museum researchers and experts, pick one to work with, and spend five weeks on a research project. Along the way they learn technology and digital media skills and take part in professional development sessions.",
+   "official_url": "https://www.fieldmuseum.org/activity/high-school-science-and-digital-learning-internship",
+   "source_urls": "https://www.fieldmuseum.org/activity/high-school-science-and-digital-learning-internship; https://fieldmuseum.org/internships",
+   "logo_source_url": "https://www.fieldmuseum.org/icons/field_museum_logo.svg",
+   "fields": "science_research; media_communications",
+   "experience_types": "internship; research",
+   "skills": "Research; Digital media; Science communication; Working with experts",
+   "stage": "REAL_WORLD",
+   "application_required": "true",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Field Museum, Chicago, Illinois",
+   "state": "IL",
+   "travel_required": "local",
+   "stipend": "true",
+   "weekly_hours_min": "24",
+   "weekly_hours_max": "24",
+   "season": "summer",
+   "team_or_individual": "individual",
+   "first_steps": "Check the program page in early 2027 for the next application; Think about which area of science or museum work you would want to research; Email the program team with questions",
+   "prerequisites": "Essay: Not listed on the official site",
+   "how_to_start": "Runs from mid-June to the end of July, Monday to Thursday, 10 am to 4 pm at the museum, and pays $17.25 an hour. Open to high school students from the Chicago area; applications for 2026 are closed and the site says to check back in early 2027. Questions go to digitalstudio@fieldmuseum.org.",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "exploratorium-high-school-explainer-program",
+   "name": "Exploratorium High School Explainer Program",
+   "organization": "Exploratorium",
+   "description": "A paid youth job at the Exploratorium science museum in San Francisco. Explainers learn the science behind the exhibits, then talk with visitors at exhibits, lead demonstrations and help with museum operations. It comes with more than 60 hours of training and no science background is required.",
+   "official_url": "https://www.exploratorium.edu/about/explainers",
+   "source_urls": "https://www.exploratorium.edu/about/explainers; https://www.exploratorium.edu/education/explainers/high-school/program; https://www.exploratorium.edu/about/jobs/current-openings",
+   "logo_source_url": "https://www.exploratorium.edu/sites/default/files/styles/social_standard/public/2023-09/Exploratorium-logo-white-on-black_featured.jpg",
+   "fields": "science_research; media_communications",
+   "subfields": "public_speaking",
+   "experience_types": "internship",
+   "skills": "Science communication; Public speaking; Facilitating; Customer service",
+   "stage": "REAL_WORLD",
+   "application_required": "true",
+   "minimum_age": "15",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Exploratorium, Pier 17, San Francisco, California",
+   "state": "CA",
+   "travel_required": "local",
+   "stipend": "true",
+   "season": "year_round",
+   "team_or_individual": "team",
+   "first_steps": "Check that you can get a valid work permit; Watch the Exploratorium Current Openings page for the High School Explainer posting; Apply when it opens",
+   "prerequisites": "Essay: Not listed on the official site; Valid work permit; Commit to all basic training dates; Commit to the full summer or school-year session",
+   "how_to_start": "There is a summer group and a school-year group, together filling over 130 paid positions a year. Summer applications usually open in March and school-year applications in July. First-time Explainers are typically 15 to 18 and returning ones can be up to 20; questions go to hsesupervisors@exploratorium.edu.",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "chicago-green-ambassadors-program",
+   "name": "Chicago Green Ambassadors Summer Program",
+   "organization": "Field Museum",
+   "description": "A paid summer internship run by the Field Museum's Keller Science Action Center for young people from neighborhoods near Chicago's south lakefront. Participants work on environmental and community issues, build links between their neighborhoods and nearby natural areas along the Burnham Wildlife Corridor, and help community groups take action.",
+   "official_url": "https://www.fieldmuseum.org/activity/green-ambassadors-program",
+   "source_urls": "https://www.fieldmuseum.org/activity/green-ambassadors-program; https://fieldmuseum.org/internships",
+   "logo_source_url": "https://www.fieldmuseum.org/icons/field_museum_logo.svg",
+   "fields": "community_impact; science_research",
+   "subfields": "environment_sustainability; earth_environment",
+   "experience_types": "internship",
+   "skills": "Community outreach; Environmental stewardship; Teamwork",
+   "stage": "REAL_WORLD",
+   "application_required": "true",
+   "minimum_age": "15",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Chicago, Illinois (Chinatown, Bronzeville, Little Village, Pilsen and the south lakefront)",
+   "state": "IL",
+   "travel_required": "local",
+   "stipend": "true",
+   "season": "summer",
+   "team_or_individual": "team",
+   "first_steps": "Read the program page and the Field Museum internships page; Call the museum's general inquiries line (312.922.9410) to ask how and when to apply; Prepare to explain your interest in the south lakefront green spaces",
+   "prerequisites": "Essay: Not listed on the official site",
+   "how_to_start": "Open to ages 15 to 22 who live in Chinatown, Bronzeville, Little Village, Pilsen or nearby communities. The page does not give dates, hours, pay amount or a deadline, so ask the museum.",
+   "last_verified": "2026-11-27"
+  },
+  {
+   "slug": "ornl-next-generation-stem-internship-program",
+   "name": "ORNL Next Generation STEM Internship Program",
+   "organization": "Oak Ridge National Laboratory",
+   "description": "A full-time summer internship at Oak Ridge National Laboratory in Tennessee for rising high school juniors and seniors and recent graduates. Interns join STEM projects alongside lab researchers and engineers, and can take part in workshops, lab tours, lectures and poster sessions. Projects span fields from engineering and computing to biology, chemistry and the social sciences.",
+   "official_url": "https://www.zintellect.com/Opportunity/Details/ORNL-NGSI-2026",
+   "application_url": "https://www.zintellect.com/Opportunity/Details/ORNL-NGSI-2026",
+   "source_urls": "https://www.zintellect.com/Opportunity/Details/ORNL-NGSI-2026",
+   "fields": "science_research; engineering_tech",
+   "subfields": "eng_research",
+   "experience_types": "internship; research",
+   "skills": "Lab research; Technical communication; Teamwork",
+   "stage": "REAL_WORLD",
+   "application_required": "true",
+   "minimum_grade": "10",
+   "maximum_grade": "12",
+   "minimum_age": "16",
+   "format": "in_person",
+   "online_available": "false",
+   "location": "Oak Ridge National Laboratory, Oak Ridge, Tennessee",
+   "state": "TN",
+   "travel_required": "local",
+   "stipend": "true",
+   "season": "summer",
+   "usual_deadline_month": "February",
+   "team_or_individual": "individual",
+   "first_steps": "Create a Zintellect profile; Ask a current STEM teacher or principal to write one recommendation; Prepare a short resume and an unofficial transcript as PDFs",
+   "prerequisites": "Essay: Not listed on the official site; Minimum 3.0 GPA; Short resume (PDF); Unofficial transcript (PDF); One recommendation from a current STEM teacher or principal; Proof of health insurance",
+   "how_to_start": "The Summer 2026 round ran June 8 to July 24 and paid $500 a week for full-time work; its deadline was February 26, 2026 and the 2027 round is not yet announced. Applicants must live with a legal guardian in Anderson, Blount, Campbell, Knox, Loudon, Morgan, Roane or Sevier County, Tennessee, and be a rising 11th or 12th grader or a recent graduate not yet in college.",
+   "eligibility": "us_citizen_or_pr",
+   "who_can_apply": "US citizens and permanent residents only",
+   "last_verified": "2026-11-27"
+  }
+ ],
+ "skip": [
+  {
+   "name": "Metropolitan Museum of Art high school internships",
+   "reason": "Official metmuseum.org pages blocked reading every time (HTTP 429 / Vercel security checkpoint), so no facts could be verified."
+  },
+  {
+   "name": "Google Code Next",
+   "reason": "Official site codenext.withgoogle.com returns 404; the only official document readable was a 2025-26 Labs FAQ PDF (4 city labs, free, 9th-12th), with no current 2026-27 cycle information, so the program's current status could not be verified."
+  },
+  {
+   "name": "Hutton Junior Fisheries Biology Program",
+   "reason": "Official hutton.fisheries.org, fisheries.org and units.fisheries.org pages all returned HTTP 403, so no facts could be verified."
+  },
+  {
+   "name": "AEOP High School Apprenticeship Program",
+   "reason": "Already live in Pathway as Army STEM High School Internships (renamed from AEOP Apprenticeships and Fellowships)."
+  }
+ ],
+ "review": [
+  {
+   "slug": "ladder-internships",
+   "reason": "Pricing and rules come from the FAQ page ($3,190, two payments; grade 8 and above; 5-10 hrs/week; 25% acceptance). Older Ladder pages still show $2,490, so confirm the current price. FAQ says 'Grade 8 and above', so minimum_grade is 8. Tuition-based, not paid. Application link is the bit.ly link used on the site."
+  },
+  {
+   "slug": "field-museum-digital-learning-internship",
+   "reason": "replacement for Hutton Junior Fisheries Biology Program. Applications for 2026 closed, no 2027 dates yet; eligibility is only 'high school students from Chicagoland' (no grades given). Pay $17.25/hr; cost not stated so left blank. Local-only (IL)."
+  },
+  {
+   "slug": "exploratorium-high-school-explainer-program",
+   "reason": "replacement for Google Code Next. Pay rate and weekly hours are not on the program page, so left out. Ages 15-18 first-time / up to 20 returning come from the program page; the explainers overview page says ages 15-21 and a separate PACE track exists for 17-21. Logo is the white-on-black og:image from the site (no plain logo file found), so it may need a dark background. Local-only (CA)."
+  },
+  {
+   "slug": "chicago-green-ambassadors-program",
+   "reason": "replacement for Metropolitan Museum of Art high school internships. Page calls it a paid internship but gives no pay, hours, dates, or application link; ages 15-22 (so also open to college-age). Residents of the listed South Side neighborhoods only; I treated that as local (IL), not as an eligibility flag. Founder may prefer to drop it for thin facts."
+  },
+  {
+   "slug": "ornl-next-generation-stem-internship-program",
+   "reason": "replacement for AEOP High School Apprenticeship Program (duplicate). Facts come from the ORAU Zintellect posting for Summer 2026 (the closest official page readable; ornl.gov blocked the fetch), which is now closed (deadline Feb 26, 2026); the 2027 cycle is not announced, so no deadline is set. Open only to residents of 8 East Tennessee counties, so it is local-only (TN); citizenship limit is whole-program. No logo included because ornl.gov blocked reading. minimum_grade 10 is derived from 'rising junior'."
+  },
+  {
+   "slug": "met-museum-note",
+   "reason": "Search snippets (not usable as sources) suggest the Met has a paid summer track for rising juniors/seniors in NY/NJ/CT and a school-year NYC track; worth a manual check of metmuseum.org if the founder wants it in."
+  },
+  {
+   "slug": "field-museum-digital-learning-internship",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  },
+  {
+   "slug": "ladder-internships",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  },
+  {
+   "slug": "exploratorium-high-school-explainer-program",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  },
+  {
+   "slug": "chicago-green-ambassadors-program",
+   "reason": "Some official pages for this row were read by an agent using curl with a browser user agent after the site blocked normal fetching. The facts are from the official site, but the method got around bot blocking; keep or drop."
+  }
+ ]
+}

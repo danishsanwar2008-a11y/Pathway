@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "slug": "bill-of-rights-institute-community-impact-contest",
+      "name": "Community Impact Contest (formerly MyImpact Challenge)",
+      "organization": "Bill of Rights Institute",
+      "description": "Students plan and carry out a project that helps their community, then submit a written reflection tying it to founding principles and civic values, plus a short pitch video. Entries can come from one student or a group of up to five. Cash prizes go to the strongest projects.",
+      "official_url": "https://billofrightsinstitute.org/community-impact-contest/",
+      "application_url": "https://billofrightsinstitute.org/community-impact-contest-application/",
+      "source_urls": "https://billofrightsinstitute.org/community-impact-contest/",
+      "logo_source_url": "https://bri-wp-images.s3.amazonaws.com/wp-content/uploads/community-impact-logo-resized-550x352.webp",
+      "fields": "community_impact; law_politics",
+      "subfields": "civic_engagement; government_politics",
+      "experience_types": "competition; independent_project",
+      "skills": "Project planning; Essay writing; Civic leadership; Video pitching",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "minimum_age": "13",
+      "online_available": "true",
+      "travel_required": "local",
+      "season": "school_year",
+      "usual_deadline_month": "April",
+      "deadline": "2027-04-19",
+      "team_or_individual": "either",
+      "first_steps": "Pick a local problem you care about; Read the contest rubric and prize rules; Sketch your project plan and timeline",
+      "prerequisites": "Essay: Required (a reflection essay connecting the project to founding principles and civic virtues); Project pitch video; Impact summary and project visuals; Must be enrolled in middle or high school on January 1, 2027; Submission through the online portal only",
+      "how_to_start": "The 2026-27 contest opened September 11, 2026, and entries are due by 11:59 p.m. PT on April 19, 2027. Open to students ages 13 to 19 in the US, its territories and Armed Forces schools abroad. The page lists a $10,000 grand prize, with smaller prizes down to $500 honorable mentions, and shows no entry fee.",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "nslc-law-and-advocacy",
+      "name": "NSLC Law & Advocacy",
+      "organization": "National Student Leadership Conference",
+      "description": "A nine-day summer program where students act as trial attorneys, preparing and arguing a simulated trial. Workshops cover evidence, questioning witnesses and legal ethics, with guest speakers and outings.",
+      "official_url": "https://www.nslcleaders.org/youth-leadership-programs/law-advocacy/",
+      "source_urls": "https://www.nslcleaders.org/youth-leadership-programs/law-advocacy/",
+      "logo_source_url": "https://www.nslcleaders.org/apple-touch-icon.png",
+      "fields": "law_politics",
+      "subfields": "mock_trial_law; advocacy",
+      "experience_types": "summer_program",
+      "skills": "Courtroom advocacy; Legal reasoning; Public speaking; Teamwork",
+      "stage": "FOUNDATION",
+      "application_required": "true",
+      "minimum_grade": "9",
+      "maximum_grade": "12",
+      "minimum_age": "14",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Georgetown University (Washington, DC) and UCLA (Los Angeles, CA)",
+      "travel_required": "travel",
+      "cost": "3845",
+      "cost_type": "high",
+      "cost_verified": "true",
+      "financial_aid": "true",
+      "season": "summer",
+      "team_or_individual": "team",
+      "first_steps": "Choose a campus and session dates; Decide between residential and commuter options; Start the online application and deposit",
+      "prerequisites": "Essay: Not listed on the official site; Online application; Deposit by credit or debit card; Residential or commuter choice; Students ages 14-18 who have finished at least one year of high school",
+      "how_to_start": "Summer 2027 sessions run nine days at Georgetown (three sessions starting June 24, July 6 and July 18) and UCLA (starting June 23 and July 5). Tuition listed is $3,845 to $4,495 at Georgetown and $3,925 to $4,595 at UCLA, depending on commuter or residential, and excludes travel. Need-based and merit scholarships and no-fee payment plans are offered.",
+      "last_verified": "2026-11-27"
+    },
+    {
+      "slug": "national-association-of-youth-courts-teen-court-volunteer",
+      "name": "Youth Court (Teen Court) Volunteer",
+      "organization": "National Association of Youth Courts",
+      "description": "Youth courts are peer-run programs for first-time and minor offenders. Teen volunteers play real courtroom roles such as advocate, clerk, bailiff, juror or judge, and help decide fair sentences for their peers. Each local youth court runs its own volunteer sign-up.",
+      "official_url": "https://www.youthcourt.net/about-us/about",
+      "source_urls": "https://www.youthcourt.net/about-us/about; https://nayc.higherlogic.com/sustaining/volunteer-recruitment-training-and-management",
+      "logo_source_url": "https://higherlogicdownload.s3.amazonaws.com/NAYC/LogoImages/3b1c8600-4c2f-4799-be38-907fcbbae739_1750699234967blob.png",
+      "fields": "law_politics; community_impact",
+      "subfields": "mock_trial_law; civic_engagement",
+      "experience_types": "volunteering; leadership_role",
+      "skills": "Legal reasoning; Public speaking; Fair decision making",
+      "stage": "FOUNDATION",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Local youth and teen courts across the US, found through NAYC's directory of state associations",
+      "travel_required": "local",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "first_steps": "Find a youth court near you through the NAYC directory; Ask the local coordinator for the youth volunteer application; Review the volunteer code of conduct",
+      "prerequisites": "Essay: Not listed on the official site; Youth volunteer application through the local court",
+      "how_to_start": "NAYC itself is a national association, so students sign up through a local youth court. NAYC posts a sample youth volunteer application, code of conduct and case schedule. Ages and costs are set by each local program and are not stated by NAYC.",
+      "last_verified": "2026-11-27"
+    }
+  ],
+  "skip": [
+    {
+      "name": "Bill of Rights Institute Being an American Essay Contest",
+      "reason": "The official BRI site no longer lists it; the current student contest is the Community Impact Contest (included as its own row)."
+    },
+    {
+      "name": "JFK Profile in Courage Essay Contest",
+      "reason": "jfklibrary.org blocks automated access (Cloudflare 403) on every official page tried, so no facts could be read from an official page."
+    },
+    {
+      "name": "Harvard National Forensic Tournament",
+      "reason": "harvarddebate.org returned only a bot-check page and the page title; no dates, fees or rules could be read from an official page."
+    }
+  ],
+  "review": [
+    {
+      "slug": "bill-of-rights-institute-community-impact-contest",
+      "reason": "Replaces the Being an American essay contest (not confirmed as ended; just absent from the official site). It is a community project plus essay and video, not a pure essay contest. The page shows no entry fee but cost is left unset. Stage DEVELOPMENT is my judgment."
+    },
+    {
+      "slug": "nslc-law-and-advocacy",
+      "reason": "Cost is the lowest listed price ($3,845 Georgetown commuter); the range is up to $4,595. No application deadline stated. Logo is the site's apple-touch-icon (no dedicated logo found). The page mentions 'multiple locations' but dates only for Georgetown and UCLA. Check whether NSLC Law & Advocacy is already in Pathway."
+    },
+    {
+      "slug": "national-association-of-youth-courts-teen-court-volunteer",
+      "reason": "NAYC is an association, not a program; participation depends on a local court, so ages, costs and requirements vary and are left out. Founder should decide whether this fits as an EC. Logo is NAYC's association logo."
+    },
+    {
+      "slug": "jfk-profile-in-courage-essay-contest",
+      "reason": "Skipped only because the official site blocked access; the program exists for high schoolers and could be added by hand or via a manual page download."
+    },
+    {
+      "slug": "harvard-national-forensics-tournament",
+      "reason": "Skipped only because the official site was unreadable. Aralia (non-official) lists the 2026 edition as Feb 14-16 in Cambridge, so a next edition is likely; verify by hand."
+    }
+  ]
+}
