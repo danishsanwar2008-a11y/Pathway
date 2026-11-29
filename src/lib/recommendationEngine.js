@@ -385,59 +385,16 @@ export function deriveDirection(tags) {
 }
 
 // ---- Remix ----
-// A remix is a rebuild from adjusted answers and constraints.
+// A remix keeps the student's answers and limits. The builder leans its picks toward the
+// choice (remixFit in ecScoring.js), and "Get me ahead" also moves work earlier. Limits
+// are never changed here: they're hard limits the student sets on the roadmap, and a
+// remix that quietly tightened one would hide it from the constraints they can see.
+// The one answer a remix changes is how sure they are: "More exploratory" opens fields
+// beyond the ones they chose, as an explorer's roadmap does.
 export function remixInputs(answers, remixPreference, overrides = {}) {
   const adjustedAnswers = { ...answers };
-  const adjustedOverrides = { ...overrides };
-
-  switch (remixPreference) {
-    case "more_hands_on":
-      adjustedAnswers.learning_style = "doing";
-      adjustedAnswers.priority = "hands_on";
-      adjustedAnswers.experience_type = ["local_hands_on"];
-      break;
-    case "more_research":
-      adjustedAnswers.priority = "research";
-      adjustedAnswers.experience_type = ["research"];
-      break;
-    case "more_leadership":
-      adjustedAnswers.priority = "leadership";
-      adjustedAnswers.develop = ["leadership"];
-      break;
-    case "more_local":
-      adjustedOverrides.travel = "local";
-      break;
-    case "less_expensive":
-      adjustedOverrides.budget = "free";
-      break;
-    case "less_time":
-      adjustedOverrides.weekly_hours = "1-2";
-      break;
-    case "more_competitive":
-      adjustedAnswers.competition = "love";
-      adjustedAnswers.priority = "competition";
-      break;
-    case "more_exploratory":
-      adjustedAnswers.certainty = "exploring";
-      break;
-    case "more_creative":
-      adjustedAnswers.develop = ["creativity"];
-      adjustedAnswers.satisfying = ["creating"];
-      adjustedAnswers.environment = ["studio"];
-      break;
-    case "get_ahead": {
-      // Ambitious students: favor selective/real-world work and place it earlier.
-      const xt = Array.isArray(answers.experience_type) ? answers.experience_type : answers.experience_type ? [answers.experience_type] : [];
-      adjustedAnswers.experience_type = [...new Set([...xt, "research", "summer_program"])].slice(0, 3);
-      adjustedAnswers.priority = "competition";
-      adjustedAnswers.high_school_goal = "expertise";
-      break;
-    }
-    default:
-      break;
-  }
-
-  return { answers: adjustedAnswers, overrides: adjustedOverrides };
+  if (remixPreference === "more_exploratory" && ["exact", "general"].includes(answers.certainty)) adjustedAnswers.certainty = "several";
+  return { answers: adjustedAnswers, overrides: { ...overrides } };
 }
 
 // ---- Swap options: real ECs that do a similar job in the same year ----

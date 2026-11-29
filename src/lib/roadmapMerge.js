@@ -2,7 +2,7 @@
 // after new quiz answers, a goal change, a constraint change, or a remix. Touched items
 // stay as they are; only untouched items are rebuilt. Items the student removed stay
 // removed. The goal always follows the student's current goal.
-import { answersToTags, parseConstraints, remixInputs } from "./recommendationEngine";
+import { answersToTags, parseConstraints } from "./recommendationEngine";
 import { ecById } from "./ecCatalog";
 import { buildPlan, generateRoadmap } from "./roadmapBuilder";
 import { generateWhyOrder } from "./explanationGenerator";
@@ -62,6 +62,8 @@ export function rebuildKeepingEdits({
   oldOverrides = {},
   newOverrides = {},
   getAhead = !!roadmap.getAhead,
+  // The last Remix choice stays with the roadmap, so a later rebuild keeps leaning that way.
+  remix = roadmap.plan?.remix || null,
   preferCurrentItems = true,
   force = false,
   fillAll = false,
@@ -88,6 +90,7 @@ export function rebuildKeepingEdits({
     exclude: new Set([...kept.map((n) => n.id), ...removed]),
     reserved: reservedByYear(kept, placements),
     pace: getAhead ? "ahead" : "steady",
+    remix,
   });
   const freshGoal = fresh.nodes.find((n) => n.kind === "goal");
   const freshItems = fresh.nodes.filter((n) => n.kind !== "goal");
@@ -139,19 +142,28 @@ function refreshed(node) {
   return item ? { ...node, signals: item.signals, logoUrl: item.logoUrl || node.logoUrl, stage: item.stage || node.stage } : node;
 }
 
+// The student's answers and limits stay as they are; the remix leans the rebuilt items.
 export function remixKeepingEdits({ roadmap, answers, preference, overrides = {} }) {
-  const remix = remixInputs(answers, preference, overrides);
   return rebuildKeepingEdits({
     roadmap,
     oldAnswers: answers,
-    newAnswers: remix.answers,
+    newAnswers: answers,
     oldOverrides: overrides,
-    newOverrides: remix.overrides,
+    newOverrides: overrides,
     getAhead: preference === "get_ahead",
+    remix: preference,
     preferCurrentItems: false,
     force: true,
   });
 }
+
+// The ECs on a roadmap and the year each sits in, to tell whether a rebuild changed anything.
+export const pickFingerprint = (roadmap) =>
+  JSON.stringify(
+    (roadmap?.nodes || [])
+      .map((n) => `${n.id}@${roadmap.placements?.[n.id] ?? ""}`)
+      .sort()
+  );
 
 // Generic placeholder ECs and path steps never appear on a roadmap (founder, Nov 20,
 // 2026). Roadmaps saved before then lose them, with their ticks, status and ratings, right

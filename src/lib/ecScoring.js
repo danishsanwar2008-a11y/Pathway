@@ -190,6 +190,41 @@ export function scoreEc(item, ctx) {
   return score;
 }
 
+// ---- Remix ----
+// How well an EC fits a Remix choice, from 0 to 1, using stored facts only. A remix
+// leans the picks this way; it never changes the student's limits, which still rule out
+// anything past them (an unknown fact scores low here, never as a match).
+const HANDS_ON = ["independent_project", "club", "competition", "volunteering", "internship"];
+const LEADING = ["leadership_role", "club", "volunteering", "fellowship_scholarship"];
+const CREATIVE_FIELDS = ["arts_design", "music_performing", "writing_humanities", "media_communications"];
+const priceFit = (s) => {
+  if (s.price != null) return s.price === 0 ? 1 : s.price <= 100 ? 0.6 : s.price <= 500 ? 0.3 : 0;
+  return [0.8, 0.5, 0.2, 0][s.priceBand] ?? 0.2;
+};
+const REMIX_FIT = {
+  get_ahead: (s, rank) => (rank >= 3 ? 1 : rank === 2 ? 0.5 : 0),
+  more_hands_on: (s) => (s.types.some((t) => HANDS_ON.includes(t)) ? 1 : 0),
+  more_research: (s) => (s.types.some((t) => ["research", "mentorship"].includes(t)) ? 1 : s.types.includes("publication") ? 0.4 : 0),
+  more_leadership: (s) => (s.types.some((t) => LEADING.includes(t)) ? 1 : s.builds.includes("leadership") ? 0.4 : 0),
+  more_local: (s, rank, constraints) => {
+    const need = travelNeeded(s, constraints.homeState);
+    return (need <= 1 ? 0.7 : need <= 2 ? 0.35 : 0) + (s.state && s.state === constraints.homeState ? 0.3 : 0);
+  },
+  less_expensive: (s) => priceFit(s),
+  less_time: (s) => (s.hoursMin == null ? 0.3 : s.hoursMin <= 2 ? 1 : s.hoursMin <= 5 ? 0.5 : 0),
+  more_competitive: (s, rank) => Math.min(1, (s.types.includes("competition") ? 0.8 : s.types.includes("fellowship_scholarship") ? 0.4 : 0) + (rank >= 4 ? 0.2 : 0)),
+  more_exploratory: (s, rank) => (rank <= 1 ? 0.6 : 0) + (s.open ? 0.2 : 0) + (s.noApplication ? 0.2 : 0),
+  more_creative: (s) =>
+    Math.min(1, (s.types.some((t) => ["publication", "independent_project"].includes(t)) ? 0.5 : 0) + (s.fields.some((f) => CREATIVE_FIELDS.includes(f)) ? 0.5 : 0) + (s.builds.includes("creativity") ? 0.3 : 0)),
+};
+export const REMIX_PREFERENCES = Object.keys(REMIX_FIT);
+// Above the goal and subfield boosts (up to about 22 together), so a clear remix match
+// outranks them and the map visibly changes. Limits, field relevance and the stage window
+// for each year still come first.
+export const REMIX_WEIGHT = 20;
+export const remixFit = (item, preference, constraints) =>
+  REMIX_FIT[preference] ? REMIX_FIT[preference](item.signals, STAGE_RANK[item.stage] ?? 1, constraints) : 0;
+
 // Score plus the aid penalty, for ECs that pass the student's limits. Null if it doesn't.
 export function rankEc(item, ctx) {
   const limits = checkLimits(item, ctx.constraints);

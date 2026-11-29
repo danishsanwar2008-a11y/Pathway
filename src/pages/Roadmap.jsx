@@ -15,7 +15,7 @@ import { storage } from "@/lib/storage";
 import { track, EVENTS } from "@/lib/analytics";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { visibleYears, timelinePosition, upcomingItems, yearOf, freezePlacements, YEAR_LABELS } from "@/lib/roadmapYears";
-import { fillWithEcs, rebuildKeepingEdits, remixKeepingEdits, stripGeneric } from "@/lib/roadmapMerge";
+import { fillWithEcs, pickFingerprint, rebuildKeepingEdits, remixKeepingEdits, stripGeneric, touchedIds } from "@/lib/roadmapMerge";
 import { catalogReady, loadEcCatalog } from "@/lib/ecCatalog";
 import { remixRoadmap } from "@/lib/roadmapBuilder";
 import { buildProfile } from "@/lib/profileBuilder";
@@ -243,7 +243,19 @@ export default function Roadmap() {
       const next = keepEdits
         ? remixKeepingEdits({ roadmap, answers, preference, overrides: effectiveConstraints })
         : remixRoadmap(answers, roadmap, preference, effectiveConstraints);
-      editRoadmap(next, "Roadmap remixed");
+      const label = REMIX_OPTIONS.find((o) => o.value === preference)?.label || "This remix";
+      if (pickFingerprint(next) === pickFingerprint(roadmap)) {
+        // Nothing to change: say why rather than doing nothing.
+        const allKept = keepEdits && roadmap.nodes.every((n) => n.kind === "goal" || touchedIds(roadmap).has(n.id));
+        setNotice(
+          allKept
+            ? `You've edited every EC on your roadmap, so Keep my edits has nothing to rebuild. Choose Remix everything to try “${label}”.`
+            : `Your roadmap already leans as far toward “${label}” as your limits and field allow, so nothing changed. Try loosening a limit or another remix.`
+        );
+      } else {
+        setNotice(null);
+        editRoadmap(next, `Remixed: ${label}`);
+      }
       setRebuilding(false);
       closeRemix();
     }, 500);

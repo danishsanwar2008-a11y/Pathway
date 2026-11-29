@@ -2,12 +2,12 @@
 // plan object using rules; buildRoadmap() turns a plan into items. A bigger AI can
 // later produce the same plan from all the answers without changing the builder:
 //   { pace: "steady" | "ahead", laneWeights: { build, research, lead, explore },
-//     goal, preferTypes[], avoid[], unsure }
+//     goal, preferTypes[], avoid[], unsure, remix }
 // Every item is a real EC from the database (ecCatalog), plus the student's goal.
 // Generic starter moves live in Guides, never on the roadmap (founder, Nov 20, 2026).
 import { goalById, studentFields } from "../data/goals";
 import { ecCatalog } from "./ecCatalog";
-import { rankEc, relevant, scoringContext, STAGE_RANK, yearFits } from "./ecScoring";
+import { rankEc, relevant, REMIX_WEIGHT, remixFit, scoringContext, STAGE_RANK, yearFits } from "./ecScoring";
 import { generateWhyOrder } from "./explanationGenerator";
 import { edgesFor } from "./roadmapEdges";
 import { visibleYears } from "./roadmapYears";
@@ -68,15 +68,18 @@ export const isUnsure = (answers = {}) =>
   notSure(answers.join_create) &&
   notSure(answers.adp_deepen);
 
-export function buildPlan(answers, { pace = "steady", avoid = [] } = {}) {
+// `remix` is the student's last Remix choice (REMIX_PREFERENCES in ecScoring.js): it
+// leans every pick that way and stays with the roadmap through later rebuilds.
+export function buildPlan(answers, { pace = "steady", avoid = [], remix = null } = {}) {
   const tags = answersToTags(answers);
   return {
-    pace,
+    pace: remix === "get_ahead" ? "ahead" : pace,
     laneWeights: laneWeightsFor(answers, tags),
     goal: resolveGoal(answers, tags),
     preferTypes: [...new Set([...tags.experienceTypes, ...tags.aiExperienceTypes])],
     avoid,
     unsure: isUnsure(answers),
+    remix,
   };
 }
 
@@ -155,7 +158,11 @@ function pickEcs(count, year, ctx) {
   const canBeSelective = year > years[0] || experienced;
   const allowSignature = year > goalYear;
   const unsureTop = year >= 11 ? 2 : 1;
-  const [low, high] = plan.unsure ? [0, unsureTop] : stageWindow(goalYear - year, canBeSelective);
+  // Get me ahead treats each year as one step closer to the goal: more advanced work,
+  // earlier. The first year stays an accessible start unless they already have experience.
+  const leanAhead = plan.pace === "ahead" && (year > years[0] || experienced);
+  const distance = goalYear - year - (leanAhead ? 1 : 0);
+  const [low, high] = plan.unsure ? [0, unsureTop] : stageWindow(distance, canBeSelective);
   const beginnerStart = year === years[0] && tags.experienceLevel === "beginner";
   const later = chosen.filter((c) => c.year > year);
   const organizations = new Set(chosen.map((c) => c.item.organization).filter(Boolean));
@@ -175,6 +182,7 @@ function pickEcs(count, year, ctx) {
       if (!r) return null;
       let score = r.score + goalFit(e, plan.goal) * 3 + plan.laneWeights[e.lane];
       if (plan.unsure) score += (e.signals.noApplication ? 4 : 0) + (e.signals.general ? 1 : 0);
+      if (plan.remix && (plan.remix !== "get_ahead" || leanAhead)) score += remixFit(e, plan.remix, scoring.constraints) * REMIX_WEIGHT;
       // Explorers see a spread of fields.
       if (tags.explorer && !plan.unsure && !e.signals.fields.some((f) => fieldsOnMap.has(f))) score += 1.5;
       if (later.some((c) => c.item.lane === e.lane)) score += 1;
@@ -185,7 +193,9 @@ function pickEcs(count, year, ctx) {
     .sort((a, b) => b.score - a.score || a.e.name.localeCompare(b.e.name));
 
   const inWindow = scored.filter((x) => x.rank >= low && x.rank <= high && (!beginnerStart || x.rank <= 1));
-  const ordered = [...inWindow, ...scored.filter((x) => !inWindow.includes(x))];
+  // A beginner's first year stays accessible even when the window holds nothing for them.
+  const accessible = beginnerStart ? scored.filter((x) => x.rank <= 1 && !inWindow.includes(x)) : [];
+  const ordered = [...inWindow, ...accessible, ...scored.filter((x) => !inWindow.includes(x) && !accessible.includes(x))];
   // A general program only fills a spot nothing in their field can.
   const pool = [...ordered.filter((x) => !isGeneral(x.e)), ...ordered.filter((x) => isGeneral(x.e))];
   const sameYear = chosen.filter((c) => c.year === year).map((c) => c.item);
@@ -298,17 +308,18 @@ export function buildRoadmap(plan, { answers, tags, constraints, reserved = {} }
 
 // `exclude` keeps items out of the running and `reserved` holds their spots in a year:
 // "Keep my edits" uses both for what the student kept or removed.
-export function generateRoadmap(answers, overrides = {}, { exclude, reserved, pace } = {}) {
-  const plan = buildPlan(answers, { pace, avoid: [...(exclude || [])] });
+// `remix` leans the picks toward a Remix choice; the student's saved answers stay as they are.
+export function generateRoadmap(answers, overrides = {}, { exclude, reserved, pace, remix = null } = {}) {
+  const input = remixInputs(answers, remix, overrides);
+  const plan = buildPlan(input.answers, { pace, avoid: [...(exclude || [])], remix });
   return buildRoadmap(plan, {
-    answers,
-    tags: answersToTags(answers),
-    constraints: parseConstraints(answers, overrides),
+    answers: input.answers,
+    tags: answersToTags(input.answers),
+    constraints: parseConstraints(input.answers, input.overrides),
     reserved,
   });
 }
 
 export function remixRoadmap(answers, currentRoadmap, remixPreference, overrides = {}) {
-  const remix = remixInputs(answers, remixPreference, overrides);
-  return generateRoadmap(remix.answers, remix.overrides, { pace: remixPreference === "get_ahead" ? "ahead" : "steady" });
+  return generateRoadmap(answers, overrides, { remix: remixPreference });
 }
