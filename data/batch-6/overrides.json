@@ -4,10 +4,129 @@
  },
  "jhu-apl-aspire-high-school-internship": {
   "eligibility": "us_citizen_or_pr",
-  "who_can_apply": "US citizens only"
+  "who_can_apply": "US citizens only",
+  "logo_source_url": "https://www.jhuapl.edu/sites/default/files/inline-images/IMG-STEM-ASPIRE_0.png"
  },
  "us-squash-junior-championships": {
   "eligibility": "",
   "who_can_apply": ""
+ },
+ "ted-ed-student-talks": {
+  "logo_source_url": "https://teded.tedcdn.com/assets/favicons/favicon-180x180-b40f54b7.png"
+ },
+ "mizzou-high-school-journalism-workshop": {
+  "logo_source_url": "https://journalism.missouri.edu/wp-content/themes/journalism/dist/images/favicons/apple-touch-icon.png"
+ },
+ "ornl-next-generation-stem-internship-program": {
+  "logo_source_url": "https://www.zintellect.com/images/safari-pinned-tab.svg"
+ },
+ "los-alamos-national-laboratory-high-school-internship": {
+  "logo_source_url": "https://www.lanl.gov/icon.png?icon.2i5t7edqxrafa.png"
+ },
+ "hearst-high-school-media-internship-at-paley": {
+  "logo_source_url": "https://www.paleycenter.org/assets/logos/Hearst-Foundations-LightBKGD__ResizedImageWzM3NSw1NV0.png"
+ },
+ "young-scientist-journal-vanderbilt": {
+  "logo_source_url": "https://news.vanderbilt.edu/files/vanderbilt-generic-gold.jpg"
+ },
+ "columbia-junior-science-journal": {
+  "logo_source_url": "http://static1.squarespace.com/static/56243822e4b0007a000ea37e/t/5638185be4b0d97eef6123fd/1446516833946/Screen+Shot+2015-11-02+at+9.13.20+PM.png?format=1500w"
+ },
+ "young-writers-project": {
+  "logo_source_url": "https://youngwritersproject.org/themes/custom/ywp/images/ywp-og-image.png"
+ },
+ "blue-marble-review": {
+  "logo_source_url": "https://bluemarblereview.com/wp-content/uploads/2018/04/cropped-bluemarblefavicon-180x180.png"
+ },
+ "narrative-high-school-writing-contest": {
+  "logo_source_url": "https://www.narrativemagazine.com/themes/custom/nboots5/images/20_years/narrative-logo-red.svg"
+ },
+ "lions-heart-teen-volunteers": {
+  "logo_source_url": "https://lionsheartservice.org/_next/image?url=%2F_next%2Fstatic%2Fmedia%2Fnew-logo.9c631f27.png&w=3840&q=75"
+ },
+ "soldiers-angels-virtual-youth-volunteers": {
+  "logo_source_url": "https://cdn.soldiersangels.org/wp-content/uploads/2025/01/cropped-200X200.png"
+ },
+ "audubon-christmas-bird-count": {
+  "logo_source_url": "https://www.audubon.org/icons/icon_x192.png"
+ },
+ "cornell-precollege-studies-summer": {
+  "logo_source_url": "https://sce.cornell.edu/wp-content/themes/sce/assets/images/logo_cornell_sce_seal.svg"
+ },
+ "pnnl-high-school-internships": {
+  "logo_source_url": "https://www.pnnl.gov/themes/gesso/images/pnnl-logo.svg"
+ },
+ "operation-gratitude-virtual-fob": {
+  "logo_source_url": "https://operationgratitude.com/__l5e/assets-v1/553bdce7-3d46-49fd-aff1-0ac37a2e6468/og-logo-full.webp"
+ },
+ "nfl-big-data-bowl": {
+  "official_url": "https://operations.nfl.com/platforms-initiatives/innovation/big-data-bowl",
+  "logo_source_url": "https://static.www.nfl.com/league/run3dfyjniqxah4ehxfu"
+ },
+ "north-american-invitational-model-united-nations": {
+  "logo_source_url": "http://static1.squarespace.com/static/5ada446c70e80229f1aec2d9/t/69bdad9f06da88689ca83394/1774038431432/BlueLogoLXIV.PNG?format=1500w"
+ },
+ "civics-unplugged-civic-innovators-fellowship": {
+  "logo_source_url": "https://cdn.prod.website-files.com/69b204c70e877b9cc8dc39f5/6a40665fd130ed9881ab338a_cusociety-favicon.jpg"
+ },
+ "new-york-film-academy-teen-filmmaking-camps": {
+  "logo_source_url": "https://www.nyfa.edu/wp-content/themes/bigdrop-theme/dist/images/favicon.png"
+ },
+ "medill-northwestern-journalism-institute": {
+  "logo_source_url": "https://cherubs.medill.northwestern.edu/2026/wp-content/uploads/sites/6/2025/07/cropped-cherublogo-192x192.png"
+ },
+ "cspa-summer-journalism-workshop": {
+  "logo_source_url": "https://precollege.sps.columbia.edu/sites/default/files/styles/social_share_1200x630/public/video_thumbnails/866915472.jpg.webp?itok=BmZuuc7x"
+ },
+ "naacp-act-so": {
+  "logo_source_url": "https://naacp.org/themes/custom/naacp/assets/pwa/icons/apple-touch-icon.png"
+ },
+ "field-museum-digital-learning-internship": {
+  "logo_source_url": "https://www.fieldmuseum.org/favicon.svg"
+ },
+ "nist-summer-high-school-intern-program": {
+  "logo_source_url": "https://www.nist.gov/libraries/nist-component-library/dist/img/logo/nist_logo_sidestack.svg"
+ },
+ "zooniverse": {
+  "logo_source_url": "https://www.zooniverse.org/icon.svg"
+ },
+ "engin-virtual-conversation-partner": {
+  "logo_source_url": "https://static.wixstatic.com/media/72b7da_eae85bc70d184bd0afdd699513f71779%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/72b7da_eae85bc70d184bd0afdd699513f71779%7Emv2.png"
+ },
+ "hanging-loose-high-school-writers": {
+  "logo_source_url": "https://www.hangingloosepress.com/wp-content/uploads/2026/09/footer-logo.png"
+ },
+ "barkley-forum-for-high-schools": {
+  "logo_source_url": "https://barkleyforum.emory.edu/_includes/images/site-wide/interior-header_barkley.jpg"
+ },
+ "emory-national-debate-institute": {
+  "logo_source_url": "https://barkleyforum.emory.edu/_includes/images/site-wide/interior-header_barkley.jpg"
+ },
+ "ciee-high-school-summer-abroad": {
+  "logo_source_url": ""
+ },
+ "exploratorium-high-school-explainer-program": {
+  "logo_source_url": ""
+ },
+ "girls-with-impact-innovation-academy": {
+  "logo_source_url": ""
+ },
+ "lead4change-small-grants-program": {
+  "logo_source_url": ""
+ },
+ "monterey-bay-aquarium-teen-conservation-leaders": {
+  "logo_source_url": ""
+ },
+ "northwestern-ctd-summer-programs": {
+  "logo_source_url": ""
+ },
+ "outward-bound-high-school-courses": {
+  "logo_source_url": ""
+ },
+ "sandia-national-laboratories-high-school-internships": {
+  "logo_source_url": ""
+ },
+ "uw-foster-entrepreneurship-essentials": {
+  "logo_source_url": ""
  }
 }

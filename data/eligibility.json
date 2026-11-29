@@ -44,5 +44,10 @@
   "doodle-for-google": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents"},
   "princeton-summer-journalism-program": {"eligibility": ["lower_income"], "who_can_apply": "Students from lower-income families (income of $65,000 or less, free or reduced lunch, or a test fee waiver)"},
   "afrl-scholars-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens"},
-  "writegirl-teen-membership": {"eligibility": ["girls"], "who_can_apply": "Girls and gender-expansive teens"}
+  "writegirl-teen-membership": {"eligibility": ["girls"], "who_can_apply": "Girls and gender-expansive teens"},
+  "yfu-usa-high-school-study-abroad": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "naacp-act-so": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
+  "ornl-next-generation-stem-internship-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "jhu-apl-aspire-high-school-internship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
+  "nist-summer-high-school-intern-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"}
 }
