@@ -21,7 +21,7 @@
   .ss-root .btn:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: 2px; }
 
   /* ---------- The story ---------- */
-  .ss-root .story { position: relative; height: 1250vh; }
+  .ss-root .story { position: relative; height: 2500vh; }   /* twice the scroll length = everything plays at half speed (founder, Nov 29) */
   .ss-root .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .ss-root canvas#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ss-root .layer { position: absolute; inset: 0; pointer-events: none; }
@@ -100,7 +100,7 @@
   /* Mockup-only controls for comparing looks */
 
   @media (max-width: 720px) {
-    .ss-root .story { height: 1000vh; }
+    .ss-root .story { height: 2000vh; }
     .ss-root .cue { font-size: 36px; }
     .ss-root .cues { top: 9%; }
     .ss-root .qcard { width: 300px; padding: 18px; }
@@ -135,3 +135,13 @@
   /* Reduced motion: no pinned scroll; one still frame of the finished roadmap */
   .ss-root.reduced .story { height: auto; }
   .ss-root.reduced .pin { position: relative; height: 100svh; }
+
+/* Light / Dark switch for the story only (the rest of the site stays light). Dark reuses the app's .dark tokens. */
+.ss-root.dark { --ss-shadow: 0 1px 0 hsl(var(--foreground) / .05) inset, 0 16px 32px -16px hsl(0 0% 0% / .9); color: hsl(var(--foreground)); }
+.ss-root .ss-look { position: absolute; left: 16px; bottom: 16px; z-index: 20; display: flex; gap: 4px; padding: 4px; border-radius: 999px;
+  background: hsl(var(--card)); border: 1px solid var(--ss-line); box-shadow: var(--ss-shadow); font: 500 13px/1 var(--sans); }
+.ss-root .ss-look button { font: inherit; color: hsl(var(--foreground)); background: none; border: 0; padding: 0 14px; min-height: 36px; border-radius: 999px; cursor: pointer;
+  transition: background-color 150ms var(--ease), color 150ms var(--ease); }
+.ss-root .ss-look button[aria-pressed="true"] { background: hsl(var(--foreground)); color: hsl(var(--background)); }
+.ss-root .ss-look button:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: 2px; }
+.ss-root.reduced .ss-look { display: none; }

@@ -27,7 +27,7 @@ export function mountScrollStory(root, { ecCount = 610, onBuild } = {}) {
     ["That’s what Pathway builds.", 0.515, 0.555],
     ["Your path is taking shape.", 0.665, 0.70],
     [`${ecCount} real programs. Pick the ones you want.`, 0.855, 0.935, "side"],
-    ["Ready to build your path?", 0.955, 1.5],
+    ["Ready to build your roadmap?", 0.955, 1.5],
   ];
   // The library wall: real ECs from data/batch-* (names only), never repeated.
   const LIB_NAMES = ["JA Company Program","Yale Young Global Scholars","Interlochen Arts Camp","The Concord Review","C-SPAN StudentCam","MIT PRIMES","FIRST Tech Challenge","CyberPatriot","The Congressional Award","Tri-M Music Honor Society","Notre Dame Summer Scholars","Emory Pre-Med Institute","First Tee","National Economics Challenge","Close Up Washington","RISD Pre-College","Iowa Young Writers' Studio","NFFTY","Davidson Fellows Scholarship","FIRST LEGO League Challenge","CyLab Security Academy","Key Club International","Jimmy Awards","Brown Pre-College Programs","Health Care Career Exploring","USA Fencing Junior Olympics","The Stock Market Game","Yale Model United Nations","SAIC Early College Program","National Latin Exam","CSPA Gold Circle Awards","National Science Bowl","SkillsUSA","Girls Who Code Clubs","Girl Scout Gold Award","Youth America Grand Prix","Kennedy-Lugar YES Abroad","Youth Mental Health Academy","USA Climbing Youth Series","Young Entrepreneurs Academy","Summer Law & Trial Institute","Pratt Institute PreCollege","The World Scholar's Cup","Youth Radio","NCF-Envirothon","SeaPerch","Kode With Klossy","Coca-Cola Scholars Program","Sphinx Competition","LEDA Scholars Program","Apprenticeship in Medicine","TOPSoccer Buddy Volunteer","Wharton Moneyball Academy","Princeton Model Congress","National Art Honor Society","National Spanish Exam","Camp Cronkite","AAPT PhysicsBowl","NASA HUNCH","Technovation Girls","National Honor Society","MTNA Student Competitions","U.S. Naval Sea Cadet Corps","NYLF Medicine & Health Care","U.S. Youth Championship","High School Fed Challenge","Model Congress at Penn","Ringling College PreCollege","National French Contest","Scholastic Kids Press","COSMOS","ACE Mentor Program","Hack Club","National Beta Club","From the Top Fellowship","4-H","PHocus Summer Experience","Jr. Iditarod","JA Titan","Harvard Model United Nations","CalArts CAP Photography Lab","Polyphony Lit","Project Soapbox","Toshiba/NSTA ExploraVision","Lemelson-MIT InvenTeams","Inspirit AI Scholars","Girl Up","Berklee Summer Programs","GENIUS Olympiad","Ted R. Lilley CURE Program","USTA Junior Team Tennis","Babson Academy Summer Study","Model Arab League","SCAD Rising Star","VFW Voice of Democracy","AAJA JCamp","PRIMES-USA","Destination Imagination","Carnegie Mellon AI Scholars","The Paradigm Challenge","GRAMMY Camp","NOLS Teen Expeditions","METEOR Summer Program","Students Run LA","Economics for Leaders","YMCA Youth and Government","National PTA Reflections","Poetry Out Loud","Youth FX Summer Program","Yulia's Dream","Odyssey of the Mind","US Cyber Games","DoSomething","Music for All Summer Camp","Academic WorldQuest","Achilles Kids","Entrepreneurship Academy","IGNITE High School Chapters","Doodle for Google","Teen Ink","Teen Summer Film Camp","AwesomeMath Summer Program","NASA OSTEM Internships","National Cyber League","Schoolhouse.world","Meadowmount School of Music","US Geography Championships","YouthLine Volunteer Program"];
@@ -366,9 +366,17 @@ export function mountScrollStory(root, { ecCount = 610, onBuild } = {}) {
     const [r, g, b] = h < 60 ? [C, X, 0] : h < 120 ? [X, C, 0] : h < 180 ? [0, C, X] : h < 240 ? [0, X, C] : h < 300 ? [X, 0, C] : [C, 0, X];
     return [r + m, g + m, b + m];
   };
-  const GOLD = tokenRGB("--gold"), GOLD_DEEP = tokenRGB("--gold-deep"), INK = tokenRGB("--foreground");
-  const PAL = { light: { bg: tokenRGB("--background"), ink: INK, grid: .085, sA: GOLD_DEEP, sB: INK.map(v => Math.min(1, v + 0.1)) } };
-  const theme = "light";
+  // Light by default; the story's own switch turns on the app's dark tokens for this section only.
+  const GOLD = tokenRGB("--gold"), GOLD_DEEP = tokenRGB("--gold-deep");
+  const PAL = {};
+  const readPalette = () => {
+    const ink = tokenRGB("--foreground"), dark = root.classList.contains("dark");
+    PAL.light = dark
+      ? { bg: tokenRGB("--background"), ink, grid: .09, sA: tokenRGB("--champagne"), sB: ink }
+      : { bg: tokenRGB("--background"), ink, grid: .085, sA: GOLD_DEEP, sB: ink.map(v => Math.min(1, v + 0.1)) };
+  };
+  readPalette();
+  const theme = "light";   // PAL key; its colours follow the switch
 
   let dpr = 1, renderScale = 1, px = 1;            // px = canvas pixels per CSS pixel
   function sizeCanvas() {
@@ -600,11 +608,22 @@ export function mountScrollStory(root, { ecCount = 610, onBuild } = {}) {
   ctaLink.addEventListener("click", onCta);
   if (reduced) { dirty = true; kick(); }
 
+  // Light / Dark switch
+  const lookBtns = $$(".ss-look button");
+  const onLook = e => {
+    const dark = e.currentTarget.dataset.look === "dark";
+    root.classList.toggle("dark", dark);
+    lookBtns.forEach(b => b.setAttribute("aria-pressed", String((b.dataset.look === "dark") === dark)));
+    readPalette(); dirty = true; kick();
+  };
+  lookBtns.forEach(b => b.addEventListener("click", onLook));
+
   return function cleanup() {
+    lookBtns.forEach(b => b.removeEventListener("click", onLook));
     disposed = true; running = false; cancelAnimationFrame(raf);
     removeEventListener("scroll", onScroll); removeEventListener("resize", onResize);
     io.disconnect(); ctaLink.removeEventListener("click", onCta);
     const lose = gl && gl.getExtension("WEBGL_lose_context"); if (lose) lose.loseContext();   // hand the GPU back
-    root.innerHTML = ""; root.classList.remove("reduced");
+    root.innerHTML = ""; root.classList.remove("reduced", "dark");
   };
 }

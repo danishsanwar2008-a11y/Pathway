@@ -20,5 +20,9 @@ export const STORY_MARKUP = `<div class="story" id="story">
     <div class="slides" id="slides"></div>
     <div class="cues" id="cues"></div>
     <div class="cta" id="cta"><a class="btn" href="/quiz" tabindex="-1">Build my roadmap <b>→</b></a></div>
+    <div class="ss-look" role="group" aria-label="Look of this section">
+      <button type="button" data-look="light" aria-pressed="true">Light</button>
+      <button type="button" data-look="dark" aria-pressed="false">Dark</button>
+    </div>
   </div>
 </div>`;
