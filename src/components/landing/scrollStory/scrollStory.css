@@ -1,0 +1,137 @@
+/* Ported from scroll-story.html (founder-approved mockup). Scoped to .ss-root; colours come from src/index.css tokens. */
+.ss-root { --bg: var(--background); --ink: var(--foreground); --muted: var(--muted-foreground); }
+
+  .ss-root {
+    --ss-line: hsl(var(--foreground) / .12); --ss-line-soft: hsl(var(--foreground) / .08);
+    --ease: cubic-bezier(.2,.8,.2,1);
+    --serif: var(--font-display); --sans: var(--font-body);
+    --ss-shadow: 0 1px 2px hsl(var(--foreground) / .05), 0 12px 28px -14px hsl(var(--foreground) / .22);
+  }
+  .ss-root * { box-sizing: border-box; }
+  .ss-root { margin: 0; }
+  .ss-root { background: hsl(var(--bg)); color: hsl(var(--ink)); font: 400 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; transition: background-color 300ms var(--ease), color 300ms var(--ease); }
+  .ss-root a { color: inherit; }
+
+  /* Stand-in for the landing hero above the story */
+  .ss-root .btn { display: inline-flex; align-items: center; gap: 10px; height: 48px; padding: 0 24px; border-radius: 999px; background: hsl(var(--ink)); color: hsl(var(--bg)); font-weight: 500; text-decoration: none;
+    transition: transform 120ms var(--ease); }
+  .ss-root .btn b { font-weight: 500; color: hsl(var(--gold)); }
+  @media (hover: hover) and (pointer: fine) { .ss-root .btn:hover { transform: translateY(-1px); transition-duration: 150ms; } }
+  .ss-root .btn:active { transform: translateY(1px) scale(.985); transition-duration: 90ms; }
+  .ss-root .btn:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: 2px; }
+
+  /* ---------- The story ---------- */
+  .ss-root .story { position: relative; height: 1250vh; }
+  .ss-root .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .ss-root canvas#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  .ss-root .layer { position: absolute; inset: 0; pointer-events: none; }
+  .ss-root .billboard { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform, opacity; }
+
+  .ss-root .cues { position: absolute; left: 0; right: 0; top: 11%; height: 140px; text-align: center; pointer-events: none; }
+  .ss-root .cue { position: absolute; left: 50%; top: 0; width: min(900px, 92vw); transform: translateX(-50%); margin: 0; opacity: 0;
+    font: 400 56px/1.05 var(--serif); letter-spacing: -0.01em; text-wrap: balance; }
+
+  .ss-root .chip { white-space: nowrap; padding: 10px 18px; border-radius: 999px; background: hsl(var(--card)); border: 1px solid var(--ss-line); box-shadow: var(--ss-shadow); font-size: 16px; font-weight: 500; }
+  .ss-root .chip.right { border-color: hsl(var(--gold-deep) / .7); }
+
+  .ss-root .qcard { width: 420px; padding: 22px 24px; border-radius: 18px; background: hsl(var(--card)); border: 1px solid var(--ss-line); box-shadow: var(--ss-shadow); }
+  .ss-root .qcard small { display: block; font-size: 13px; color: hsl(var(--muted)); }
+  .ss-root .qcard h3 { font: 400 28px/1.12 var(--serif); margin: 4px 0 16px; }
+  .ss-root .qcard .ans { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border-radius: 10px; background: hsl(var(--ink)); color: hsl(var(--bg)); font-size: 15px; }
+  .ss-root .qcard .ans svg { width: 16px; height: 16px; color: hsl(var(--gold)); }
+
+  /* Year slides: they push each other out like blocks in a presentation */
+  .ss-root .slides { position: absolute; left: 50%; top: 37%; width: 0; height: 0; perspective: 1400px; }
+  .ss-root .slide { position: absolute; left: 0; top: 0; width: min(540px, 88vw); padding: 26px 26px 22px; border-radius: 22px; background: hsl(var(--card)); border: 1px solid var(--ss-line); box-shadow: var(--ss-shadow);
+    opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; }
+  .ss-root .slide .eyebrow { font-size: 13px; color: hsl(var(--muted)); }
+  .ss-root .slide h3 { font: 400 46px/1 var(--serif); letter-spacing: -0.01em; margin: 4px 0 18px; display: flex; align-items: center; gap: 12px; }
+  .ss-root .slide h3 i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid hsl(var(--gold)); position: relative; flex: none; }
+  .ss-root .slide h3 i::after { content: ""; position: absolute; inset: 2px; border-radius: 50%; background: hsl(var(--gold)); }
+  .ss-root .ec { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--ss-line-soft); background: hsl(var(--bg) / .55); }
+  .ss-root .ec + .ec { margin-top: 10px; }
+  .ss-root .ec .logo { flex: none; width: 36px; height: 36px; border-radius: 9px; display: grid; place-items: center; background: hsl(var(--ink) / .06); font-size: 13px; font-weight: 500; }
+  .ss-root .ec .nm { font-size: 15px; font-weight: 500; line-height: 1.3; }
+  .ss-root .ec .mt { font-size: 13px; color: hsl(var(--muted)); line-height: 1.4; }
+  .ss-root .ec .st { margin-left: auto; font-size: 13px; color: hsl(var(--muted)); white-space: nowrap; }
+  .ss-root .ec.goal { background: linear-gradient(150deg, hsl(var(--champagne) / .8), hsl(var(--champagne) / .3)); border-color: hsl(var(--gold-deep) / .6); }
+  .ss-root .ec.goal .nm { font: 400 21px/1.15 var(--serif); }
+  .ss-root .ec.goal .logo { background: hsl(var(--card)); border: 1px solid hsl(var(--gold-deep) / .6); color: hsl(var(--gold-deep)); }
+  .ss-root .ec.goal .logo svg { width: 16px; height: 16px; }
+
+  /* The library: a wall of real ECs, a search, one pick */
+  /* The library is real CSS 3D: one layer whose transform is the same camera as the lattice */
+  .ss-root .stage3d { position: absolute; inset: 0; pointer-events: none; perspective-origin: 50% 50%; visibility: hidden; }
+  /* never put opacity on a world3d: it would flatten the 3D. Fade its stage3d instead. */
+  .ss-root .world3d { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; transform-origin: 0 0 0; will-change: transform; }
+  .ss-root .shelf { position: absolute; left: 0; top: 0; height: 110px; transform-origin: 0 100%; display: flex; align-items: flex-end; gap: 3px;
+    border-bottom: 4px solid hsl(var(--ink) / .2); backface-visibility: hidden; }
+  .ss-root .book { flex: none; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; padding: 10px 0; border-radius: 3px 3px 1px 1px;
+    writing-mode: vertical-rl; font: 500 13px/1.15 var(--sans); letter-spacing: .01em; box-shadow: inset -3px 0 0 hsl(var(--foreground) / .06), inset 2px 0 0 hsl(var(--card) / .18); }
+  .ss-root .shelf.far { border-bottom-width: 4px; }
+  .ss-root .solo { position: absolute; left: 0; top: 0; transform-origin: 0 100%; backface-visibility: hidden; }
+  .ss-root .solo .book { position: relative; overflow: visible; }
+  .ss-root .solo .glow { position: absolute; inset: -3px; border-radius: 5px; box-shadow: 0 0 0 2.5px hsl(var(--gold)), 0 0 26px 2px hsl(var(--gold) / .7); opacity: 0; }
+  .ss-root .cue.side { left: 68%; width: min(520px, 40vw); font-size: 46px; top: 6vh; }     /* in the library the line sits in the open space */
+  .ss-root .search { position: absolute; left: 68%; top: 33%; width: min(400px, 40vw); height: 54px; display: flex; align-items: center; gap: 12px; padding: 0 20px; border-radius: 999px;
+    background: hsl(var(--card)); border: 1px solid var(--ss-line); box-shadow: var(--ss-shadow); font-size: 17px; opacity: 0; pointer-events: none; transform: translateX(-50%); }
+  .ss-root .search svg { flex: none; width: 18px; height: 18px; color: hsl(var(--muted)); }
+  .ss-root .search .ph { color: hsl(var(--muted)); }
+  .ss-root .search .caret { width: 1.5px; height: 22px; background: hsl(var(--ink)); margin-left: -10px; }
+  .ss-root .pick { position: absolute; left: 0; top: 0; width: min(400px, 86vw); padding: 22px; border-radius: 20px; background: hsl(var(--card)); border: 1px solid hsl(var(--gold-deep) / .55);
+    box-shadow: 0 2px 4px hsl(var(--foreground) / .05), 0 32px 64px -28px hsl(var(--foreground) / .45); opacity: 0; pointer-events: none; will-change: transform, opacity; }
+  .ss-root .pick .row { display: flex; align-items: center; gap: 12px; }
+  .ss-root .pick .logo { flex: none; width: 44px; height: 44px; border-radius: 11px; display: grid; place-items: center; background: hsl(var(--ink) / .06); font-size: 15px; font-weight: 500; }
+  .ss-root .pick .nm { font: 400 26px/1.1 var(--serif); letter-spacing: -0.005em; text-wrap: balance; }
+  .ss-root .pick .org { font-size: 14px; color: hsl(var(--muted)); margin-top: 10px; }
+  .ss-root .pick .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .ss-root .pick .tags span { font-size: 13px; padding: 4px 10px; border-radius: 999px; background: hsl(var(--ink) / .05); }
+  .ss-root .pick .add { position: relative; display: inline-grid; margin-top: 18px; height: 44px; padding: 0 20px; border-radius: 999px; background: hsl(var(--ink)); color: hsl(var(--bg)); font-size: 15px; font-weight: 500; }
+  .ss-root .pick .add > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 8px; }
+  .ss-root .pick .add .done { opacity: 0; }
+  .ss-root .pick .add svg { width: 16px; height: 16px; color: hsl(var(--gold)); }
+  .ss-root .ec.added { border-color: hsl(var(--gold-deep) / .6); }
+
+  .ss-root .cta { position: absolute; left: 0; right: 0; bottom: 9%; display: flex; justify-content: center; opacity: 0; pointer-events: none; }
+  .ss-root .cta.live { pointer-events: auto; }
+
+  /* After the story: the demo section, embedded from its own mockup */
+
+  /* Mockup-only controls for comparing looks */
+
+  @media (max-width: 720px) {
+    .ss-root .story { height: 1000vh; }
+    .ss-root .cue { font-size: 36px; }
+    .ss-root .cues { top: 9%; }
+    .ss-root .qcard { width: 300px; padding: 18px; }
+    .ss-root .qcard h3 { font-size: 22px; }
+    .ss-root .slide { padding: 20px 18px 18px; }
+    .ss-root .slide h3 { font-size: 36px; }
+    .ss-root .search { left: 50%; top: 19%; width: 86vw; }
+    .ss-root .cue.side { left: 50%; width: 92vw; font-size: 36px; top: 0; }
+  }
+  /* Short screens (a phone on its side): every slide still fits */
+  @media (max-height: 520px) {
+    .ss-root .cue { font-size: 30px; }
+    .ss-root .cues { top: 5%; }
+    .ss-root .slides { top: 40%; }
+    .ss-root .slide { padding: 14px 16px; width: min(460px, 70vw); }
+    .ss-root .slide .eyebrow { display: none; }
+    .ss-root .slide h3 { font-size: 28px; margin: 0 0 10px; }
+    .ss-root .ec { padding: 8px 10px; }
+    .ss-root .ec + .ec { margin-top: 6px; }
+    .ss-root .ec .mt { display: none; }
+    .ss-root .ec .logo { width: 28px; height: 28px; }
+    .ss-root .ec.goal .nm { font-size: 17px; }
+    .ss-root .qcard { width: 300px; padding: 14px 16px; }
+    .ss-root .search { top: 17%; height: 46px; }
+    .ss-root .pick { padding: 16px; width: min(360px, 70vw); }
+    .ss-root .pick .nm { font-size: 21px; }
+    .ss-root .pick .org, .ss-root .pick .tags { display: none; }
+    .ss-root .pick .add { margin-top: 12px; }
+    .ss-root .qcard h3 { font-size: 20px; margin-bottom: 10px; }
+    .ss-root .cta { bottom: 5%; }
+  }
+  /* Reduced motion: no pinned scroll; one still frame of the finished roadmap */
+  .ss-root.reduced .story { height: auto; }
+  .ss-root.reduced .pin { position: relative; height: 100svh; }
