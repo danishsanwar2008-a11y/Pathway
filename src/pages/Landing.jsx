@@ -3,6 +3,7 @@ import { useNavigate, useLocation } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/landing/Hero";
 import ScrollStory from "@/components/landing/ScrollStory";
+import DemoSection from "@/components/landing/DemoSection";
 import QuizSection from "@/components/landing/QuizSection";
 import ComparisonSection from "@/components/landing/ComparisonSection";
 import DeepDiveSection from "@/components/landing/DeepDiveSection";
@@ -43,6 +44,7 @@ export default function Landing() {
       <div id="how-it-works">
         <ScrollStory />
       </div>
+      <DemoSection />
       <QuizSection />
       <ComparisonSection />
       <DeepDiveSection />
