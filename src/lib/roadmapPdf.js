@@ -97,7 +97,7 @@ export function downloadRoadmapPdf({ roadmap, years, activities = [], activityLa
     doc.setFont("helvetica", "normal");
     doc.setFontSize(8);
     doc.setTextColor(...MUTED);
-    doc.text("Made with Pathway — Don't just build a résumé. Build your path.", M, H - 28);
+    doc.text("Made with Pathway — explore the extracurricular library and build your roadmap.", M, H - 28);
     doc.text(`${i} / ${pages}`, W - M, H - 28, { align: "right" });
   }
 

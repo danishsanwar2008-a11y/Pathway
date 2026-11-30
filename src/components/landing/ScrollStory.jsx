@@ -33,5 +33,5 @@ export default function ScrollStory() {
     };
   }, [navigate]);
 
-  return <section ref={ref} className="ss-root" aria-label="How Pathway builds your path" />;
+  return <section ref={ref} className="ss-root" aria-label="How Pathway works" />;
 }

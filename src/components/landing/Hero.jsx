@@ -64,7 +64,7 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.15 }}
             className="mb-5 text-xs font-semibold uppercase tracking-[0.14em] text-gold-deep"
           >
-            A Personalized Extracurricular Roadmap
+            Real programs from official sites
           </motion.p>
 
           <motion.h1
@@ -73,11 +73,9 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="font-display text-[clamp(40px,5.6vw,84px)] leading-[1.04] text-foreground text-balance"
           >
-            Don't just build a résumé.
-            <br />
-            Build your{" "}
+            Explore the extracurricular{" "}
             <span className="relative inline-block italic">
-              path
+              library
               <motion.svg
                 aria-hidden
                 viewBox="0 0 140 14"
@@ -96,6 +94,8 @@ export default function Hero() {
                 />
               </motion.svg>
             </span>
+            <br />
+            and build your roadmap.
           </motion.h1>
 
           <motion.p
@@ -104,8 +104,8 @@ export default function Hero() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="mx-auto mt-6 max-w-[620px] text-lg leading-relaxed text-muted-foreground sm:text-xl"
           >
-            Pathway gets to know your background, interests, and time — then builds a step-by-step plan of the
-            activities that actually fit you. Not a list of thousands. A path.
+            Search real programs with their cost, format and who can apply. Pick the ones you want, and Pathway
+            lays them out year by year, with first steps for each.
           </motion.p>
 
           <motion.div
