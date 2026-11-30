@@ -21,7 +21,7 @@
   .ss-root .btn:focus-visible { outline: 2px solid hsl(var(--gold)); outline-offset: 2px; }
 
   /* ---------- The story ---------- */
-  .ss-root .story { position: relative; height: 2500vh; }   /* twice the scroll length = everything plays at half speed (founder, Nov 29) */
+  .ss-root .story { position: relative; height: 5000vh; }   /* 4x the original scroll length = everything plays at quarter speed (founder, Nov 29, slowed twice) */
   .ss-root .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
   .ss-root canvas#gl { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
   .ss-root .layer { position: absolute; inset: 0; pointer-events: none; }
@@ -100,7 +100,7 @@
   /* Mockup-only controls for comparing looks */
 
   @media (max-width: 720px) {
-    .ss-root .story { height: 2000vh; }
+    .ss-root .story { height: 4000vh; }
     .ss-root .cue { font-size: 36px; }
     .ss-root .cues { top: 9%; }
     .ss-root .qcard { width: 300px; padding: 18px; }
