@@ -1,0 +1,14 @@
+{
+ "umsl-bridge-program-saturday-academy": { "travel_required": "local" },
+ "racine-county-youth-in-governance": { "selectivity": "" },
+ "university-of-utah-science-and-engineering-fair": { "deadline": "", "usual_deadline_month": "February" },
+ "wvu-health-sciences-and-technology-academy": { "eligibility": "us_citizen_or_pr", "who_can_apply": "US citizens only" },
+ "ogden-museum-teen-internship-program": { "logo_source_url": "" },
+ "west-virginia-high-school-science-bowl": { "cost": "", "cost_type": "", "cost_verified": "false" },
+ "ohio-attorney-general-teen-ambassador-board": { "format": "" },
+ "nhas-after-school-research-program": { "weekly_hours_min": "", "weekly_hours_max": "" },
+ "nhas-summer-research-program-lyme": { "cost_verified": "false" },
+ "hawaii-pre-health-career-corps": { "travel_required": "nearby" },
+ "alaska-regional-junior-science-and-humanities-symposium": { "travel_required": "nearby" },
+ "montana-poetry-out-loud": { "minimum_grade": "", "maximum_grade": "" }
+}

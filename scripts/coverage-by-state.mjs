@@ -16,8 +16,20 @@ try {
   const load = (path) => server.ssrLoadModule(path);
   const { loadEcCatalog } = await load("/src/lib/ecCatalog.js");
   const { checkLimits } = await load("/src/lib/ecScoring.js");
-  const catalog = await loadEcCatalog();
-  if (!catalog.length) throw new Error("No ECs loaded. Is Supabase reachable and .env.local set?");
+  const live = await loadEcCatalog();
+  if (!live.length) throw new Error("No ECs loaded. Is Supabase reachable and .env.local set?");
+  // --add <sheet.xlsx>: also count a batch sheet that isn't imported yet, read with the import's own rules.
+  const addFlag = process.argv.indexOf("--add");
+  let catalog = live;
+  if (addFlag !== -1) {
+    const { readXlsxRecords } = await import("./lib/ec-xlsx.mjs");
+    const { readRecords } = await import("./lib/ec-rows.mjs");
+    const { opportunityToEngineItem } = await load("/src/lib/ecSignals.js");
+    const { valid } = readRecords(await readXlsxRecords(process.argv[addFlag + 1]));
+    const liveSlugs = new Set(live.map((i) => i.slug));
+    const added = valid.map((v) => v.row ?? v).filter((r) => !liveSlugs.has(r.slug)).map((r, n) => opportunityToEngineItem({ id: `new-${n}`, ...r }));
+    catalog = [...live, ...added];
+  }
 
   const limits = (travel, homeState) => ({ budgetKey: "unlimited", weeklyHours: "10+", travel, homeState, programsFor: "open" });
   const shown = (item, travel, st) => checkLimits(item, limits(travel, st)).ok;

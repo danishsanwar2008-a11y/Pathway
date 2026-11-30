@@ -1,0 +1,240 @@
+{
+  "rows": [
+    {
+      "slug": "phoenix-zoo-trailblazers-youth-advisory-council",
+      "name": "Trailblazers Youth Advisory Council (Phoenix Zoo)",
+      "organization": "Phoenix Zoo",
+      "description": "A year-long teen council at the Phoenix Zoo. Members give input on youth programs and events, work on team service projects at the zoo, study a conservation topic each month and design their own community action project.",
+      "official_url": "https://www.phoenixzoo.org/trailblazers",
+      "application_url": "https://www.phoenixzoo.org/trailblazers-interest-form/",
+      "source_urls": "https://www.phoenixzoo.org/trailblazers",
+      "logo_source_url": "https://www.phoenixzoo.org/wp-content/uploads/2024/05/phoenix-zoo-logo.webp",
+      "fields": "community_impact; science_research",
+      "subfields": "environment_sustainability; civic_engagement; biology",
+      "experience_types": "leadership_role; volunteering",
+      "skills": "Leadership; Conservation; Project planning; Teamwork",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "minimum_grade": "9",
+      "maximum_grade": "12",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Phoenix, Arizona",
+      "state": "AZ",
+      "travel_required": "nearby",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "first_steps": "Join the interest list for the next cohort; Line up a teacher, coach or youth leader who could act as your professional reference; Read the program page to see the monthly meeting format",
+      "prerequisites": "Essay: Not listed on the official site; Application form; One professional reference (teacher, coach or youth group leader, not a relative or friend); Interview",
+      "leads_to": "Members also help advise the zoo's annual Teen Career Conference.",
+      "how_to_start": "The 2026-27 cohort is already chosen (August to May, monthly Saturday meetings from 9 a.m. to 2 p.m.). The zoo has an interest list open for the 2027-28 cohort. Members receive an annual zoo membership; no program fee is listed.",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "slug": "serve-connecticut-community-impact-award",
+      "name": "Serve Connecticut Community Impact Award",
+      "organization": "Serve Connecticut (Connecticut Office of Higher Education)",
+      "description": "A state recognition for high school-aged Connecticut youth who volunteer. Students log their service in a free app and earn the award by completing service across several different projects during the school year.",
+      "official_url": "https://servect.org/youth-service-get-involved/",
+      "application_url": "https://my.innerview.org/",
+      "source_urls": "https://portal.ct.gov/governor/news/press-releases/2026/10-2026/governor-lamont-announces-2026-2027-serve-connecticut-community-impact-award; https://servect.org/youth-service-get-involved/",
+      "fields": "community_impact",
+      "subfields": "volunteering_sub; civic_engagement",
+      "experience_types": "volunteering; fellowship_scholarship",
+      "skills": "Service learning; Time tracking; Community engagement",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "format": "hybrid",
+      "online_available": "true",
+      "location": "Connecticut (service done in your own community)",
+      "state": "CT",
+      "travel_required": "local",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "school_year",
+      "usual_deadline_month": "April",
+      "deadline": "2027-04-15",
+      "team_or_individual": "individual",
+      "first_steps": "Create a free profile in the InnerView app; Pick four different service projects you can do before April; Log each activity with a photo and details as you finish it",
+      "prerequisites": "Essay: None; Free InnerView profile; At least 20 service hours across four or more activities between June 1, 2026 and April 15, 2027",
+      "leads_to": "Awards are presented in late April or May 2027 and come with a digital service resume.",
+      "how_to_start": "Service counts if done between June 1, 2026 and April 15, 2027, and must be entered in InnerView by 11:59 p.m. on April 15, 2027. Schools and clubs can also register groups.",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "slug": "orlando-science-center-catalyst-youth-volunteers",
+      "name": "Catalyst Youth Volunteer Program (Orlando Science Center)",
+      "organization": "Orlando Science Center",
+      "description": "A year-round volunteer program for teens at the Orlando Science Center. Volunteers work directly with children and families on the museum floor, helping make learning fun while building leadership and teamwork.",
+      "official_url": "https://www.osc.org/?p=13839",
+      "source_urls": "https://www.osc.org/?p=13839",
+      "fields": "community_impact; science_research",
+      "subfields": "volunteering_sub; tutoring_teaching",
+      "experience_types": "volunteering",
+      "skills": "Public engagement; Teamwork; Leadership; Science communication",
+      "stage": "FOUNDATION",
+      "selectivity": "selective",
+      "application_required": "true",
+      "minimum_age": "13",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Orlando, Florida",
+      "state": "FL",
+      "travel_required": "nearby",
+      "season": "year_round",
+      "team_or_individual": "individual",
+      "first_steps": "Watch the program page for the 2027 summer application window; Email the Volunteer Resources Department with any questions; Think about which community-service hours you need",
+      "prerequisites": "Essay: Not listed on the official site; Complete online application",
+      "how_to_start": "Ages 13-17. Applications open twice a year (summer season and school-year season). The 2026-27 school-year applications have closed; the page says to check back in the new year for the 2027 summer session. Current volunteers get priority and the page calls the program highly competitive.",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "slug": "dc-public-library-teen-council",
+      "name": "DC Public Library Teen Council",
+      "organization": "DC Public Library",
+      "description": "A paid teen job for DC residents. Members work in a library in their ward and meet with other members and the teen services coordinator, advising on teen services, planning events, writing posts, helping with tech and leading programs.",
+      "official_url": "https://www.dclibrary.org/find-borrow/teens/teen-council",
+      "source_urls": "https://www.dclibrary.org/find-borrow/teens/teen-council",
+      "fields": "community_impact; media_communications",
+      "subfields": "civic_engagement; tutoring_teaching; social_content",
+      "experience_types": "internship; leadership_role",
+      "skills": "Customer service; Event planning; Social media writing; Programming for teens",
+      "stage": "REAL_WORLD",
+      "application_required": "true",
+      "minimum_age": "14",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Washington, DC (a library in your ward)",
+      "state": "DC",
+      "travel_required": "local",
+      "stipend": "true",
+      "weekly_hours_min": "12",
+      "weekly_hours_max": "12",
+      "season": "school_year",
+      "usual_deadline_month": "January",
+      "team_or_individual": "team",
+      "first_steps": "Check the page again early next year for the new application; Visit your ward library and see its teen services; Write down events or ideas you would bring to teens",
+      "prerequisites": "Essay: Not listed on the official site",
+      "how_to_start": "Open to DC residents ages 14 to 19 who can work 12 hours a week, paid $17.87 per hour. The 2026 application deadline was January 8, 2026 and applications are now closed; the page says to check back next year.",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "slug": "alaska-teen-media-institute-youth-producers",
+      "name": "Alaska Teen Media Institute Youth Producers",
+      "organization": "Alaska Teen Media Institute",
+      "description": "Young people in Anchorage make real media for clients and for ATMI's own podcasts and radio shows. Members edit audio and video, write scripts, film, design graphics and build websites, and produce interviews, news stories and audio essays.",
+      "official_url": "https://alaskateenmedia.org/join/",
+      "application_url": "https://docs.google.com/forms/d/e/1FAIpQLSflxU9m3REfFyKTMrUYA3zeqnVZKnrV0BdS1fOEc7Jrh0dUdA/viewform?usp=sf_link",
+      "source_urls": "https://alaskateenmedia.org/join/; https://alaskateenmedia.org/services",
+      "fields": "media_communications",
+      "subfields": "journalism_writing; film_video; podcasting",
+      "experience_types": "internship; publication",
+      "skills": "Audio and video editing; Scriptwriting; Interviewing; Graphic design",
+      "stage": "REAL_WORLD",
+      "application_required": "true",
+      "minimum_age": "13",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Anchorage, Alaska",
+      "state": "AK",
+      "travel_required": "nearby",
+      "season": "year_round",
+      "team_or_individual": "either",
+      "first_steps": "Fill out the join form; Email news@alaskateenmedia.org with questions; Pick one skill (editing, writing, filming) to show interest in",
+      "prerequisites": "Essay: Not listed on the official site; Application form",
+      "how_to_start": "Open to ages 13 to 24 through an online form. The page gives no deadline, schedule or cost.",
+      "last_verified": "2026-11-29"
+    },
+    {
+      "slug": "vermont-state-university-3d-technology-summer-institute",
+      "name": "3D Technology Summer Institute (Vermont State University)",
+      "organization": "Vermont State University",
+      "description": "A ten-day summer course for rising juniors and seniors on the Randolph campus. Students get hands-on training in 3D printing, 3D scanning and imaging, and 3D modeling, and can earn college credit.",
+      "official_url": "https://vermontstate.edu/3d-technology-summer-institute",
+      "application_url": "https://vermontstatecolleges.formstack.com/forms/vtsu_3d_institute_2026",
+      "source_urls": "https://vermontstate.edu/3d-technology-summer-institute",
+      "logo_source_url": "https://vermontstate.edu/wp-content/uploads/2022/05/vsu_horizontal_logo.png",
+      "fields": "engineering_tech",
+      "subfields": "design_cad; physical_building",
+      "experience_types": "summer_program",
+      "skills": "3D printing; 3D modeling; Photogrammetry; Scanning",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Randolph Center, Vermont",
+      "state": "VT",
+      "travel_required": "regional",
+      "cost_type": "variable",
+      "financial_aid": "true",
+      "season": "summer",
+      "team_or_individual": "individual",
+      "first_steps": "Email 3DInstitute@vermontstate.edu with questions; Watch for the 2027 application to open; Gather your transcript and a short note on your interest in 3D technology",
+      "prerequisites": "Essay: Not verified (2027 application not yet open); Application form; Strong academic record encouraged",
+      "leads_to": "Students can earn up to 7 college credits in 3D Technology; a certificate needs all three courses.",
+      "how_to_start": "2027 sessions: July 11-21 or July 25-August 4, 2027, residential at Randolph. For students from outside Vermont the page lists $3,750; Vermont residents pay on a sliding scale (2027 amounts coming soon) with a legislature-funded scholarship covering additional costs for Vermont high schoolers.",
+      "last_verified": "2026-11-29"
+    }
+  ],
+  "skip": [
+    {
+      "name": "Alaska Zoo Summer Volun-teen",
+      "reason": "Fetched volunteer page says volunteers must be 16+ and does not mention a teen program"
+    },
+    {
+      "name": "AK|Next (Alaska Humanities Forum)",
+      "reason": "Page shows only the closed 2022 cycle and it is residential"
+    },
+    {
+      "name": "Vermont Audubon Youth Conservation Leadership Program",
+      "reason": "Page gives no schedule, deadline or how to apply"
+    },
+    {
+      "name": "Arizona Governor's Youth Commission",
+      "reason": "Official site returned 403"
+    },
+    {
+      "name": "Campbell Creek Youth Stewards (AK)",
+      "reason": "Official page returned 503"
+    },
+    {
+      "name": "Frost Science Youth Ambassadors (FL)",
+      "reason": "Age 16+ per snippet only; page not fetched"
+    },
+    {
+      "name": "Smithsonian NMNH High School Internship / NPG Teen Museum Council / NGA teens",
+      "reason": "Official pages returned 403"
+    },
+    {
+      "name": "Vermont Teen Institute",
+      "reason": "Only a secondary listing found"
+    },
+    {
+      "name": "ECHO E-Team (VT)",
+      "reason": "Official page returned 403"
+    }
+  ],
+  "review": [
+    {
+      "slug": "vermont-state-university-3d-technology-summer-institute",
+      "reason": "Residential (regional); used because other VT official pages were unreadable. Cost depends on residency; no cost field set. Rising juniors/seniors only."
+    },
+    {
+      "slug": "alaska-teen-media-institute-youth-producers",
+      "reason": "Ages 13-24 (not only HS); no schedule or cost on page; logo not found"
+    },
+    {
+      "slug": "dc-public-library-teen-council",
+      "reason": "Applications closed, next cycle presumably January; usual deadline month inferred from the 2026 deadline of Jan 8; page shows no apply link; logo only a relative path seen"
+    },
+    {
+      "slug": "serve-connecticut-community-impact-award",
+      "reason": "Recognition award for self-logged service rather than a program; deadline is the April 15, 2027 service-entry cutoff; no logo found"
+    },
+    {
+      "slug": "orlando-science-center-catalyst-youth-volunteers",
+      "reason": "Selectivity from the page calling it highly competitive; no application URL on page; sponsor-branded logo not used"
+    }
+  ]
+}

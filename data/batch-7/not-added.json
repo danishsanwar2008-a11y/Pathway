@@ -1,0 +1,487 @@
+[
+ {
+  "group": "g1.json",
+  "name": "Georgia YMCA Youth Assembly",
+  "reason": "Official ymcayag.org pages gave no dates, cost or details for Georgia, so replaced by GSEF"
+ },
+ {
+  "group": "g1.json",
+  "name": "Alabama Science and Engineering Fair (ASEF)",
+  "reason": "Auburn pages only redirected to a general outreach page with no ASEF facts"
+ },
+ {
+  "group": "g1.json",
+  "name": "Alabama Envirothon",
+  "reason": "Official page returned only an image, nothing readable"
+ },
+ {
+  "group": "g3.json",
+  "name": "Colorado State Patrol Youth Academy",
+  "reason": "Official page returned 403"
+ },
+ {
+  "group": "g3.json",
+  "name": "Colorado Science and Engineering Fair",
+  "reason": "Official CSU site refused connection"
+ },
+ {
+  "group": "g4.json",
+  "name": "Delaware Youth Police Academy",
+  "reason": "Official page returned 404; no readable facts."
+ },
+ {
+  "group": "g5.json",
+  "name": "Hanauma Bay Youth Steward",
+  "reason": "Only older third-party pages; program administrator changing, official page not verified"
+ },
+ {
+  "group": "g5.json",
+  "name": "Alaska Science Olympiad Division C",
+  "reason": "Division C official page unreadable (UAA page lacks details)"
+ },
+ {
+  "group": "g6.json",
+  "name": "Idaho 4-H Know Your Government Conference",
+  "reason": "Grades 8-10, requires 4-H enrollment, multi-day in Boise with bus travel, overnight not stated on the page"
+ },
+ {
+  "group": "g6.json",
+  "name": "Idaho State Police ILEAD",
+  "reason": "Official page returned 404; no readable facts"
+ },
+ {
+  "group": "g6.json",
+  "name": "Zoo Boise ZooTeen",
+  "reason": "Official site returned 403 (page and FAQ PDF); not readable"
+ },
+ {
+  "group": "g7.json",
+  "name": "YMCA of Metro Chicago Youth and Government",
+  "reason": "official site returned 403; unreadable"
+ },
+ {
+  "group": "g7.json",
+  "name": "Indiana Academy of Science Science Talent Search",
+  "reason": "2026 cycle already held on Nov 14, 2026; no next edition announced"
+ },
+ {
+  "group": "g7.json",
+  "name": "Indianapolis Art Center Teen Art Council",
+  "reason": "no official page readable with facts"
+ },
+ {
+  "group": "g7.json",
+  "name": "Bank of America Student Leaders at Conner Prairie",
+  "reason": "national program, requires age 18 and diploma"
+ },
+ {
+  "group": "g8.json",
+  "name": "Kansas Junior Academy of Science",
+  "reason": "Official pages show only 2021 dates; no current edition verified."
+ },
+ {
+  "group": "g8.json",
+  "name": "Kansas State Science and Engineering Fair",
+  "reason": "Official page shows only 2021 dates and no registration or cost facts."
+ },
+ {
+  "group": "g8.json",
+  "name": "Kansas Science Olympiad",
+  "reason": "Official site requires a Google login; unreadable."
+ },
+ {
+  "group": "g8.json",
+  "name": "Kansas YMCA Youth and Government",
+  "reason": "No Kansas official page found."
+ },
+ {
+  "group": "g9.json",
+  "name": "Louisiana Science and Engineering Fairs (LSU)",
+  "reason": "Official page returned 403; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Mississippi Envirothon",
+  "reason": "Official site failed certificate check and the handbook PDF was unreadable."
+ },
+ {
+  "group": "g10.json",
+  "name": "Presidents Leadership Circle (Mississippi Children's Museum)",
+  "reason": "Only a PDF flyer, unreadable; the cycle shown was 2025."
+ },
+ {
+  "group": "g10.json",
+  "name": "Kentucky Junior Historical Society",
+  "reason": "No readable official page with join details."
+ },
+ {
+  "group": "g11.json",
+  "name": "Montana Envirothon",
+  "reason": "Only a 2023 event page is available; no next edition shown"
+ },
+ {
+  "group": "g11.json",
+  "name": "Minnesota Zoo ZooTeen",
+  "reason": "Official volunteer page returned only a title, no usable facts"
+ },
+ {
+  "group": "g11.json",
+  "name": "Montana YMCA Youth and Government",
+  "reason": "Official page has no Montana youth legislature facts"
+ },
+ {
+  "group": "g12.json",
+  "name": "YMCA Youth and Government North Dakota",
+  "reason": "ND page describes national YMCA programs only, no state program facts"
+ },
+ {
+  "group": "g12.json",
+  "name": "US Senate Youth Program (ND)",
+  "reason": "National program with D.C. trip; 2027 deadline passed Oct 20, 2026"
+ },
+ {
+  "group": "g12.json",
+  "name": "NDSU Avenues of Scientific Discovery",
+  "reason": "2026 edition (March 28) already happened; no next edition announced"
+ },
+ {
+  "group": "g12.json",
+  "name": "ND Health and Human Services Youth Advisory Board",
+  "reason": "Official page returned 403"
+ },
+ {
+  "group": "g12.json",
+  "name": "North Dakota Envirothon",
+  "reason": "Official site failed to load (certificate error)"
+ },
+ {
+  "group": "g13.json",
+  "name": "Milwaukee Youth Council",
+  "reason": "Official city site returned 403 / could not be fetched"
+ },
+ {
+  "group": "g13.json",
+  "name": "Nebraska Junior Academy of Science statewide page",
+  "reason": "Official Nebraska Academy of Sciences page returned 404; used the UNL regional fair page instead"
+ },
+ {
+  "group": "g14.json",
+  "name": "UNH Manchester TechVoyager",
+  "reason": "Page covers summer 2026 only for Manchester students; no 2026-27 edition announced."
+ },
+ {
+  "group": "g14.json",
+  "name": "NHAS STEM Fellowship",
+  "reason": "Page says it is not accepting new applicants."
+ },
+ {
+  "group": "g14.json",
+  "name": "Squam Lakes high school school programs",
+  "reason": "School-group bookings only, not individual students."
+ },
+ {
+  "group": "g14.json",
+  "name": "NH Teen Institute",
+  "reason": "Official domain nhti.org is a parked for-sale page; no official page readable."
+ },
+ {
+  "group": "g14.json",
+  "name": "Currier Museum teen program",
+  "reason": "No readable official page with program facts."
+ },
+ {
+  "group": "g14.json",
+  "name": "NH YMCA Youth and Government",
+  "reason": "Only an unofficial handbook site and snippets found; no readable official Y page."
+ },
+ {
+  "group": "g15.json",
+  "name": "Oregon Junior Science and Humanities Symposium",
+  "reason": "Official site only shows the 2021 edition; no current edition shown."
+ },
+ {
+  "group": "g15.json",
+  "name": "Portland Art Museum teen programs",
+  "reason": "Official pages list no current teen programs."
+ },
+ {
+  "group": "g15.json",
+  "name": "Saturday Academy Apprenticeships in Science and Engineering",
+  "reason": "Site returned 403, treated as unreadable."
+ },
+ {
+  "group": "g15.json",
+  "name": "Arizona Science Center Teen Advisory Board",
+  "reason": "Fetched official pages give no ages, deadline or stipend; only the volunteer program was verifiable."
+ },
+ {
+  "group": "g15.json",
+  "name": "Ashland Youth Conservation Corps (Ashland Parks and Recreation)",
+  "reason": "Verified (grades 8-12, Rogue Valley, applications open March 2027) but left out as surplus; no pay or schedule stated. Available as a spare Oregon row."
+ },
+ {
+  "group": "g16.json",
+  "name": "FBI Columbia Teen Academy",
+  "reason": "fbi.gov returned 403, unreadable"
+ },
+ {
+  "group": "g16.json",
+  "name": "SC Youth in Government (YMCA Greenville)",
+  "reason": "hotel-based multi-day conferences and the 2026 conference already happened; no next date shown"
+ },
+ {
+  "group": "g17.json",
+  "name": "Eastern South Dakota Science and Engineering Fair",
+  "reason": "Page shows only the March 31, 2026 edition (past); no next edition announced"
+ },
+ {
+  "group": "g17.json",
+  "name": "USD President's Student Leadership Institute",
+  "reason": "For University of South Dakota seniors, not high school students"
+ },
+ {
+  "group": "g17.json",
+  "name": "Community FoodBank of New Jersey Teen Leadership Council",
+  "reason": "Fetched official pages did not describe the council; only a snippet did"
+ },
+ {
+  "group": "g18.json",
+  "name": "Critical Action Lab Fellowship (NHMU)",
+  "reason": "Page only shows the 2024-25 cycle with applications closed."
+ },
+ {
+  "group": "g18.json",
+  "name": "Utah Historical Society Youth Advisory Council",
+  "reason": "For college students ages 18-23."
+ },
+ {
+  "group": "g18.json",
+  "name": "Salt Lake City Public Library Teen Squad",
+  "reason": "Official site returned 403, treated as unreadable."
+ },
+ {
+  "group": "g18.json",
+  "name": "OSSE High School Leadership Institute (DC)",
+  "reason": "Official page shows only the 2018-19 pilot and a 2018 deadline."
+ },
+ {
+  "group": "g18.json",
+  "name": "SLC YouthCity Government",
+  "reason": "Applications closed with no apply link; used other programs instead."
+ },
+ {
+  "group": "g19.json",
+  "name": "ECHO Leahy Center E-Team",
+  "reason": "echovermont.org returned 403 so it could not be read"
+ },
+ {
+  "group": "g19.json",
+  "name": "Vermont Science Olympiad (UVM Extension)",
+  "reason": "uvm.edu page returned 403"
+ },
+ {
+  "group": "g19.json",
+  "name": "Fairbanks Museum STEM Lab",
+  "reason": "Official STEM Lab page returned 404; only a search snippet exists"
+ },
+ {
+  "group": "g19.json",
+  "name": "Vermont Youth Conservation Corps teen crews",
+  "reason": "Official page shows no teen positions open and ages 15 and up only, no current teen details"
+ },
+ {
+  "group": "g19.json",
+  "name": "Youth Environmental Summit (UVM 4-H)",
+  "reason": "2026 edition already held; no next date found on a fetched page"
+ },
+ {
+  "group": "g19.json",
+  "name": "UVM Summer Academy",
+  "reason": "Page shows only the 2026 edition (2027 dates TBD); also fees are very high"
+ },
+ {
+  "group": "g19.json",
+  "name": "Shelburne Farms Camp Youth Leader",
+  "reason": "Page covers only the 2026 cycle; no 2027 details"
+ },
+ {
+  "group": "g19.json",
+  "name": "Vermont Youth Leaders in Aging (UVM)",
+  "reason": "Page shows only the 2026-27 cohort with an Aug 4, 2026 deadline already passed"
+ },
+ {
+  "group": "g19.json",
+  "name": "Vermont high school mock trial",
+  "reason": "Only a 2019 page readable; no current edition"
+ },
+ {
+  "group": "g20.json",
+  "name": "West Virginia Envirothon",
+  "reason": "Only the April 2026 edition shown, already held; no next edition announced on the official page"
+ },
+ {
+  "group": "g20.json",
+  "name": "WVU Extension Young Innovators",
+  "reason": "Site returned 403, treated as unreadable"
+ },
+ {
+  "group": "g20.json",
+  "name": "Bridge Valley WIN Academy",
+  "reason": "Site returned 403, treated as unreadable"
+ },
+ {
+  "group": "g20.json",
+  "name": "YMCA Youth and Government West Virginia",
+  "reason": "State page mostly lists national programs and gives no state-specific facts"
+ },
+ {
+  "group": "g21.json",
+  "name": "Wyoming Youth Arts Council",
+  "reason": "2026-27 application window closed August 10, 2026; no next cycle announced"
+ },
+ {
+  "group": "g21.json",
+  "name": "Wyoming State Science Fair (UW)",
+  "reason": "uwyo.edu refused connections, could not read official pages"
+ },
+ {
+  "group": "g21.json",
+  "name": "Wyoming We the People",
+  "reason": "uwyo.edu unreadable; school-team program"
+ },
+ {
+  "group": "g21.json",
+  "name": "Wyoming 4-H",
+  "reason": "uwyo.edu unreadable"
+ },
+ {
+  "group": "g21.json",
+  "name": "UW Summer High School Institute / Engineering Summer Program",
+  "reason": "residential, and could not read current pages"
+ },
+ {
+  "group": "g21.json",
+  "name": "Laramie Youth Council",
+  "reason": "city page redirected to a sign-in; only older search snippets"
+ },
+ {
+  "group": "g21.json",
+  "name": "Wyoming Game and Fish youth camps",
+  "reason": "ages 12-15, residential week-long camps"
+ },
+ {
+  "group": "g21.json",
+  "name": "Laramie County Library Young Activities Squad",
+  "reason": "no official page found with facts"
+ },
+ {
+  "group": "g22.json",
+  "name": "Alaska Zoo Summer Volun-teen",
+  "reason": "Fetched volunteer page says volunteers must be 16+ and does not mention a teen program"
+ },
+ {
+  "group": "g22.json",
+  "name": "AK|Next (Alaska Humanities Forum)",
+  "reason": "Page shows only the closed 2022 cycle and it is residential"
+ },
+ {
+  "group": "g22.json",
+  "name": "Vermont Audubon Youth Conservation Leadership Program",
+  "reason": "Page gives no schedule, deadline or how to apply"
+ },
+ {
+  "group": "g22.json",
+  "name": "Arizona Governor's Youth Commission",
+  "reason": "Official site returned 403"
+ },
+ {
+  "group": "g22.json",
+  "name": "Campbell Creek Youth Stewards (AK)",
+  "reason": "Official page returned 503"
+ },
+ {
+  "group": "g22.json",
+  "name": "Frost Science Youth Ambassadors (FL)",
+  "reason": "Age 16+ per snippet only; page not fetched"
+ },
+ {
+  "group": "g22.json",
+  "name": "Smithsonian NMNH High School Internship / NPG Teen Museum Council / NGA teens",
+  "reason": "Official pages returned 403"
+ },
+ {
+  "group": "g22.json",
+  "name": "Vermont Teen Institute",
+  "reason": "Only a secondary listing found"
+ },
+ {
+  "group": "g22.json",
+  "name": "ECHO E-Team (VT)",
+  "reason": "Official page returned 403"
+ },
+ {
+  "group": "g23.json",
+  "name": "Louisville Zoo Volunteen",
+  "reason": "Page shows no schedule or cost and 2026 applications closed; no usable facts"
+ },
+ {
+  "group": "g23.json",
+  "name": "Kentucky Science Center Volunteen",
+  "reason": "Page gives no ages, hours or application facts, only that 2027 info comes in February 2027"
+ },
+ {
+  "group": "g23.json",
+  "name": "Missouri Botanical Garden teen programs",
+  "reason": "Site returned certificate errors, unreadable"
+ },
+ {
+  "group": "g23.json",
+  "name": "Saint Louis Zoo ZooTeens",
+  "reason": "Program paused, no applications for 2027"
+ },
+ {
+  "group": "g23.json",
+  "name": "Maine Audubon Environmental Education Assistants",
+  "reason": "Page covers summer 2026 only; no stated next edition"
+ },
+ {
+  "group": "g24.json",
+  "name": "Oklahoma State Science and Engineering Fair (ossef.okstate.edu)",
+  "reason": "official site returned 403, treated as unreadable"
+ },
+ {
+  "group": "g24.json",
+  "name": "Ohio Academy of Science (Buckeye Science and Engineering Fair, Melvin Scholars)",
+  "reason": "ohiosci.org returned 403, treated as unreadable"
+ },
+ {
+  "group": "g24.json",
+  "name": "WVU Extension 4-H Teen Council and Young Innovators",
+  "reason": "extension.wvu.edu returned 403"
+ },
+ {
+  "group": "g25.json",
+  "name": "Woodland Park Zoo Teen Ambassador Program",
+  "reason": "Page shows only the 2026 cycle (applications closed March 2026); no next edition announced"
+ },
+ {
+  "group": "g25.json",
+  "name": "Seattle Youth Commission",
+  "reason": "Official page returned 403"
+ },
+ {
+  "group": "g25.json",
+  "name": "Museum of Flight volunteer programs",
+  "reason": "Site could not be fetched"
+ },
+ {
+  "group": "g26.json",
+  "name": "Stand T.A.L.L. (Impact Wyoming)",
+  "reason": "only a 2020 news article found; no official page fetched"
+ },
+ {
+  "group": "g26.json",
+  "name": "Teton County Library Teen Advisory Board",
+  "reason": "page shows sessions with no year; skipped to avoid a stale cycle"
+ }
+]

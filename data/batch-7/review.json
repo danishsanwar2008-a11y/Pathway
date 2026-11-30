@@ -1,0 +1,482 @@
+[
+ {
+  "slug": "alabama-ymca-youth-in-government",
+  "reason": "No logo found on fetched pages; no fee or registration deadline posted yet; conference may include an overnight stay in Montgomery (not stated), travel set to local"
+ },
+ {
+  "slug": "alabama-poetry-out-loud",
+  "reason": "Grades not stated (high school only, so no grade fields); logo URL built from a relative path on the page, please check it loads"
+ },
+ {
+  "slug": "alabama-junior-academy-of-science",
+  "reason": "Joined through participating Alabama high schools; regional conference at Alabama State University, city not stated on the page"
+ },
+ {
+  "slug": "carsef-central-alabama-science-engineering-fair",
+  "reason": "No logo on the fetched page and no exact grades (Junior = middle school, Senior = high school); county list makes it local; engineering_tech added from the fair's science and engineering scope"
+ },
+ {
+  "slug": "georgia-science-and-engineering-fair",
+  "reason": "Grades 6-12 from the qualification page; fees and deadlines not listed; logo is the 2027 edition SVG so may change yearly"
+ },
+ {
+  "slug": "arkansas-ymca-youth-and-government",
+  "reason": "Official pages lacked grades, fee, dates and location (some marked TBA 2024); format and cost left out. Contact staff to fill in."
+ },
+ {
+  "slug": "arkansas-junior-science-and-humanities-symposium",
+  "reason": "Deadline 2027-01-27 is the oral-paper deadline; poster presenters have until Feb 18. Participants stay one night at a hotel; kept as local (Arkansas students only). Grades not stated."
+ },
+ {
+  "slug": "little-rock-zoo-youth-zoo-crew",
+  "reason": "Page does not mention an essay. Weekly hours of 35 are computed from 9-4 Mon-Fri, only during the 3 summer weeks."
+ },
+ {
+  "slug": "little-rock-mayors-youth-council",
+  "reason": "City pages disagree: this page says grades 10-12, another snippet said 9-12. Logo image has no alt text and may not be the official logo. Next cycle's window assumed from the stated Aug 1 - Sep 15 pattern, no deadline date set."
+ },
+ {
+  "slug": "umsl-bridge-program-saturday-academy",
+  "reason": "Page says the 2026-27 application is closed (also mentions an extended Sept 18, 2026 deadline); no deadline set. Saturday venue not specified beyond the precollegiate office address. Limited to students at St. Louis metro schools, set as nearby rather than local. Some pages say it prepares students for college mainly of underrepresented backgrounds; no eligibility limit was stated, so none set."
+ },
+ {
+  "slug": "new-mexico-state-science-and-engineering-fair",
+  "reason": "Only the Google Sites page was readable: no grades, fee amount, venue or qualification rules. Travel local, format, grades and location left out or assumed; confirm or drop if too thin."
+ },
+ {
+  "slug": "cu-science-discovery-high-school-stem-crew",
+  "reason": "Logo is a white SVG; needs a dark background or another logo. Two training requirements on the page are unclear. Selectivity moderate inferred from 'competitive application' wording."
+ },
+ {
+  "slug": "denver-botanic-gardens-teen-volunteer-program",
+  "reason": "Page covers four teen programs; row focuses on the Summer Teen Volunteer Program. Cost, deadline and application steps not listed. Shift hours not stated."
+ },
+ {
+  "slug": "voc-cairn-youth-program-colorado",
+  "reason": "Application link on the page was relative, so not used. Day trips only, no overnight stated; travel set nearby. Selectivity moderate inferred from about 20 spots."
+ },
+ {
+  "slug": "make-a-wish-colorado-youth-leadership-council",
+  "reason": "The $1,000 fundraising goal is a request, not a fee. Logo is the chapter logo; wish.org domain added to a relative path."
+ },
+ {
+  "slug": "delaware-science-olympiad",
+  "reason": "Scilympiad page does not state grade range for Division C, so grades left out; venue taken from the home page (tentative); school team sign-up goes through a coach."
+ },
+ {
+  "slug": "delaware-teen-science-cafe",
+  "reason": "Grades 7-12 includes middle schoolers; application_url is the next event registration, not a program application."
+ },
+ {
+  "slug": "delaware-nature-society-environmental-leaders-program",
+  "reason": "Page shows the 2026-27 cycle with past deadlines; program location not stated; includes a kickoff overnight (May 9-10), so travel nearby may be arguable."
+ },
+ {
+  "slug": "maryland-zoo-teen-volunteer-program",
+  "reason": "Applications closed until 2027; cost not on the fetched page so left out; logo is a header photo, no logo image found; location Baltimore taken from the zoo name."
+ },
+ {
+  "slug": "hawaii-pre-health-career-corps",
+  "reason": "Page says students of any age and no grades; only parent consent for under 18. Local travel chosen because the program is for students living in or tied to Hawaii per search snippet only; the fetched page did not state a residency rule, so confirm."
+ },
+ {
+  "slug": "hawaii-state-science-and-engineering-fair",
+  "reason": "Eligible grades, cost and state fair dates not stated on fetched pages; omitted."
+ },
+ {
+  "slug": "project-hokulani",
+  "reason": "Grades, pay and hours not stated; deadline shown as Dec 1 without a year, so no deadline date set. Travel set local because it is a statewide Hawaii program."
+ },
+ {
+  "slug": "honolulu-zoo-junior-leader",
+  "reason": "weekly_hours_min 30 computed from Mon-Fri 8:00-2:30 camp days; ages 13-16 while brief targets high school (grade 8-9 may overlap). Cost not listed."
+ },
+ {
+  "slug": "alaska-regional-junior-science-and-humanities-symposium",
+  "reason": "Venue not named; a local travel value assumed since it is for Alaska students run by UAF (page does not state a residency rule). Prerequisites about abstract not read."
+ },
+ {
+  "slug": "idaho-science-and-aerospace-scholars",
+  "reason": "Page does not state residency or cost; marked local because it is run by the state department of education for Idaho students. Application currently closed. Logo is a hero image since no logo was on the page."
+ },
+ {
+  "slug": "idaho-science-and-engineering-fairs",
+  "reason": "Grades not stated on the page (described as high school). Marked local as a state-run fair series; WISEF apply link used, three regional links exist. Fair eligibility by region/residency not stated."
+ },
+ {
+  "slug": "idaho-poetry-out-loud",
+  "reason": "Registration is done by schools and closed for 2026-27; student can only join if their school participates. Is a state edition of national Poetry Out Loud already in Pathway."
+ },
+ {
+  "slug": "idaho-state-museum-gem-high-school-internship",
+  "reason": "Page shows 2025-26 dates (Nov 2025-Jun 2026) while advertising 2026-27 applications; deadline given only as Sept 23 with no year, so no deadline set. Grade range not stated on page. Price not stated (cost left out). Confirm next cycle via shseducation@ishs.idaho.gov."
+ },
+ {
+  "slug": "nevada-youth-legislature",
+  "reason": "Page gave no deadline, grades, cost, or application link, and has no logo; only the main page was readable (brochure PDF unreadable)."
+ },
+ {
+  "slug": "illinois-junior-academy-of-science",
+  "reason": "Grade range, current fee and dates not on fetched pages; no logo found. Check ijas.org. Fee not verified so left out."
+ },
+ {
+  "slug": "eskenazi-health-volunteen",
+  "reason": "No logo; photo from official page used. No apply link on page (contact link only). Deadline is for the 2027 cycle. Cost not stated."
+ },
+ {
+  "slug": "childrens-museum-of-indianapolis-museum-apprentice-program",
+  "reason": "Applications for 2026-27 closed; reopens spring per the museum. Hours max 3/week computed from about 5 hours twice monthly, rounded up."
+ },
+ {
+  "slug": "keep-indianapolis-beautiful-youth-tree-team",
+  "reason": "Applications closed; 2026 pay facts only. No Indianapolis residency rule stated; travel set to nearby."
+ },
+ {
+  "slug": "indiana-academy-of-science-junior-council",
+  "reason": "Open to students across Indiana; set local. Cost not listed."
+ },
+ {
+  "slug": "sunset-zoo-junior-zookeeper-kansas",
+  "reason": "No logo found on the program page; add by hand. Fee $125 stated; weekly hours not stated (80 hours/year goal). Travel nearby (Manhattan, anyone can apply)."
+ },
+ {
+  "slug": "k-state-excite-kansas",
+  "reason": "Cost not listed. Shadow Day application link is the Oct 28 one (past); founder may want to link the events page instead. Summer workshop is 2 nights residential but Shadow Days are day events."
+ },
+ {
+  "slug": "kansas-envirothon",
+  "reason": "Page lacks grades, dates, cost; marked local as a Kansas state contest registered through teachers. Logo is an unlabeled image from the page (may be KACEE's)."
+ },
+ {
+  "slug": "poetry-out-loud-kansas",
+  "reason": "Logo is the Kansas Commerce agency logo (no program logo on page). 2025 date shown; 2027 dates not announced."
+ },
+ {
+  "slug": "oklahoma-ymca-youth-and-government",
+  "reason": "Grades, cost and dates not stated on the pages read; logo is a white YMCA logo (needs a dark background). State Conference involves a hotel stay in OKC; marked local."
+ },
+ {
+  "slug": "louisiana-youth-advisory-council",
+  "reason": "Page gives 2025-26 cycle only (deadline March 27, 2026 passed, so no deadline set); meeting schedule and location not stated, location is a guess from Baton Rouge civic ed office; no logo found"
+ },
+ {
+  "slug": "louisiana-envirothon",
+  "reason": "Event location not on page; local because open statewide (travel assistance mentioned); grades 6-12 so middle schoolers also eligible"
+ },
+ {
+  "slug": "ogden-museum-teen-internship-program",
+  "reason": "Limited to Orleans/Jefferson Parish public school students so set local; weekly hours (37) computed from summer M-F 8:30-3:30 only; cost not stated so left out; logo from staging-site path mapped to main domain"
+ },
+ {
+  "slug": "noma-teen-art-council",
+  "reason": "Page is thin: no cost, deadline, or application details; no logo found; stage/grade not stated"
+ },
+ {
+  "slug": "florida-envirothon",
+  "reason": "Site shows few facts (no cost, team size, dates, registration); regional contests feed a state event per non-official sources, not recorded; logo is a large wixstatic image"
+ },
+ {
+  "slug": "mississippi-museum-of-art-teen-council",
+  "reason": "Page says the program is for the 2027-2028 school year with an August 20 deadline; may be a typo or early posting."
+ },
+ {
+  "slug": "mississippi-science-and-engineering-fair-state-level",
+  "reason": "Logo is a white SVG (needs dark background). local set because entry is only through Mississippi regional fairs. Cost not stated, so left out."
+ },
+ {
+  "slug": "mississippi-youth-media-project",
+  "reason": "2026 cycle has closed; recurring since 2023 but next cycle not announced. Official URL is the 2026 listing. Not residency-limited on the page."
+ },
+ {
+  "slug": "kentucky-youth-assembly",
+  "reason": "Overnight hotel stay in Louisville so regional (only 1 KY row needed). Page mentions need-based scholarships but I left financial_aid out. Not limited to KY on the page."
+ },
+ {
+  "slug": "montana-legislature-page-program",
+  "reason": "Travel set to regional because pages work a full week away from home (family arranges housing); only runs during legislative sessions (next session starts January 2027, not verified). Page lists no deadline."
+ },
+ {
+  "slug": "minnesota-junior-academy-of-science",
+  "reason": "Subfield biology is a guess; page says high school and college members, no grades stated. Logo is a photo from the page since no logo shown. Selection based on research results."
+ },
+ {
+  "slug": "montana-poetry-out-loud",
+  "reason": "Page gives 2026-27 dates but no eligibility rules page was read; grades 9-12 from search only, kept as 9-12 (page says high school students). A national Poetry Out Loud EC already exists; this is the state edition."
+ },
+ {
+  "slug": "yellowstone-art-museum-teen-council",
+  "reason": "Page says applications are open but gives no year/deadline; confirm it is the current season. Weekly hours estimated from 1.5h meetings."
+ },
+ {
+  "slug": "montana-science-fair",
+  "reason": "Residency limit not stated on page; travel set local because it is the Montana fair. Subfield biology is a guess. No logo URL confirmed."
+ },
+ {
+  "slug": "north-dakota-game-and-fish-explorer-program",
+  "reason": "Page gives no residency limit, so travel is nearby; selection is by state quadrant. Application is by request, no direct URL. 2026 deadline passed; next cycle date unknown. Logo is the Game and Fish site header logo."
+ },
+ {
+  "slug": "fargo-youth-initiative",
+  "reason": "Page does not state grades or Fargo residency/school limit; may be effectively local to Fargo schools. Fall 2026 deadline passed."
+ },
+ {
+  "slug": "north-dakota-heritage-volunteer-program",
+  "reason": "Page does not explicitly state a minimum age; only a Youth Award for ages 14-18. Cost and hours not stated."
+ },
+ {
+  "slug": "iowa-youth-congress",
+  "reason": "Page links a 2024-2025 application and no deadline, may be stale. Agency named on page vs hhs.iowa.gov host unclear. Logo is generic Iowa site logo; no program logo found. Cost free stated as no cost to participate."
+ },
+ {
+  "slug": "fargo-public-library-teen-volunteers",
+  "reason": "Page lists sessions through May; 2026-27 sessions. Cost not listed (not set). Ages 12-18, so not high-school-only."
+ },
+ {
+  "slug": "youth-leadership-omaha",
+  "reason": "Cost not stated; application PDF not read so essay status is Not verified; application window for the next class was not yet shown"
+ },
+ {
+  "slug": "nebraska-envirothon",
+  "reason": "No logo found on the fetched page; no registration or cost details; travel set to local based on the page's regional-contest structure in Nebraska only, confirm"
+ },
+ {
+  "slug": "nebraska-junior-academy-of-science-southeast-regional-fair",
+  "reason": "Regional fair for the Southeast region; eligible grades and cost not stated; logo is a banner photo from the page; travel set to nearby since the page does not state a residency limit"
+ },
+ {
+  "slug": "racine-county-youth-in-governance",
+  "reason": "Mixes 2026-27 and 2027-28 materials; 2.5 GPA is stated but selectivity set to moderate from the 10-seat cap and interview, confirm"
+ },
+ {
+  "slug": "nebraska-youth-institute-world-food-prize",
+  "reason": "Fields chosen as science_research and community_impact; confirm"
+ },
+ {
+  "slug": "new-hampshire-highway-construction-workforce-on-ramp",
+  "reason": "Page says it is for New Hampshire high school students, set as local; the page does not state residential or day format for the June week. Logo URL built from a relative path seen on the page. Also the program is mostly career exploration."
+ },
+ {
+  "slug": "nhas-summer-research-program-lyme",
+  "reason": "Prices differ by session (3,500 and 800), cost_type variable; residential not stated, assumed day program (hours 8:30-4:30). Page shows 2027 dates and an outdated refund note. No NHAS logo found on page, none given."
+ },
+ {
+  "slug": "nhas-after-school-research-program",
+  "reason": "Page does not state NH residency requirement, set nearby. No NHAS logo found on fetched pages. Cost is 975 per session for one day a week."
+ },
+ {
+  "slug": "squam-lakes-science-center-teen-volunteers",
+  "reason": "Page is dated 2026 and training dates have passed; says opportunities are available through the year. Brochure links were not readable."
+ },
+ {
+  "slug": "maine-state-science-fair",
+  "reason": "Maine residency via school in Maine or Maine homeschool, set local. Location and fee not stated on the fetched pages, format left out. Stage and selectivity are my judgment (not stated)."
+ },
+ {
+  "slug": "oregon-zoo-apprenticeship-program",
+  "reason": "Page says both '15 and older' and hired at '15 to 16'. Pay amount not stated; stipend flagged true because it is called paid. Deadline not stated for this cycle."
+ },
+ {
+  "slug": "omsi-teen-volunteer",
+  "reason": "No logo on fetched pages; used a teen photo from The Mezz page on omsi.edu. Cost not stated so left out."
+ },
+ {
+  "slug": "oregon-envirothon",
+  "reason": "No Oregon residency rule stated on rules page, so travel is nearby not local. Logo path /sites/default/files/cropped-logo_envirothon-medium-3.jpg was seen on the homepage but full URL not confirmed, so left out. 'Fee due on competition day' as stated. Registration deadline 'April 9' stated without year beside the 2027 event."
+ },
+ {
+  "slug": "oregon-ymca-youth-and-government",
+  "reason": "Cost not stated. Check it is not a duplicate of any national YMCA Youth and Government row already in Pathway."
+ },
+ {
+  "slug": "arizona-science-center-teen-volunteer",
+  "reason": "Teen page was reached via a redirect to www.azscience.org. Logo URL built from a relative path seen on the page."
+ },
+ {
+  "slug": "south-carolina-aquarium-teen-conservation-crew",
+  "reason": "Page shows only the 2026-27 cycle (deadline Oct 31, 2026, passed); next cycle unconfirmed. Page did not state a location; Charleston inferred from the aquarium and the intern program being Charleston-area."
+ },
+ {
+  "slug": "south-carolina-philharmonic-youth-orchestra",
+  "reason": "Membership is open statewide but meets in Columbia, so nearby; cost_type moderate from $325-$425 tuition, no single cost stored. Hours: 90 minutes to 2 hours weekly rehearsal, stored as 2."
+ },
+ {
+  "slug": "cml-scholars-children-s-museum-of-the-lowcountry",
+  "reason": "Application dates are 'being updated' and the last listed deadline was 2024; confirm the program is running in 2026-27. Application/essay details not on the page."
+ },
+ {
+  "slug": "nc-museum-of-natural-sciences-junior-curators",
+  "reason": "Logo path was relative (/sites/default/files/header-logo.png), resolved against naturalsciences.org; cost not listed. Fetch said the domain was probably www.naturalsciences.org."
+ },
+ {
+  "slug": "south-dakota-teens-as-teachers",
+  "reason": "Page does not say it is limited to South Dakota or give grades or cost; travel set to nearby"
+ },
+ {
+  "slug": "south-dakota-state-4-h-ambassador-program",
+  "reason": "Page does not explicitly state South Dakota-only residency, so travel is nearby; no logo found on fetched page"
+ },
+ {
+  "slug": "monument-health-volunteen-program-rapid-city",
+  "reason": "no Monument Health logo on fetched page; hours 2-4 per shift once a week"
+ },
+ {
+  "slug": "sioux-falls-mayors-youth-council",
+  "reason": "Fetched page did not state eligibility (a search snippet said Sioux Falls juniors/seniors; not used) or application dates, so travel set to nearby; page header lists mayor inconsistently"
+ },
+ {
+  "slug": "rwj-university-hospital-teen-volunteer-program-new-brunswick",
+  "reason": "minimum_grade 10 derived from 'completed ninth grade'; no logo found on fetched page"
+ },
+ {
+  "slug": "university-of-utah-science-and-engineering-fair",
+  "reason": "Deadline 2027-02-10 inferred from a page that shows 'Feb 10' without a year, alongside the March 2027 fair; the fee is not stated. Travel set local because eligibility is limited to listed school districts."
+ },
+ {
+  "slug": "natural-history-museum-of-utah-teen-explainers",
+  "reason": "Current cohort applications are closed; pay is $13/hr or volunteer, so cost/stipend left out. Weekly hours were not stated, so left out."
+ },
+ {
+  "slug": "utah-hogle-zoo-zoo-corps",
+  "reason": "Page gives April 13 / April 17-18 with no year, so no deadline date set; cost not stated; logo not found on the fetched page, so none given."
+ },
+ {
+  "slug": "utah-attorney-general-student-advisory-council",
+  "reason": "Applications closed for 2026-27 and no apply link; charter linked on the page is labeled Draft. Grades are 'juniors and seniors or equivalent age'."
+ },
+ {
+  "slug": "dc-high-school-internship-program",
+  "reason": "2026-27 applications closed Aug 1, 2026; pay and weekly hours not stated. 'District youth' read as DC residents, so travel local. Upper age 21 means some participants are not high school students."
+ },
+ {
+  "slug": "vermont-governors-institutes-one-day-adventures",
+  "reason": "No next date is posted yet, only a note to check back in 2027; recurring series. Events are at varying Vermont sites. Logo URL came from giv.org home page because the sub-page logo was a blank placeholder."
+ },
+ {
+  "slug": "vermont-youth-orchestra",
+  "reason": "Page does not state grades or ages; the full orchestra is described as for advanced musicians, the founder may want to confirm age range. Travel set nearby (in-person in Colchester)."
+ },
+ {
+  "slug": "ccv-early-college-free-degree-promise",
+  "reason": "Travel local because the Promise page limits eligibility to Vermont high school students; the Early College page itself does not say residents. Early College and Free Degree Promise are combined in one row."
+ },
+ {
+  "slug": "connecticut-science-and-engineering-fair",
+  "reason": "Fees and project eligibility rules page not read; high school registration dates are as listed on the important-dates page and the Dec 1 closing is imminent. Grade 7 minimum is as stated by the home page."
+ },
+ {
+  "slug": "wvu-health-sciences-and-technology-academy",
+  "reason": "Travel set to local because applicants must attend a school in an HSTA county (counties not listed). Page says US citizen and WV resident; not set as eligibility since PR is not stated. Admission criteria (low income, first-generation or rural) are listed as not all required, so not flagged as lower_income. Cost and stipend not stated."
+ },
+ {
+  "slug": "west-virginia-youth-environmental-program",
+  "reason": "Page does not state a grade range or say it is limited to West Virginia, so travel set to nearby; may merit local. Project groups open to K-12, not only high school. Free per page (no cost to enroll)."
+ },
+ {
+  "slug": "kanawha-county-public-library-volunteen",
+  "reason": "Page gives no age range and is inconsistent about 2025 vs 2026; cost not stated. Library-system (Kanawha County) program set to nearby."
+ },
+ {
+  "slug": "john-lewis-society-frontier-culture-museum-virginia",
+  "reason": "Ages 13 to 16 only; no grade stated. Weekly hours left out (two 4-hour shifts a month). Cost is 25 fee plus family pass."
+ },
+ {
+  "slug": "cheyenne-mayors-youth-council",
+  "reason": "Current page gives no deadline, grades or residency; the Cheyenne-residency limit comes from the 2025-26 notice on the city site, so travel is local on that basis. Hours per week estimated from 2 one-hour meetings a month."
+ },
+ {
+  "slug": "wyoming-poetry-out-loud",
+  "reason": "State edition of a national program (brief prefers avoiding), kept because Wyoming has few readable programs. Students enter through a registered school. Stage and travel are my judgment."
+ },
+ {
+  "slug": "roger-williams-park-zoo-zoo-crew-counselor-in-training",
+  "reason": "No logo URL (header logo is an inline data URI). Application PDF could not be read, so essay and requirements unverified. Also verify cost and time commitment, which the page does not state."
+ },
+ {
+  "slug": "vermont-state-university-3d-technology-summer-institute",
+  "reason": "Residential (regional); used because other VT official pages were unreadable. Cost depends on residency; no cost field set. Rising juniors/seniors only."
+ },
+ {
+  "slug": "alaska-teen-media-institute-youth-producers",
+  "reason": "Ages 13-24 (not only HS); no schedule or cost on page; logo not found"
+ },
+ {
+  "slug": "dc-public-library-teen-council",
+  "reason": "Applications closed, next cycle presumably January; usual deadline month inferred from the 2026 deadline of Jan 8; page shows no apply link; logo only a relative path seen"
+ },
+ {
+  "slug": "serve-connecticut-community-impact-award",
+  "reason": "Recognition award for self-logged service rather than a program; deadline is the April 15, 2027 service-entry cutoff; no logo found"
+ },
+ {
+  "slug": "orlando-science-center-catalyst-youth-volunteers",
+  "reason": "Selectivity from the page calling it highly competitive; no application URL on page; sponsor-branded logo not used"
+ },
+ {
+  "slug": "saint-louis-zoo-zoo-alive",
+  "reason": "Page does not say whether this cycle is open; logo taken from the zoo's ZooTeens page on the same official site; selectivity based on stated limited positions"
+ },
+ {
+  "slug": "science-center-of-iowa-junior-camp-counselor",
+  "reason": "Page gives ages 14 to 18 (max age not stored); cost not stated; 40 hours/week computed from 8:30-4:30 Mon-Fri"
+ },
+ {
+  "slug": "kentucky-historical-society-youth-advisory-board",
+  "reason": "Applicants must be Kentucky students (local); essay requirements not seen; summer conference location unstated"
+ },
+ {
+  "slug": "nasher-museum-teen-council",
+  "reason": "Applications closed with no reopening date; limit is Durham County students (set local); Thursday 2-hour meetings"
+ },
+ {
+  "slug": "umaine-early-college",
+  "reason": "Not limited to Maine residents, so set nearby; free credits are for Maine students; no logo found (only a footer graphic); no deadline stated; experience_types is closest fit"
+ },
+ {
+  "slug": "virginia-junior-academy-of-science",
+  "reason": "Fees, deadlines, school-membership rule and cost not confirmed (dates pages not fetched); logo is the Virginia Academy of Science header logo from vacadsci.org (no separate VJAS logo seen); the VAS page says membership is free but the school page may differ."
+ },
+ {
+  "slug": "discovery-childrens-museum-las-vegas-teen-volunteers",
+  "reason": "Cost, hours and deadlines not stated; logo is an animated GIF."
+ },
+ {
+  "slug": "west-virginia-high-school-science-bowl",
+  "reason": "Team registration is by a school coach, and the first-team deadline already passed this cycle. Whether it is limited to West Virginia schools was not clearly stated, so travel is nearby. No logo seen on the page. Cost shown as n/a, treated as free."
+ },
+ {
+  "slug": "uw-green-bay-freshwater-scholars",
+  "reason": "2026 applications closed and the 2027 cycle is not yet posted; exact program location is not stated beyond UW-Green Bay. No Wisconsin residency stated. No absolute logo URL, so omitted. Cost not stated but a stipend is paid."
+ },
+ {
+  "slug": "omrf-teen-leaders",
+  "reason": "Page says students must attend an Oklahoma school, so travel is local. Application deadline year not shown, so no deadline set."
+ },
+ {
+  "slug": "ohio-attorney-general-teen-ambassador-board",
+  "reason": "Application form, deadline and cost not read; format hybrid is inferred (in-state events plus Columbus meetings). No logo URL stated."
+ },
+ {
+  "slug": "seattle-aquarium-youth-ocean-advocates",
+  "reason": "Official URL is a ?p= link as fetched; interest form for 2026-27 school year is closed and summer 2027 form reopens in February per the page; no deadline year stated; training is partly online. Verify the clean page URL."
+ },
+ {
+  "slug": "country-music-hall-of-fame-teen-team",
+  "reason": "Application link on page is a relative path (/support/get-involved/teen-team-join-our-volunteer-team); not fetched, so left out of application_url."
+ },
+ {
+  "slug": "seattle-public-schools-project-based-student-board",
+  "reason": "2026-27 application closed May 3, 2026; no 2027-28 date shown, so no deadline set. Logo is the district logo (no program logo). Travel local = Seattle Public Schools students only."
+ },
+ {
+  "slug": "tennessee-aquarium-education-volunteers",
+  "reason": "Page says ages 16-17 min age 16; application page text was truncated so no application_url dates verified."
+ },
+ {
+  "slug": "fremont-county-library-lander-teen-advisory-board",
+  "reason": "Page only shows a past March 2026 meeting but describes a monthly group; confirm it is still active. Logo is the system-wide library logo."
+ },
+ {
+  "slug": "casper-college-gear-up-wyoming-natrona-county",
+  "reason": "Page lists application period ending Sept 1, 2026 in structured data but says applications are ongoing; fields choice general_exploration is a judgment call; local limit is Natrona County participating schools."
+ }
+]
