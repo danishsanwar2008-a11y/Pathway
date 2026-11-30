@@ -137,7 +137,7 @@
   .ss-root.reduced .pin { position: relative; height: 100svh; }
 
 /* Light / Dark switch for the story only (the rest of the site stays light). Dark reuses the app's .dark tokens. */
-.ss-root.dark { --ss-shadow: 0 1px 0 hsl(var(--foreground) / .05) inset, 0 16px 32px -16px hsl(0 0% 0% / .9); color: hsl(var(--foreground)); }
+.ss-root.dark { --bg: var(--background); --ink: var(--foreground); --muted: var(--muted-foreground); --ss-shadow: 0 1px 0 hsl(var(--foreground) / .05) inset, 0 16px 32px -16px hsl(0 0% 0% / .9); color: hsl(var(--foreground)); }
 .ss-root .ss-look { position: absolute; left: 16px; bottom: 16px; z-index: 20; display: flex; gap: 4px; padding: 4px; border-radius: 999px;
   background: hsl(var(--card)); border: 1px solid var(--ss-line); box-shadow: var(--ss-shadow); font: 500 13px/1 var(--sans); }
 .ss-root .ss-look button { font: inherit; color: hsl(var(--foreground)); background: none; border: 0; padding: 0 14px; min-height: 36px; border-radius: 999px; cursor: pointer;
