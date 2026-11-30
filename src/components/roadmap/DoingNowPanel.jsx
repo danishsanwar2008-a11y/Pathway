@@ -31,19 +31,19 @@ export default function DoingNowPanel({ activities, onChange, under13 }) {
     setAdding(false);
   };
 
+  // One quiet line under the page title (founder's mockup, Nov 29, 2026).
   return (
-    <div className="flex flex-wrap items-center gap-2 rounded-3xl sm:rounded-full bg-foreground/[0.05] px-4 py-2 text-[13px] text-muted-foreground">
-      <span className="font-medium text-foreground">Already doing</span>
-      {activities.length === 0 && <span>Nothing yet, and that's a fine place to start.</span>}
+    <div className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[15px] text-muted-foreground">
+      <span>Already doing:{activities.length === 0 && " nothing yet."}</span>
       {activities.map((a) => {
         const label = a.name || catLabel(a.category);
         return (
-          <span key={a.id} className="inline-flex items-center gap-1 rounded-full border border-border bg-card pl-2.5 pr-1 py-0.5">
+          <span key={a.id} className="inline-flex items-center gap-1 rounded-full bg-foreground/5 pl-2.5 pr-1 py-0.5 text-sm text-foreground/80">
             <span className="max-w-[12rem] truncate">{label}</span>
             <button
               onClick={() => onChange(activities.filter((x) => x.id !== a.id))}
               aria-label={`Remove ${label}`}
-              className="p-0.5 rounded-full text-muted-foreground/70 hover:text-foreground"
+              className="p-1 rounded-full text-muted-foreground hover:text-foreground"
             >
               <X size={12} />
             </button>
@@ -52,8 +52,8 @@ export default function DoingNowPanel({ activities, onChange, under13 }) {
       })}
       <Popover open={adding} onOpenChange={setAdding}>
         <PopoverTrigger asChild>
-          <button className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full hover:text-foreground">
-            <Plus size={14} /> Add
+          <button className="inline-flex items-center gap-1 text-foreground underline underline-offset-[3px] hover:text-gold-deep">
+            {activities.length === 0 ? "Add an activity" : <><Plus size={14} /> Add</>}
           </button>
         </PopoverTrigger>
         <PopoverContent align="start" className="w-72 rounded-2xl p-3 space-y-2">

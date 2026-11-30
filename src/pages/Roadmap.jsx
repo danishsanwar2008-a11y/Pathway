@@ -1,7 +1,8 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate, useLocation } from "react-router-dom";
-import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, ChevronLeft, Download, Pencil, Maximize2, Minimize2 } from "lucide-react";
+import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, Download, Pencil, Maximize2, Minimize2, Compass, ChevronDown } from "lucide-react";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { downloadRoadmapPdf } from "@/lib/roadmapPdf";
 import { optionLabel } from "@/lib/quizData";
 import Navbar from "@/components/Navbar";
@@ -332,38 +333,46 @@ export default function Roadmap() {
     <div className="min-h-screen bg-background">
       <Navbar />
 
-      {/* The map: edge to edge, at least the whole first screen. */}
+      {/* The map, in the look the founder approved on Nov 29, 2026 (public/mockups/roadmap-calm.html). */}
       <section
         aria-label="Your roadmap"
         className={
           expanded
             ? "fixed inset-0 z-50 overflow-auto bg-background px-4 sm:px-8 py-5"
-            : "min-h-screen px-4 sm:px-6 lg:pr-12 pt-24 pb-10"
+            : "min-h-screen max-w-[1320px] mx-auto px-4 sm:px-6 pt-24 pb-10"
         }
       >
-        {!expanded && <ResearchTabs className="mb-5" />}
+        {!expanded && <ResearchTabs align="start" className="mb-7" />}
 
-        {/* Header: your direction + toolbar, on one line */}
-        <div className="flex flex-wrap xl:flex-nowrap items-end justify-between gap-3 mb-4">
-          <div className="min-w-0">
-            <div className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gold-deep">
-              {roadmap.tags?.explorer ? "Your current direction" : "Your direction"}
-            </div>
-            <h1 className="font-display text-2xl sm:text-[32px] leading-tight">{roadmap.direction}</h1>
-          </div>
-          <div className="flex flex-wrap xl:flex-nowrap items-center gap-2 xl:flex-shrink-0">
-            <ToolbarButton onClick={() => setShowUpcoming(true)} icon={<Telescope size={15} />} label="See what's upcoming" short="Upcoming" />
-            <ToolbarButton onClick={() => setShowRemix(true)} icon={<Shuffle size={15} />} label="Remix" />
-            <ToolbarButton onClick={() => navigate("/quiz?from=roadmap")} icon={<Pencil size={15} />} label="Edit my answers" short="Edit" />
-            <ToolbarButton onClick={handleDownloadPdf} icon={<Download size={15} />} label="Download PDF" short="PDF" />
-            <ToolbarButton onClick={() => setShowView(true)} icon={<Lightbulb size={15} />} label="View" className="lg:hidden" />
+        {/* Header: your direction, then the actions */}
+        <header className="mb-8">
+          <p className="mb-1 text-sm text-muted-foreground">{roadmap.tags?.explorer ? "Your current direction" : "Your direction"}</p>
+          <h1 className="font-display text-[32px] sm:text-[44px] leading-[1.1] tracking-[-0.01em] text-balance">{roadmap.direction}</h1>
+          <div className="mt-6 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => navigate("/explore")}
+              className={`${TOOL} basis-full sm:basis-auto justify-center sm:justify-start h-11 sm:h-10 border-foreground bg-foreground text-background hover:bg-foreground/85`}
+            >
+              <Compass size={16} /> Explore ECs
+            </button>
+            <ToolbarButton onClick={() => navigate("/quiz?from=roadmap")} icon={<Pencil size={16} />} label="Edit my answers" />
+            <ToolbarButton onClick={() => setShowRemix(true)} icon={<Shuffle size={16} />} label="Remix" />
+            <ToolbarButton onClick={handleDownloadPdf} icon={<Download size={16} />} label="PDF" ariaLabel="Download PDF" />
             {expanded ? (
-              <ToolbarButton onClick={() => setExpanded(false)} icon={<Minimize2 size={15} />} label="Close" />
+              <ToolbarButton onClick={() => setExpanded(false)} icon={<Minimize2 size={16} />} label="Exit full screen" />
             ) : (
-              <ToolbarButton onClick={() => setExpanded(true)} icon={<Maximize2 size={15} />} label="Expand" />
+              <MoreMenu
+                items={[
+                  { label: "See what's upcoming", icon: <Telescope size={16} />, onClick: () => setShowUpcoming(true) },
+                  { label: "Full screen", icon: <Maximize2 size={16} />, onClick: () => setExpanded(true) },
+                  { label: "Guides to get started", icon: <Lightbulb size={16} />, onClick: () => setShowView(true) },
+                ]}
+              />
             )}
           </div>
-        </div>
+          {!expanded && <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />}
+        </header>
 
         {(catalog === "failed" || notice || (catalog === "loading" && roadmap.needsEcs)) && (
           <div role="status" className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-2xl border border-line bg-card px-4 py-3 text-sm">
@@ -386,10 +395,6 @@ export default function Roadmap() {
             )}
           </div>
         )}
-
-        <div className="mb-6">
-          <DoingNowPanel activities={activities} onChange={setActivities} under13={under13} />
-        </div>
 
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: rebuilding ? 0.4 : 1 }} transition={{ duration: 0.3 }}>
           <YearRoadmap
@@ -491,15 +496,7 @@ export default function Roadmap() {
         </div>
       </div>
 
-      {/* "View" pull-out tab on the right edge (desktop) */}
-      <button
-        onClick={() => setShowView(true)}
-        className="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-30 flex-col items-center gap-1.5 rounded-l-2xl bg-foreground text-background px-1.5 py-3 shadow-lg hover:pr-3 transition-all"
-        aria-label="Open guides and starting moves"
-      >
-        <ChevronLeft size={16} className="text-accent" />
-        <span className="text-sm font-medium [writing-mode:vertical-rl] rotate-180">View</span>
-      </button>
+      {/* Guides and starting moves: opened from More → Guides to get started. */}
       <ViewDrawer open={showView} onOpenChange={setShowView} roadmap={roadmap} answers={answers} />
 
       {/* Undo bar */}
@@ -654,23 +651,46 @@ export default function Roadmap() {
 
 // Wide screens show the full label. Narrower ones use the short one, with the full
 // name kept for screen readers.
-function ToolbarButton({ onClick, icon, label, short, className = "" }) {
+// Pill buttons: one black (Explore ECs), the rest white with a hairline. They step up on
+// hover and sink a little on press.
+const TOOL =
+  "inline-flex items-center gap-2 h-10 px-4 rounded-full border text-sm font-medium shadow-[0_1px_2px_hsl(var(--foreground)/0.04)] transition-[transform,box-shadow,background-color] duration-150 ease-[cubic-bezier(.2,.8,.2,1)] hover:-translate-y-px hover:shadow-[0_4px_12px_hsl(var(--foreground)/0.08)] active:translate-y-0 active:scale-[.97] active:duration-[90ms] motion-reduce:transform-none focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+function ToolbarButton({ onClick, icon, label, ariaLabel, className = "" }) {
   return (
-    <button
-      onClick={onClick}
-      aria-label={label}
-      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-card text-[13px] text-muted-foreground hover:text-foreground hover:border-foreground/30 transition-colors ${className}`}
-    >
+    <button type="button" onClick={onClick} aria-label={ariaLabel} className={`${TOOL} border-foreground/15 bg-card ${className}`}>
       {icon}
-      {short ? (
-        <>
-          <span className="2xl:hidden">{short}</span>
-          <span className="hidden 2xl:inline">{label}</span>
-        </>
-      ) : (
-        label
-      )}
+      {label}
     </button>
+  );
+}
+
+function MoreMenu({ items }) {
+  const [open, setOpen] = React.useState(false);
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button type="button" className={`${TOOL} border-foreground/15 bg-card`}>
+          More <ChevronDown size={16} className={`transition-transform duration-200 motion-reduce:transition-none ${open ? "rotate-180" : ""}`} />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-60 p-1.5 rounded-2xl">
+        {items.map((item) => (
+          <button
+            key={item.label}
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              item.onClick();
+            }}
+            className="w-full flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm text-left transition-colors hover:bg-foreground/5"
+          >
+            <span className="text-muted-foreground">{item.icon}</span>
+            {item.label}
+          </button>
+        ))}
+      </PopoverContent>
+    </Popover>
   );
 }
 
