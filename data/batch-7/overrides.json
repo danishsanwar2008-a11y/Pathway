@@ -1,14 +1,114 @@
 {
- "umsl-bridge-program-saturday-academy": { "travel_required": "local" },
- "racine-county-youth-in-governance": { "selectivity": "" },
- "university-of-utah-science-and-engineering-fair": { "deadline": "", "usual_deadline_month": "February" },
- "wvu-health-sciences-and-technology-academy": { "eligibility": "us_citizen_or_pr", "who_can_apply": "US citizens only" },
- "ogden-museum-teen-internship-program": { "logo_source_url": "" },
- "west-virginia-high-school-science-bowl": { "cost": "", "cost_type": "", "cost_verified": "false" },
- "ohio-attorney-general-teen-ambassador-board": { "format": "" },
- "nhas-after-school-research-program": { "weekly_hours_min": "", "weekly_hours_max": "" },
- "nhas-summer-research-program-lyme": { "cost_verified": "false" },
- "hawaii-pre-health-career-corps": { "travel_required": "nearby" },
- "alaska-regional-junior-science-and-humanities-symposium": { "travel_required": "nearby" },
- "montana-poetry-out-loud": { "minimum_grade": "", "maximum_grade": "" }
+ "umsl-bridge-program-saturday-academy": {
+  "travel_required": "local"
+ },
+ "racine-county-youth-in-governance": {
+  "selectivity": ""
+ },
+ "university-of-utah-science-and-engineering-fair": {
+  "deadline": "",
+  "usual_deadline_month": "February"
+ },
+ "wvu-health-sciences-and-technology-academy": {
+  "eligibility": "us_citizen_or_pr",
+  "who_can_apply": "US citizens only",
+  "logo_source_url": "https://health.wvu.edu/favicons/wvu/icon.svg"
+ },
+ "ogden-museum-teen-internship-program": {
+  "logo_source_url": "https://ogdenmuseum.org/wp-content/themes/ogden/images/small_o_logo.png"
+ },
+ "west-virginia-high-school-science-bowl": {
+  "cost": "",
+  "cost_type": "",
+  "cost_verified": "false",
+  "logo_source_url": "https://science.osti.gov/-/media/Logos/Color-seal--Blue-lettering---Stacked-horizontal-co-brand.png"
+ },
+ "ohio-attorney-general-teen-ambassador-board": {
+  "format": "",
+  "logo_source_url": "https://www.ohioattorneygeneral.gov/images/watermark.aspx"
+ },
+ "nhas-after-school-research-program": {
+  "weekly_hours_min": "",
+  "weekly_hours_max": "",
+  "logo_source_url": "https://images.squarespace-cdn.com/content/v1/580d5051cd0f68322963dc55/1609248212512-3K56ZNH8LQ82G6WMN6LE/favicon.ico?format=100w"
+ },
+ "nhas-summer-research-program-lyme": {
+  "cost_verified": "false",
+  "logo_source_url": "https://images.squarespace-cdn.com/content/v1/580d5051cd0f68322963dc55/1609248212512-3K56ZNH8LQ82G6WMN6LE/favicon.ico?format=100w"
+ },
+ "hawaii-pre-health-career-corps": {
+  "travel_required": "nearby"
+ },
+ "alaska-regional-junior-science-and-humanities-symposium": {
+  "travel_required": "nearby",
+  "logo_source_url": "https://www.jshs.org/wp-content/uploads/2021/11/cropped-favicon-192x192.png"
+ },
+ "montana-poetry-out-loud": {
+  "minimum_grade": "",
+  "maximum_grade": "",
+  "logo_source_url": "https://art.mt.gov/POL_1-V-Blue-TM.jpg"
+ },
+ "alabama-ymca-youth-in-government": {
+  "logo_source_url": "https://alyig.org/wp-content/themes/ymca/images/apple-touch-icon-57x57.png"
+ },
+ "alaska-teen-media-institute-youth-producers": {
+  "logo_source_url": "https://secure.gravatar.com/blavatar/215a6ebfe164576f54d25c73eac95fb79f59e8ca4abdd8d42cbfd2501d2219c4?s=114"
+ },
+ "carsef-central-alabama-science-engineering-fair": {
+  "logo_source_url": "https://www.uab.edu/joomla4/media/templates/site/sleepyDragon/favicon/apple-touch-icon-180x180.png"
+ },
+ "casper-college-gear-up-wyoming-natrona-county": {
+  "logo_source_url": "https://caspercollege.edu/wp-content/uploads/2023/03/cropped-cropped-casper-college-favicon-192x192.png"
+ },
+ "cu-science-discovery-high-school-stem-crew": {
+  "logo_source_url": "https://www.colorado.edu/sciencediscovery/themes/custom/boulder_base/favicon.png"
+ },
+ "dc-public-library-teen-council": {
+  "logo_source_url": "https://www.dclibrary.org/themes/custom/dcpl/logo.svg"
+ },
+ "louisiana-youth-advisory-council": {
+  "logo_source_url": "https://www.house.louisiana.gov/civiced/Slider/images/1280X600/6.jpg"
+ },
+ "montana-science-fair": {
+  "logo_source_url": "https://www.umt.edu/montana-science-fair/images/montana-science-fair-logo.png"
+ },
+ "monument-health-volunteen-program-rapid-city": {
+  "logo_source_url": "https://monument.health/favicon/apple-icon-114x114.png"
+ },
+ "nebraska-envirothon": {
+  "logo_source_url": "https://www.nrdnet.org/sites/default/files/2026-01/nard-footer-logo.png"
+ },
+ "noma-teen-art-council": {
+  "logo_source_url": "https://noma.org/wp-content/themes/noma/ico/favicon-152.png"
+ },
+ "oregon-envirothon": {
+  "logo_source_url": "https://oregonenvirothon.org/sites/default/files/cropped-logo_envirothon-medium-3.jpg"
+ },
+ "roger-williams-park-zoo-zoo-crew-counselor-in-training": {
+  "logo_source_url": "https://www.rwpzoo.org/wp-content/uploads/2024/01/Zoo-Crew-2019-e1704468072287-1024x553.jpg"
+ },
+ "serve-connecticut-community-impact-award": {
+  "logo_source_url": "https://servect.org/wp-content/uploads/2024/08/Pastel-Team-Members-Video-Animation-1-e1724977513361.png"
+ },
+ "south-dakota-state-4-h-ambassador-program": {
+  "logo_source_url": "https://extension.sdstate.edu/sites/default/files/styles/facebook/public/2023-03/img_5935.jpg?h=4b5c9afb&itok=SvBHBpa5"
+ },
+ "sunset-zoo-junior-zookeeper-kansas": {
+  "logo_source_url": "https://www.sunsetzoo.com/ImageRepository/Document?documentID=74963"
+ },
+ "umaine-early-college": {
+  "logo_source_url": "https://umaine.edu/earlycollege/wp-content/themes/umaine/assets/images/favicon/apple-touch-icon-144x144.png"
+ },
+ "utah-hogle-zoo-zoo-corps": {
+  "logo_source_url": "https://www.hoglezoo.org/wp-content/uploads/2023/08/cropped-UHZ-logo-green-icon-192x192.png"
+ },
+ "uw-green-bay-freshwater-scholars": {
+  "logo_source_url": "https://www.uwgb.edu/favicon.svg"
+ },
+ "west-virginia-youth-environmental-program": {
+  "logo_source_url": "https://dep.wv.gov/images/2020/logo.png"
+ },
+ "youth-leadership-omaha": {
+  "logo_source_url": "https://www.creighton.edu/sites/default/files/2023-08/ylo-logo_0.jpg"
+ }
 }

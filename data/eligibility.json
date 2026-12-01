@@ -49,5 +49,6 @@
   "naacp-act-so": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
   "ornl-next-generation-stem-internship-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
   "jhu-apl-aspire-high-school-internship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
-  "nist-summer-high-school-intern-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"}
+  "nist-summer-high-school-intern-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
+  "wvu-health-sciences-and-technology-academy": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"}
 }

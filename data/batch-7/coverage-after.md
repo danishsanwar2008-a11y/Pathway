@@ -1,4 +1,4 @@
-# Batch 7: location coverage after research (Nov 30, 2026, not imported yet)
+# Batch 7: location coverage after research (Nov 30, 2026; imported the same day)
 
 Measured with `node scripts/coverage-by-state.mjs --add data/ecs-batch-7.xlsx`, which counts the
 124 batch 7 rows with the import's own rules on top of the 610 live ECs, using the same engine
@@ -63,12 +63,10 @@ check as `coverage-before.md`.
 | NY | 16 | 16 | 7 | 7 |
 | CA | 17 | 17 | 10 | 10 |
 
-## Engine note: needs a decision before import
+## Engine note: fixed before import (Nov 30, 2026)
 
-`travelNeeded` in `src/lib/ecScoring.js` looks at `travel_required` before `state`. So an in-person
-program in one state marked `nearby` is shown to "Nearby" students in **every** state. Batch 7 adds
-many of these (zoo teen programs, museum councils, hospital volunteers). The number of other-state,
-in-person-only ECs a Nearby student sees would go from **43 to about 110**. A Wyoming student would
-be offered a Seattle Aquarium program, for example. CLAUDE.md section 3 says an in-person program in
-another state needs Anywhere travel. The fix is about three lines in `travelNeeded`: an in-person EC
-whose `state` differs from the student's needs Anywhere, unless it can be done online.
+`travelNeeded` in `src/lib/ecScoring.js` used to read an EC's stored travel before its state, so an
+in-person program in one state marked "nearby" was shown to Nearby students in every state (43 live
+ECs, about 110 with batch 7). The founder chose to fix it first: an in-person EC in another state now
+needs Anywhere travel. After the fix, the only other-state ECs a Nearby student sees (22-27) can be
+done online. In-state counts above are unchanged by the fix.
