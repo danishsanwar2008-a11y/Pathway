@@ -29,6 +29,9 @@ function travelNeeded(s, homeState) {
     return s.online ? 0 : 2;
   }
   if (s.online) return 0;
+  // In person in one state: for a student in another state that always means travel,
+  // whatever travel the program lists (CLAUDE.md section 3).
+  if (s.state && homeState && s.state !== homeState) return 4;
   if (s.travel in EC_TRAVEL) return EC_TRAVEL[s.travel];
   // In person somewhere, with no travel answer stored: another state means travel.
   if (s.inPerson && s.state) return homeState && s.state === homeState ? 3 : 4;
