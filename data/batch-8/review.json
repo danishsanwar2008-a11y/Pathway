@@ -1,0 +1,514 @@
+[
+ {
+  "slug": "wiu-gencyber-student-camp",
+  "reason": "Logo path was relative on the fetched page; absolute URL built from the page's own domain. The page lists 30 spots split 15 male and 15 female; not treated as a gender limit."
+ },
+ {
+  "slug": "canadian-computing-competition-cemc",
+  "reason": "Page states $10.00 per participant plus $5.00 per order but not the currency (likely CAD), so cost left out. Schools order the contest, so a student needs a teacher to sign up. No logo URL seen as absolute."
+ },
+ {
+  "slug": "calico-informatics-competition",
+  "reason": "A fetch of calico.cs.berkeley.edu/register.html returned unrelated scam-looking text, so no application_url is set; please open the real site and check the registration link. Logo built from the page's own origin plus a relative path. Cost and spring 2027 date not stated."
+ },
+ {
+  "slug": "pitt-cybercamp",
+  "reason": "Grades 9-12 and Greater Pittsburgh area come from the FAQ (2026 edition); the 2027 page gives only dates and says free. 20 weekly hours computed from 9 a.m.-1 p.m. Mon-Fri in 2026. No logo URL seen as absolute. Application process and deadline not stated."
+ },
+ {
+  "slug": "cornell-high-school-programming-contest",
+  "reason": "Open to residents or students of NY, NJ, CT, PA, so state NY with nearby is an approximation. Cost not listed. Logo only relative; left out."
+ },
+ {
+  "slug": "national-cyber-cup",
+  "reason": "Page says citizens of the US or territories, set as us_citizen_or_pr as the closest value (permanent residents not mentioned). Only the 2026 edition is posted; next edition not announced. Registration steps not described."
+ },
+ {
+  "slug": "advent-of-code",
+  "reason": "Page says free to use; no organization name beyond the creator; no logo on the page. Experience type is a judgment call."
+ },
+ {
+  "slug": "tjctf",
+  "reason": "Only the May 2026 edition is posted; cost not stated; no logo URL."
+ },
+ {
+  "slug": "project-euler",
+  "reason": "Page does not say who runs it. Free registration stated. Only a relative portrait image, no logo."
+ },
+ {
+  "slug": "usa-ai-olympiad-usa-na-aio",
+  "reason": "Logo only found as a relative path (/_next/image?url=%2Fusaaio-logo.avif), so left out; needs a hand-saved logo. Round 1 is taken at schools or authorized sites, so travel set to local with no state. Site says open to US/Canada students, not set as eligibility."
+ },
+ {
+  "slug": "veritas-ai",
+  "reason": "Price not on page (varies by program), cost left blank. Winter deadline Nov 29, 2026 already passed, so no deadline set."
+ },
+ {
+  "slug": "gmu-ai-and-medical-informatics-research-scholars",
+  "reason": "Page is the summer 2026 edition; no 2027 dates, price or application link. Confirm it recurs. Travel nearby is my guess (in-person conference only, rest online)."
+ },
+ {
+  "slug": "stanford-ai4all",
+  "reason": "Logo only a relative path on the page, so left out. Tuition not on pages read. Travel set to none because an online session exists (residential option also offered). Organization name taken from the site's address (spcs); the page did not name the host unit in the text I read. Grade 9 only (stated for 2027)."
+ },
+ {
+  "slug": "wharton-high-school-data-science-competition",
+  "reason": "Only Wharton-wide logos were on the page, not a competition logo. Format and team size were stated; page says 'virtual finals', first rounds format not stated."
+ },
+ {
+  "slug": "cmu-statistics-and-data-science-camp",
+  "reason": "Page shows the 2026 edition (applications closed); no 2027 dates or apply link. Logo is a relative path, left out. Limited to Pittsburgh-area districts, set local with PA."
+ },
+ {
+  "slug": "harvard-chan-statstart",
+  "reason": "Dates and the apply link are for 2026 (deadline May 15, year not stated, so no deadline set). No logo on page. Citizenship limit is in the eligibility list on the page; confirm it is whole-program."
+ },
+ {
+  "slug": "uchicago-data-science-institute-summer-lab",
+  "reason": "Program also takes undergraduates; high schoolers must live year-round in the Chicago area (set local with IL; it is an area, not a state). No application URL or essay info read. Cost and stipend amount not stated."
+ },
+ {
+  "slug": "apex-high-school-ai-championship",
+  "reason": "Applications currently paused; June dates have no year. The apply link on the page looks like a generic login, so application_url left out. Page says asynchronous but also calls it live classroom."
+ },
+ {
+  "slug": "saint-josephs-high-school-analytics-data-visualization-competition",
+  "reason": "Eligibility grades and cost not stated. Round 2 is in person on campus, so travel none is only for Round 1; state not stated on page."
+ },
+ {
+  "slug": "uva-data-society-challenge",
+  "reason": "No dates, cost, format or logo on page. Older pages disagree on grade limits (not fetched). Virginia residents only."
+ },
+ {
+  "slug": "games-for-change-student-challenge",
+  "reason": "No logo found (only a header photo); cost not stated; format/travel set online from the submit-by-link entry; ages 8-25 stated, no US-only limit found on the fetched page; deadline is the end of the 2026-27 run, left as text."
+ },
+ {
+  "slug": "gmtk-game-jam-2027",
+  "reason": "Hosted on itch.io; page does not state an entry fee so cost left out; deadline is end of submission window; logo is the GMTK account logo from the jam page."
+ },
+ {
+  "slug": "digipen-pre-college-game-design",
+  "reason": "Page lists $2,995 for this program, $2,995-$3,195 across programs; registration showed Closed; icon is a small SVG."
+ },
+ {
+  "slug": "kode-with-klossy-camp",
+  "reason": "Programs page says it serves young women and gender-expansive people, but the camp page states no eligibility, so none set; no logo found; travel set none because virtual is offered; essay requirement unknown as applications were not open."
+ },
+ {
+  "slug": "mlh-global-hack-week",
+  "reason": "Different from the already-live MLH Hackathons row; no logo found."
+ },
+ {
+  "slug": "harvard-cs50x",
+  "reason": "No logo URL seen on the page; open to all ages, not high-school specific."
+ },
+ {
+  "slug": "the-odin-project",
+  "reason": "Logo path was relative on the page and resolved to the site's own domain; no age limit stated."
+ },
+ {
+  "slug": "hour-of-ai",
+  "reason": "Logo is a relative _next path resolved against hourofai.org, check it loads; organizer not named on the page; for all ages."
+ },
+ {
+  "slug": "smathhacks-ncssm",
+  "reason": "Limited to North Carolina high school students (local, NC); in-person only for NCSSM residential students, others virtual; logo only a relative path so none set; registration not yet open."
+ },
+ {
+  "slug": "uwg-hackathon-coding-for-a-better-community",
+  "reason": "State GA set from the university name (page did not give a town); Advanced track form link was mislabeled on the page so no apply URL set; also open to middle schoolers aged 13+; no logo set because URLs were relative."
+ },
+ {
+  "slug": "sdsc-research-experience-for-high-school-students",
+  "reason": "Page says Southern California residents; set local with state CA. Application for 2026 was closed; no 2027 date shown."
+ },
+ {
+  "slug": "stony-brook-csire",
+  "reason": "Commuter or virtual options; set travel none because the virtual option is open to students living in the US. Eligibility stated as 14 or older, residing in the US. 2027 cycle not announced."
+ },
+ {
+  "slug": "colorado-school-of-mines-cs-high-school-interns",
+  "reason": "Page does not name Colorado; set no state and travel none since Computing for Good is virtual. Prices differ by option ($200 C4G, unpaid research, $20/hr scholarship); stipend true applies only to the scholarship. 2026 dates only."
+ },
+ {
+  "slug": "nc-state-cs-high-school-internship",
+  "reason": "State NC taken from NC State being the host; page did not say whether students from elsewhere may apply, nor whether housing is provided. Travel nearby is a guess."
+ },
+ {
+  "slug": "kennesaw-state-cs-high-school-internship",
+  "reason": "Page does not name Georgia or state a grade range; requires being enrolled in an internship course. Travel nearby and state GA are inferred from Kennesaw State's location."
+ },
+ {
+  "slug": "berkeley-lab-experiences-in-research",
+  "reason": "Logo URL is a very long googleusercontent link from the page; may be unstable. Northern California residency stated, so local with CA."
+ },
+ {
+  "slug": "cci-high-school-cybersecurity-internship",
+  "reason": "Page does not state residency; state VA and nearby come from the Northern Virginia node name. Dates shown are the 2025 cohort only. Also open to rising first-year college students."
+ },
+ {
+  "slug": "ric-cybernext-scholars-summer-academic-intensive",
+  "reason": "No logo included because the page gave only a relative path. Residency not required per page, but in-person weeks are in Rhode Island. Experience type summer_program because it is a college course."
+ },
+ {
+  "slug": "code2college-technical-internship-pipeline",
+  "reason": "Page does not state grades, locations, format or travel, so those are left out; photo captions mention Texas and New York. Deadline April 23, 2027 is from the student application page for the Summer 2027 term. Stipend true is inferred from the 'paid' internship wording."
+ },
+ {
+  "slug": "veritas-ai-research-programs",
+  "reason": "Tuition not listed on any fetched page; grades 9-12 stated on the programs page. Winter deadline of Nov 29, 2026 has passed."
+ },
+ {
+  "slug": "drexel-ece-summer-institute",
+  "reason": "Logo is the School of Engineering logo from the page header; the fetch tool gave the full URL from a relative path on drexel.edu. 2027 dates and price not yet posted, 2026 price shown."
+ },
+ {
+  "slug": "stony-brook-engineering-summer-program",
+  "reason": "No logo URL: only a relative path was seen. Dates and price are the 2026 session; the program page may show 2027 later. Page lists Arduino course; other courses may exist."
+ },
+ {
+  "slug": "nasa-student-launch",
+  "reason": "NASA page is marked archived; school teams must qualify via ARC or Rockets for Schools first. Cost not stated. Minimum grade 6 from the page's grades 6-12."
+ },
+ {
+  "slug": "embry-riddle-sky-care-internship",
+  "reason": "Limited to select Volusia County schools (local, FL); no logo (relative path only); stipend and cost not stated."
+ },
+ {
+  "slug": "texas-am-camp-soar",
+  "reason": "No logo (relative path only). Minimum grade 11 from rising juniors and seniors in fall 2027."
+ },
+ {
+  "slug": "space-camp-advanced-space-academy",
+  "reason": "Ages 15-18 per page; residential not stated. application_required false because booking is online with no application stated."
+ },
+ {
+  "slug": "uab-summer-drone-academy",
+  "reason": "No logo (only a program photo). 2026 dates and price shown; may update for 2027."
+ },
+ {
+  "slug": "rutgers-slaam",
+  "reason": "No logo (URL was inferred, not used). Also admits 8th graders entering 9th. 2026 dates and price shown."
+ },
+ {
+  "slug": "syracuse-electrical-engineering-circuits-and-robots",
+  "reason": "Residential 4995 vs commuter 4024; commuter used for cost. Travel set to regional since a residential option exists."
+ },
+ {
+  "slug": "ieee-tryengineering-summer-institute",
+  "reason": "Prices vary by campus ($3,745-$4,695 seen); no single cost entered. Other course topics exist beyond aerospace."
+ },
+ {
+  "slug": "jefferson-lab-high-school-summer-honors-program",
+  "reason": "Programs page calls it paid but gives no amount; no logo on the page (only a photo), so none set. Travel local for the 60-mile school limit; 2027 application not yet live."
+ },
+ {
+  "slug": "houston-methodist-summer-high-school-research-internship",
+  "reason": "Logo is the white header version; stipend not stated; travel nearby assumed because no housing is mentioned."
+ },
+ {
+  "slug": "lsu-engineering-high-school-summer-research",
+  "reason": "No logo set (only a relative path was seen). Work site not named; Baton Rouge assumed from the College address. Page has a spring 2026 typo."
+ },
+ {
+  "slug": "penn-engineering-high-school-internship-program",
+  "reason": "Logo is a program mark, not the Penn logo. Stipend amount and any apply link not listed; page says primarily rising seniors, so no grade limits set."
+ },
+ {
+  "slug": "stanford-shtem-summer-internship",
+  "reason": "No logo on the page (only a 2026 banner), so none set. Deadline only 'expected'; cost may change. Run by a research group, not a school office."
+ },
+ {
+  "slug": "aspirnaut-summer-research-internship",
+  "reason": "Logo URL is a Google Sites image link and may be unstable. Travel local because limited to Michigan students, though residential. Grade set to 11 for 'entering senior year'."
+ },
+ {
+  "slug": "kenan-fellows-uf-scripps-high-school-summer-internship",
+  "reason": "Limited to Palm Beach and Martin counties (local, FL) and requires US citizenship or permanent residency. Apply link not yet posted. Logo is the UF monogram."
+ },
+ {
+  "slug": "stanford-young-investigators",
+  "reason": "Limited to the Bay Area within 25 driving miles; pay, dates and residential status not stated."
+ },
+ {
+  "slug": "ucsf-high-school-intern-program",
+  "reason": "Page gives two deadlines (Feb 15 vs Feb 8), so none set. Limited to SFUSD and SF public charter students. Logo is the white version."
+ },
+ {
+  "slug": "greehey-ccri-mcewen-summer-research-program",
+  "reason": "Page lists a past deadline (Feb 18, 2026) so no deadline set; high school stipend not stated; logo is UT San Antonio's, not Greehey's."
+ },
+ {
+  "slug": "case-ccc-youth-engaged-in-science",
+  "reason": "Limit is attending a Cleveland-area high school; treated as local OH. Logo is the university's. Application link not on page (only FAQs)."
+ },
+ {
+  "slug": "ucsf-summer-student-research-program",
+  "reason": "Eligibility also requires being economically, educationally or medically disadvantaged; marked lower_income plus citizenship. Stipend is a range. Logo resolved from relative path and fetched OK (image/png)."
+ },
+ {
+  "slug": "st-jude-high-school-research-immersion-program",
+  "reason": "Page says both current junior and rising senior. Limited to Memphis-area counties in TN, MS, AR; marked local TN. No logo found on the page."
+ },
+ {
+  "slug": "cincinnati-childrens-summer-high-school-career-exploration",
+  "reason": "Page gives no year for the Feb 1 deadline so none set. Only graduating seniors within one hour of Cincinnati; marked local OH. Logo resolved from relative path and fetched OK."
+ },
+ {
+  "slug": "columbia-yes-in-the-heights",
+  "reason": "Site prioritizes catchment-area applicants but does not require it; marked nearby NY."
+ },
+ {
+  "slug": "aacr-cares-high-school-scholars-program",
+  "reason": "Host institutions, dates, location and deadlines are not on the page; travel value is a placeholder, please check. No logo on page."
+ },
+ {
+  "slug": "wistar-high-school-fellowship-in-biomedical-research",
+  "reason": "Page described the concluded 2026 cycle; 2027 dates posted in January. Weekly hours computed from Mon-Thu 9-4. Logo resolved from relative path and fetched OK."
+ },
+ {
+  "slug": "unmc-sharp-summer-high-school-advanced-research-program",
+  "reason": "Residency, stipend and hours not stated. No logo on page."
+ },
+ {
+  "slug": "yale-discovery-to-cure-high-school-internship",
+  "reason": "Page still shows the Feb 2026 deadline; schools nominate students. No logo on page."
+ },
+ {
+  "slug": "ashg-dna-day-essay-contest",
+  "reason": "Page showed no entry fee, so cost left unset; next-cycle date not posted yet"
+ },
+ {
+  "slug": "biogeneius-challenge",
+  "reason": "Page text is a mix of 2024 conference and 2026 registration; deadlines and fees not shown; travel set to none because At-Large is virtual but local competitions exist in 12 states"
+ },
+ {
+  "slug": "nasa-genelab-for-high-schools",
+  "reason": "Hours per week not stated (20-40 hours total); stage and selectivity chosen from stated GPA/biology requirement and 1,000-application cap; selectivity left unset"
+ },
+ {
+  "slug": "bu-regional-brain-bee",
+  "reason": "Logo is the page banner image, no labelled logo found; 2026 edition dates are past, next edition not posted; page shows contradictory national location (Florida vs UC Irvine) and two contact emails"
+ },
+ {
+  "slug": "central-nj-regional-brain-bee",
+  "reason": "Logo is the Rutgers logo (no Brain Bee logo); venue not stated; set local NJ from page limit to NJ high school students"
+ },
+ {
+  "slug": "usc-adventures-in-sports-medicine-athletic-training",
+  "reason": "Page does not name the town (assumed Columbia campus via University of South Carolina, state SC); logo is a reversed (white) version for dark background; 2026 dates past; cost is the cheapest option (commuter early bird); travel set regional because residential is offered"
+ },
+ {
+  "slug": "iu-fort-wayne-called-to-care-essay-invitational",
+  "reason": "Scholarship only usable at IU Fort Wayne; 2026 deadline past; no fee stated so cost left out; logo is the IU trident; may be too narrow for a national site"
+ },
+ {
+  "slug": "hms-pre-college-online-certificate-program",
+  "reason": "No cost, deadline or logo URL found on the fetched pages (logo left out); program is online courses with certificate; stage and summer_program type are my closest fit"
+ },
+ {
+  "slug": "iscb-student-challenge",
+  "reason": "Page is the 2026 edition under ybs2026; no fee stated so cost left out; challenge is linked to registering for a symposium whose fee is not shown; logo URL built from a relative path and checked to load as a PNG"
+ },
+ {
+  "slug": "yale-summer-program-in-astrophysics",
+  "reason": "Tuition not stated on the fees page; aid described as a percentage only. Logo is the site's cropped banner image, loaded as JPEG."
+ },
+ {
+  "slug": "ciera-reach-astronomy-high-school",
+  "reason": "Deadline stated only as early March 2027, no exact date. Grades 10-12 from the Apply page."
+ },
+ {
+  "slug": "penn-chemistry-research-academy",
+  "reason": "Logo is a white-on-transparent Penn SAS image; needs a dark background. Page says GPA 3.5 minimum as a trait of successful applicants, not a rule."
+ },
+ {
+  "slug": "breakthrough-junior-challenge",
+  "reason": "No logo of its own found on the official page (only partner logos), so logo omitted. Dates are from the 2026 cycle; next cycle not announced. Prizes page 404, so no scholarship info recorded. Eligibility is worldwide ages 13-18."
+ },
+ {
+  "slug": "lle-summer-high-school-research-program",
+  "reason": "Limited to Rochester-area students per the page, so travel local with state NY. Page does not say the stipend amount or give 2027 dates. 'Entering 12th grade' means current 11th graders."
+ },
+ {
+  "slug": "jackson-laboratory-academic-year-fellowship",
+  "reason": "Three possible sites in three states, so state left out. Unpaid. Cost not stated. Needs a school credit-bearing independent study."
+ },
+ {
+  "slug": "hormel-institute-high-school-summer-research-scholars",
+  "reason": "Page mentions class of 2026 graduates, so it is last year's text. Dates not stated. Biology/cancer rather than the thin subfields."
+ },
+ {
+  "slug": "international-psychology-olympiad",
+  "reason": "Page has no logo and no fee line; qualification date is 'before June 30, 2027' so no exact deadline recorded. Grade range not stated. Organizer is not named on the page."
+ },
+ {
+  "slug": "uchicago-fundamentals-of-psychology-theory-and-research",
+  "reason": "UChicago Summer Session Pre-College Programs is already in Pathway as one general row; this is one specific psychology course with its own price and dates. Founder may prefer merging. Logo URL was built from a relative path on the page and verified to load."
+ },
+ {
+  "slug": "stanford-chemistry-ifss-high-school",
+  "reason": "Page shows the 2026 cycle only (June 15-26, 2026; due March 1, 2026), so no 2027 deadline recorded. Residency limit to four Bay Area counties is a district limit so travel local with state CA. No logo on the page (only a cohort photo), so logo omitted. Weekly hours 15 computed from 9 am to noon, Monday to Friday."
+ },
+ {
+  "slug": "carolina-sports-journalism-camp",
+  "reason": "Page gives April 1 with no year; set to 2027 because the camp dates are June 2027. No logo, only a flyer image, so none given. Cost set to out-of-state $1,500 ($1,000 in-state)."
+ },
+ {
+  "slug": "syracuse-summer-college-sport-analytics",
+  "reason": "Price and dates shown are 2026 (2027 not yet posted); application details are on a separate admissions page that did not list essay or fee."
+ },
+ {
+  "slug": "verne-lundquist-sports-media-camp",
+  "reason": "Dates, price and deadline are 2026; next edition not yet announced. Application link contains a key token."
+ },
+ {
+  "slug": "umd-shirley-povich-sports-journalism-summer-camp",
+  "reason": "Page lists no price, deadline or application link, only an email for the mailing list. Logo is the Merrill College logo (fetched and loads)."
+ },
+ {
+  "slug": "umass-pre-college-kinesiology-pathway-medical-professions",
+  "reason": "2026 price and dates; 2027 to be posted late December. No logo found. Same for the Sports Performance row."
+ },
+ {
+  "slug": "quinnipiac-game-changers-sports-communications",
+  "reason": "Price shown as commuter; residential is $1,870. Title may be Game Changers for 2027 only."
+ },
+ {
+  "slug": "washu-olin-gateway-to-business",
+  "reason": "Logo is the program banner (no logo found); page says residents of US, Canada or Mexico only; early decision date inconsistent (Jan 1 vs Jan 4), used regular decision Mar 1"
+ },
+ {
+  "slug": "georgetown-marketing-personal-branding-academy",
+  "reason": "No logo found; no grade range on the program page (academy application page says 8th-12th graders)"
+ },
+ {
+  "slug": "vermont-pitch-challenge",
+  "reason": "Logo is a white UVM SVG (needs dark background); the page mixes 2026 and 2027 form links"
+ },
+ {
+  "slug": "howard-pre-business-summer-enrichment-program",
+  "reason": "Page shows only 2026 dates; logo is all white; session for entrepreneurship track is inconsistent on the page"
+ },
+ {
+  "slug": "pitt-international-marketing-competition",
+  "reason": "Page says 'local' high school teams without a stated state or radius, so travel set to nearby; no logo (image URL did not load); $100 fee is per school"
+ },
+ {
+  "slug": "ucla-economics-summer-precollege-focus-series",
+  "reason": "Page shows 2026 dates only and no price; logo file name suggests white lettering; travel set to none because virtual courses exist, but commuter courses are in LA; page does not say whether the 3.2 GPA and birth-date rule repeat in 2027"
+ },
+ {
+  "slug": "fee-economics-olympiad-usa",
+  "reason": "Cost is per student paid by the school coordinator ($10 for 1-10 students, discounts for larger groups); page is inconsistent on how many national-round students go to the international round; logo PNG loaded as image data"
+ },
+ {
+  "slug": "uah-millionaire-mastermind-challenge",
+  "reason": "Page does not state the venue or whether in person; assumed UAH campus (AL); logo URL was built from a relative path on the same domain and loaded as a PNG"
+ },
+ {
+  "slug": "kalw-teen-podcasting-institute",
+  "reason": "Page mixes 2024 and 2026 years; logo is a resized Brightspot URL of the KALW logo; no residency limit stated"
+ },
+ {
+  "slug": "the-bell-summer-youth-podcast-academy",
+  "reason": "Page shows no year and no live application link; weekly hours computed from 10am-3pm weekdays; logo URL was protocol-relative and I added https (fetched as image/png)"
+ },
+ {
+  "slug": "umd-terp-young-scholars-mock-trial",
+  "reason": "Travel left out: page does not say residential or commuter; logo path was relative, fetched absolute URL and it loads as image/png"
+ },
+ {
+  "slug": "nyu-pre-law-bootcamp-high-school",
+  "reason": "Travel set to nearby but housing is optional; grades 10-12 derived from completed grades 9-11; no logo on page; 2027 dates not yet announced"
+ },
+ {
+  "slug": "odu-model-united-nations-conference",
+  "reason": "Page text has a stale 2025 late-fee date; deadline 2026-12-04 is the final registration date; delegates register through a school delegation"
+ },
+ {
+  "slug": "kennesaw-state-high-school-model-un",
+  "reason": "Page is for Southeast US schools; registration fee amount not shown; logo is the page cover image, not a true logo"
+ },
+ {
+  "slug": "stony-brook-social-media-workshop",
+  "reason": "Travel left out: residential or commuter not stated; 2027 applications not open yet"
+ },
+ {
+  "slug": "montclair-influencing-marketing-creative-strategy",
+  "reason": "Travel set to regional from a mention of residential life; New Jersey state from the university, not stated on the page; no logo"
+ },
+ {
+  "slug": "wnyc-radio-rookies",
+  "reason": "Page is a call for roundtable participants; unsure of the year-round internship structure; no logo on page"
+ },
+ {
+  "slug": "bric-teen-filmmaking-bootcamp",
+  "reason": "Page is the 2026 cycle (Brooklyn residents); 2027 cycle not posted; no logo on page"
+ },
+ {
+  "slug": "radcliffe-emerging-leaders-summer-academy",
+  "reason": "Logo is the inverse (likely white) SVG, the only one found; needs a dark background. Application deadline not stated."
+ },
+ {
+  "slug": "fbinaa-youth-leadership-program",
+  "reason": "Applied for through local FBINAA chapters, so not every area may have one; site of program not named beyond Washington, D.C. trips."
+ },
+ {
+  "slug": "nylc-youth-leadership-summit",
+  "reason": "One-day event on Jan 18, 2027; grades not stated; registration deadline not stated; source URL is a ?p= link."
+ },
+ {
+  "slug": "university-of-iowa-youth-artist-competition",
+  "reason": "No logo found (only a photo); page header mentions 2024-25 but text says 2026-27; instruments not listed."
+ },
+ {
+  "slug": "oberlin-young-composers-workshop",
+  "reason": "Page shows the 2026 session only; 2027 dates and deadline not posted; second field arts_design/music added for composition."
+ },
+ {
+  "slug": "american-dance-festival-pre-professional-dance-intensive",
+  "reason": "Price $1,850 is on a page that does not state its year; logo is a white PNG (needs a dark background)."
+ },
+ {
+  "slug": "jazz-band-of-america",
+  "reason": "Page lists an application deadline of November 1, 2027 next to 2027 festival dates, which looks like a typo, so no deadline is set. Participation cost not stated. Grades not stated."
+ },
+ {
+  "slug": "ccm-prep-musical-theatre-intensive",
+  "reason": "No logo found on the page. Cost shown is the one-week tuition; housing optional so travel set to nearby."
+ },
+ {
+  "slug": "chci-nextgen-latino-leadership-program",
+  "reason": "No logo URL on the page. Residential stay assumed from covered lodging; preference given to applicants with financial need (not a limit)."
+ },
+ {
+  "slug": "the-schola-student-journal",
+  "reason": "Page gave no grade or age limit and no fee amount; a few pages returned 429 so editorial process was not read. Selectivity set from the site's own words that only a small proportion reach publication. Logo is a PNG on the site; the fee policy page was not read."
+ },
+ {
+  "slug": "international-journal-of-high-school-research",
+  "reason": "Logo path was relative on the official page; same-domain absolute URL loads as a PNG, but the file name ends in KO so it may be a white or knock-out logo. Page said monthly in one place and quarterly in another. Cost is the post-acceptance fee; submission is free."
+ },
+ {
+  "slug": "american-journal-of-student-research",
+  "reason": "Takes high school and undergraduate students; operator not named on the page; no logo found. Cost is the $496 charge after acceptance; hardship reductions only. Not previously in Pathway."
+ },
+ {
+  "slug": "journal-of-research-high-school",
+  "reason": "The only image on the site was a stock photo, so no logo. Subject areas are not formally listed; fee $350 per manuscript from the FAQ; research advisor required."
+ },
+ {
+  "slug": "high-school-fed-challenge-journal-of-future-economists",
+  "reason": "Whole-school team entry, so travel set to local with no state; format not stated so left out. Registration link is a Cvent form not captured. Founder may want to confirm it counts as publication rather than competition."
+ },
+ {
+  "slug": "pennscience-high-school-journal",
+  "reason": "Dates on the site have no year; no deadline set. Fee not mentioned, so cost left out. Acceptance rate not stated."
+ },
+ {
+  "slug": "yurj-emerging-investigators-initiative",
+  "reason": "Nov 29, 2026 deadline just passed so no deadline set. Only image on page was a stock photo, so no logo. Organization is an undergrad journal running a high-school program."
+ }
+]

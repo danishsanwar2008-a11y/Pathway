@@ -1,0 +1,797 @@
+[
+ {
+  "group": "g1.json",
+  "name": "GenCyber (national site)",
+  "reason": "gen-cyber.com and gencyber.com would not load; individual host camps checked instead"
+ },
+ {
+  "group": "g1.json",
+  "name": "HSCTF",
+  "reason": "hsctf.com now shows an unrelated blog, no competition page"
+ },
+ {
+  "group": "g1.json",
+  "name": "CSAW",
+  "reason": "csaw.io connection refused"
+ },
+ {
+  "group": "g1.json",
+  "name": "National Cyber Scholarship Foundation / CyberStart America",
+  "reason": "official site returned 404 on fetch"
+ },
+ {
+  "group": "g1.json",
+  "name": "NSA Codebreaker Challenge",
+  "reason": "official FAQ says any recognized US school email works but never mentions high school students; not verified for high schoolers"
+ },
+ {
+  "group": "g1.json",
+  "name": "HP CodeWars",
+  "reason": "official site did not resolve"
+ },
+ {
+  "group": "g1.json",
+  "name": "GenCyber at UH Maui College",
+  "reason": "page gives no grade range, cost or application yet"
+ },
+ {
+  "group": "g1.json",
+  "name": "GenCyber at AACC",
+  "reason": "ages 11-13 only (middle school)"
+ },
+ {
+  "group": "g1.json",
+  "name": "GenCyber at UNLV",
+  "reason": "limited to Clark County students, no dates or deadline posted yet"
+ },
+ {
+  "group": "g1.json",
+  "name": "Cyber Warrior Academy (UNG)",
+  "reason": "2026 session ended and applications closed; no 2027 info"
+ },
+ {
+  "group": "g1.json",
+  "name": "Baylor/MCC High School Cyber Security Summer Camp",
+  "reason": "only the 2026 edition is posted"
+ },
+ {
+  "group": "g1.json",
+  "name": "Rogers State ICPC High School Contest",
+  "reason": "page gives no cost, location or deadline"
+ },
+ {
+  "group": "g1.json",
+  "name": "George Fox High School Programming Contest",
+  "reason": "teacher-only credentials, 2026 in-person cancelled, no cost or eligibility stated"
+ },
+ {
+  "group": "g1.json",
+  "name": "UMD High School Programming Contest",
+  "reason": "2027 registration not open and page lacks date, eligibility and cost"
+ },
+ {
+  "group": "g1.json",
+  "name": "Maryland CTF at UMBC",
+  "reason": "first annual event, no next edition stated"
+ },
+ {
+  "group": "g1.json",
+  "name": "Codeforces",
+  "reason": "official site returned 403"
+ },
+ {
+  "group": "g1.json",
+  "name": "AtCoder",
+  "reason": "page does not state eligibility or logo"
+ },
+ {
+  "group": "g1.json",
+  "name": "CS50x, Code in Place, Hack The Box CTF",
+  "reason": "CS50x is a course with no logo; Code in Place and HTB pages gave no facts"
+ },
+ {
+  "group": "g2.json",
+  "name": "MathWorks Math Modeling Challenge (M3)",
+  "reason": "Official site m3challenge.siam.org returned 403, unreadable."
+ },
+ {
+  "group": "g2.json",
+  "name": "AI4ALL Ignite",
+  "reason": "Undergraduates only and no 2027 cohort."
+ },
+ {
+  "group": "g2.json",
+  "name": "Day of AI (MIT RAISE)",
+  "reason": "Resource site for educators, no student program with dates or application."
+ },
+ {
+  "group": "g2.json",
+  "name": "COMAP HiMCM",
+  "reason": "Official pages give no fee, no 2027 dates and registration for 2026 is closed; no absolute logo URL."
+ },
+ {
+  "group": "g2.json",
+  "name": "ASA statistics poster and project competitions",
+  "reason": "Official amstat.org pages tried returned 404; no readable official page."
+ },
+ {
+  "group": "g2.json",
+  "name": "Wolfram High School Summer Research Program",
+  "reason": "Already live in Pathway."
+ },
+ {
+  "group": "g2.json",
+  "name": "Delaware AI Challenge (UD CCAP)",
+  "reason": "2026 cycle already ended and tied to the national Presidential challenge, which is already live."
+ },
+ {
+  "group": "g3.json",
+  "name": "Global Game Jam",
+  "reason": "official site returned 403"
+ },
+ {
+  "group": "g3.json",
+  "name": "Coolest Projects",
+  "reason": "2026 edition finished and no 2027 dates announced on the official page"
+ },
+ {
+  "group": "g3.json",
+  "name": "Microsoft Imagine Cup Junior",
+  "reason": "official page unavailable, program status unverified"
+ },
+ {
+  "group": "g3.json",
+  "name": "MIT FutureMakers",
+  "reason": "official page says it is not running in 2026 and no 2027 date announced"
+ },
+ {
+  "group": "g3.json",
+  "name": "NASA App Development Challenge",
+  "reason": "paused for 2026 per search result; not verified from a fetched official page"
+ },
+ {
+  "group": "g3.json",
+  "name": "Google Code Next",
+  "reason": "official site 404, cannot verify"
+ },
+ {
+  "group": "g3.json",
+  "name": "Code Nation",
+  "reason": "official site failed (certificate error), partners with schools only"
+ },
+ {
+  "group": "g3.json",
+  "name": "IIT Code Creators Camp / JHU CTY Dream It Code It Build It",
+  "reason": "official sites returned 403"
+ },
+ {
+  "group": "g3.json",
+  "name": "AI4ALL Open Learning",
+  "reason": "page 404, facilitator-led curriculum"
+ },
+ {
+  "group": "g3.json",
+  "name": "Samsung Solve for Tomorrow",
+  "reason": "already in Pathway"
+ },
+ {
+  "group": "g3.json",
+  "name": "ACSL, Bebras, NCWIT Aspirations, WAICY, Wolfram HS Summer Research",
+  "reason": "already in Pathway"
+ },
+ {
+  "group": "g3.json",
+  "name": "OHI/O High School I/O Hackathon",
+  "reason": "November 2026 event is over and no 2027 edition announced"
+ },
+ {
+  "group": "g3.json",
+  "name": "Philly Codefest High School Edition",
+  "reason": "no date, price or registration on the official page"
+ },
+ {
+  "group": "g3.json",
+  "name": "Samsung Solve for Tomorrow",
+  "reason": "already in Pathway"
+ },
+ {
+  "group": "g4.json",
+  "name": "Algoverse AI Research",
+  "reason": "Page gives no grade level, price or duration and is for students and professionals, not high-school specific"
+ },
+ {
+  "group": "g4.json",
+  "name": "Lumiere Research Scholar Program",
+  "reason": "Official pages state no price, grades or hours; CS only as a general STEM topic"
+ },
+ {
+  "group": "g4.json",
+  "name": "ASU CTF cybersecurity high school internship",
+  "reason": "Paused for 2027, relaunch expected 2028"
+ },
+ {
+  "group": "g4.json",
+  "name": "SMASH Academy / SMASH Virtual",
+  "reason": "Site says eligibility, dates and application details are not yet posted"
+ },
+ {
+  "group": "g4.json",
+  "name": "Kode With Klossy",
+  "reason": "Not an internship or research program; page lacked deadlines and gender-limit details"
+ },
+ {
+  "group": "g4.json",
+  "name": "AI4ALL",
+  "reason": "Pages fetched gave no high school program details"
+ },
+ {
+  "group": "g4.json",
+  "name": "UC Merced CS internship",
+  "reason": "Official page returned 403, treated as blocked"
+ },
+ {
+  "group": "g4.json",
+  "name": "Argonne high school programs",
+  "reason": "Official page returned 403, treated as blocked"
+ },
+ {
+  "group": "g4.json",
+  "name": "MIT Lincoln Laboratory LLRISE; LLNL high school internships; Fermilab SIST",
+  "reason": "Pages returned 404, redirected to an unreachable host, or listed only college programs"
+ },
+ {
+  "group": "g4.json",
+  "name": "UCSC AI for Researchers",
+  "reason": "Page returned 404"
+ },
+ {
+  "group": "g5.json",
+  "name": "NASA App Development Challenge",
+  "reason": "NASA's official page says it is on pause for 2026 and may return in 2027"
+ },
+ {
+  "group": "g5.json",
+  "name": "STEM Racing",
+  "reason": "official site had a certificate error, unreadable"
+ },
+ {
+  "group": "g5.json",
+  "name": "Real World Design Challenge",
+  "reason": "official site refused connection"
+ },
+ {
+  "group": "g5.json",
+  "name": "Electrathon America",
+  "reason": "official site did not resolve"
+ },
+ {
+  "group": "g5.json",
+  "name": "Illinois Aerospace Institute",
+  "reason": "page says camp is full for 2026 and is contradictory about registration; no logo, no 2027 info"
+ },
+ {
+  "group": "g5.json",
+  "name": "Virginia Tech UPWARDS TechTrek",
+  "reason": "cost, grades and dates not found on the pages read"
+ },
+ {
+  "group": "g5.json",
+  "name": "MATE ROV Competition",
+  "reason": "official site pages returned 404; facts not readable"
+ },
+ {
+  "group": "g5.json",
+  "name": "SHPE Jr.",
+  "reason": "no official shpe.org page fetched"
+ },
+ {
+  "group": "g5.json",
+  "name": "ARRL Youth Licensing Grant",
+  "reason": "a fee reimbursement, not a program; no logo URL"
+ },
+ {
+  "group": "g5.json",
+  "name": "Georgia Tech STEP camp",
+  "reason": "only a news page fetched, program page 404; Georgia-only lottery"
+ },
+ {
+  "group": "g5.json",
+  "name": "UNC Charlotte electronics program",
+  "reason": "site returned 403"
+ },
+ {
+  "group": "g6.json",
+  "name": "Thiel Fellowship",
+  "reason": "Page states no age or grade and describes stopping out of college; not a high school program"
+ },
+ {
+  "group": "g6.json",
+  "name": "Jackson Laboratory Summer Student Program",
+  "reason": "Official page describes it for undergraduates"
+ },
+ {
+  "group": "g6.json",
+  "name": "Princeton Laboratory Learning Program",
+  "reason": "Official site returned 403"
+ },
+ {
+  "group": "g6.json",
+  "name": "Emergent Ventures",
+  "reason": "Site did not resolve"
+ },
+ {
+  "group": "g6.json",
+  "name": "NOAA high school internships",
+  "reason": "Fetched NOAA page lists only the undergraduate Hollings scholarship"
+ },
+ {
+  "group": "g6.json",
+  "name": "Idaho National Laboratory high school internship",
+  "reason": "Official site returned 403"
+ },
+ {
+  "group": "g6.json",
+  "name": "NIH Summer Internship Program / NIH Clinical Center",
+  "reason": "Official site returned 403"
+ },
+ {
+  "group": "g6.json",
+  "name": "Smithsonian NMNH YES teen internship",
+  "reason": "Official site returned 403"
+ },
+ {
+  "group": "g6.json",
+  "name": "MIT HIP-SAT",
+  "reason": "Only for homeschooled students; 2026 page only"
+ },
+ {
+  "group": "g6.json",
+  "name": "Breakthrough Junior Challenge",
+  "reason": "Science video contest, not an internship or fellowship; 2026 submissions closed with no 2027 dates"
+ },
+ {
+  "group": "g6.json",
+  "name": "Cincinnati Childrens Summer High School Career Exploration",
+  "reason": "Only for graduating seniors in the Cincinnati area; no logo URL seen on the page"
+ },
+ {
+  "group": "g6.json",
+  "name": "MIT Lincoln Laboratory Summer High School Internship",
+  "reason": "Page returned 404 (also already tried by another group)"
+ },
+ {
+  "group": "g7.json",
+  "name": "City of Hope Summer Student Academy",
+  "reason": "official site returned 403 (blocked), unreadable"
+ },
+ {
+  "group": "g7.json",
+  "name": "NIH Summer Internship Program",
+  "reason": "training.nih.gov returned 403 (blocked), unreadable"
+ },
+ {
+  "group": "g7.json",
+  "name": "Baylor College of Medicine OBGYN High School Internship",
+  "reason": "bcm.edu returned 403 (blocked)"
+ },
+ {
+  "group": "g7.json",
+  "name": "American Cancer Society High School Cancer Research Program",
+  "reason": "students apply via participating institutions; no student application page or verifiable logo"
+ },
+ {
+  "group": "g7.json",
+  "name": "Vanderbilt IMSD High School Summer Program",
+  "reason": "page returned 410 Gone"
+ },
+ {
+  "group": "g8.json",
+  "name": "iGEM high school",
+  "reason": "igem.org pages returned empty content; no readable official page for current rules and fees"
+ },
+ {
+  "group": "g8.json",
+  "name": "USA Brain Bee (national)",
+  "reason": "national site not readable; covered by the BU regional chapter row instead"
+ },
+ {
+  "group": "g8.json",
+  "name": "Wake Forest sports medicine institute",
+  "reason": "403 on official page"
+ },
+ {
+  "group": "g8.json",
+  "name": "JHU CTY Mean Genes / Epidemiology",
+  "reason": "403 on official page"
+ },
+ {
+  "group": "g8.json",
+  "name": "UC Davis Teen Biotech Challenge",
+  "reason": "403 on official page"
+ },
+ {
+  "group": "g8.json",
+  "name": "Young Epidemiology Scholars",
+  "reason": "program ended (2011)"
+ },
+ {
+  "group": "g8.json",
+  "name": "UAB Alabama Brain Bee",
+  "reason": "page gives no date, place or cost"
+ },
+ {
+  "group": "g8.json",
+  "name": "Cedarville Athletic Training Camp",
+  "reason": "limited to Christian students, not a listed eligibility"
+ },
+ {
+  "group": "g8.json",
+  "name": "University of Memphis Sport Science Camp",
+  "reason": "dates TBA from 2024, no application info"
+ },
+ {
+  "group": "g8.json",
+  "name": "CDC Science Ambassador Fellowship",
+  "reason": "cdc.gov did not resolve (DNS error), unreadable"
+ },
+ {
+  "group": "g8.json",
+  "name": "Stanford GRIPS",
+  "reason": "Bay Area research internship (group 7 area)"
+ },
+ {
+  "group": "g9.json",
+  "name": "Frontiers for Young Minds young reviewers",
+  "reason": "Young reviewers are ages 8 to 15 per official page; not for high school students"
+ },
+ {
+  "group": "g9.json",
+  "name": "Journal of Student Research (high school)",
+  "reason": "jsr.org returned HTTP 522; official site unreadable"
+ },
+ {
+  "group": "g9.json",
+  "name": "ACS Project SEED",
+  "reason": "acs.org pages returned empty content; could not read facts"
+ },
+ {
+  "group": "g9.json",
+  "name": "STEM Fellowship Journal",
+  "reason": "journal.stemfellowship.org returned 403"
+ },
+ {
+  "group": "g9.json",
+  "name": "STEM Fellowship Big Data Challenge",
+  "reason": "2026-27 registration closed, Canadian-dollar fees not stated"
+ },
+ {
+  "group": "g9.json",
+  "name": "AAPT PhysicsBowl",
+  "reason": "already in Pathway"
+ },
+ {
+  "group": "g9.json",
+  "name": "Young Scientist Journal (Vanderbilt)",
+  "reason": "already in Pathway"
+ },
+ {
+  "group": "g9.json",
+  "name": "SDSU STARS",
+  "reason": "Official page shows only the 2024 cycle and is limited to San Diego area; no current dates"
+ },
+ {
+  "group": "g9.json",
+  "name": "GMU Young Astro-Scholars",
+  "reason": "Official page shows 2024 cycle only, no eligibility or cost"
+ },
+ {
+  "group": "g9.json",
+  "name": "The Gates Scholarship",
+  "reason": "Seniors only, 2026 deadline passed, no 2027 date stated"
+ },
+ {
+  "group": "g9.json",
+  "name": "ACS Project SEED",
+  "reason": "acs.org pages returned empty content; facts could not be read"
+ },
+ {
+  "group": "g9.json",
+  "name": "Clark University Discover Psychology Summer Academy",
+  "reason": "Page shows 2026 programs full and closed, no tuition or 2027 dates"
+ },
+ {
+  "group": "g9.json",
+  "name": "Illinois Tech Understanding the Human Mind",
+  "reason": "iit.edu returned 403"
+ },
+ {
+  "group": "g9.json",
+  "name": "UCLA Applications of Nanoscience",
+  "reason": "official page returned 404"
+ },
+ {
+  "group": "g9.json",
+  "name": "The Gates Scholarship",
+  "reason": "Seniors only, 2026 deadline passed, no 2027 date stated"
+ },
+ {
+  "group": "g9.json",
+  "name": "UCI Summer Youth Science Fellowship",
+  "reason": "official page returned 404"
+ },
+ {
+  "group": "g9.json",
+  "name": "Wake Forest Psychology Institute",
+  "reason": "immersion.summer.wfu.edu returned 403"
+ },
+ {
+  "group": "g9.json",
+  "name": "APA TOPSS Student Competition",
+  "reason": "apa.org pages returned empty content"
+ },
+ {
+  "group": "g9.json",
+  "name": "Sandia STAR High School Fellowship",
+  "reason": "page only shows 2019 dates and Albuquerque-only; no current facts"
+ },
+ {
+  "group": "g9.json",
+  "name": "Belin-Blank JSRF",
+  "reason": "official flyer PDF text not readable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Special Olympics U.S. Youth Ambassadors",
+  "reason": "Official page has no eligibility, application or deadline facts"
+ },
+ {
+  "group": "g10.json",
+  "name": "NFHS Network School Broadcast Program",
+  "reason": "Schools join, not individual students; no student-level application facts"
+ },
+ {
+  "group": "g10.json",
+  "name": "UCSD Sports Medicine Summer Academy",
+  "reason": "Official page returned 404"
+ },
+ {
+  "group": "g10.json",
+  "name": "Wake Forest Health and Exercise Science Institute",
+  "reason": "Official site returned 403, unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "NFHS Learn Coaching Youth Sports",
+  "reason": "Official site returned 403, unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "US Lacrosse Junior Official certification",
+  "reason": "Official certification page returned 404"
+ },
+ {
+  "group": "g10.json",
+  "name": "ASU Sports Broadcast Boot Camp",
+  "reason": "Official page returned 404"
+ },
+ {
+  "group": "g10.json",
+  "name": "Goshen Write on Sports camp",
+  "reason": "Official site returned 403, unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "TiE Young Entrepreneurs (TYE)",
+  "reason": "TiE chapter sites returned 403; unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "Girls With Impact",
+  "reason": "already in Pathway"
+ },
+ {
+  "group": "g11.json",
+  "name": "Minneapolis Fed Student Essay Contest",
+  "reason": "archived, ran 1989-2021"
+ },
+ {
+  "group": "g11.json",
+  "name": "Berkeley Economic Review High School Essay Contest",
+  "reason": "only the Spring 2026 edition is posted, no next edition announced"
+ },
+ {
+  "group": "g11.json",
+  "name": "Rutgers Marketing & Product Innovation Academy",
+  "reason": "only 2026 dates posted and no application details"
+ },
+ {
+  "group": "g11.json",
+  "name": "Ithaca College/StockTrak High School Stock Market Competition",
+  "reason": "site returned 522, unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "CU Boulder High School New Venture Challenge",
+  "reason": "only the 2025-26 cycle posted and Colorado students only, 2026 registration closed"
+ },
+ {
+  "group": "g12.json",
+  "name": "Radio Rookies",
+  "reason": "Already live as wnyc-radio-rookies"
+ },
+ {
+  "group": "g12.json",
+  "name": "Dow Jones News Fund high school workshops",
+  "reason": "Official page has no application steps, dates or costs, and the workshop directory did not load as text"
+ },
+ {
+  "group": "g12.json",
+  "name": "Junior State of America",
+  "reason": "jsa.org could not be reached"
+ },
+ {
+  "group": "g12.json",
+  "name": "NPR Student Podcast Challenge",
+  "reason": "npr.org pages timed out; no official page could be read"
+ },
+ {
+  "group": "g12.json",
+  "name": "New York Times Learning Network contests",
+  "reason": "nytimes.com cannot be fetched"
+ },
+ {
+  "group": "g12.json",
+  "name": "Heritage Foundation High School Fellowship",
+  "reason": "Site returned 403"
+ },
+ {
+  "group": "g12.json",
+  "name": "Fordham Pre-Law Intensive",
+  "reason": "Page redirects to a login"
+ },
+ {
+  "group": "g12.json",
+  "name": "MUNUC (UChicago)",
+  "reason": "2027 registration closed October 11, 2026"
+ },
+ {
+  "group": "g12.json",
+  "name": "WHYY Summer Filmmakers",
+  "reason": "Page lacks dates, cost, state and application link"
+ },
+ {
+  "group": "g12.json",
+  "name": "USC Legal Reasoning and Argumentation",
+  "reason": "Page lacks dates, cost and format; left out for thin facts"
+ },
+ {
+  "group": "g12.json",
+  "name": "Tinker Fellowship (SEAT)",
+  "reason": "Texas residents with prior advocacy experience, cycle closed, returns after 2027 legislature"
+ },
+ {
+  "group": "g13.json",
+  "name": "NYO-USA / NYO2 (Carnegie Hall)",
+  "reason": "carnegiehall.org returned 403, unreadable"
+ },
+ {
+  "group": "g13.json",
+  "name": "NAfME All-National Honor Ensembles",
+  "reason": "official page fetched had no details on the ensembles"
+ },
+ {
+  "group": "g13.json",
+  "name": "Scouting America Venturing",
+  "reason": "scouting.org returned 403"
+ },
+ {
+  "group": "g13.json",
+  "name": "Rotary Interact",
+  "reason": "rotary.org returned 429"
+ },
+ {
+  "group": "g13.json",
+  "name": "Rotary RYLA",
+  "reason": "rotary.org returned 429; runs through local districts"
+ },
+ {
+  "group": "g13.json",
+  "name": "Telluride Association Summer Program",
+  "reason": "already in Pathway as telluride-tass (inactive)"
+ },
+ {
+  "group": "g13.json",
+  "name": "August Wilson Monologue Competition",
+  "reason": "no official site resolved; only a past 2023 Goodman page limited to Chicago-area schools with no current dates"
+ },
+ {
+  "group": "g13.json",
+  "name": "ACDA National High School Honor Choir",
+  "reason": "2027 application deadline already passed and requires a teacher sponsor"
+ },
+ {
+  "group": "g13.json",
+  "name": "Heritage Foundation High School Fellowship",
+  "reason": "heritage.org returned 403"
+ },
+ {
+  "group": "g13.json",
+  "name": "Lott Leadership Institute (Ole Miss)",
+  "reason": "official pages returned 403 or no content"
+ },
+ {
+  "group": "g13.json",
+  "name": "Bank of America Student Leaders",
+  "reason": "official page now limits it to recent graduates age 18+"
+ },
+ {
+  "group": "g13.json",
+  "name": "NAIS Student Civic Leadership Summit",
+  "reason": "needs an accompanying educator and no cost shown"
+ },
+ {
+  "group": "g13.json",
+  "name": "Point Park Musical Theatre Summer Intensive",
+  "reason": "page dates inconsistent and audition deadline passed"
+ },
+ {
+  "group": "g14.json",
+  "name": "International Journal of High School Research",
+  "reason": "ijhsr.com redirects to a domain-for-sale page; no official site readable"
+ },
+ {
+  "group": "g14.json",
+  "name": "Journal of High School Science",
+  "reason": "official site returned 404"
+ },
+ {
+  "group": "g14.json",
+  "name": "The Young Researcher",
+  "reason": "site certificate expired; unreadable"
+ },
+ {
+  "group": "g14.json",
+  "name": "University of Miami High School Research Journal",
+  "reason": "official page last mentions a 2019 issue; looks inactive"
+ },
+ {
+  "group": "g14.json",
+  "name": "Youth Journal of Mathematics",
+  "reason": "site does not state who may submit, who runs it or review; logo URL unreliable"
+ },
+ {
+  "group": "g14.json",
+  "name": "UAlbany in the High School Science Research Symposium",
+  "reason": "only for students enrolled in UAlbany science research credit; abstracts only"
+ },
+ {
+  "group": "g14.json",
+  "name": "Journal of High School Science; Critical Debates; Whitman Journal of Psychology; Young Scientists Journal",
+  "reason": "JHSS returned 403; the others could not be reached (network error)"
+ },
+ {
+  "group": "g14.json",
+  "name": "Questioz",
+  "reason": "site content did not load"
+ },
+ {
+  "group": "g14.json",
+  "name": "UNC High School Journal",
+  "reason": "submission page does not say high school students may submit"
+ },
+ {
+  "group": "g02.json",
+  "name": "Veritas AI Programs",
+  "reason": "Same program as veritas-ai-research-programs (g4), which has more sources"
+ },
+ {
+  "group": "g09.json",
+  "name": "UChicago Fundamentals of Psychology: Theory and Research (Pre-College)",
+  "reason": "One course inside UChicago Summer Session Pre-College, already live as uchicago-summer-session-pre-college"
+ },
+ {
+  "group": "g14.json",
+  "name": "National High School Fed Challenge (Journal of Future Economists)",
+  "reason": "Same official page as the live high-school-fed-challenge"
+ }
+]

@@ -1,0 +1,370 @@
+{
+  "rows": [
+    {
+      "slug": "wiu-gencyber-student-camp",
+      "name": "GenCyber Student Camp at Western Illinois University",
+      "organization": "Western Illinois University Cybersecurity Center",
+      "description": "A residential summer camp where incoming high school students learn cybersecurity basics hands-on while living on the Macomb campus. It is built for students with little or no prior cybersecurity experience. The camp takes 30 students and is free for those selected.",
+      "official_url": "https://www.wiu.edu/cybersecuritycenter/gencyber/",
+      "application_url": "https://www.wiu.edu/cybersecuritycenter/gencyber/applicationform.php",
+      "source_urls": "https://www.wiu.edu/cybersecuritycenter/gencyber/",
+      "logo_source_url": "https://www.wiu.edu/_resources/_redesign/images/wlogo.png",
+      "fields": "cs_data",
+      "subfields": "cybersecurity",
+      "experience_types": "summer_program",
+      "skills": "Cybersecurity basics; Safe online habits; Problem solving",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "minimum_grade": "9",
+      "maximum_grade": "12",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Macomb, Illinois",
+      "state": "IL",
+      "travel_required": "regional",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "summer",
+      "deadline": "2027-01-30",
+      "team_or_individual": "individual",
+      "first_steps": "Fill out the online student application; Ask a teacher or mentor to complete the recommendation form; Mark the June 2027 camp dates",
+      "prerequisites": "Essay: Not listed on the official site; Online student application; Recommendation form from a recommender",
+      "how_to_start": "The 2027 camp runs June 6 to 11, 2027, and campers stay in a campus residence hall. The student application is due January 30, 2027 and the recommendation form February 5, 2027. Selected students attend at no cost.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "canadian-computing-competition-cemc",
+      "name": "Canadian Computing Competition (CCC)",
+      "organization": "Centre for Education in Mathematics and Computing, University of Waterloo",
+      "description": "A three-hour individual programming contest of five problems, written online at your school. Students choose Junior or Senior level and may code in languages such as Python, Java or C++. Students at schools outside Canada can take part.",
+      "official_url": "https://cemc.uwaterloo.ca/contests/computing.html",
+      "source_urls": "https://cemc.uwaterloo.ca/contests/computing.html",
+      "fields": "cs_data",
+      "subfields": "coding",
+      "experience_types": "competition",
+      "skills": "Algorithms; Programming; Problem solving",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "format": "online",
+      "online_available": "true",
+      "location": "Written at your school, online",
+      "travel_required": "local",
+      "cost_type": "low",
+      "season": "school_year",
+      "usual_deadline_month": "February",
+      "deadline": "2027-02-11",
+      "team_or_individual": "individual",
+      "first_steps": "Ask your school to order the contest before the ordering deadline; Practice with past contest problems in your chosen language; Pick Junior or Senior level",
+      "prerequisites": "Essay: None; School orders the contest and pays the per-participant and per-order fees; Full-time student status",
+      "how_to_start": "The 2027 contest is on February 17 for North and South America, and the ordering deadline is February 11, 2027. It is written individually in 3 hours with 5 questions worth 15 points each.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "calico-informatics-competition",
+      "name": "CALICO Informatics Competition",
+      "organization": "CALICO team (UC Berkeley students)",
+      "description": "A twice-a-year team programming contest with many problems, run by a student group at UC Berkeley. Teams of up to three solve problems online, and there is also an in-person option at Berkeley in some seasons. Anyone can enter, but prizes go only to pre-college teams.",
+      "official_url": "https://calico.cs.berkeley.edu",
+      "source_urls": "https://calico.cs.berkeley.edu; http://calico.cs.berkeley.edu/faq/",
+      "logo_source_url": "https://calico.cs.berkeley.edu/images/banner/c-rays.png",
+      "fields": "cs_data",
+      "subfields": "coding",
+      "experience_types": "competition",
+      "skills": "Algorithms; Teamwork; Programming",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "maximum_grade": "12",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online, with an in-person option at UC Berkeley",
+      "travel_required": "none",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "first_steps": "Form a team of up to three or plan to enter alone; Read the contest guide on the CALICO site; Watch the site and Discord for the next registration window",
+      "prerequisites": "Essay: Not listed on the official site; Online registration before the contest",
+      "how_to_start": "Contests run in the fall and spring. The fall 2026 contest was on November 8, 2026; check the site for the spring date. Teams can have up to 3 people, and only pre-college teams win prizes.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "pitt-cybercamp",
+      "name": "Pitt CyberCamp",
+      "organization": "University of Pittsburgh",
+      "description": "A free weeklong day camp where Pittsburgh-area high school students learn cybersecurity on Pitt campuses. There are Standard, Advanced and Advanced 2.0 tracks, so returning campers can go deeper each year.",
+      "official_url": "https://www.cyber.pitt.edu/cybercamp",
+      "source_urls": "https://www.cyber.pitt.edu/cybercamp; https://www.cyber.pitt.edu/cybercamp-faqs",
+      "fields": "cs_data",
+      "subfields": "cybersecurity",
+      "experience_types": "summer_program",
+      "skills": "Cybersecurity basics; Command line; Problem solving",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "minimum_grade": "9",
+      "maximum_grade": "12",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Pittsburgh and Greensburg, Pennsylvania",
+      "state": "PA",
+      "travel_required": "nearby",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "weekly_hours_min": "20",
+      "weekly_hours_max": "20",
+      "season": "summer",
+      "team_or_individual": "individual",
+      "first_steps": "Join the camp email list for announcements; Read the camp FAQ to pick the Standard or Advanced track; Block off June 21-25, 2027",
+      "prerequisites": "Essay: Not listed on the official site; Registration through the camp (process not described on the page)",
+      "how_to_start": "The 2027 camp is June 21 to 25, 2027 at Pitt Oakland, with a Standard camp also at Pitt Greensburg. The 2026 camp ran 9 a.m. to 1 p.m. daily with lunch on two days, and the camp is for students from the Greater Pittsburgh area.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "cornell-high-school-programming-contest",
+      "name": "Cornell High School Programming Contest",
+      "organization": "Cornell University Computer Science",
+      "description": "An in-person team programming contest for high school students, with 6 to 7 problems over 3 hours. An open beginners workshop the month before helps new coders get ready. Teams of 2 to 3 bring their own laptop.",
+      "official_url": "https://www.cs.cornell.edu/events/cornell-high-school-programming-contest",
+      "source_urls": "https://www.cs.cornell.edu/events/cornell-high-school-programming-contest",
+      "fields": "cs_data",
+      "subfields": "coding",
+      "experience_types": "competition",
+      "skills": "Algorithms; Teamwork; Python, Java, C or C++",
+      "stage": "FOUNDATION",
+      "application_required": "true",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Cornell University, Ithaca, New York, and Cornell Tech, New York City",
+      "state": "NY",
+      "travel_required": "nearby",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "first_steps": "Pick two teammates and a language; Come to the beginners workshop on January 30, 2027; Register when it opens on December 11, 2026",
+      "prerequisites": "Essay: Not listed on the official site; Team of 2 to 3 students; Laptop of your own",
+      "how_to_start": "The 2027 contest is Sunday, February 28, 2027, 12:30 to 3:30 p.m., after an 11:30 a.m. arrival. The page says it is for high school students who live or attend school in New York, New Jersey, Connecticut or Pennsylvania. Registration opens December 11, 2026.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "national-cyber-cup",
+      "name": "National Cyber Cup",
+      "organization": "CYBER.ORG",
+      "description": "A free two-day online capture-the-flag event where teams of high school students solve cybersecurity puzzles in a jeopardy-style format. Teams enter under an adult coach or sponsor, and a practice site is provided.",
+      "official_url": "https://cyber.org/national-cyber-cup",
+      "source_urls": "https://cyber.org/national-cyber-cup; https://www.cyber.org/",
+      "logo_source_url": "https://cyber.org/sites/default/files/2026-01/cyber.org-national-cyber-cup.png",
+      "fields": "cs_data",
+      "subfields": "cybersecurity",
+      "experience_types": "competition",
+      "skills": "Cybersecurity; Teamwork; Problem solving",
+      "stage": "FOUNDATION",
+      "application_required": "true",
+      "minimum_grade": "9",
+      "maximum_grade": "12",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online",
+      "travel_required": "none",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "eligibility": "us_citizen_or_pr",
+      "who_can_apply": "Students who are US citizens (or citizens of US territories)",
+      "first_steps": "Find an adult coach or sponsor for your team; Read the Coaches Manual; Try the practice site",
+      "prerequisites": "Essay: None; Adult coach or team sponsor",
+      "how_to_start": "The 2026 event ran September 23 to 24, 2026, from 7:00 a.m. Eastern on the first day to 10:00 p.m. Eastern on the second. Watch the CYBER.ORG page for the next edition.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "advent-of-code",
+      "name": "Advent of Code",
+      "organization": "Advent of Code (Eric Wastl)",
+      "description": "An annual December calendar of small programming puzzles, released daily and solvable in any language. Puzzles range from easy to hard, and no computer science background is needed.",
+      "official_url": "https://adventofcode.com/about",
+      "source_urls": "https://adventofcode.com/about",
+      "fields": "cs_data",
+      "subfields": "coding",
+      "experience_types": "independent_project; competition",
+      "skills": "Problem solving; Programming; Algorithms",
+      "stage": "EXPLORE",
+      "application_required": "false",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online",
+      "travel_required": "none",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "school_year",
+      "usual_deadline_month": "December",
+      "team_or_individual": "individual",
+      "first_steps": "Create an account and open the first puzzle; Pick one language and solve it; Try a new puzzle each day",
+      "prerequisites": "Essay: None; Free account",
+      "how_to_start": "The 2026 puzzles start December 1 and run through mid-December, unlocking at midnight Eastern time. Past years puzzles are on the site too.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "tjctf",
+      "name": "TJCTF",
+      "organization": "TJCSC (Thomas Jefferson High School for Science and Technology)",
+      "description": "An online jeopardy-style capture-the-flag contest run by a student group, with challenges in areas like web, cryptography, reverse engineering and binary exploitation. Challenges are aimed at high schoolers, and teams of up to five can enter.",
+      "official_url": "https://tjctf.org/",
+      "source_urls": "https://tjctf.org/",
+      "fields": "cs_data",
+      "subfields": "cybersecurity",
+      "experience_types": "competition",
+      "skills": "Cybersecurity; Cryptography; Teamwork",
+      "stage": "FOUNDATION",
+      "application_required": "true",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online",
+      "travel_required": "none",
+      "season": "school_year",
+      "team_or_individual": "team",
+      "first_steps": "Gather a team of up to five; Practice on past challenges; Watch tjctf.org for the next registration",
+      "prerequisites": "Essay: Not listed on the official site; Team of up to 5",
+      "how_to_start": "The 2026 contest ran May 15 to 17, 2026. Teams compete in a US High School Division or an Open Division. Check the site for the next edition dates.",
+      "last_verified": "2026-12-01"
+    },
+    {
+      "slug": "project-euler",
+      "name": "Project Euler",
+      "organization": "Project Euler",
+      "description": "A growing series of math-flavored programming problems that need both a clever idea and code to solve. You work through them at your own pace and track progress on a free account.",
+      "official_url": "https://projecteuler.net/about",
+      "source_urls": "https://projecteuler.net/about",
+      "fields": "cs_data; science_research",
+      "subfields": "coding; math",
+      "experience_types": "independent_project",
+      "skills": "Problem solving; Number theory; Programming",
+      "stage": "DEVELOPMENT",
+      "application_required": "false",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online",
+      "travel_required": "none",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "year_round",
+      "team_or_individual": "individual",
+      "first_steps": "Register for a free account; Solve the first problem in a language you know; Keep a notebook of the math ideas you use",
+      "prerequisites": "Essay: None; Free account",
+      "how_to_start": "Registration is stated to be free. Problems get harder as you go, and you can work at your own pace year-round.",
+      "last_verified": "2026-12-01"
+    }
+  ],
+  "skip": [
+    {
+      "name": "GenCyber (national site)",
+      "reason": "gen-cyber.com and gencyber.com would not load; individual host camps checked instead"
+    },
+    {
+      "name": "HSCTF",
+      "reason": "hsctf.com now shows an unrelated blog, no competition page"
+    },
+    {
+      "name": "CSAW",
+      "reason": "csaw.io connection refused"
+    },
+    {
+      "name": "National Cyber Scholarship Foundation / CyberStart America",
+      "reason": "official site returned 404 on fetch"
+    },
+    {
+      "name": "NSA Codebreaker Challenge",
+      "reason": "official FAQ says any recognized US school email works but never mentions high school students; not verified for high schoolers"
+    },
+    {
+      "name": "HP CodeWars",
+      "reason": "official site did not resolve"
+    },
+    {
+      "name": "GenCyber at UH Maui College",
+      "reason": "page gives no grade range, cost or application yet"
+    },
+    {
+      "name": "GenCyber at AACC",
+      "reason": "ages 11-13 only (middle school)"
+    },
+    {
+      "name": "GenCyber at UNLV",
+      "reason": "limited to Clark County students, no dates or deadline posted yet"
+    },
+    {
+      "name": "Cyber Warrior Academy (UNG)",
+      "reason": "2026 session ended and applications closed; no 2027 info"
+    },
+    {
+      "name": "Baylor/MCC High School Cyber Security Summer Camp",
+      "reason": "only the 2026 edition is posted"
+    },
+    {
+      "name": "Rogers State ICPC High School Contest",
+      "reason": "page gives no cost, location or deadline"
+    },
+    {
+      "name": "George Fox High School Programming Contest",
+      "reason": "teacher-only credentials, 2026 in-person cancelled, no cost or eligibility stated"
+    },
+    {
+      "name": "UMD High School Programming Contest",
+      "reason": "2027 registration not open and page lacks date, eligibility and cost"
+    },
+    {
+      "name": "Maryland CTF at UMBC",
+      "reason": "first annual event, no next edition stated"
+    },
+    {
+      "name": "Codeforces",
+      "reason": "official site returned 403"
+    },
+    {
+      "name": "AtCoder",
+      "reason": "page does not state eligibility or logo"
+    },
+    {
+      "name": "CS50x, Code in Place, Hack The Box CTF",
+      "reason": "CS50x is a course with no logo; Code in Place and HTB pages gave no facts"
+    }
+  ],
+  "review": [
+    {
+      "slug": "wiu-gencyber-student-camp",
+      "reason": "Logo path was relative on the fetched page; absolute URL built from the page's own domain. The page lists 30 spots split 15 male and 15 female; not treated as a gender limit."
+    },
+    {
+      "slug": "canadian-computing-competition-cemc",
+      "reason": "Page states $10.00 per participant plus $5.00 per order but not the currency (likely CAD), so cost left out. Schools order the contest, so a student needs a teacher to sign up. No logo URL seen as absolute."
+    },
+    {
+      "slug": "calico-informatics-competition",
+      "reason": "A fetch of calico.cs.berkeley.edu/register.html returned unrelated scam-looking text, so no application_url is set; please open the real site and check the registration link. Logo built from the page's own origin plus a relative path. Cost and spring 2027 date not stated."
+    },
+    {
+      "slug": "pitt-cybercamp",
+      "reason": "Grades 9-12 and Greater Pittsburgh area come from the FAQ (2026 edition); the 2027 page gives only dates and says free. 20 weekly hours computed from 9 a.m.-1 p.m. Mon-Fri in 2026. No logo URL seen as absolute. Application process and deadline not stated."
+    },
+    {
+      "slug": "cornell-high-school-programming-contest",
+      "reason": "Open to residents or students of NY, NJ, CT, PA, so state NY with nearby is an approximation. Cost not listed. Logo only relative; left out."
+    },
+    {
+      "slug": "national-cyber-cup",
+      "reason": "Page says citizens of the US or territories, set as us_citizen_or_pr as the closest value (permanent residents not mentioned). Only the 2026 edition is posted; next edition not announced. Registration steps not described."
+    },
+    {
+      "slug": "advent-of-code",
+      "reason": "Page says free to use; no organization name beyond the creator; no logo on the page. Experience type is a judgment call."
+    },
+    {
+      "slug": "tjctf",
+      "reason": "Only the May 2026 edition is posted; cost not stated; no logo URL."
+    },
+    {
+      "slug": "project-euler",
+      "reason": "Page does not say who runs it. Free registration stated. Only a relative portrait image, no logo."
+    }
+  ]
+}

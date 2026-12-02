@@ -1,0 +1,24 @@
+{
+ "kode-with-klossy-camp": {
+  "eligibility": "girls",
+  "who_can_apply": "Young women and gender-expansive students ages 13-18",
+  "minimum_age": "13",
+  "source_urls": "https://www.kodewithklossy.com/camp; https://www.kodewithklossy.com/programs"
+ },
+ "pitt-cybercamp": {
+  "travel_required": "local"
+ },
+ "carolina-sports-journalism-camp": {
+  "deadline": "",
+  "usual_deadline_month": "April"
+ },
+ "yale-summer-program-in-astrophysics": {
+  "selectivity": "selective",
+  "usual_deadline_month": "March",
+  "financial_aid": "true",
+  "source_urls": "https://yspa.yale.edu/; https://yspa.yale.edu/application-process; https://yspa.yale.edu/fees-financial-aid; https://yspa.yale.edu/faqs"
+ },
+ "aacr-cares-high-school-scholars-program": {
+  "travel_required": ""
+ }
+}

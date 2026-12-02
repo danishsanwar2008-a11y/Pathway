@@ -2,7 +2,7 @@
 // rows-gNN.json (one per group), review.json and not-added.json. It also checks for
 // duplicates against live ECs and across groups, ignoring a leading "The" and punctuation.
 //   node data/batch-8/merge.mjs <live-names.json>
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const dir = "data/batch-8";
@@ -40,6 +40,33 @@ for (const file of groups) {
   writeFileSync(join(dir, `rows-g${file.slice(1, -5).padStart(2, "0")}.json`), JSON.stringify(kept, null, 1) + "\n");
   for (const r of g.review || []) review.push({ slug: r.slug, reason: r.reason });
   for (const s of g.skip || []) notAdded.push({ group: file, name: s.name, reason: s.reason });
+}
+
+// drop.json: { slug: reason } for rows removed by hand after review (duplicates, ended programs).
+const dropFile = join(dir, "drop.json");
+if (existsSync(dropFile)) {
+  const drop = JSON.parse(readFileSync(dropFile, "utf8"));
+  for (const f of readdirSync(dir).filter((f) => /^rows-g\d+\.json$/.test(f))) {
+    const rows = JSON.parse(readFileSync(join(dir, f), "utf8"));
+    const kept = rows.filter((r) => !(r.slug in drop));
+    for (const r of rows) if (r.slug in drop) notAdded.push({ group: f.replace("rows-", ""), name: r.name, reason: drop[r.slug] });
+    total -= rows.length - kept.length;
+    writeFileSync(join(dir, f), JSON.stringify(kept, null, 1) + "\n");
+  }
+}
+
+// Same official page as a live EC or another row: printed for a look by hand, not dropped.
+const urlKey = (u = "") => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, "").replace(/[?#].*$/, "").replace(/\/+$/, "");
+const liveUrls = new Map(live.filter((r) => r[4]).map((r) => [urlKey(r[4]), r[0]]));
+const seenUrls = new Map();
+for (const f of readdirSync(dir).filter((f) => /^rows-g\d+\.json$/.test(f))) {
+  for (const r of JSON.parse(readFileSync(join(dir, f), "utf8"))) {
+    const k = urlKey(r.official_url);
+    if (!k) continue;
+    if (liveUrls.has(k)) console.log(`Same official URL as live ${liveUrls.get(k)}: ${r.slug}`);
+    if (seenUrls.has(k)) console.log(`Same official URL as ${seenUrls.get(k)}: ${r.slug}`);
+    seenUrls.set(k, r.slug);
+  }
 }
 
 writeFileSync(join(dir, "review.json"), JSON.stringify(review, null, 1) + "\n");
