@@ -785,9 +785,64 @@
   "reason": "Same program as veritas-ai-research-programs (g4), which has more sources"
  },
  {
+  "group": "g02.json",
+  "name": "AI and Medical Informatics for Emerging Research Scholars",
+  "reason": "Removed by the founder's rule (Dec 2): travel was the agent's guess, not stated on the page"
+ },
+ {
+  "group": "g03.json",
+  "name": "UWG Hackathon: Coding for a Better Community",
+  "reason": "Removed by the founder's rule (Dec 2): state was guessed from the university name"
+ },
+ {
+  "group": "g04.json",
+  "name": "Computer Science High School Internship Program",
+  "reason": "Removed by the founder's rule (Dec 2): state and travel were guessed, not stated on the page"
+ },
+ {
+  "group": "g04.json",
+  "name": "Computer Science High School Internship",
+  "reason": "Removed by the founder's rule (Dec 2): state and travel were inferred from the university's location"
+ },
+ {
+  "group": "g06.json",
+  "name": "SURATech/Jefferson Lab High School Summer Honors Program",
+  "reason": "Removed by the founder's rule (Dec 2): a 'variable' price band was set with no price on the page (it is a paid internship)"
+ },
+ {
+  "group": "g06.json",
+  "name": "Houston Methodist Summer High School Research Internship",
+  "reason": "Removed by the founder's rule (Dec 2): travel was assumed because no housing was mentioned"
+ },
+ {
+  "group": "g06.json",
+  "name": "LSU High School Summer Research (HSSR) Program",
+  "reason": "Removed by the founder's rule (Dec 2): location was assumed from the college address"
+ },
+ {
+  "group": "g06.json",
+  "name": "Kenan Fellows High School Summer Internship",
+  "reason": "Removed by the founder's rule (Dec 2): a 'variable' price band was set with no price on the page (it pays a stipend)"
+ },
+ {
+  "group": "g08.json",
+  "name": "Adventures in Sports Medicine: Athletic Training",
+  "reason": "Removed by the founder's rule (Dec 2): town and state were assumed from the university name"
+ },
+ {
   "group": "g09.json",
   "name": "UChicago Fundamentals of Psychology: Theory and Research (Pre-College)",
   "reason": "One course inside UChicago Summer Session Pre-College, already live as uchicago-summer-session-pre-college"
+ },
+ {
+  "group": "g11.json",
+  "name": "The Millionaire Mastermind Challenge (UAH)",
+  "reason": "Removed by the founder's rule (Dec 2): venue and state were assumed, not stated"
+ },
+ {
+  "group": "g12.json",
+  "name": "Influencing, Marketing, and Creative Strategy Pre-College Program",
+  "reason": "Removed by the founder's rule (Dec 2): state was taken from the university, not the page"
  },
  {
   "group": "g14.json",

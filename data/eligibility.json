@@ -50,5 +50,16 @@
   "ornl-next-generation-stem-internship-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
   "jhu-apl-aspire-high-school-internship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
   "nist-summer-high-school-intern-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
-  "wvu-health-sciences-and-technology-academy": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"}
+  "wvu-health-sciences-and-technology-academy": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only"},
+  "cincinnati-childrens-summer-high-school-career-exploration": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "columbia-yes-in-the-heights": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "embry-riddle-sky-care-internship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "harvard-chan-statstart": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "kode-with-klossy-camp": {"eligibility": ["girls"], "who_can_apply": "Young women and gender-expansive students ages 13-18"},
+  "nasa-genelab-for-high-schools": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents attending US high schools"},
+  "national-cyber-cup": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "Students who are US citizens (or citizens of US territories)"},
+  "st-jude-high-school-research-immersion-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "stanford-shtem-summer-internship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "ucsf-summer-student-research-program": {"eligibility": ["us_citizen_or_pr", "lower_income"], "who_can_apply": "US citizens and permanent residents who are economically, educationally or medically disadvantaged"},
+  "unmc-sharp-summer-high-school-advanced-research-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"}
 }

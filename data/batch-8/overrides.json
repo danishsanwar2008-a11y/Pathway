@@ -18,6 +18,9 @@
   "financial_aid": "true",
   "source_urls": "https://yspa.yale.edu/; https://yspa.yale.edu/application-process; https://yspa.yale.edu/fees-financial-aid; https://yspa.yale.edu/faqs"
  },
+ "nasa-genelab-for-high-schools": {
+  "stipend": ""
+ },
  "aacr-cares-high-school-scholars-program": {
   "travel_required": ""
  }
