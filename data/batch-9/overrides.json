@@ -1,0 +1,29 @@
+{
+ "goodman-theatre-musical-theater-intensive": {
+  "deadline": "",
+  "usual_deadline_month": "February"
+ },
+ "astronomy-camp-advanced-teen-camp": {
+  "organization": "Astronomy Camp (Steward Observatory)"
+ },
+ "governors-institutes-of-vermont-arts-institute": {
+  "cost": "3740",
+  "cost_type": "high",
+  "cost_verified": "true",
+  "financial_aid": "true"
+ },
+ "governors-institutes-of-vermont-entrepreneurship-institute": {
+  "cost": "3410",
+  "cost_type": "high",
+  "cost_verified": "true",
+  "financial_aid": "true"
+ },
+ "des-moines-symphony-youth-symphony": {
+  "weekly_hours_min": "",
+  "weekly_hours_max": ""
+ },
+ "anchorage-youth-symphony": {
+  "weekly_hours_min": "",
+  "weekly_hours_max": ""
+ }
+}

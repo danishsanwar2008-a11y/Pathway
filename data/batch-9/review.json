@@ -1,0 +1,526 @@
+[
+ {
+  "slug": "usc-adventures-in-sports-medicine-athletic-training",
+  "reason": "Official page is the summer 2026 page (prices and dates are 2026); the series page says 2027 registration opens in January 2027. Cost is the lowest 2026 price (commuter early bird)."
+ },
+ {
+  "slug": "usa-hockey-student-coach",
+  "reason": "No logo image on the student coach page; use the USA Hockey logo already used for usa-hockey-youth-officiating-program."
+ },
+ {
+  "slug": "syracuse-summer-college-stem-in-sports",
+  "reason": "Sibling of live Syracuse sports courses (Intro to Sports Science, Sport Analytics). 2027 course dates and prices not posted yet (courses update by Dec 15, 2026); cost is the 2026 commuter price."
+ },
+ {
+  "slug": "us-soccer-grassroots-coaching-courses",
+  "reason": "No minimum age stated on the U.S. Soccer page (Cal South, a state association, lists 16 for its online licenses); course prices beyond the free intro not shown. experience_type independent_project is a loose fit for a coaching course."
+ },
+ {
+  "slug": "usa-lacrosse-junior-official",
+  "reason": "Logo URL resolved from a relative path on www.usalacrosse.com (fetched and confirmed to be an SVG logo). Membership price not shown on the page."
+ },
+ {
+  "slug": "texas-state-athletic-training-summer-camps",
+  "reason": "No logo: header logo is a relative path and the hhp.txst.edu host did not resolve on a second fetch. Cost is the commuter price ($375) stated on the FAQ page; the residential price is not stated outright (group rate $450 after a $25 discount). 2027 dates not posted yet."
+ },
+ {
+  "slug": "nmaa-athletic-training-challenge",
+  "reason": "New Mexico limit comes from the linked guidelines doc (NMAA member schools; form sent to New Mexico athletic trainers). Fee amount and 2027 date/site not posted. Overlaps g14 (NM) focus; keep one copy."
+ },
+ {
+  "slug": "little-league-junior-umpire",
+  "reason": "Source is a Little League University article written for leagues; no age range beyond teenagers, and each league decides whether it runs a junior program. No logo image on the page."
+ },
+ {
+  "slug": "usa-volleyball-junior-officiating",
+  "reason": "Course list comes from the indoor referees page; no age, cost or direct sign-up link for the junior courses. Applies mainly to junior club players."
+ },
+ {
+  "slug": "caf-annual-adaptive-sports-grants",
+  "reason": "Open only to people with a permanent physical disability (no matching eligibility value, so eligibility is left out). Logo is the footer logo.svg; the header logo is an inline placeholder. The 2026-27 window already closed in November; next cycle is fall 2027."
+ },
+ {
+  "slug": "us-high-school-team-squash-championships",
+  "reason": "Host city and entry fee for 2027 are not on the official page, so state and cost are left out. Header logo is a white PNG and needs a dark background."
+ },
+ {
+  "slug": "usa-wrestling-junior-and-16u-nationals",
+  "reason": "Only the 2026 edition page exists; 2027 dates and venue are not posted yet, so state is left out. Ages for the Junior and 16U divisions and entry fees are not on the event page. Logo is the event logo from usawmembership.com shown on the event page."
+ },
+ {
+  "slug": "issa-high-school-sailing",
+  "reason": "Team dues and costs are not listed; sailing teams are often run through sailing centers or yacht clubs, so cost varies."
+ },
+ {
+  "slug": "evans-scholarship-caddies",
+  "reason": "Requires two years of caddying at a Western Golf Association sponsoring club, which are not everywhere; travel set to local with no state. The application page mixes 2026 form labels with the 2027-28 aid year, so no deadline date is set. The scholarship is used at specific partner universities (Scholarship Houses), not listed on the fetched page."
+ },
+ {
+  "slug": "pdga-junior-disc-golf",
+  "reason": "PDGA junior membership price and 2027 Junior Worlds dates are not on the fetched page; cost left out."
+ },
+ {
+  "slug": "hidden-opponent-campus-captains",
+  "reason": "FAQ answers (open to non-athletes? format? cost?) did not load, so format and cost are left out; travel local is based on captains working in their own communities. Only a small white header logo was found; it needs a dark background."
+ },
+ {
+  "slug": "morgans-message-student-athlete-ambassador",
+  "reason": "Format set to hybrid from in-school chapter meetings plus Zoom calls and an online portal stated on the page. No fee is mentioned, so cost is left out."
+ },
+ {
+  "slug": "aaasp-georgia-interscholastic-adapted-sports",
+  "reason": "Limited to students with a physical disability or qualifying sensory impairment (no matching eligibility value). Grades 1-12 as stated, so middle and high schoolers both play. Logo file is named WELCOME-TO-AAASP-gray.png and may be a banner rather than a logo; check on the contact sheet. Track and field is also offered in Florida and Kentucky, but only Georgia teams are listed, so state is GA."
+ },
+ {
+  "slug": "bethesda-big-train-dimisa-high-school-leadership-fellowship",
+  "reason": "Location comes from the ballpark address in the site footer (10600 Westlake Drive, Rockville, MD); the page names Shirley Povich Field but does not tie the two in one sentence. The TeamWork Online posting itself was not fetched, so no application_url and no further requirements."
+ },
+ {
+  "slug": "harvard-international-economics-essay-contest",
+  "reason": "Only logo found on the page is a white lockup (huea-lockup-white.png); it needs a dark background"
+ },
+ {
+  "slug": "tcu-high-school-investor-challenge",
+  "reason": "Application deadline is not stated on the page; logo src was a site-relative path on the page, resolved to the neeley.tcu.edu domain (checked it loads)"
+ },
+ {
+  "slug": "yis-global-stock-pitch-competition",
+  "reason": "Separate competition run by Young Investors Society, which is already live as a club row; the page lists the 0 fee for US events only, and the NYC summit fee is not on the page"
+ },
+ {
+  "slug": "ithaca-college-high-school-investment-competition",
+  "reason": "No entry fee stated, so cost is left out; late registration closes December 15, 2026, so this cycle is nearly closed; logo src was site-relative, resolved to www.ithaca.edu (checked it loads); batch 8 skipped this program because its site returned 522 then, and it loaded fine today"
+ },
+ {
+  "slug": "penn-economics-academy",
+  "reason": "Only logo on the page is white (Penn_SAS_HS_white); it needs a dark background; logo src was site-relative, resolved to hs.sas.upenn.edu (checked it loads)"
+ },
+ {
+  "slug": "sifma-investwrite",
+  "reason": "Runs only inside The Stock Market Game (already live); 2026-27 deadlines and prize details for high school were not on the pages read; logo src assets/IW_logo.png was relative, resolved to www.stockmarketgame.org (checked it loads)"
+ },
+ {
+  "slug": "clemson-high-school-finance-summer-immersion",
+  "reason": "No logo image on the page, so logo is the page banner photo (students in a study lounge); dates are listed as expected; no application form yet, only a Get Updates form, so application_required is left out"
+ },
+ {
+  "slug": "usf-wall-street-academy",
+  "reason": "Logo is the site apple-touch-icon (USF, small icon); commuter ,150 or residential ,425, cost set to the commuter price; travel set to regional because a residential option exists"
+ },
+ {
+  "slug": "usf-marketing-adcademy",
+  "reason": "No logo on the page, so the logo is the campers photo; the page says rising 9th to 12th graders; travel set to regional because an overnight add-on exists (price not set); no student registration link until February 1, 2027"
+ },
+ {
+  "slug": "rutgers-marketing-product-innovation-academy",
+  "reason": "Open to students completing sophomore or junior year and aged 16-18; no financial aid mentioned; logo src was site-relative, resolved to precollegesummer.rutgers.edu (checked it loads)"
+ },
+ {
+  "slug": "emergent-ventures",
+  "reason": "Open to anyone 13+ worldwide but not written specifically for teens; logo is Mercatus's social-media image from the page, not a header logo; grant size and selectivity not stated."
+ },
+ {
+  "slug": "nyc-ladders-for-leaders",
+  "reason": "Industries vary (not business-only); the about page says 'high school or college' while the 2026 FAQ says rising seniors, so minimum_grade 11 was used; logo URL resolved from the page's relative path on www.nyc.gov; work authorization is required but not citizenship, so no eligibility set."
+ },
+ {
+  "slug": "dragon-kim-fellowship",
+  "reason": "Open to students in California, Nevada and Arizona; state set to CA only because rows take one state, so NV and AZ students will not see it. Training weekend locations not stated. Free to fellows but parents owe a $2,500 Parent Partnership commitment (options or financial assistance), so cost was left out."
+ },
+ {
+  "slug": "nbmbaa-leaders-of-tomorrow",
+  "reason": "Grade levels not stated; application_url is the chapter finder since chapters run applications; logo is the NBMBAA header logo."
+ },
+ {
+  "slug": "naba-accounting-career-awareness-program",
+  "reason": "Grades and requirements not stated on the national page (chapter pages and a brochure mention GPA, essay and interview but were not used); 2027 sites and dates not set yet; apply link is a bit.ly short link from the page; regional travel set with no state because host sites are in many states."
+ },
+ {
+  "slug": "st-louis-fed-student-board-of-directors",
+  "reason": "Greater St. Louis area also covers Illinois suburbs; state set to MO. Meeting place, schedule and format not stated on the program page, so format left out. No apply link while closed."
+ },
+ {
+  "slug": "oklahoma-city-fed-student-board-of-directors",
+  "reason": "Application dates not stated; meeting place not stated (format left out); logo is the Kansas City Fed logo."
+ },
+ {
+  "slug": "boston-fed-todays-interns-tomorrows-professionals",
+  "reason": "Pay rate, hours and dates not stated; application runs through the Boston PIC (no direct link); logo URL resolved from the page's relative path on www.bostonfed.org."
+ },
+ {
+  "slug": "urban-alliance-high-school-internship-program",
+  "reason": "Runs in Baltimore (MD), Washington DC, Chicago (IL) and Detroit (MI); state set to DC only because rows take one state. Pay rate, deadlines and requirements not stated."
+ },
+ {
+  "slug": "futures-and-options-urban-leadership-fellows",
+  "reason": "No logo image on the official pages (only photos and a partner badge), so logo_source_url left out. Pay amount, dates and requirements not stated; application closed."
+ },
+ {
+  "slug": "fit-precollege-summer-10-day-courses",
+  "reason": "The 10-day course page says $550 per class with fees; the About Precollege page still says less than $500 for 10 days. Specific 2027 course titles were not listed on the page; topics come from the About page. Need-based scholarships are for NYC residents only."
+ },
+ {
+  "slug": "otis-college-summer-of-art",
+  "reason": "Tuition shown is labeled 2026 (2027 not posted yet); ages are 14.5 to 19 per the site (minimum_age left out since it is not a whole number). Scholarship details were not on the fetched pages beyond the April 16, 2027 deadline. Logo is the Summer of Art logo shown near the page's contact section, not the header."
+ },
+ {
+  "slug": "chicago-architecture-center-teen-fellows",
+  "reason": "Not a hard state limit: it is for Chicago-area high schoolers, and outsiders may apply but are judged on need and access; City Colleges tuition scholarship is for Chicago residents only. Set as nearby IL. The page links two Airtable forms (Start your application / Apply); the first was used."
+ },
+ {
+  "slug": "usc-exploration-of-architecture",
+  "reason": "Fee table has no year label but sits beside 2027 dates and deadlines. Credit amount (3 units) was only in a search snippet, so left out. Logo is a square USC PreCollege Summer graphic, not a plain wordmark; check it. Financial aid left out (the payment page reportedly says none, but it was not fetched)."
+ },
+ {
+  "slug": "noma-project-pipeline",
+  "reason": "Page describes camps for 6th-12th grade students of color, serving students underrepresented in design, but does not say others are excluded; no eligibility set. Travel set to local (chapter camps in ~35 cities), though many towns have no camp. Camp dates on the page carry no year; cost not stated."
+ },
+ {
+  "slug": "syracuse-summer-college-fashion-design-creative-process",
+  "reason": "Course page still shows the 2026 session (July 5-17, 2026); price has no year label and is subject to change. Discounts and scholarships are mentioned on the course page with details on a Cost and Aid page that was not fetched. Logo is Syracuse University's default logo."
+ },
+ {
+  "slug": "harvard-gsd-design-discovery-youth",
+  "reason": "Page says no tuition for those who qualify, without saying who qualifies, so cost was left out. Limited to permanent residents within 20 miles of Harvard GSD (set as local MA). Logo is a white PNG and needs a dark background. No 2027 deadline posted yet."
+ },
+ {
+  "slug": "duck-brand-stuck-at-prom-scholarship-contest",
+  "reason": "Only the 2026 rules are posted; the 2027 contest is not announced yet, so dates and prizes are from 2026. Entry is closed to residents of MD, CO, NE and ND (not a Pathway eligibility value; noted in how_to_start). Logo is the Stuck at Prom logo from the rules page (relative path on duckbrand.com, checked to load)."
+ },
+ {
+  "slug": "make-it-with-wool",
+  "reason": "Travel set to local because state contests exist in many states and the At-Large route is by mail, but national finals need travel. Cost set to the stated $15 national fee as variable; state contest fees were not fetched. Senior age range is listed as 17-24 on the At-Large page and 17-25 in the news release. Logo is the site's small favicon (180px)."
+ },
+ {
+  "slug": "center-for-architecture-high-school-summer-programs",
+  "reason": "2026 sessions have ended and 2027 details come in January; cost, hours and application steps were not on the page. Logo is the site's monochrome Safari pinned-tab SVG (header logo is not an image file); a classroom photo is also on the page. Covers three separate classes as one row."
+ },
+ {
+  "slug": "walden-school-young-musicians-program",
+  "reason": "Cost is the 2026 price ($10,500 full session); the 2027 price was not shown. Ages 9-18, so it also serves younger students."
+ },
+ {
+  "slug": "bates-dance-festival-young-dancers-intensive",
+  "reason": "Tuition not found on the pages read (tuition page not located), so cost is left out. Ages 14-18 from the program page."
+ },
+ {
+  "slug": "ichsa-international-championship-of-high-school-a-cappella",
+  "reason": "Travel set to travel: quarterfinals are held in 8 regions, so groups may not need a long trip until semifinals/finals. Entry fee amount not stated. Official URL is the Varsity Vocals tournaments page (the /ichsa page 404s)."
+ },
+ {
+  "slug": "la-phil-composer-fellowship-program",
+  "reason": "No logo on the page (header logo is a text link); used a group photo of students from the program page. Residency limit is 'Greater Los Angeles area', set as local CA. Application window currently closed, so no application_url."
+ },
+ {
+  "slug": "goodman-theatre-musical-theater-intensive",
+  "reason": "Limited to the 'Chicago metropolitan area' (set local IL; the metro area also reaches Indiana and Wisconsin). The page gives 'Friday, February 5' for the deadline without a year; 2027 inferred from the 2027 session and the weekday matches."
+ },
+ {
+  "slug": "namt-musical-theater-songwriting-challenge",
+  "reason": "namt.org (official_url) returned 403 and arts.gov had an expired certificate; all facts come from NAMT's own Submittable portal, whose URL still says 2025-2026 but lists the 2026-2027 challenge. Logo is the Submittable header banner. Entry fee not stated."
+ },
+ {
+  "slug": "national-young-composers-challenge",
+  "reason": "No logo on the site; logo_source_url is the home page header photo (relative path images/NYCCindexTop.jpg, confirmed to load at the absolute URL). The 2026 deadline (Oct 1, 2026) has passed, so no deadline is set."
+ },
+ {
+  "slug": "illinois-young-composer-contest",
+  "reason": "Logo is the School of Music site's apple-touch-icon (small icon). Limited to Illinois residents (local IL); grade levels not stated beyond 'high school composers'."
+ },
+ {
+  "slug": "charles-mingus-high-school-competition",
+  "reason": "Logo is the Jazz Workshop logo from the site footer (no header logo). Entry fee amount appears only on a ticketing page (not used). Travel set to none because entry is by recording and a comments-only option exists; finalists must get to New York. Organization name taken from the site's 'Charles Mingus Festival' heading."
+ },
+ {
+  "slug": "syracuse-newhouse-summer-immersion-nyc",
+  "reason": "2027 commuter price is listed as TBD, so cost is left out; weekly hours computed from the stated 9 am-4/5 pm daily schedule"
+ },
+ {
+  "slug": "nslc-marketing-and-public-relations",
+  "reason": "Cost set to the residential price ($4,795); commuter is $3,945. Logo is the site's apple-touch-icon (small icon); the header logo has no image file on the page"
+ },
+ {
+  "slug": "npr-student-podcast-challenge",
+  "reason": "Cost 0 set from the official rules line 'No purchase necessary to enter or win'; the posted rules are still the 2026 version, while dates come from NPR's 2027 announcement. Open to grades 4-12, so the minimum grade is 4"
+ },
+ {
+  "slug": "ole-miss-media-mavericks",
+  "reason": "Official page still shows summer 2026 (registration closed); 2027 dates not posted. The page says programs run 'at the University of Mississippi' (state MS) but names no town; cost set to the residential price ($710), commuter $400"
+ },
+ {
+  "slug": "spokesman-review-teen-journalism-institute",
+  "reason": "Official page shows the 2026 cycle (it still mentions 2024 graduates); pay amount and weekly hours not stated, so only stipend=true is set"
+ },
+ {
+  "slug": "snap-council-for-digital-well-being-us",
+  "reason": "Ages 13-16 only, so it fits grades about 8-11; no maximum grade stated. Travel set to none because meetings are virtual and Snap sponsors summit travel. Next (2027/28) cohort not announced yet; stage SELECTIVE because 19 members are chosen from applications, selectivity left out"
+ },
+ {
+  "slug": "uga-grady-advertising-and-public-relations-summer-academy",
+  "reason": "Cost set to the residential price ($1,315); commuter is $550. Ages 14-17 stated, no grades. Financial aid deadline 'March 19' and registration 'Dec. 4' have no year on the page; weekly hours computed from 9 am-4 pm daily"
+ },
+ {
+  "slug": "umd-merrill-digital-storytelling-camp",
+  "reason": "Current page shows summer 2026 (2027 not posted). Venue 'Knight Hall, University of Maryland' comes from the 2024 launch article; the 2026 page only mentions exploring campus. No town set (College Park appears only in the college's footer address). Cost $125 is at the low/moderate edge"
+ },
+ {
+  "slug": "digital-wellness-lab-student-advisory-council",
+  "reason": "Official page still shows the closed 2025-26 cycle and says 2026-27 applications open late summer 2026; weekly hours set to 1 from the monthly 1-hour meetings (roughly; total 15-20 hours a year). Logo is the lab's org logo (the SAC-specific logo file could not be confirmed)"
+ },
+ {
+  "slug": "ucla-css-youth-media-representation-program",
+  "reason": "Thin page: format, travel, cost, schedule and application steps are not stated, so they are left out (cohort is 'from across the U.S.', which suggests remote work, but it is not stated). Ages 15-18, no grades given"
+ },
+ {
+  "slug": "depauls-blue-book",
+  "reason": "No fee is listed on the submission page, but the page does not say free, so cost was left out. Logo is the small banner image on the blog home page."
+ },
+ {
+  "slug": "interlochen-review",
+  "reason": "No logo on the site: the header image is a named student's artwork, so logo_source_url was left out; an Interlochen logo needs to be picked by hand. Next window is only 'check back in January 2027', with no close date."
+ },
+ {
+  "slug": "critical-debates-hsgj",
+  "reason": "Open to students broadly (AP, IB, honors, undergraduate and graduate work), with high schoolers among its published authors; not high school only. Fee amount is not stated anywhere on the site, so cost was left out. Logo is the journal logo from its Scholastica homepage (file name says it was AI-generated)."
+ },
+ {
+  "slug": "louisville-review-cornerstone",
+  "reason": "Open to grades K-12, so younger students also submit. The 2026 call (Sept 21-Oct 31) has closed and the next is not posted; deadline left out. Logo is the TLR header image on louisvillereview.org (alt text reads a person's name, but the image is the TLR wordmark)."
+ },
+ {
+  "slug": "reed-magazine-emerging-voices-contest",
+  "reason": "Santa Clara County only (set as travel local, state CA). The Submittable listing is titled 2027 but the same window (May 1-Nov 1) has notification by end of December 2026, so the next deadline year is unclear; deadline left out. No fee listed for this contest (other Reed contests charge $20-25), so cost left out."
+ },
+ {
+  "slug": "elan-literary-magazine",
+  "reason": "Reading periods have no year on the official site (only Fall/Winter open now), so no deadline set. Submissions go by email, so application_url is the submit page."
+ },
+ {
+  "slug": "berkeley-economic-review-high-school-essay-contest",
+  "reason": "Only the Spring 2026 contest is posted (deadline March 14, 2026); a 2027 contest is not announced yet, so no deadline set. Grade limits are not stated; fee not mentioned, so cost left out. Logo is /logo.svg on the site (relative path, checked to load)."
+ },
+ {
+  "slug": "ncte-realm-literary-magazine-awards",
+  "reason": "Students take part through their school magazine and a teacher must nominate it. Travel set to local (school-based, no state). Also open to middle schools and colleges."
+ },
+ {
+  "slug": "kidspirit-magazine",
+  "reason": "Ages 11-17, so it includes middle schoolers; maximum_grade 12 set from the age cap. Deadlines are only in per-issue PDFs, not fetched, so none set. Fee not mentioned, so cost left out. Has an Interfaith Connections section, but no religious requirement is stated."
+ },
+ {
+  "slug": "american-philosophy-olympiad",
+  "reason": "Logo is a small (113x104) Wix-rendered image from the header; German essays are suspended but planned to return in 2027, so the language list may change."
+ },
+ {
+  "slug": "uofl-philosophy-slam",
+  "reason": "No cost or registration process on the official pages; the main page says it is held on World Philosophy Day in November but the 2026 event page says December 3. Logo URL returned 403 to a plain scripted request (may need the browser user agent of import:logos)."
+ },
+ {
+  "slug": "clark-discover-psychology-precollege",
+  "reason": "2027 dates, cost and application steps are not posted yet (page says check back next year); one row covers both the day academy (would be nearby) and the residential intensive (regional), set to regional. Grades are rising 11th-12th, recorded as current grades 10-11."
+ },
+ {
+  "slug": "national-japanese-exam",
+  "reason": "Exam is online but given at school by a registering teacher, so travel set to local; cost recorded as the $20 non-member rate ($10 for students of AATJ members)."
+ },
+ {
+  "slug": "national-russian-essay-contest",
+  "reason": "Only the 2026 cycle is posted (registration closed October 23, 2026); 2027 dates not out yet. Logo URL was built from a relative path on the page but confirmed to load."
+ },
+ {
+  "slug": "world-historian-student-essay-competition",
+  "reason": "No entry fee is mentioned on the page, but free is not stated, so cost is left out. Logo is a small Wix-rendered text mark from the WHA site header."
+ },
+ {
+  "slug": "american-ancestors-young-family-historians-essay-contest",
+  "reason": "Page read with plain curl (WebFetch was rate-limited); no entry fee is mentioned but free is not stated, so cost is left out. Flyer file is named Young Historian Essay Contest while the page says Young Family Historians."
+ },
+ {
+  "slug": "psi-alpha-high-school-psychology-honor-society",
+  "reason": "Two parts in one row (honor society membership plus its student journal); the $25 fee is the lifetime membership fee, and chapters may set higher GPA bars."
+ },
+ {
+  "slug": "plato-online-philosophy-classes",
+  "reason": "Experience type set to summer_program as the closest fit for a short school-year online course; the class page has no direct form link, so application_url is left out."
+ },
+ {
+  "slug": "elks-most-valuable-student-scholarship",
+  "reason": "Site says permanent residents do NOT qualify (US citizens only), stricter than the us_citizen_or_pr value; logo is the MVS header banner image, not a square logo"
+ },
+ {
+  "slug": "coolidge-scholarship",
+  "reason": "Travel set to none: applying is online and only finalists travel to Vermont, with costs covered; 2026-27 deadline (Dec 1, 2026) has passed, next cycle dates not yet posted"
+ },
+ {
+  "slug": "tilting-futures-take-action-lab",
+  "reason": "Gap semester for 17-21 year old high school graduates (seniors apply during 12th grade); no gap-year experience type exists, so set as summer_program; rebranded from Global Citizen Year"
+ },
+ {
+  "slug": "putney-student-travel-high-school-programs",
+  "reason": "Cost is the lowest of a stated range ($5,890 to $13,390); usual_deadline_month February is the Open Door Fund scholarship deadline, regular enrollment has no stated deadline"
+ },
+ {
+  "slug": "horatio-alger-national-scholarship",
+  "reason": "Logo is only the small site favicon (32x32 webp); the header logo is inline SVG"
+ },
+ {
+  "slug": "kiwanis-key-leader",
+  "reason": "Logo URL is from the page as read by the fetch tool but returns 403 to a script (site blocks scripted requests), so it could not be confirmed; may need a hand download. Travel set regional with no state: overnight weekend events run by local Kiwanis groups in many places; price varies by event and is not stated"
+ },
+ {
+  "slug": "mountain-school-semester",
+  "reason": "A semester school (not summer), set as summer_program since no semester type exists; grades 10-12 as stated on the home page"
+ },
+ {
+  "slug": "where-there-be-dragons-summer-programs",
+  "reason": "No tuition is shown on the official pages, so cost is left out"
+ },
+ {
+  "slug": "pennsylvania-outdoor-corps-youth-summer-program",
+  "reason": "Weekly hours 40-43 computed from the stated 7 a.m.-3:30 p.m. weekday schedule (lunch break not stated). Logo is a .webp of the program logo on the SCA page; the SCA_Logo.svg on the same page is an alternative. The pa.gov page lists Lock Haven among the crew cities, the SCA page does not."
+ },
+ {
+  "slug": "project-green-challenge",
+  "reason": "Minimum age is 16, so younger high schoolers can't enter. Fetched rules are for the 2026 challenge (Oct 1-30, 2026, already past); the page says it runs every October, but 2027 dates aren't posted yet."
+ },
+ {
+  "slug": "mca-chicago-teen-creative-agency",
+  "reason": "Page gives ages as 14-19 in one place and 15-19 in another, so minimum_age is left out. Pay is up to $1,600 a year (recorded as stipend). Logo is only the MCA favicon (180x180); the header logo is inline SVG with no image URL. Travel set to nearby IL since the page says it is for Chicago teens without a stated residency rule."
+ },
+ {
+  "slug": "washington-state-legislature-page-program",
+  "reason": "Residency isn't stated (sponsorship by a WA legislator is required), so travel is regional with WA rather than local. Housing details come in a packet before the start date and aren't on the page."
+ },
+ {
+  "slug": "artists-for-humanity-teen-jobs",
+  "reason": "State set to MA (Boston studio limited to Boston Public School students or Boston residents), so Brooklyn students won't see it; the Brooklyn studio has its own rules. Pay rate isn't stated. Weekly hours 9-25 computed from the Boston schedules. Logo is the site favicon; the header logo is inline SVG."
+ },
+ {
+  "slug": "duke-of-edinburghs-international-award-usa-open-award-center",
+  "reason": "Cost is the Bronze fee ($100); Silver is $125 and Gold $150. Minimum durations per level weren't on the fetched pages. Travel set to local (activities in the student's community; an adventurous journey is planned with the Award Leader)."
+ },
+ {
+  "slug": "sfpl-youth-advisory-board",
+  "reason": "Page calls it a program for San Francisco students but gives no explicit residency rule; travel set to local CA. Stipend amount isn't stated."
+ },
+ {
+  "slug": "austin-public-library-teen-fellowship",
+  "reason": "Pay differs between pages: $22 an hour on the city library page, $21 on the Library Foundation page, so no amount is recorded. Eligibility says teens living in the Central Texas area (travel local TX). 2027-28 opening is pending funding."
+ },
+ {
+  "slug": "carnegie-young-leaders-for-civic-preparedness",
+  "reason": "The 2026 cohort is selected and the page only says a new campaign is coming soon; no 2027 cycle is confirmed. International students are not eligible (undocumented students are), which none of the eligibility values captures, so eligibility is left out."
+ },
+ {
+  "slug": "minnesota-house-high-school-page-program",
+  "reason": "Logo is only a small capitol icon from the site header; no program logo found. 2027 deadline (Nov 10, 2026) has passed; next cycle deadline expected in November. Housing cost or stipend not stated on the fetched pages."
+ },
+ {
+  "slug": "astronomical-league-national-young-astronomer-award",
+  "reason": "The current award page gives no age range; an older League page says US citizens aged 14-19 (or foreign students in a US secondary school) not in college, so eligibility was left out. The application form is a PDF that could not be read."
+ },
+ {
+  "slug": "iasc-asteroid-search-campaigns",
+  "reason": "The site says it is open to citizen science teams worldwide and free, but never mentions high school students or an age limit; most named campaigns are run by partner groups in other countries."
+ },
+ {
+  "slug": "pulsar-science-collaboratory",
+  "reason": "Next course start date isn't posted with a year (an info session 'Thursday February 4th' is mentioned). The PSC site and Green Bank's page call it the Pulsar Science Collaboratory; it may also appear elsewhere as the Pulsar Search Collaboratory."
+ },
+ {
+  "slug": "skynet-junior-scholars",
+  "reason": "Students join only through a trained adult leader; travel set to local (club) though the work is online. No price is stated, and the site's NSF grants look old, so check the program is still taking leaders."
+ },
+ {
+  "slug": "penn-astronomical-techniques-research-academy",
+  "reason": "Page text says current 9th-11th graders but its icon says 10th-11th. Only logo on the page is white (Penn_SAS_HS_white), needs a dark background. Financial aid is only for School District of Philadelphia students."
+ },
+ {
+  "slug": "apa-topss-competition-high-school-psychology",
+  "reason": "2027 topic, submission form and exact deadline not posted yet (spring 2027); no application_url. The page's main URL loads empty for the fetch tool, so facts come from its ?tab=2 view. Logo is APA's own logo."
+ },
+ {
+  "slug": "nasa-radio-jove",
+  "reason": "Price is stated as a range ($300-$500 for kit and antenna parts); cost set to the low end. The radiojove.gsfc.nasa.gov site timed out, so only the NASA Science page was read; the getting-started link is from that page. No age limit stated."
+ },
+ {
+  "slug": "usf-psychology-camp",
+  "reason": "Price is TBD for 2027 so cost is left out. Page says 'USF Tampa' as the location; state FL is from Tampa and the page's Tampa, FL footer address. Logo is the camp's own image (no program logo on the page)."
+ },
+ {
+  "slug": "astronomy-camp-advanced-teen-camp",
+  "reason": "Organization name: the site names its director as a Steward Observatory (University of Arizona) astronomer and mails applications to Steward Observatory; it does not say outright that the university runs the camp. Applications are mailed on paper, first come first served."
+ },
+ {
+  "slug": "globe-at-night",
+  "reason": "No age limit or price is stated on the site, so cost is left out."
+ },
+ {
+  "slug": "kentucky-governors-school-for-the-arts",
+  "reason": "No GSA or Kentucky Performing Arts logo image on the GSA pages (header logo is inline, apple-touch-icon 404s), so logo is a group photo of students performing from the GSA overview page (no names). Whether students stay overnight at NKU is not stated outright."
+ },
+ {
+  "slug": "missouri-fine-arts-academy",
+  "reason": "Pages describe students from across Missouri but state no Missouri-only limit, so travel is regional (residential, Springfield MO) rather than local. Logo is the Missouri State University header logo; no MFAA-specific logo."
+ },
+ {
+  "slug": "iowa-abi-business-horizons",
+  "reason": "Pages say students come 'from across the state' but state no Iowa-only limit, so travel is regional (Grand View University, Des Moines). Price is $475 early ($650 after June 6); cost uses the early rate."
+ },
+ {
+  "slug": "meca-pre-college-art-and-design-program",
+  "reason": "Logo is the site's 512px app icon (no header logo image found). Price depends on room: $5,000 shared, $5,500 single; cost uses the shared rate. The apply page's scholarship section still says 'February 2, 2026' while the deadline list says February 1, 2027."
+ },
+ {
+  "slug": "umaine-cohen-high-school-summer-leadership-program",
+  "reason": "Students are nominated by their high school, one or more from each Maine county, but the page states no Maine-only limit in so many words, so travel is regional rather than local. Listed as free because tuition, room and board are fully funded; families pay travel and books. 2027 dates not posted (2026 ran July 12-18). Logo is a small UMaine favicon."
+ },
+ {
+  "slug": "anchorage-youth-symphony",
+  "reason": "Official URL is the AYO auditions page (where ?p=1095 resolves). 2026-27 auditions are closed except a few instruments; 2027-28 auditions post in early 2027. No max grade set because it runs through college age."
+ },
+ {
+  "slug": "asu-fleischer-scholars-program",
+  "reason": "Page lists 2027 cohort dates but its application section still says '2026 Fleischer Scholars application' and deadline years are not stated, so no deadline date was set. Financial need and first-generation status are selection factors, not stated limits, so no eligibility set. Logo is the ASU header logo; the W. P. Carey logo appears only in the footer."
+ },
+ {
+  "slug": "wisconsin-business-world-summer-camp",
+  "reason": "Price, dates and UW-Stevens Point venue are from the 2026 camp (registration closed); 2027 details not posted yet. Page does not say the camp is limited to Wisconsin students, so travel is regional, not local."
+ },
+ {
+  "slug": "wisconsin-youth-symphony-orchestras",
+  "reason": "Cost set to the $1,200 high-school-level tuition; younger orchestras cost less. Rehearsal day and weekly hours not stated on the pages read."
+ },
+ {
+  "slug": "university-of-montana-jazz-camp",
+  "reason": "Cost set to the $455 day-camper price; resident campers pay $695. Logo is the UM School of Music footer logo (the page header has none)."
+ },
+ {
+  "slug": "yellowstone-writing-project-youth-writing-camp",
+  "reason": "Dates and prices are from the 2026 camp; 2027 not posted yet. Cost set to the commuter price; residents pay $900. Logo is the MSU university logo, not a camp logo."
+ },
+ {
+  "slug": "dennis-chavez-new-mexico-ldz",
+  "reason": "Run by the National Hispanic Institute but the page says all students are welcome; no ethnicity limit recorded. Deadline set to the spring round (March 26, 2027); earlier rounds close Nov 6 and Dec 18, 2026. The event page does not say whether its dates are final."
+ },
+ {
+  "slug": "albuquerque-youth-symphony-program",
+  "reason": "Tuition is only in a PDF rates sheet that could not be read, so cost is left out. Page sets no residency limit, so travel is nearby, not local."
+ },
+ {
+  "slug": "ou-shannon-self-debate-institute",
+  "reason": "Hybrid: in person in Norman and Tulsa, online the rest; the page does not say whether out-of-state students can take part fully online. Grades not stated (page only says all levels welcome). Dates and $400 price are from 2026; no separate resident price listed."
+ },
+ {
+  "slug": "governors-institutes-of-vermont-arts-institute",
+  "reason": "Cost set to the $10 sliding-scale minimum with cost_type variable; full price is $3,740. Homepage says open to Vermont-area students entering 9th-11th grade, so travel local VT. 2026 dates; 2027 not posted."
+ },
+ {
+  "slug": "governors-institutes-of-vermont-entrepreneurship-institute",
+  "reason": "Cost set to the $10 sliding-scale minimum with cost_type variable; full price is $3,410. Homepage says open to Vermont-area students entering 9th-11th grade, so travel local VT. 2026 dates; 2027 not posted."
+ },
+ {
+  "slug": "dc-ohr-youth-human-rights-ambassador-program",
+  "reason": "Application form is a PDF that could not be read, so essay questions are unverified. No cost or pay mentioned on the page, so cost is left out. The 2026-27 deadline (June 1, 2026) has passed; next cycle not posted."
+ }
+]

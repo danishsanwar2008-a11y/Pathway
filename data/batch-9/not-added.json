@@ -1,0 +1,722 @@
+[
+ {
+  "group": "g1.json",
+  "name": "She Changes the Game Coach Development Program (Up2Us Sports)",
+  "reason": "Runs only in Philadelphia and Los Angeles with no application process, cost or dates on the page; contact-only"
+ },
+ {
+  "group": "g1.json",
+  "name": "Up2Us Coach (AmeriCorps)",
+  "reason": "Adults 18+ only"
+ },
+ {
+  "group": "g1.json",
+  "name": "CHOA Student Athletic Trainer Aide Workshop",
+  "reason": "Page shows only a June 2025 one-day event with registration closed and no next edition announced"
+ },
+ {
+  "group": "g1.json",
+  "name": "Cedarville University Athletic Training Camp",
+  "reason": "Limited to Christian students, a limit Pathway's eligibility values cannot record"
+ },
+ {
+  "group": "g1.json",
+  "name": "Kettering Health Sports Medicine Student Workshop",
+  "reason": "Page gives only a 2026 date, no city, no cost and no registration"
+ },
+ {
+  "group": "g1.json",
+  "name": "Stathletes Big Data Cup",
+  "reason": "2027 eligibility, registration and format not yet announced on the official page"
+ },
+ {
+  "group": "g1.json",
+  "name": "Wake Forest Summer Immersion Sports Medicine Institute",
+  "reason": "Official site returned 403"
+ },
+ {
+  "group": "g1.json",
+  "name": "UConn Pre-College Summer Sports Medicine",
+  "reason": "Official site refused connections"
+ },
+ {
+  "group": "g1.json",
+  "name": "UC San Diego Sports Medicine Summer Academy",
+  "reason": "Official course pages return 404"
+ },
+ {
+  "group": "g1.json",
+  "name": "Carnegie Mellon Sports Analytics Camp",
+  "reason": "For college students only"
+ },
+ {
+  "group": "g1.json",
+  "name": "PIAA Junior Officials Program",
+  "reason": "PIAA site returns 403; the only readable PDF does not name the state or the student application steps"
+ },
+ {
+  "group": "g1.json",
+  "name": "Nationwide Children's Athletic Training Workshop",
+  "reason": "Page gives no venue or city (only the hospital footer address) and only 2026 dates"
+ },
+ {
+  "group": "g1.json",
+  "name": "Lurie Children's KIPP Summer Internship",
+  "reason": "Undergraduates only"
+ },
+ {
+  "group": "g1.json",
+  "name": "Seton Hall Baseball Analytics Summer Course",
+  "reason": "Only a 2025 session described, no location, price or next edition"
+ },
+ {
+  "group": "g1.json",
+  "name": "University of Southern Mississippi Student Athletic Training Workshop",
+  "reason": "Listed as a past 2025 event with no next edition"
+ },
+ {
+  "group": "g1.json",
+  "name": "WIAA school officiating courses",
+  "reason": "2018 article about individual school courses, no current statewide program"
+ },
+ {
+  "group": "g2.json",
+  "name": "Move United Junior Nationals / The Hartford Nationals",
+  "reason": "Official event page body did not load (only navigation menus were readable); no facts from an official page."
+ },
+ {
+  "group": "g2.json",
+  "name": "Heisman High School Scholarship (formerly Wendy's High School Heisman)",
+  "reason": "Official page heisman.com/high-school-scholarship returned 403 and the old site refused connections; no official facts readable."
+ },
+ {
+  "group": "g2.json",
+  "name": "Miami Marlins Sports Pathways Program",
+  "reason": "Official page says it is for college and university students (or recent graduates); not open to high schoolers."
+ },
+ {
+  "group": "g3.json",
+  "name": "H&R Block Budget Challenge",
+  "reason": "H&R Block's own newsroom says the program is no longer active, and its program page returns 403"
+ },
+ {
+  "group": "g3.json",
+  "name": "Bentley Stock Market Challenge",
+  "reason": "Only a 2026 edition for Bentley applicants is posted; no 2027 edition announced"
+ },
+ {
+  "group": "g3.json",
+  "name": "William Paterson University High School Sales Challenge",
+  "reason": "Last edition listed was April 2, 2025 with no next date; limited to New Jersey juniors and seniors"
+ },
+ {
+  "group": "g3.json",
+  "name": "Susquehanna University High School Sales Competition",
+  "reason": "Official page returns 403"
+ },
+ {
+  "group": "g3.json",
+  "name": "Seton Hall Market Research Case Competition",
+  "reason": "Page does not say it is open to high school students and lists only a 2026 date"
+ },
+ {
+  "group": "g3.json",
+  "name": "Chicago Fed High School Fed Challenge",
+  "reason": "Page gives almost no facts (no eligibility, team size or rounds) and registration goes to the New York Fed program already in Pathway"
+ },
+ {
+  "group": "g3.json",
+  "name": "St. Louis Fed Student Board of Directors",
+  "reason": "2026-27 cycle closed with no next dates, and the page does not say where meetings happen"
+ },
+ {
+  "group": "g3.json",
+  "name": "Kansas City Fed Student Board of Directors",
+  "reason": "Official program pages return 404"
+ },
+ {
+  "group": "g3.json",
+  "name": "UAH Millionaire Mastermind Challenge",
+  "reason": "Page gives only the university mailing address, not where the event happens, and no grade or team rules"
+ },
+ {
+  "group": "g3.json",
+  "name": "Georgetown Economic Policy Academy",
+  "reason": "Pages do not state where the program takes place and the only logo is an inline SVG with no image URL"
+ },
+ {
+  "group": "g3.json",
+  "name": "Harvard Student Agencies Case Competition",
+  "reason": "The 2026 cycle ended December 6, 2026 and no next cycle is announced"
+ },
+ {
+  "group": "g3.json",
+  "name": "Wake Forest Finance and Investing Institute",
+  "reason": "Official page returns 403"
+ },
+ {
+  "group": "g4.json",
+  "name": "Bank of America Student Leaders",
+  "reason": "2027 cycle is only for rising college sophomores aged 18+, not high school students."
+ },
+ {
+  "group": "g4.json",
+  "name": "LEAD Summer Business Institute (LEAD Program)",
+  "reason": "Official site leadprogram.org could not be read (certificate error); no other official page found."
+ },
+ {
+  "group": "g4.json",
+  "name": "Cleveland Fed Fed Future Professionals Program",
+  "reason": "No official Cleveland Fed page with the program's facts could be found; details only in snippets and news."
+ },
+ {
+  "group": "g4.json",
+  "name": "Minneapolis Fed High School Research Intern",
+  "reason": "Only third-party job listings; no official Minneapolis Fed page found."
+ },
+ {
+  "group": "g4.json",
+  "name": "JPMorgan Chase The Fellowship Initiative",
+  "reason": "No current official page with eligibility, cities or how to apply; recruitment runs through partners."
+ },
+ {
+  "group": "g4.json",
+  "name": "Genesys Works",
+  "reason": "Official site returns 403 (blocked)."
+ },
+ {
+  "group": "g4.json",
+  "name": "Thiel Fellowship",
+  "reason": "Fellows must drop out of school to accept; not a fit for high school students."
+ },
+ {
+  "group": "g4.json",
+  "name": "The Knowledge Society (TKS)",
+  "reason": "Emerging-tech science program, outside this group's business focus."
+ },
+ {
+  "group": "g4.json",
+  "name": "UChicago Summer Institute (Becker Friedman Institute)",
+  "reason": "Only a 2021 page, and it is for undergraduates."
+ },
+ {
+  "group": "g4.json",
+  "name": "Chicago Booth Summer Business Scholars",
+  "reason": "Page is for University of Chicago undergraduates only."
+ },
+ {
+  "group": "g4.json",
+  "name": "DePaul Driehaus Summer Business Institute",
+  "reason": "Official pages return 404."
+ },
+ {
+  "group": "g4.json",
+  "name": "TiE Young Entrepreneurs (TYE)",
+  "reason": "Chapter sites on tie.org return 403 (blocked)."
+ },
+ {
+  "group": "g4.json",
+  "name": "KPMG Empower High School Experience",
+  "reason": "No official KPMG page found; only news and list sites."
+ },
+ {
+  "group": "g4.json",
+  "name": "CLA (CliftonLarsonAllen) High School Internship",
+  "reason": "Official page gives no eligibility, pay, dates or locations, only a talent community sign-up."
+ },
+ {
+  "group": "g4.json",
+  "name": "Louisville Student Board of Directors (St. Louis Fed)",
+  "reason": "Only a 2023 launch announcement; the current program page covers St. Louis only."
+ },
+ {
+  "group": "g4.json",
+  "name": "Frontier (NCSSM business and entrepreneurship journal)",
+  "reason": "Submission page does not say whether students outside NCSSM can submit."
+ },
+ {
+  "group": "g4.json",
+  "name": "Cole Summers Fellowship (FEE)",
+  "reason": "No program page with eligibility or how to apply; only a cohort announcement."
+ },
+ {
+  "group": "g4.json",
+  "name": "NextUp Founders Prize (Northeastern)",
+  "reason": "2026 edition closed and no next edition announced."
+ },
+ {
+  "group": "g4.json",
+  "name": "NFIB Young Entrepreneur Awards",
+  "reason": "Only 2015-2017 pages found; no current cycle."
+ },
+ {
+  "group": "g4.json",
+  "name": "Kansas City Fed Student Board of Directors",
+  "reason": "Program page returns 404."
+ },
+ {
+  "group": "g4.json",
+  "name": "Prequel Young Changemakers Fund",
+  "reason": "Only press releases found; no official page with eligibility or how to apply."
+ },
+ {
+  "group": "g4.json",
+  "name": "Hispanic Heritage Youth Awards (Entrepreneurship)",
+  "reason": "2026 deadline (Nov 1) passed and the heritage limit cannot be recorded with the allowed eligibility values."
+ },
+ {
+  "group": "g5.json",
+  "name": "Parsons Summer Intensive Studies / Parsons Academy (The New School)",
+  "reason": "Official pages returned 429 (newschool.edu) and 403 (cpe.newschool.edu); treated as unreadable"
+ },
+ {
+  "group": "g5.json",
+  "name": "The Met Summer Internships for High School Students",
+  "reason": "metmuseum.org returned 429; treated as unreadable"
+ },
+ {
+  "group": "g5.json",
+  "name": "Chicago Architecture Center Teen Saturday Studios",
+  "reason": "Official page returned 404"
+ },
+ {
+  "group": "g5.json",
+  "name": "Youth Design (Boston)",
+  "reason": "No current official program page found; only old AIGA Boston fact sheet and news articles"
+ },
+ {
+  "group": "g6.json",
+  "name": "National Youth Orchestra of the USA (NYO-USA, NYO2, NYO Jazz)",
+  "reason": "carnegiehall.org returns 403 on every page tried; unreadable"
+ },
+ {
+  "group": "g6.json",
+  "name": "Juilliard Summer Dance Intensive",
+  "reason": "juilliard.edu returns 403; unreadable"
+ },
+ {
+  "group": "g6.json",
+  "name": "Jacob's Pillow School",
+  "reason": "jacobspillow.org returns 403; unreadable"
+ },
+ {
+  "group": "g6.json",
+  "name": "August Wilson New Voices (formerly August Wilson Monologue Competition)",
+  "reason": "No official page with current program facts found; Goodman page has no program details and the True Colors page 404s"
+ },
+ {
+  "group": "g6.json",
+  "name": "Martha Graham School Teen Summer Intensive",
+  "reason": "Program pages load only partly (content cut off); no facts readable"
+ },
+ {
+  "group": "g6.json",
+  "name": "Goodman Youth Arts Council (GYAC)",
+  "reason": "Page describes only the 2025/26 cycle (closed) with no next cycle announced"
+ },
+ {
+  "group": "g6.json",
+  "name": "LA Phil National Composers Intensive",
+  "reason": "For composers ages 18-30, not high school students"
+ },
+ {
+  "group": "g6.json",
+  "name": "Count Basie Center apprenticeships",
+  "reason": "Page gives no pay, grades or application details, and names only the organization's address, not where apprentices work; would need a guessed location"
+ },
+ {
+  "group": "g6.json",
+  "name": "Exploring the Arts Arts Internship Program",
+  "reason": "Only for students at ETA partner schools; not open to students generally"
+ },
+ {
+  "group": "g6.json",
+  "name": "Bloomberg Arts Internship (Studio in a School)",
+  "reason": "The only readable official page is the college track; the Detroit version is already live"
+ },
+ {
+  "group": "g6.json",
+  "name": "92NY Teen Producers",
+  "reason": "Official page returned no readable content"
+ },
+ {
+  "group": "g6.json",
+  "name": "Schmidt Vocal Competition",
+  "reason": "schmidtvocalarts.org loaded only its title (content cut off); no facts readable"
+ },
+ {
+  "group": "g6.json",
+  "name": "Fischoff National Chamber Music Competition, Junior Division",
+  "reason": "Ages, fee and deadline are only in a Google Docs rulebook that could not be read"
+ },
+ {
+  "group": "g6.json",
+  "name": "Taylor Teen Summer Intensive (Paul Taylor Dance)",
+  "reason": "Not researched: the fetch tool hit its usage limit before the page could be read"
+ },
+ {
+  "group": "g7.json",
+  "name": "New York Times Learning Network student contests",
+  "reason": "nytimes.com refuses the fetch tool, so no official page could be read"
+ },
+ {
+  "group": "g7.json",
+  "name": "Dow Jones News Fund high school workshops",
+  "reason": "Official pages describe the workshops only in general terms (no host sites, dates, cost or eligibility), and the directory page has no listings"
+ },
+ {
+  "group": "g7.json",
+  "name": "Syracuse Summer College Online: Social Media Strategy and Analytics",
+  "reason": "The official course page only shows a closed 2022 session"
+ },
+ {
+  "group": "g7.json",
+  "name": "Quinnipiac Public Relations and Social Media course",
+  "reason": "Not on Quinnipiac's 2027 high school summer program list"
+ },
+ {
+  "group": "g7.json",
+  "name": "PEN America High School Journalism Program",
+  "reason": "pen.org returned 403 to the fetch tool; treated as unreadable"
+ },
+ {
+  "group": "g7.json",
+  "name": "L.A. Times High School Insider (and its summer internship)",
+  "reason": "latimes.com refuses the fetch tool, so no official page could be read"
+ },
+ {
+  "group": "g7.json",
+  "name": "Penn State Bellisario College summer camps",
+  "reason": "bellisario.psu.edu returned 403; treated as unreadable"
+ },
+ {
+  "group": "g7.json",
+  "name": "City Limits CLARIFY youth journalism internship",
+  "reason": "Main program page lists no grades, schedule, format or stipend amount; research stopped (fetch limit reached) before the apply-now post could be read"
+ },
+ {
+  "group": "g7.json",
+  "name": "Youth Communication summer writing workshop (YCteen, NYC)",
+  "reason": "youthcomm.org returned 403; treated as unreadable"
+ },
+ {
+  "group": "g8.json",
+  "name": "Rattle Young Poets Anthology",
+  "reason": "Rattle's Young Poets page says the series ended in 2024."
+ },
+ {
+  "group": "g8.json",
+  "name": "Young Historians Conference (Portland State University)",
+  "reason": "Only for papers from area high schools' college-level history classes, chosen by their teachers; the page doesn't say where the area is, and publication is not guaranteed."
+ },
+ {
+  "group": "g8.json",
+  "name": "Young Scientists Journal (UK)",
+  "reason": "Official site ysjournal.com could not be reached (connection timed out)."
+ },
+ {
+  "group": "g8.json",
+  "name": "The Daphne Review",
+  "reason": "Official pages never say who runs it or that it is for high schoolers (submissions page is open to all writers); only the site title mentions rising seniors."
+ },
+ {
+  "group": "g8.json",
+  "name": "Lunch Ticket (Antioch University Los Angeles)",
+  "reason": "Submission page says the age requirement is 18 and older."
+ },
+ {
+  "group": "g8.json",
+  "name": "elementia (Johnson County Library)",
+  "reason": "Official pages give no age, grade or residency rules and no deadline, so who can submit could not be verified."
+ },
+ {
+  "group": "g8.json",
+  "name": "The Claremont Review",
+  "reason": "Its domain now shows a casino review site; no trustworthy official page."
+ },
+ {
+  "group": "g8.json",
+  "name": "Chautauqua (UNCW)",
+  "reason": "Official page shows no section or contest for high school writers."
+ },
+ {
+  "group": "g8.json",
+  "name": "The Public Forum",
+  "reason": "Founded in 2026 by one student with no organization behind it; open to college and graduate students too, and its submit link is a placeholder."
+ },
+ {
+  "group": "g8.json",
+  "name": "Journal of Student Research (High School Edition)",
+  "reason": "Official site jsr.org returned HTTP 522 on three tries days apart; could not be read."
+ },
+ {
+  "group": "g8.json",
+  "name": "Creative Communication (Poetic Power) poetry contest",
+  "reason": "Prize divisions listed are K-3, 4-6 and 7-9 only; no high school division named, and whether buying the anthology is required is unclear."
+ },
+ {
+  "group": "g8.json",
+  "name": "INKspire",
+  "reason": "Toronto-area (GTA) nonprofit for ages 14-29; not aimed at US high school students."
+ },
+ {
+  "group": "g8.json",
+  "name": "Storm Surge Magazine (Writing Waves)",
+  "reason": "Official page gives no eligibility, genres, deadlines or how to submit."
+ },
+ {
+  "group": "g8.json",
+  "name": "Paper Lanterns",
+  "reason": "Site says the journal is on hiatus in 2026."
+ },
+ {
+  "group": "g8.json",
+  "name": "Cleaver Magazine",
+  "reason": "No section, contest or workshop for high school writers on the official page."
+ },
+ {
+  "group": "g8.json",
+  "name": "Princeton Leonard L. Milberg High School Poetry Prize",
+  "reason": "Official page returned 403; not retried."
+ },
+ {
+  "group": "g8.json",
+  "name": "Voyage of Verse",
+  "reason": "Submission page still shows the 2025 call (June 7, 2025) with no newer edition, and no organization is named."
+ },
+ {
+  "group": "g8.json",
+  "name": "The Earth Chronicles",
+  "reason": "Official page gives no eligibility, deadlines or who runs it."
+ },
+ {
+  "group": "g8.json",
+  "name": "The Hilltop Horizon Review",
+  "reason": "Site content did not load beyond the title."
+ },
+ {
+  "group": "g8.json",
+  "name": "Teen Writers Project (#TWP Quarterly)",
+  "reason": "Site content did not load beyond the title."
+ },
+ {
+  "group": "g8.json",
+  "name": "Aster Lit",
+  "reason": "Open to ages 13-25 with no organization named on the official pages and no reading-period dates."
+ },
+ {
+  "group": "g9.json",
+  "name": "National Mythology Exam / Medusa Mythology Exam (American Classical League)",
+  "reason": "ACL exam pages return 404; no official page with current facts could be read."
+ },
+ {
+  "group": "g9.json",
+  "name": "Congressional Essay Contest (National Society of the Colonial Dames of America)",
+  "reason": "Official page says 2027 applications are closed and gives no topic or deadline; the fact sheet PDF could not be read, so too few facts for a row."
+ },
+ {
+  "group": "g9.json",
+  "name": "Social Science Summer Pre-College Research Experience (Chapman University, Henley Lab)",
+  "reason": "Official page does not confirm where the in-person program is held, and 2027 cost and dates are not posted."
+ },
+ {
+  "group": "g9.json",
+  "name": "PLATO Ethics Case Writing Project",
+  "reason": "Official page gives no length, deadline, review process or submission form; chose PLATO's online classes instead."
+ },
+ {
+  "group": "g10.json",
+  "name": "AFS-USA Study Abroad",
+  "reason": "afsusa.org returns 403 on every page tried; treated as unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Rise (Schmidt Futures and Rhodes Trust)",
+  "reason": "Official site gives no current application details; FAQ and rules pages return 404"
+ },
+ {
+  "group": "g10.json",
+  "name": "National Merit Scholarship Program",
+  "reason": "nationalmerit.org returned HTTP 402; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Johns Hopkins CTY summer programs",
+  "reason": "cty.jhu.edu returns 403; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "School Year Abroad (SYA)",
+  "reason": "sya.org returns 403; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Scouting America Venturing",
+  "reason": "scouting.org returns 403; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Rotary Youth Exchange",
+  "reason": "rotary.org returned 429; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Leadership Brainery Ambassador Fellowship",
+  "reason": "Only for college students and recent graduates"
+ },
+ {
+  "group": "g10.json",
+  "name": "Cameron Impact Scholarship (Bryan Cameron Education Foundation)",
+  "reason": "Official site returns 403; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Prudential Emerging Visionaries",
+  "reason": "Official page returns 403/404; no current cycle readable"
+ },
+ {
+  "group": "g10.json",
+  "name": "Burger King Scholars (BK McLamore Foundation)",
+  "reason": "Official site did not respond"
+ },
+ {
+  "group": "g10.json",
+  "name": "Spirit of Anne Frank Awards",
+  "reason": "Official awards page returns 404"
+ },
+ {
+  "group": "g10.json",
+  "name": "Princeton Prize in Race Relations",
+  "reason": "Official site returns 403; unreadable"
+ },
+ {
+  "group": "g10.json",
+  "name": "U.S. Presidential Scholars Program",
+  "reason": "ed.gov program page returns 403; unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "Lexus Eco Challenge",
+  "reason": "No edition since 2019 on any official page; the program appears to have ended"
+ },
+ {
+  "group": "g11.json",
+  "name": "SCA National Conservation Crews",
+  "reason": "Official page says the program is on hiatus"
+ },
+ {
+  "group": "g11.json",
+  "name": "Hirshhorn Teens Emerging Artists Program (ARTLAB)",
+  "reason": "hirshhorn.si.edu returned 403; treated as unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "Prudential Emerging Visionaries",
+  "reason": "prudential.com returned 403; the only readable official terms are for the 2022-23 cycle"
+ },
+ {
+  "group": "g11.json",
+  "name": "Brooklyn Museum Museum Apprentices",
+  "reason": "brooklynmuseum.org returned 429; treated as unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "Art Institute of Chicago teen internships",
+  "reason": "artic.edu returned 403; treated as unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "Scouting America Eagle Scout Award",
+  "reason": "scouting.org returned 403; treated as unreadable"
+ },
+ {
+  "group": "g11.json",
+  "name": "The Nature Conservancy LEAF internship",
+  "reason": "nature.org/LEAF returns 404; no current official page found"
+ },
+ {
+  "group": "g11.json",
+  "name": "Library of Congress High School Summer Internship",
+  "reason": "Only the 2025 cycle is on an official page; loc.gov internships page returned 403, so no current edition could be confirmed"
+ },
+ {
+  "group": "g11.json",
+  "name": "9/11 Day Youth Service Grants",
+  "reason": "Official page loaded with no program details"
+ },
+ {
+  "group": "g12.json",
+  "name": "Psychology Institute (Wake Forest Summer Immersion)",
+  "reason": "Official page returns 403 Forbidden; not read."
+ },
+ {
+  "group": "g12.json",
+  "name": "iGEM High School teams",
+  "reason": "Official high school participation page loads empty (script-rendered), so no facts could be read; also a biotech program outside this group's focus."
+ },
+ {
+  "group": "g12.json",
+  "name": "PING Summer Camp (Green Bank Observatory)",
+  "reason": "For rising 9th graders only (mostly middle schoolers) and 2027 session not announced."
+ },
+ {
+  "group": "g12.json",
+  "name": "Caltech Planet Finder Academy",
+  "reason": "Limited to Pasadena Unified students and no official program page with current details was found (only news stories)."
+ },
+ {
+  "group": "g12.json",
+  "name": "AAVSO variable star observing",
+  "reason": "Official site returns 403 Forbidden; not read."
+ },
+ {
+  "group": "g12.json",
+  "name": "Penn Experimental Design Academy",
+  "reason": "Checked for psych_social but it is physical-science and engineering experiment design, outside this group's focus."
+ },
+ {
+  "group": "g13.json",
+  "name": "Cronkite Sports Broadcast Boot Camp (ASU)",
+  "reason": "Only 2014-2019 news posts found; the current Cronkite camps page lists Camp Cronkite only (already in Pathway), so the boot camp looks discontinued."
+ },
+ {
+  "group": "g14.json",
+  "name": "Teen Movie Making Intensive: Story to Screen (MSU)",
+  "reason": "Only a short listing for the past 2026 session with no organizer, venue or registration page; no next edition announced."
+ },
+ {
+  "group": "g14.json",
+  "name": "Mayor's Creative Youth Corps (City of Albuquerque)",
+  "reason": "Official page has no current dates, stipend amount or application process; the latest application notice found was for 2024."
+ },
+ {
+  "group": "g14.json",
+  "name": "Oklahoma State University Sports Media Camp",
+  "reason": "Official camp pages on cas.okstate.edu return 403 Forbidden; unreadable."
+ },
+ {
+  "group": "g02.json",
+  "name": "CAF Annual Grant Program (Adaptive Sports Equipment and Sport Expense Grants)",
+  "reason": "Open only to people with a permanent physical disability; Pathway has no eligibility value for that and never asks, so it would show to every student"
+ },
+ {
+  "group": "g02.json",
+  "name": "AAASP Interscholastic Adapted Sports",
+  "reason": "Open only to students with a physical disability or sensory impairment; Pathway has no eligibility value for that and never asks, so it would show to every student"
+ },
+ {
+  "group": "g04.json",
+  "name": "NYC Ladders for Leaders",
+  "reason": "Removed by the founder's rule (Dec 2): cost was set to free, but neither official page says taking part is free (checked Dec 8)"
+ },
+ {
+  "group": "g10.json",
+  "name": "Take Action Lab (gap semester)",
+  "reason": "A gap semester taken after high school graduation (ages 17-21), not an activity during high school"
+ },
+ {
+  "group": "g12.json",
+  "name": "Skynet Junior Scholars",
+  "reason": "Looks discontinued: nothing on its official site is newer than October 2019, and its only sign-up path is a 2019 leader workshop (checked Dec 8)"
+ }
+]

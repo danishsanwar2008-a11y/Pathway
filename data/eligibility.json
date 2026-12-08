@@ -61,5 +61,10 @@
   "st-jude-high-school-research-immersion-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
   "stanford-shtem-summer-internship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
   "ucsf-summer-student-research-program": {"eligibility": ["us_citizen_or_pr", "lower_income"], "who_can_apply": "US citizens and permanent residents who are economically, educationally or medically disadvantaged"},
-  "unmc-sharp-summer-high-school-advanced-research-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"}
+  "unmc-sharp-summer-high-school-advanced-research-program": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "boston-fed-todays-interns-tomorrows-professionals": {"eligibility": ["lower_income"], "who_can_apply": "Income-eligible students only"},
+  "american-philosophy-olympiad": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "coolidge-scholarship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
+  "elks-most-valuable-student-scholarship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only (permanent residents do not qualify)"},
+  "horatio-alger-national-scholarship": {"eligibility": ["lower_income", "us_citizen_or_pr"], "who_can_apply": "US citizens with a family income of $100,000 or less"}
 }

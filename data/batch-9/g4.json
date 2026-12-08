@@ -1,0 +1,441 @@
+{
+  "rows": [
+    {
+      "slug": "emergent-ventures",
+      "name": "Emergent Ventures",
+      "organization": "Mercatus Center at George Mason University",
+      "description": "A grant and fellowship fund for people with ambitious ideas that could improve society, open to anyone 13 or older anywhere. Students write a proposal about their project, how much time they put in and what it would cost, and a small team decides whether to fund it. Teens can apply alone or as a team for a business, research or community project.",
+      "official_url": "https://www.mercatus.org/emergent-ventures",
+      "application_url": "https://mercatus.tfaforms.net/5099527",
+      "source_urls": "https://www.mercatus.org/emergent-ventures; https://mercatus.tfaforms.net/5099527",
+      "logo_source_url": "https://www.mercatus.org/themes/custom/mercatus/images/mercatus-social-media.png",
+      "fields": "business_entrepreneurship; general_exploration",
+      "subfields": "starting",
+      "experience_types": "fellowship_scholarship; independent_project",
+      "skills": "Proposal writing; Budgeting; Project planning; Self-direction",
+      "stage": "SELECTIVE",
+      "application_required": "true",
+      "minimum_age": "13",
+      "format": "online",
+      "online_available": "true",
+      "location": "Online",
+      "travel_required": "none",
+      "team_or_individual": "either",
+      "first_steps": "Pick one project you are already working on and write down the problem it solves; Draft a budget that lists what the money would pay for; Write the one-tweet summary and the proposal, then submit the online form",
+      "prerequisites": "Essay: Required (a proposal of up to 1,500 words on your story, the idea, why it is worth funding and the time you spend on it); Estimated budget with a breakdown of expenses; Up to four supporting files (optional); Certification that you are 13 or older and the idea is your own; No AI-written applications",
+      "how_to_start": "Apply any time through the online form; there is no listed deadline and no typical grant size, since funding depends on the project. Only one application per person and project, and applications cannot be changed after they are sent.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "nyc-ladders-for-leaders",
+      "name": "NYC Ladders for Leaders",
+      "organization": "NYC Department of Youth and Community Development (DYCD)",
+      "description": "A paid summer internship program that places New York City high school and college students with companies, nonprofits and city agencies. Before the summer, students go through workshops on resumes, cover letters, interviews and workplace habits, then interview with employers. The internship itself lasts six weeks.",
+      "official_url": "https://www.nyc.gov/site/dycd/services/jobs-internships/about-nyc-ladders-for-leaders.page",
+      "application_url": "https://application.nycsyep.com",
+      "source_urls": "https://www.nyc.gov/site/dycd/services/jobs-internships/about-nyc-ladders-for-leaders.page; https://www.nyc.gov/site/dycd/services/jobs-internships/nyc-ladders-for-leaders-students.page; https://www.nyc.gov/assets/dycd/downloads/pdf/Ladders_for_Leader_2026_FAQS.pdf",
+      "logo_source_url": "https://www.nyc.gov/assets/dycd/images/content/header/DYCD_Logo_317x80.svg",
+      "fields": "business_entrepreneurship; general_exploration",
+      "subfields": "leading_team",
+      "experience_types": "internship",
+      "skills": "Professional communication; Interviewing; Resume writing; Workplace skills",
+      "stage": "REAL_WORLD",
+      "application_required": "true",
+      "minimum_grade": "11",
+      "minimum_age": "16",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "New York City",
+      "state": "NY",
+      "travel_required": "local",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "stipend": "true",
+      "weekly_hours_min": "25",
+      "weekly_hours_max": "40",
+      "season": "summer",
+      "usual_deadline_month": "January",
+      "team_or_individual": "individual",
+      "first_steps": "Update your resume with any paid or volunteer work and activities; Choose a Community Partner and apply online in the winter; Attend every pre-employment workshop and mock interview so you can be sent to employer interviews",
+      "prerequisites": "Essay: Required (a personal statement, or a video, portfolio or cover letter instead); Most recent transcript; Resume; Prior paid or volunteer work experience; Pre-employment workshops (up to 30 hours) and employer interviews; Legally allowed to work in the US",
+      "how_to_start": "Open to New York City residents aged 16 to 24 who are rising high school seniors or college students. Internships run six weeks at 25 to 40 hours a week, paid at least $16.50 an hour by the employer; there is no fee, but interns cover their own transport and meals. The 2026 cycle's deadline was in January, with employer interviews from March to May.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "dragon-kim-fellowship",
+      "name": "Dragon Kim Fellowship",
+      "organization": "The Dragon Kim Foundation",
+      "description": "A social entrepreneurship incubator where teams of high school students turn an idea for helping their community into a real project. Fellows go through three weekends of leadership and business training, meet a mentor every week, raise part of their budget, and launch the project over the summer with up to $5,000 in funding.",
+      "official_url": "https://dragonkimfoundation.org/fellowship/",
+      "application_url": "https://form.jotform.com/263136926322153",
+      "source_urls": "https://www.dragonkimfoundation.org/; https://dragonkimfoundation.org/fellowship/; https://form.jotform.com/263136926322153",
+      "logo_source_url": "https://dragonkimfoundation.org/wp-content/uploads/2020/05/Dragon-Kim-Foundation-Logo.png",
+      "fields": "business_entrepreneurship; community_impact",
+      "subfields": "starting; leading_team; volunteering_sub",
+      "experience_types": "fellowship_scholarship; mentorship",
+      "skills": "Project planning; Budgeting; Fundraising; Teamwork",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "minimum_grade": "9",
+      "maximum_grade": "12",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "California, Nevada and Arizona",
+      "state": "CA",
+      "travel_required": "local",
+      "financial_aid": "true",
+      "season": "year_round",
+      "usual_deadline_month": "January",
+      "deadline": "2027-01-10",
+      "team_or_individual": "team",
+      "first_steps": "Pick a problem in your community and sketch a service project to address it; Find one or two partners and a non-family mentor who can write your recommendation; Attend an information session and submit the team application by January 10",
+      "prerequisites": "Essay: Required (written answers on commitment, motivation and character, plus team questions on the project's purpose and practicality); Official transcript; One recommendation letter per applicant from a non-family adult; Team photo and a one-minute team video; Student and parent signatures; Parent Partnership Program and a $2,500 Parent Partnership commitment (approved options or financial assistance)",
+      "leads_to": "Up to $5,000 in project funding and a launched community project",
+      "how_to_start": "For high school students in California, Nevada or Arizona, applying alone or in teams of two or three. 2027 applications are due January 10, 2027 (recommendations by January 14); the program runs March to September 2027 with required training weekends in March, April and June, and teams must raise half their approved budget by May 16, 2027. The fellowship is free to selected students, but parents take on a $2,500 Parent Partnership commitment.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "nbmbaa-leaders-of-tomorrow",
+      "name": "Leaders of Tomorrow (LOT)",
+      "organization": "National Black MBA Association (NBMBAA)",
+      "description": "A school-year program run by local NBMBAA chapters where high school students meet business professionals for monthly workshops, mentoring and networking on leadership, financial literacy, college and careers. Students build team business cases, and the year ends with a four-day National Leadership Summit that includes a national case competition.",
+      "official_url": "https://nbmbaa.org/leaders-of-tomorrow/",
+      "application_url": "https://nbmbaa.org/nbmbaa-chapters/",
+      "source_urls": "https://nbmbaa.org/leaders-of-tomorrow/; https://nbmbaa.org/lot-faq/",
+      "logo_source_url": "https://nbmbaa.org/wp-content/uploads/thegem/logos/logo_4d399b41c444e083375b74f06efe5040_1x.png",
+      "fields": "business_entrepreneurship",
+      "subfields": "leading_team; investing_finance",
+      "experience_types": "mentorship; competition",
+      "skills": "Business case analysis; Presenting; Networking; Financial literacy",
+      "stage": "FOUNDATION",
+      "application_required": "true",
+      "format": "hybrid",
+      "online_available": "true",
+      "location": "Local NBMBAA chapters nationwide (about 40)",
+      "travel_required": "local",
+      "cost": "25",
+      "cost_type": "variable",
+      "cost_verified": "true",
+      "financial_aid": "true",
+      "season": "school_year",
+      "team_or_individual": "either",
+      "first_steps": "Find your nearest NBMBAA chapter on the chapter list; Join NBMBAA as a high school member; Apply to your chapter's Leaders of Tomorrow program and attend the monthly sessions",
+      "prerequisites": "Essay: Not listed on the official site; NBMBAA high school membership ($25 a year); Good academic standing; Chapter application (steps vary by chapter); Chapter participation fee (varies)",
+      "leads_to": "The National Leadership Summit and LOT National Case Competition, with $25,000 in prizes and scholarships; chapter scholarships",
+      "how_to_start": "A nine-month program run by about 40 local chapters, mixing virtual sessions, in-person meetings and events. High school membership costs $25 a year and chapter fees vary, with need-based help at some chapters. The four-day National Leadership Summit is held in mid to late June, with teams of four in the case competition.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "naba-accounting-career-awareness-program",
+      "name": "Accounting Career Awareness Program (ACAP)",
+      "organization": "National Association of Black Accountants (NABA)",
+      "description": "A free week-long summer residency on a college campus where high school students explore careers in accounting, finance, entrepreneurship and business technology. Students attend workshops led by professionals, tour accounting firms and companies, work on group projects and case studies, and finish with a closing ceremony, with programming that continues through the year.",
+      "official_url": "https://www.nabainc.org/acap",
+      "application_url": "https://bit.ly/4fLaduc",
+      "source_urls": "https://www.nabainc.org/acap",
+      "logo_source_url": "https://i0.wp.com/nabainc.org/wp-content/uploads/2022/07/NABA-Logo-Black-Text-No-Tag-TM-website.png?fit=500%2C244&ssl=1",
+      "fields": "business_entrepreneurship",
+      "subfields": "investing_finance; starting",
+      "experience_types": "summer_program; mentorship",
+      "skills": "Financial fluency; Case studies; Teamwork; Communication",
+      "stage": "EXPLORE",
+      "application_required": "true",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Host universities in cities nationwide",
+      "travel_required": "regional",
+      "cost": "0",
+      "cost_type": "free",
+      "cost_verified": "true",
+      "season": "summer",
+      "team_or_individual": "either",
+      "first_steps": "Check the ACAP page for 2027 host universities and dates; Email the national ACAP team or your local NABA chapter with questions; Submit the student application once the 2027 cycle opens",
+      "prerequisites": "Essay: Not listed on the official site; Student application",
+      "leads_to": "Year-round NABA programming and a free NABA student membership",
+      "how_to_start": "The 2026 cycle has closed and NABA is setting 2027 host sites, dates and deadlines. The week-long residency is fully sponsored: tuition, housing, books, materials and a NABA student membership are covered.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "st-louis-fed-student-board-of-directors",
+      "name": "St. Louis Fed Student Board of Directors",
+      "organization": "Federal Reserve Bank of St. Louis",
+      "description": "A school-year board for rising seniors from St. Louis-area high schools, with at most one student per school. Members learn what the Federal Reserve does and how it touches everyday money decisions, get financial literacy and career-planning sessions with Fed leaders and professionals, and build a presentation about the Fed to give at their own school.",
+      "official_url": "https://www.stlouisfed.org/careers/yourcareer/opportunities/student-board-of-directors",
+      "source_urls": "https://www.stlouisfed.org/careers/yourcareer/opportunities/student-board-of-directors; https://www.stlouisfed.org/news-releases/2026/03/st-louis-fed-accepting-applications-for-sbod",
+      "logo_source_url": "https://www.stlouisfed.org/-/media/project/frbstl/stlouisfed/images/sitewide/frb-stl-web-blue-gold.svg?sc_lang=en",
+      "fields": "business_entrepreneurship",
+      "subfields": "economics; investing_finance",
+      "experience_types": "leadership_role; mentorship",
+      "skills": "Economics; Financial literacy; Presenting; Career planning",
+      "stage": "SELECTIVE",
+      "application_required": "true",
+      "minimum_grade": "12",
+      "maximum_grade": "12",
+      "location": "St. Louis, Missouri area",
+      "state": "MO",
+      "travel_required": "local",
+      "season": "school_year",
+      "usual_deadline_month": "April",
+      "team_or_individual": "individual",
+      "first_steps": "Ask an economics or business teacher to nominate you in the spring of junior year; Fill in the application form while your teacher sends the recommendation; Plan to attend every meeting and give a Fed presentation at your school",
+      "prerequisites": "Essay: Not verified (the current program page lists only the application form and teacher recommendation); Teacher nomination; Teacher recommendation form; Good academic standing; Commitment to attend all meetings and present at your school",
+      "leads_to": "Eligibility to apply for a limited number of summer internships at the St. Louis Fed",
+      "how_to_start": "Open to rising high school seniors at public or private schools in the greater St. Louis area; children of St. Louis Fed employees cannot apply. The 2026-27 application closed April 3, 2026, so watch the page for the 2027-28 call in the spring.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "oklahoma-city-fed-student-board-of-directors",
+      "name": "Oklahoma City Branch Student Board of Directors",
+      "organization": "Federal Reserve Bank of Kansas City, Oklahoma City Branch",
+      "description": "A school-year program for Oklahoma juniors and seniors run by the Kansas City Fed's Oklahoma City Branch. Members learn how the central bank and the economy work through sessions on budgeting, college and career readiness, business etiquette, local economies and leadership, tour a local business, and have lunch with the branch board before a completion ceremony.",
+      "official_url": "https://www.kansascityfed.org/education/student-board-of-directors/oklahoma-city-student-board-of-directors/",
+      "application_url": "https://www.surveymonkey.com/r/3H8JCJH",
+      "source_urls": "https://www.kansascityfed.org/education/student-board-of-directors/oklahoma-city-student-board-of-directors/",
+      "logo_source_url": "https://www.kansascityfed.org/images/2025-Web-Logo.original.svg",
+      "fields": "business_entrepreneurship",
+      "subfields": "economics; leading_team",
+      "experience_types": "leadership_role; mentorship",
+      "skills": "Economics; Budgeting; Business etiquette; Leadership",
+      "stage": "DEVELOPMENT",
+      "application_required": "true",
+      "minimum_grade": "11",
+      "maximum_grade": "12",
+      "location": "Oklahoma City Branch, Oklahoma",
+      "state": "OK",
+      "travel_required": "local",
+      "season": "school_year",
+      "team_or_individual": "individual",
+      "first_steps": "Write a 200-500 word essay on three values you hold and how you would use them to improve your community; Ask a teacher or administrator for a recommendation letter; Complete the full online application in one sitting",
+      "prerequisites": "Essay: Required (200-500 words on three personal values and how you would use them to improve your community); Recommendation letter from a teacher or administrator; Good academic standing; Attend sessions (no more than two missed)",
+      "how_to_start": "For juniors and seniors at Oklahoma schools in good academic standing. Travel help is available for members from outside the Oklahoma City metro area. The page lists the 2026-27 program; questions go to the branch contact listed there.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "boston-fed-todays-interns-tomorrows-professionals",
+      "name": "Today's Interns, Tomorrow's Professionals (TIP)",
+      "organization": "Federal Reserve Bank of Boston",
+      "description": "A paid internship at the Boston Fed for income-eligible Boston Public Schools students who have finished sophomore year, run with the Boston Private Industry Council. Interns start with a summer job placed in a Bank department, with job coaching and workshops on workplace and money skills, and strong interns can continue in a year-round internship through their first year after high school.",
+      "official_url": "https://www.bostonfed.org/community-development/expanding-employment-opportunities/todays-interns-tomorrows-professionals.aspx",
+      "source_urls": "https://www.bostonfed.org/community-development/expanding-employment-opportunities/todays-interns-tomorrows-professionals.aspx; https://www.bostonfed.org/careers/early-career-internships.aspx",
+      "logo_source_url": "https://www.bostonfed.org/-/media/frb/globalheader/frbb-logo-svg.svg",
+      "fields": "business_entrepreneurship",
+      "subfields": "investing_finance; economics",
+      "experience_types": "internship",
+      "skills": "Workplace skills; Problem solving; Personal finance; Teamwork",
+      "stage": "REAL_WORLD",
+      "application_required": "true",
+      "minimum_grade": "11",
+      "maximum_grade": "12",
+      "format": "hybrid",
+      "online_available": "true",
+      "location": "Boston, Massachusetts",
+      "state": "MA",
+      "travel_required": "local",
+      "stipend": "true",
+      "season": "summer",
+      "team_or_individual": "individual",
+      "first_steps": "Check that you are in Boston Public Schools and have finished sophomore year; Contact the Boston Private Industry Council about its summer jobs application in late winter; Ask for a placement with the Federal Reserve Bank of Boston",
+      "prerequisites": "Essay: Not listed on the official site; Application through the Boston Private Industry Council; Income eligibility",
+      "leads_to": "A year-round internship at the Bank that can last up to three years, through the first year after high school",
+      "how_to_start": "For income-eligible Boston Public Schools students who have completed sophomore year. Students usually apply through the Boston Private Industry Council in late winter; the summer job is paid, and since 2020 the program has mixed virtual and on-site work.",
+      "eligibility": "lower_income",
+      "who_can_apply": "Income-eligible students only",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "urban-alliance-high-school-internship-program",
+      "name": "Urban Alliance High School Internship Program",
+      "organization": "Urban Alliance",
+      "description": "A paid internship that runs through senior year and the following summer for high school seniors in a few cities. After about six weeks of job-skills training, each intern is placed with an employer, has a one-on-one workplace mentor and a program lead, and keeps going to weekly workshops on planning for life after high school.",
+      "official_url": "https://www.urbanalliance.org/high-school-internship-program/",
+      "application_url": "https://www.urbanalliance.org/high-school-internship-program/",
+      "source_urls": "https://www.urbanalliance.org/; https://www.urbanalliance.org/high-school-internship-program/; https://www.urbanalliance.org/for-young-adults/high-school-students/",
+      "logo_source_url": "https://www.urbanalliance.org/wp-content/uploads/2023/06/UA_Horiz_rgb-1.svg",
+      "fields": "business_entrepreneurship; general_exploration",
+      "subfields": "leading_team",
+      "experience_types": "internship; mentorship",
+      "skills": "Workplace skills; Professional communication; Time management; Career planning",
+      "stage": "REAL_WORLD",
+      "application_required": "true",
+      "minimum_grade": "12",
+      "maximum_grade": "12",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "Baltimore, Washington DC, Chicago and Detroit",
+      "state": "DC",
+      "travel_required": "local",
+      "stipend": "true",
+      "weekly_hours_max": "32",
+      "season": "year_round",
+      "team_or_individual": "individual",
+      "first_steps": "Check that you live in one of the cities Urban Alliance serves; Join the 11th Grade Workforce Readiness Program as a junior if it is offered to you; Apply to the High School Internship Program for senior year",
+      "prerequisites": "Essay: Not listed on the official site; Application to the program; About six weeks of pre-employment training before placement",
+      "leads_to": "Post-high school planning support; the page reports that most alumni go on to college or a career pathway",
+      "how_to_start": "For high school seniors living in Baltimore, Washington DC, Chicago or Detroit. Interns work part time Monday to Thursday during the school year (up to 12 hours a week) and full time in the summer (up to 32 hours a week), and are paid.",
+      "last_verified": "2026-12-06"
+    },
+    {
+      "slug": "futures-and-options-urban-leadership-fellows",
+      "name": "Urban Leadership Fellows Program",
+      "organization": "Futures and Options, with The Municipal Forum of New York",
+      "description": "A six-week paid summer internship in municipal finance for graduating New York City high school seniors interested in business, finance, government or public policy. Fellows work at a municipal finance company, attend workshops, and meet industry professionals, with support from their supervisor, an industry mentor and program staff.",
+      "official_url": "https://futuresandoptions.org/our-programs/urban-leadership-fellows-program/",
+      "application_url": "https://www.tfaforms.com/5191396",
+      "source_urls": "https://www.futuresandoptions.org/; https://futuresandoptions.org/our-programs/urban-leadership-fellows-program/",
+      "fields": "business_entrepreneurship; law_politics",
+      "subfields": "investing_finance; government_politics",
+      "experience_types": "internship; mentorship",
+      "skills": "Public finance basics; Professional communication; Networking",
+      "stage": "REAL_WORLD",
+      "application_required": "true",
+      "minimum_grade": "12",
+      "maximum_grade": "12",
+      "format": "in_person",
+      "online_available": "false",
+      "location": "New York City",
+      "state": "NY",
+      "travel_required": "local",
+      "stipend": "true",
+      "season": "summer",
+      "team_or_individual": "individual",
+      "first_steps": "Fill in the interest form so you hear when the application opens; Update a resume with your school activities and any jobs; Read up on what municipal bonds and city budgets are before interviews",
+      "prerequisites": "Essay: Not listed on the official site; Application (closed now; interest form open)",
+      "leads_to": "A book and technology stipend on completion and eligibility for scholarships during college",
+      "how_to_start": "For graduating New York City high school seniors. The six-week internship is paid, and the application is currently closed, so sign up on the interest form to be told when it opens.",
+      "last_verified": "2026-12-06"
+    }
+  ],
+  "skip": [
+    {
+      "name": "Bank of America Student Leaders",
+      "reason": "2027 cycle is only for rising college sophomores aged 18+, not high school students."
+    },
+    {
+      "name": "LEAD Summer Business Institute (LEAD Program)",
+      "reason": "Official site leadprogram.org could not be read (certificate error); no other official page found."
+    },
+    {
+      "name": "Cleveland Fed Fed Future Professionals Program",
+      "reason": "No official Cleveland Fed page with the program's facts could be found; details only in snippets and news."
+    },
+    {
+      "name": "Minneapolis Fed High School Research Intern",
+      "reason": "Only third-party job listings; no official Minneapolis Fed page found."
+    },
+    {
+      "name": "JPMorgan Chase The Fellowship Initiative",
+      "reason": "No current official page with eligibility, cities or how to apply; recruitment runs through partners."
+    },
+    {
+      "name": "Genesys Works",
+      "reason": "Official site returns 403 (blocked)."
+    },
+    {
+      "name": "Thiel Fellowship",
+      "reason": "Fellows must drop out of school to accept; not a fit for high school students."
+    },
+    {
+      "name": "The Knowledge Society (TKS)",
+      "reason": "Emerging-tech science program, outside this group's business focus."
+    },
+    {
+      "name": "UChicago Summer Institute (Becker Friedman Institute)",
+      "reason": "Only a 2021 page, and it is for undergraduates."
+    },
+    {
+      "name": "Chicago Booth Summer Business Scholars",
+      "reason": "Page is for University of Chicago undergraduates only."
+    },
+    {
+      "name": "DePaul Driehaus Summer Business Institute",
+      "reason": "Official pages return 404."
+    },
+    {
+      "name": "TiE Young Entrepreneurs (TYE)",
+      "reason": "Chapter sites on tie.org return 403 (blocked)."
+    },
+    {
+      "name": "KPMG Empower High School Experience",
+      "reason": "No official KPMG page found; only news and list sites."
+    },
+    {
+      "name": "CLA (CliftonLarsonAllen) High School Internship",
+      "reason": "Official page gives no eligibility, pay, dates or locations, only a talent community sign-up."
+    },
+    {
+      "name": "Louisville Student Board of Directors (St. Louis Fed)",
+      "reason": "Only a 2023 launch announcement; the current program page covers St. Louis only."
+    },
+    {
+      "name": "Frontier (NCSSM business and entrepreneurship journal)",
+      "reason": "Submission page does not say whether students outside NCSSM can submit."
+    },
+    {
+      "name": "Cole Summers Fellowship (FEE)",
+      "reason": "No program page with eligibility or how to apply; only a cohort announcement."
+    },
+    {
+      "name": "NextUp Founders Prize (Northeastern)",
+      "reason": "2026 edition closed and no next edition announced."
+    },
+    {
+      "name": "NFIB Young Entrepreneur Awards",
+      "reason": "Only 2015-2017 pages found; no current cycle."
+    },
+    {
+      "name": "Kansas City Fed Student Board of Directors",
+      "reason": "Program page returns 404."
+    },
+    {
+      "name": "Prequel Young Changemakers Fund",
+      "reason": "Only press releases found; no official page with eligibility or how to apply."
+    },
+    {
+      "name": "Hispanic Heritage Youth Awards (Entrepreneurship)",
+      "reason": "2026 deadline (Nov 1) passed and the heritage limit cannot be recorded with the allowed eligibility values."
+    }
+  ],
+  "review": [
+    {
+      "slug": "emergent-ventures",
+      "reason": "Open to anyone 13+ worldwide but not written specifically for teens; logo is Mercatus's social-media image from the page, not a header logo; grant size and selectivity not stated."
+    },
+    {
+      "slug": "nyc-ladders-for-leaders",
+      "reason": "Industries vary (not business-only); the about page says 'high school or college' while the 2026 FAQ says rising seniors, so minimum_grade 11 was used; logo URL resolved from the page's relative path on www.nyc.gov; work authorization is required but not citizenship, so no eligibility set."
+    },
+    {
+      "slug": "dragon-kim-fellowship",
+      "reason": "Open to students in California, Nevada and Arizona; state set to CA only because rows take one state, so NV and AZ students will not see it. Training weekend locations not stated. Free to fellows but parents owe a $2,500 Parent Partnership commitment (options or financial assistance), so cost was left out."
+    },
+    {
+      "slug": "nbmbaa-leaders-of-tomorrow",
+      "reason": "Grade levels not stated; application_url is the chapter finder since chapters run applications; logo is the NBMBAA header logo."
+    },
+    {
+      "slug": "naba-accounting-career-awareness-program",
+      "reason": "Grades and requirements not stated on the national page (chapter pages and a brochure mention GPA, essay and interview but were not used); 2027 sites and dates not set yet; apply link is a bit.ly short link from the page; regional travel set with no state because host sites are in many states."
+    },
+    {
+      "slug": "st-louis-fed-student-board-of-directors",
+      "reason": "Greater St. Louis area also covers Illinois suburbs; state set to MO. Meeting place, schedule and format not stated on the program page, so format left out. No apply link while closed."
+    },
+    {
+      "slug": "oklahoma-city-fed-student-board-of-directors",
+      "reason": "Application dates not stated; meeting place not stated (format left out); logo is the Kansas City Fed logo."
+    },
+    {
+      "slug": "boston-fed-todays-interns-tomorrows-professionals",
+      "reason": "Pay rate, hours and dates not stated; application runs through the Boston PIC (no direct link); logo URL resolved from the page's relative path on www.bostonfed.org."
+    },
+    {
+      "slug": "urban-alliance-high-school-internship-program",
+      "reason": "Runs in Baltimore (MD), Washington DC, Chicago (IL) and Detroit (MI); state set to DC only because rows take one state. Pay rate, deadlines and requirements not stated."
+    },
+    {
+      "slug": "futures-and-options-urban-leadership-fellows",
+      "reason": "No logo image on the official pages (only photos and a partner badge), so logo_source_url left out. Pay amount, dates and requirements not stated; application closed."
+    }
+  ]
+}
