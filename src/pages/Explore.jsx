@@ -9,6 +9,10 @@ import Navbar from "@/components/Navbar";
 import ResearchTabs from "@/components/ResearchTabs";
 import ExploreFilters, { EMPTY_FILTERS, SIMPLE_GROUPS, COST_OPTIONS } from "@/components/explore/ExploreFilters";
 import ExploreCard from "@/components/explore/ExploreCard";
+import ExplorePager from "@/components/explore/ExplorePager";
+
+// ECs per page (founder, Dec 8, 2026), so nobody scrolls past hundreds of cards.
+const PAGE_SIZE = 50;
 import AddToRoadmapModal from "@/components/explore/AddToRoadmapModal";
 import { FIELDS, EXPERIENCE_TYPES_FILTER } from "@/lib/taxonomy";
 import { matchesFilters } from "@/lib/ecFilters";
@@ -29,6 +33,8 @@ export default function Explore() {
   const [savedOnly, setSavedOnly] = React.useState(!!returning?.savedOnly);
   const [savedIds, setSavedIds] = React.useState(() => storage.getSavedEcs());
   const [ecs, setEcs] = React.useState(null); // null while loading
+  const [page, setPage] = React.useState(returning?.page || 1);
+  const resultsTop = React.useRef(null);
 
   // Swap mode: arrived from a roadmap card's "Find something else".
   const replaceId = params.get("replace");
@@ -58,6 +64,25 @@ export default function Explore() {
   const q = query.trim().toLowerCase();
   const isSaved = (e) => savedIds.includes(e.id);
   const results = (ecs || []).filter((e) => matchesFilters(e, filters, q) && (!savedOnly || isSaved(e)));
+
+  // A new search or filter starts again on page 1 (but not the restore on the way back).
+  const narrowKey = JSON.stringify([filters, q, savedOnly]);
+  const firstKey = React.useRef(narrowKey);
+  React.useEffect(() => {
+    if (narrowKey !== firstKey.current) {
+      firstKey.current = narrowKey;
+      setPage(1);
+    }
+  }, [narrowKey]);
+  const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
+  const currentPage = Math.min(page, pageCount);
+  const pageStart = (currentPage - 1) * PAGE_SIZE;
+  const pageResults = results.slice(pageStart, pageStart + PAGE_SIZE);
+  const goToPage = (p) => {
+    setPage(p);
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    resultsTop.current?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+  };
 
   const optLabel = (key, v) => SIMPLE_GROUPS.find((g) => g.key === key)?.options.find((o) => o[0] === v)?.[1] || v;
   const allSubfields = FIELDS.flatMap((f) => f.subfields);
@@ -92,7 +117,7 @@ export default function Explore() {
   const ecPath = (slug) => `/ecs/${encodeURIComponent(slug)}${replaceId ? `?replace=${encodeURIComponent(replaceId)}` : ""}`;
 
   const openEc = (slug) => {
-    storage.setExploreView({ filters, query, savedOnly, scrollY: window.scrollY });
+    storage.setExploreView({ filters, query, savedOnly, page: currentPage, scrollY: window.scrollY });
     navigate(ecPath(slug), { state: { fromExplore: true } });
   };
 
@@ -185,15 +210,17 @@ export default function Explore() {
             <p className="text-sm">{emptyMessage}</p>
           </div>
         ) : (
-          <section>
+          <section ref={resultsTop} className="scroll-mt-24">
             <div className="flex items-baseline justify-between mb-4">
               <h2 className="font-display text-2xl">{narrowing ? "Results" : "All ECs"}</h2>
               <span className="text-sm text-muted-foreground tabular-nums">
-                {results.length} EC{results.length === 1 ? "" : "s"}
+                {pageCount > 1
+                  ? `Showing ${pageStart + 1}–${pageStart + pageResults.length} of ${results.length} ECs`
+                  : `${results.length} EC${results.length === 1 ? "" : "s"}`}
               </span>
             </div>
             <div className="grid md:grid-cols-2 gap-5">
-              {results.map((e, i) => (
+              {pageResults.map((e, i) => (
                 <ExploreCard
                   key={e.id}
                   exp={e}
@@ -208,6 +235,7 @@ export default function Explore() {
                 />
               ))}
             </div>
+            <ExplorePager page={currentPage} count={pageCount} onChange={goToPage} />
           </section>
         )}
       </div>
