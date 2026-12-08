@@ -695,16 +695,6 @@
   "reason": "Official camp pages on cas.okstate.edu return 403 Forbidden; unreadable."
  },
  {
-  "group": "g02.json",
-  "name": "CAF Annual Grant Program (Adaptive Sports Equipment and Sport Expense Grants)",
-  "reason": "Open only to people with a permanent physical disability; Pathway has no eligibility value for that and never asks, so it would show to every student"
- },
- {
-  "group": "g02.json",
-  "name": "AAASP Interscholastic Adapted Sports",
-  "reason": "Open only to students with a physical disability or sensory impairment; Pathway has no eligibility value for that and never asks, so it would show to every student"
- },
- {
   "group": "g04.json",
   "name": "NYC Ladders for Leaders",
   "reason": "Removed by the founder's rule (Dec 2): cost was set to free, but neither official page says taking part is free (checked Dec 8)"

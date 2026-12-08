@@ -31,7 +31,7 @@ const TAGS = {
   fields: FIELDS.map((f) => f.key),
   subfields: FIELDS.flatMap((f) => f.subfields.map((s) => s.key)),
   // Whole-program limits on who can apply (supabase/005_eligibility.sql).
-  eligibility: ["girls", "boys", "us_citizen_or_pr", "lower_income", "nationality"],
+  eligibility: ["girls", "boys", "us_citizen_or_pr", "lower_income", "nationality", "disability"],
   experience_types: EXPERIENCE_TYPES_FILTER.map((t) => t.key),
 };
 

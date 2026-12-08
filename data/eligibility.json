@@ -66,5 +66,7 @@
   "american-philosophy-olympiad": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
   "coolidge-scholarship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens and permanent residents only"},
   "elks-most-valuable-student-scholarship": {"eligibility": ["us_citizen_or_pr"], "who_can_apply": "US citizens only (permanent residents do not qualify)"},
-  "horatio-alger-national-scholarship": {"eligibility": ["lower_income", "us_citizen_or_pr"], "who_can_apply": "US citizens with a family income of $100,000 or less"}
+  "horatio-alger-national-scholarship": {"eligibility": ["lower_income", "us_citizen_or_pr"], "who_can_apply": "US citizens with a family income of $100,000 or less"},
+  "caf-annual-adaptive-sports-grants": {"eligibility": ["disability"], "who_can_apply": "Athletes with a permanent physical disability only"},
+  "aaasp-georgia-interscholastic-adapted-sports": {"eligibility": ["disability"], "who_can_apply": "Students with a physical disability or qualifying sensory impairment only"}
 }

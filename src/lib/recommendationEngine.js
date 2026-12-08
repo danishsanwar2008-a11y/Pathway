@@ -230,7 +230,9 @@ export function parseConstraints(answers, overrides = {}) {
   // Only used on the device, to match local-only programs.
   // Whether to include programs only for girls or only for boys (optional quiz question).
   const programsFor = ["girls", "boys"].includes(answers.programs_for) ? answers.programs_for : "open";
-  return { budget, budgetKey, weeklyHours, travel, online, homeState: studentState(answers), programsFor };
+  // Whether to include programs only for students with a disability (optional quiz question).
+  const disabilityPrograms = answers.programs_disability === "include";
+  return { budget, budgetKey, weeklyHours, travel, online, homeState: studentState(answers), programsFor, disabilityPrograms };
 }
 
 // A student can keep an item past their limits. The engine never suggests one,

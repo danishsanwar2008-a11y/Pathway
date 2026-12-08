@@ -315,6 +315,19 @@ export const CORE_QUESTIONS = [
     ],
   },
   {
+    // Which programs to show, not a health record. Stays on the device. Skipping means
+    // only programs open to everyone (founder, Dec 8, 2026).
+    id: "programs_disability",
+    text: "Some programs are only for students with a disability, such as adaptive sports. Should your roadmap include them?",
+    hint: "Optional. This only changes which programs we show, and stays on your device.",
+    type: "single",
+    optional: true,
+    options: [
+      { value: "include", label: "Include them" },
+      { value: "open", label: "Only programs open to everyone" },
+    ],
+  },
+  {
     id: "hs_goal",
     text: "What's a goal you're working toward in high school?",
     hint: "Pick something you can actually achieve, like a competition, a paper, or a project. Not a dream job.",

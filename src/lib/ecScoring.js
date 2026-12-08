@@ -59,12 +59,15 @@ export const yearFits = (item, year) => {
 // Who can apply (founder, Nov 20, 2026): programs limited by income or nationality are
 // never suggested, since we never ask about either. Girls-only and boys-only programs are
 // suggested only when the student chose to include them (quiz question programs_for).
+// Programs only for students with a disability are suggested only when the student chose
+// to include them (quiz question programs_disability, founder, Dec 8, 2026).
 // Citizenship limits don't block; they add a note.
 function eligibilityMiss(s, constraints) {
   const limits = s.eligibility || [];
   if (limits.includes("lower_income") || limits.includes("nationality")) return true;
   if (limits.includes("girls") && constraints.programsFor !== "girls") return true;
   if (limits.includes("boys") && constraints.programsFor !== "boys") return true;
+  if (limits.includes("disability") && !constraints.disabilityPrograms) return true;
   return false;
 }
 

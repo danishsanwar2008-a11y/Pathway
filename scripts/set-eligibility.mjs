@@ -7,7 +7,7 @@ import { readFileSync } from "node:fs";
 import { adminClient } from "./lib/env.mjs";
 
 const dryRun = process.argv.includes("--dry-run");
-const ALLOWED = ["girls", "boys", "us_citizen_or_pr", "lower_income", "nationality"];
+const ALLOWED = ["girls", "boys", "us_citizen_or_pr", "lower_income", "nationality", "disability"];
 const { _about, ...list } = JSON.parse(readFileSync("data/eligibility.json", "utf8"));
 
 const db = adminClient();

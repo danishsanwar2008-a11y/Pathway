@@ -1,7 +1,8 @@
 # Batch 9: counts before and after (imported Dec 8, 2026)
 
-Imported **131 new ECs** on Dec 8, 2026. Live active ECs: 853 before, **984** after (counted
-from the live table). The founder asked for no separate spot-check this time: every row passed
+Imported **133 new ECs** on Dec 8, 2026. Live active ECs: 853 before, **986** after (counted
+from the live table). 131 went in first; the two programs only for students with a disability
+were added later the same day, after the founder approved a `disability` eligibility value. The founder asked for no separate spot-check this time: every row passed
 the rule checks in `check.mjs` and the grounding pass (`node data/batch-9/check.mjs --fetch`
 re-reads each row's own pages and confirms its state or town and its price or "free" wording)
 before import. The dry run added 131, updated 0 and rejected 0.
@@ -9,11 +10,10 @@ before import. The dry run added 131, updated 0 and rejected 0.
 Aimed at the thinnest fields, types and subfields in `gaps-before.md`, and at the 12 states with
 only 3 in-state ECs for a Nearby student.
 
-Not added: 144 programs, each with its reason in `not-added.json`. 139 were skipped by the
+Not added: 142 programs, each with its reason in `not-added.json`. 139 were skipped by the
 research agents (site blocked or unreadable, no application or dates on any official page, a
-limit Pathway has no value for, already live, or looks discontinued). 5 researched rows were
-removed after checking (`drop.json`): two programs open only to students with a disability
-(Pathway has no eligibility value for that and never asks), a gap semester taken after high
+limit Pathway has no value for, already live, or looks discontinued). 3 researched rows were
+removed after checking (`drop.json`): a gap semester taken after high
 school, NYC Ladders for Leaders (cost set to free, but neither official page says taking part
 is free), and SkyNet Junior Scholars (nothing on its site newer than 2019).
 
@@ -70,7 +70,9 @@ a Nearby student rose in AK, AZ, IA, MO and WI (3 to 4), DC, KY, OK and VT (3 to
 the state), but all are residential camps listed as regional travel, so a Nearby student still
 sees 3 there.
 
-Who can apply (from official pages): 5 new limits in `data/eligibility.json` (67 in all).
+Who can apply (from official pages): 7 new limits in `data/eligibility.json` (69 in all).
+CAF Annual Grant Program and AAASP Interscholastic Adapted Sports: students with a disability
+only (suggested only to students who choose to include those programs).
 American Philosophy Olympiad and Coolidge Scholarship: US citizens and permanent residents only;
 Elks Most Valuable Student: US citizens only (permanent residents do not qualify), stored as
 us_citizen_or_pr with that exact wording; Boston Fed Today's Interns Tomorrow's Professionals:
@@ -105,5 +107,8 @@ not allow; the hours were left blank and the schedule stays in How to start.
   SYA, Rotary, AAVSO, Wake Forest, Susquehanna, PIAA, NAMT, Young Scientists Journal, Journal of
   Student Research, Move United and the Heisman. No PDF reader was available, so programs whose
   only details are in a PDF were skipped.
-- No eligibility value exists for disability, religion, medical condition or a parent's job, so
-  programs limited that way were left out (founder's call whether to add one).
+- No eligibility value exists for religion, medical condition or a parent's job, so programs
+  limited that way were left out. Disability got a value on Dec 8 (founder).
+
+The field and type tables above cover the first 131; the two added later are both
+sports_wellness (one fellowship_scholarship, one club and competition).

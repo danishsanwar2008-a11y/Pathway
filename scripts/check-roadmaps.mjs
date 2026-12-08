@@ -23,6 +23,7 @@ const STUDENTS = {
   "Debate 11th grader": { ...base, grade: "11", certainty: "exact", adp_direction: ["law_politics"], adp_sub_law_politics: ["debate_speech", "model_un"], current_activities: ["competitions", "leadership", "clubs"], adp_deepen: "same_area", satisfying: ["leading", "winning"], environment: ["community"], competition: "love", join_create: "join", develop: ["communication", "leadership"], experience_type: ["competition"], weekly_hours: "6-10", budget: "high", travel: "anywhere", zip: "60601", hs_goal: ["debate_state"] },
   "Coding 10th grader, includes programs for girls": { ...base, grade: "10", certainty: "exact", adp_direction: ["engineering_tech"], adp_sub_engineering_tech: ["coding"], current_activities: ["clubs"], satisfying: ["building", "creating"], environment: ["computer"], join_create: "join", develop: ["technical"], experience_type: ["independent_project", "summer_program"], budget: "moderate", travel: "anywhere", zip: "20001", hs_goal: ["launch_project"], programs_for: "girls" },
   "Civics 11th grader, includes programs for boys": { ...base, grade: "11", certainty: "exact", adp_direction: ["law_politics"], adp_sub_law_politics: ["government_politics"], current_activities: ["clubs", "leadership"], adp_deepen: "same_area", satisfying: ["leading"], environment: ["community"], join_create: "join", develop: ["leadership"], experience_type: ["summer_program", "competition"], budget: "high", travel: "anywhere", zip: "60601", hs_goal: ["not_sure"], programs_for: "boys" },
+  "Exploring 10th grader in GA, includes programs for students with a disability": { ...base, grade: "10", certainty: "several", adp_explore_try: ["helping", "building"], current_activities: ["sports"], adp_barrier: "no_idea", satisfying: ["helping", "leading"], environment: ["community", "outdoors"], join_create: "join", develop: ["leadership"], experience_type: ["competition", "local_hands_on"], budget: "moderate", travel: "anywhere", zip: "30301", hs_goal: ["not_sure"], programs_disability: "include" },
   "Media 12th grader, online": { ...base, grade: "12", certainty: "general", adp_direction: ["media_communications"], adp_sub_media_communications: ["journalism_writing", "film_video"], current_activities: ["arts", "clubs"], adp_deepen: "adjacent", satisfying: ["creating"], environment: ["studio"], competition: "like", join_create: "create", develop: ["communication"], experience_type: ["independent_project", "internship"], budget: "moderate", travel: "online", zip: "30301", hs_goal: ["publish_writing"] },
 };
 
@@ -90,6 +91,7 @@ try {
       if (who.includes("lower_income") || who.includes("nationality")) problems.push(`${where} is limited by income or nationality`);
       if (who.includes("girls") && constraints.programsFor !== "girls") problems.push(`${where} is for girls, but the student didn't include those`);
       if (who.includes("boys") && constraints.programsFor !== "boys") problems.push(`${where} is for boys, but the student didn't include those`);
+      if (who.includes("disability") && !constraints.disabilityPrograms) problems.push(`${where} is for students with a disability, but the student didn't include those`);
       if (unsure && (!s.open || (STAGE_RANK[n.stage] ?? 9) > (yearOf(n) >= 11 ? 2 : 1))) problems.push(`${where} isn't an open entry-level EC (unsure mode)`);
     }
     if (unsure) {
@@ -101,7 +103,7 @@ try {
     const swap = items[0] && findAlternatives(answers, roadmap, items[0].id);
     for (const a of swap || []) {
       const who = bySlug.get(ecCatalog().find((x) => x.id === a.id)?.slug)?.signals.eligibility || [];
-      if (who.includes("lower_income") || who.includes("nationality") || (who.includes("girls") && constraints.programsFor !== "girls") || (who.includes("boys") && constraints.programsFor !== "boys")) problems.push(`swap option "${a.name}" breaks who can apply`);
+      if (who.includes("lower_income") || who.includes("nationality") || (who.includes("girls") && constraints.programsFor !== "girls") || (who.includes("boys") && constraints.programsFor !== "boys") || (who.includes("disability") && !constraints.disabilityPrograms)) problems.push(`swap option "${a.name}" breaks who can apply`);
     }
 
     failures += problems.length;
