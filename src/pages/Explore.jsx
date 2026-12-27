@@ -16,6 +16,7 @@ const PAGE_SIZE = 50;
 import AddToRoadmapModal from "@/components/explore/AddToRoadmapModal";
 import { FIELDS, EXPERIENCE_TYPES_FILTER } from "@/lib/taxonomy";
 import { matchesFilters } from "@/lib/ecFilters";
+import { interestFields } from "@/lib/interestFilters";
 import { YEAR_LABELS } from "@/lib/roadmapYears";
 import { storage } from "@/lib/storage";
 import { listOpportunities } from "@/api/db";
@@ -28,7 +29,10 @@ export default function Explore() {
   const [params] = useSearchParams();
   // Coming back from an EC page restores the student's filters and scroll position.
   const [returning] = React.useState(() => (navigationType === "POP" ? storage.getExploreView() : null));
-  const [filters, setFilters] = React.useState(returning?.filters || EMPTY_FILTERS);
+  // "See more ECs in …" on the roadmap opens this page with the student's fields filtered.
+  const [filters, setFilters] = React.useState(
+    () => returning?.filters || (params.get("mine") ? { ...EMPTY_FILTERS, fields: interestFields(storage.getAnswers() || {}) } : EMPTY_FILTERS)
+  );
   const [query, setQuery] = React.useState(returning?.query ?? (params.get("q") || ""));
   const [savedOnly, setSavedOnly] = React.useState(!!returning?.savedOnly);
   const [savedIds, setSavedIds] = React.useState(() => storage.getSavedEcs());

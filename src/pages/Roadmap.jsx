@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { Shuffle, Trash2, ArrowRight, Sparkles, X, Lightbulb, GitBranch, Telescope, Undo2, Download, Pencil, Maximize2, Minimize2, Compass, ChevronDown } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { downloadRoadmapPdf } from "@/lib/roadmapPdf";
@@ -13,6 +13,7 @@ import DoingNowPanel, { seedActivities } from "@/components/roadmap/DoingNowPane
 import ViewDrawer from "@/components/roadmap/ViewDrawer";
 import NodeDetailPanel from "@/components/roadmap/NodeDetailPanel";
 import { storage } from "@/lib/storage";
+import { interestLabel } from "@/lib/interestFilters";
 import { track, EVENTS } from "@/lib/analytics";
 import { STAGE_LABELS } from "@/lib/experienceLibrary";
 import { visibleYears, timelinePosition, upcomingItems, yearOf, freezePlacements, YEAR_LABELS } from "@/lib/roadmapYears";
@@ -421,6 +422,15 @@ export default function Roadmap() {
             onGoalChange={handleGoalChange}
           />
         </motion.div>
+
+        {/* The rest of the library in the student's own fields */}
+        {interestLabel(answers) && (
+          <div className="mt-8 flex justify-center">
+            <Link to="/explore?mine=1" className={`${TOOL} h-auto min-h-11 w-full justify-center border-foreground/15 bg-card py-2 text-center sm:w-auto`}>
+              {interestLabel(answers)} <ArrowRight size={16} aria-hidden className="flex-shrink-0" />
+            </Link>
+          </div>
+        )}
       </section>
 
       <div className="max-w-7xl mx-auto px-5 sm:px-8 pt-4 pb-24">
