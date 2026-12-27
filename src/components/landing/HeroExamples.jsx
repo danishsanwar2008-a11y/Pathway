@@ -23,8 +23,9 @@ function EcCard({ ec, hidden }) {
 }
 
 // Each column fills the margin beside the headline: 16px from the page edge and 40px
-// from the headline. The headline is about 8.42 times its font size wide, and its font
-// size is min(5.6vw, 84px), so half of it is min(23.6vw, 353px).
+// from the headline. The headline (Hero.jsx) is about 11.6 times its font size wide, and its
+// font size here is min(4.05vw, 60.5px), so half of it is min(23.6vw, 353px). If the headline
+// changes, measure it again: the cards cover it when it is wider than this.
 const COLUMN_WIDTH = "calc(50% - 56px - min(23.6vw, 353px))";
 const SECONDS_PER_CARD = 5 / 1.15;
 

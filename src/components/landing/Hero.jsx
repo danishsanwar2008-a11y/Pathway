@@ -71,7 +71,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="font-display text-[clamp(40px,5.6vw,84px)] leading-[1.04] text-foreground text-balance"
+            className="font-display text-[clamp(40px,5.6vw,72px)] xl:text-[min(4.05vw,60.5px)] leading-[1.04] text-foreground text-balance"
           >
             Explore the extracurricular{" "}
             <span className="relative inline-block italic">
